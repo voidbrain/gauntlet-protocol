@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "F-039-T02",
+  "parent": "F-039",
+  "title": "Reference calculator and numeric grader with fixtures",
+  "goal": "Numeric answers are graded deterministically against the reference",
+  "status": "planned",
+  "acceptance": [
+    "A committed failing fixture test first: a wrong unit (for example cm² for m²), a static margin with the wrong sign and an out-of-tolerance endurance fail; correct answers pass",
+    "The reference calculator is pure code with unit tests against hand-checked textbook examples"
+  ],
+  "dependsOn": [
+    "F-039-T01"
+  ],
+  "resources": [
+    "examples/**",
+    "test/**",
+    "docs/**",
+    "docs/work/records/F-039.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm test",
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-11-28",
+    "agentHours": 2,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  },
+  "prs": [
+    {
+      "pr": 139,
+      "note": "plan"
+    }
+  ]
+}

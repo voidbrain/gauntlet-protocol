@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-039-T05",
+  "parent": "F-039",
+  "title": "Night run of the aero pack on local models",
+  "goal": "Each local model has a result on the aero pack",
+  "status": "planned",
+  "acceptance": [
+    "In a night plan (docs/NIGHTS.md), local models only; validating reports go into the ledger in a reviewed PR the next morning"
+  ],
+  "dependsOn": [
+    "F-039-T04"
+  ],
+  "resources": [
+    "examples/**",
+    "test/**",
+    "docs/**",
+    "docs/work/records/F-039.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "evidence-review"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm test",
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.75 h agent",
+    "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-11-28",
+    "agentHours": 0.75,
+    "baselineAgentHours": 0.75,
+    "estimateAgentHours": 0.75
+  },
+  "prs": [
+    {
+      "pr": 139,
+      "note": "plan"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "F-037-T02",
+  "parent": "F-037",
+  "title": "Cases and grader checks for hole patterns, diameters and angles",
+  "goal": "The new drone-part cases run and are graded deterministically",
+  "status": "planned",
+  "acceptance": [
+    "A committed failing fixture test first: a part with a hole 0.5 mm off, and one with a wrong tilt angle, fail; the correct reference parts pass",
+    "About eight cases as designed in F-037-T01, about half with Italian prompts, each with a reference solution that passes its own grader",
+    "Index entry and pack version updated; no real model run in this change"
+  ],
+  "dependsOn": [
+    "F-037-T01"
+  ],
+  "resources": [
+    "examples/**",
+    "test/**",
+    "docs/**",
+    "docs/work/records/F-037.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm test",
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-11-28",
+    "agentHours": 2,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  },
+  "prs": [
+    {
+      "pr": 139,
+      "note": "plan"
+    }
+  ]
+}

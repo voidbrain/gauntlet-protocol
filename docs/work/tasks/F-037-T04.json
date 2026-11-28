@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-037-T04",
+  "parent": "F-037",
+  "title": "Owner print check of the two best generated parts",
+  "goal": "A generated part is known to print and fit, not only to pass the grader",
+  "status": "planned",
+  "acceptance": [
+    "The owner prints the two best-scoring parts (for example the 30.5 mm stack plate and the camera mount) and fits real M3/M2 screws or the camera; the result (fits, too tight, too loose, by how much) is recorded and any tolerance change goes back to the grader"
+  ],
+  "dependsOn": [
+    "F-037-T03"
+  ],
+  "resources": [
+    "examples/**",
+    "test/**",
+    "docs/**",
+    "docs/work/records/F-037.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "owner-release"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "Owner confirmation recorded in the record"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h owner",
+    "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-11-28",
+    "ownerHours": 0.5
+  },
+  "prs": [
+    {
+      "pr": 139,
+      "note": "plan"
+    }
+  ]
+}

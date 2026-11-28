@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "F-038-T01",
+  "parent": "F-038",
+  "title": "Design: runtime, generators and mesh grader",
+  "goal": "An owner-approved design the runner and grader build on",
+  "status": "planned",
+  "acceptance": [
+    "Owner request 2026-11-28 in the consumer session (𖣂 nerv chat): \"image to 3d, text to 3d … 3d avatar for web / gaming\"; nerv is the first consumer.",
+    "docs/decisions/mesh-generation.md compares the local runtimes on the owner's Mac (TRELLIS.2 via ComfyUI nodes or trellis-mac on PyTorch MPS; Hunyuan3D 2.1 via its Mac port or ComfyUI wrapper; cloud services such as Hunyuan3D 3.0 or Meshy are out of scope for a local pack), memory use (runs alone, language models unloaded), the deterministic checks and how the F-021 judge is reused; the owner approves one option"
+  ],
+  "dependsOn": [
+    "F-021-T03"
+  ],
+  "resources": [
+    "examples/**",
+    "test/**",
+    "docs/**",
+    "docs/work/records/F-038.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "regression-design"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm test",
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-11-28",
+    "agentHours": 1,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "prs": [
+    {
+      "pr": 139,
+      "note": "plan"
+    }
+  ]
+}

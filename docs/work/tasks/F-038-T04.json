@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-038-T04",
+  "parent": "F-038",
+  "title": "Cases: avatars, props and printable organic shapes",
+  "goal": "examples/mesh-generation-v1.json has regression and holdout cases",
+  "status": "planned",
+  "acceptance": [
+    "About eight neutral invented cases: a stylised character for a web game (budget for example 20k triangles, one texture), props, and printable organic shapes (for example a canopy shell) with a closed-mesh requirement; text-to-3D cases chain the F-021 image generator; about half the prompts in Italian"
+  ],
+  "dependsOn": [
+    "F-038-T03"
+  ],
+  "resources": [
+    "examples/**",
+    "test/**",
+    "docs/**",
+    "docs/work/records/F-038.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "regression-design"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm test",
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-11-28",
+    "agentHours": 1,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "prs": [
+    {
+      "pr": 139,
+      "note": "plan"
+    }
+  ]
+}
