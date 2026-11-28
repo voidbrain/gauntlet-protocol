@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "F-039-T04",
+  "parent": "F-039",
+  "title": "Owner review of the case set's realism",
+  "goal": "The cases describe aircraft the owner would really design",
+  "status": "planned",
+  "acceptance": [
+    "The owner reads the case list (one line each) and marks unrealistic inputs; changes are made before the night run"
+  ],
+  "dependsOn": [
+    "F-039-T03"
+  ],
+  "resources": [
+    "examples/**",
+    "test/**",
+    "docs/**",
+    "docs/work/records/F-039.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "owner-release"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "Owner confirmation recorded in the record"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h owner",
+    "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-11-28",
+    "ownerHours": 0.5
+  }
+}

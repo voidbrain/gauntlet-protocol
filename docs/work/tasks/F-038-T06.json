@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "F-038-T06",
+  "parent": "F-038",
+  "title": "Owner visual review of generated meshes",
+  "goal": "The grader's verdicts agree with the owner's eye",
+  "status": "planned",
+  "acceptance": [
+    "The owner views the night's meshes (for example in a GLB viewer) and marks each usable or not; disagreements with the grader are recorded and change the grader or the budget"
+  ],
+  "dependsOn": [
+    "F-038-T05"
+  ],
+  "resources": [
+    "examples/**",
+    "test/**",
+    "docs/**",
+    "docs/work/records/F-038.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "owner-release"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "Owner confirmation recorded in the record"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h owner",
+    "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-11-28",
+    "ownerHours": 0.5
+  }
+}

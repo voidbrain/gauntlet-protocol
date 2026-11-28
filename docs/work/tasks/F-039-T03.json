@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "F-039-T03",
+  "parent": "F-039",
+  "title": "Cases: about twelve numeric and three geometry cases",
+  "goal": "examples/aero-design-v1.json has regression and holdout cases",
+  "status": "planned",
+  "acceptance": [
+    "Neutral invented aircraft (for example a 1.6 m span glider, a 2.5 m solar wing at a given latitude and month), about half the prompts in Italian; geometry cases: a NACA 4-digit rib with a spar hole and a lightening hole, graded by the cad-3d grader"
+  ],
+  "dependsOn": [
+    "F-039-T02"
+  ],
+  "resources": [
+    "examples/**",
+    "test/**",
+    "docs/**",
+    "docs/work/records/F-039.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "regression-design"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm test",
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-11-28",
+    "agentHours": 1.5,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
+  }
+}

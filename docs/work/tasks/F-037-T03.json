@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "F-037-T03",
+  "parent": "F-037",
+  "title": "Night run of the drone-part cases on local models",
+  "goal": "Each local model has a result on the new cases",
+  "status": "planned",
+  "acceptance": [
+    "In a night plan on a quiet Mac (docs/NIGHTS.md), local models only, the same profiles as the other cad-3d runs; validating reports go into the ledger in a reviewed PR the next morning",
+    "A short per-model table (cases passed, typical failures) in the record"
+  ],
+  "dependsOn": [
+    "F-037-T02"
+  ],
+  "resources": [
+    "examples/**",
+    "test/**",
+    "docs/**",
+    "docs/work/records/F-037.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "evidence-review"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm test",
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.75 h agent",
+    "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-11-28",
+    "agentHours": 0.75,
+    "baselineAgentHours": 0.75,
+    "estimateAgentHours": 0.75
+  }
+}

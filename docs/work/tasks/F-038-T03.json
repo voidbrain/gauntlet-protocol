@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "F-038-T03",
+  "parent": "F-038",
+  "title": "Runner and deterministic mesh grader with fixtures",
+  "goal": "Generated meshes are graded the same way every run",
+  "status": "planned",
+  "acceptance": [
+    "A committed failing fixture test first: an open mesh, an over-budget mesh and a mesh whose silhouette does not match fail; the reference mesh passes",
+    "The runner talks to the runtime on loopback only and records seed, workflow and generator version per result, as F-021 does"
+  ],
+  "dependsOn": [
+    "F-038-T01"
+  ],
+  "resources": [
+    "examples/**",
+    "test/**",
+    "docs/**",
+    "docs/work/records/F-038.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm test",
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2.5 h agent",
+    "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-11-28",
+    "agentHours": 2.5,
+    "baselineAgentHours": 2.5,
+    "estimateAgentHours": 2.5
+  }
+}
