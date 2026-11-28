@@ -549,13 +549,13 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-037-t01"></a>F-037-T01 — Design: drone-part case list, tolerances and Italian prompts | 0.5 h | 0 h | 0.5 h | Planned | — | [F-037-T02](#f-037-t02) |
-| 🟡 Medium | <a id="f-037-t02"></a>F-037-T02 — Cases and grader checks for hole patterns, diameters and angles | 2 h | 0 h | 2 h | Planned | [F-037-T01](#f-037-t01) | [F-037-T03](#f-037-t03) |
-| 🟢 Small | <a id="f-037-t03"></a>F-037-T03 — Night run of the drone-part cases on local models | 0.75 h | 0 h | 0.75 h | Planned | [F-037-T02](#f-037-t02) | [F-037-T04](#f-037-t04) |
-| 🟢 Small | <a id="f-037-t04"></a>F-037-T04 — Owner print check of the two best generated parts | — | 0 h | 0.5 h owner | Planned | [F-037-T03](#f-037-t03) | — |
-| 🟡 Medium | **Total** | 3.25 h (3 of 4 steps) | 0 h (0 of 4 steps recorded) | 3.25 h agent + 0.5 h owner | 0 of 4 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
+|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-037-t01"></a>F-037-T01 — Design: drone-part case list, tolerances and Italian prompts | 0.5 h | 0 h | 0.5 h | Planned | — | [F-037-T02](#f-037-t02) | PR #139 plan |
+| 🟡 Medium | <a id="f-037-t02"></a>F-037-T02 — Cases and grader checks for hole patterns, diameters and angles | 2 h | 0 h | 2 h | Planned | [F-037-T01](#f-037-t01) | [F-037-T03](#f-037-t03) | PR #139 plan |
+| 🟢 Small | <a id="f-037-t03"></a>F-037-T03 — Night run of the drone-part cases on local models | 0.75 h | 0 h | 0.75 h | Planned | [F-037-T02](#f-037-t02) | [F-037-T04](#f-037-t04) | PR #139 plan |
+| 🟢 Small | <a id="f-037-t04"></a>F-037-T04 — Owner print check of the two best generated parts | — | 0 h | 0.5 h owner | Planned | [F-037-T03](#f-037-t03) | — | PR #139 plan |
+| 🟡 Medium | **Total** | 3.25 h (3 of 4 steps) | 0 h (0 of 4 steps recorded) | 3.25 h agent + 0.5 h owner | 0 of 4 completed | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -564,7 +564,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Plan: (this PR); consumer nerv |
+| PR / evidence | Steps: F-037-T01: PR #139 plan · F-037-T02: PR #139 plan · F-037-T03: PR #139 plan · F-037-T04: PR #139 plan. Plan: [#139](https://github.com/voidbrain/gauntlet-protocol/pull/139); consumer nerv |
 | Opened | 2026-11-28 |
 | Verification | Pending |
 | Reviewed | 2026-11-28 |
@@ -681,15 +681,15 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-038-t01"></a>F-038-T01 — Design: runtime, generators and mesh grader | 1 h | 0 h | 1 h | Planned | — | [F-038-T02](#f-038-t02), [F-038-T03](#f-038-t03) |
-| 🟢 Small | <a id="f-038-t02"></a>F-038-T02 — Host check: install the chosen image-to-3D generator and run one example | — | 0 h | 0.5 h owner | Planned | [F-038-T01](#f-038-t01) | [F-038-T05](#f-038-t05) |
-| 🟡 Medium | <a id="f-038-t03"></a>F-038-T03 — Runner and deterministic mesh grader with fixtures | 2.5 h | 0 h | 2.5 h | Planned | [F-038-T01](#f-038-t01) | [F-038-T04](#f-038-t04) |
-| 🟢 Small | <a id="f-038-t04"></a>F-038-T04 — Cases: avatars, props and printable organic shapes | 1 h | 0 h | 1 h | Planned | [F-038-T03](#f-038-t03) | [F-038-T05](#f-038-t05) |
-| 🟢 Small | <a id="f-038-t05"></a>F-038-T05 — Night run of the mesh pack | 0.75 h | 0 h | 0.75 h | Planned | [F-038-T04](#f-038-t04), [F-038-T02](#f-038-t02) | [F-038-T06](#f-038-t06) |
-| 🟢 Small | <a id="f-038-t06"></a>F-038-T06 — Owner visual review of generated meshes | — | 0 h | 0.5 h owner | Planned | [F-038-T05](#f-038-t05) | — |
-| 🔴 Large | **Total** | 5.25 h (4 of 6 steps) | 0 h (0 of 6 steps recorded) | 5.25 h agent + 1 h owner | 0 of 6 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
+|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-038-t01"></a>F-038-T01 — Design: runtime, generators and mesh grader | 1 h | 0 h | 1 h | Planned | — | [F-038-T02](#f-038-t02), [F-038-T03](#f-038-t03) | PR #139 plan |
+| 🟢 Small | <a id="f-038-t02"></a>F-038-T02 — Host check: install the chosen image-to-3D generator and run one example | — | 0 h | 0.5 h owner | Planned | [F-038-T01](#f-038-t01) | [F-038-T05](#f-038-t05) | PR #139 plan |
+| 🟡 Medium | <a id="f-038-t03"></a>F-038-T03 — Runner and deterministic mesh grader with fixtures | 2.5 h | 0 h | 2.5 h | Planned | [F-038-T01](#f-038-t01) | [F-038-T04](#f-038-t04) | PR #139 plan |
+| 🟢 Small | <a id="f-038-t04"></a>F-038-T04 — Cases: avatars, props and printable organic shapes | 1 h | 0 h | 1 h | Planned | [F-038-T03](#f-038-t03) | [F-038-T05](#f-038-t05) | PR #139 plan |
+| 🟢 Small | <a id="f-038-t05"></a>F-038-T05 — Night run of the mesh pack | 0.75 h | 0 h | 0.75 h | Planned | [F-038-T04](#f-038-t04), [F-038-T02](#f-038-t02) | [F-038-T06](#f-038-t06) | PR #139 plan |
+| 🟢 Small | <a id="f-038-t06"></a>F-038-T06 — Owner visual review of generated meshes | — | 0 h | 0.5 h owner | Planned | [F-038-T05](#f-038-t05) | — | PR #139 plan |
+| 🔴 Large | **Total** | 5.25 h (4 of 6 steps) | 0 h (0 of 6 steps recorded) | 5.25 h agent + 1 h owner | 0 of 6 completed | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -698,7 +698,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Plan: (this PR); consumer nerv |
+| PR / evidence | Steps: F-038-T01: PR #139 plan · F-038-T02: PR #139 plan · F-038-T03: PR #139 plan · F-038-T04: PR #139 plan · F-038-T05: PR #139 plan · F-038-T06: PR #139 plan. Plan: [#139](https://github.com/voidbrain/gauntlet-protocol/pull/139); consumer nerv |
 | Opened | 2026-11-28 |
 | Verification | Pending |
 | Reviewed | 2026-11-28 |
@@ -724,15 +724,15 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-039-t01"></a>F-039-T01 — Design: case families, reference formulas and tolerances | 1 h | 0 h | 1 h | Planned | — | [F-039-T02](#f-039-t02) |
-| 🟡 Medium | <a id="f-039-t02"></a>F-039-T02 — Reference calculator and numeric grader with fixtures | 2 h | 0 h | 2 h | Planned | [F-039-T01](#f-039-t01) | [F-039-T03](#f-039-t03) |
-| 🟡 Medium | <a id="f-039-t03"></a>F-039-T03 — Cases: about twelve numeric and three geometry cases | 1.5 h | 0 h | 1.5 h | Planned | [F-039-T02](#f-039-t02) | [F-039-T04](#f-039-t04) |
-| 🟢 Small | <a id="f-039-t04"></a>F-039-T04 — Owner review of the case set's realism | — | 0 h | 0.5 h owner | Planned | [F-039-T03](#f-039-t03) | [F-039-T05](#f-039-t05) |
-| 🟢 Small | <a id="f-039-t05"></a>F-039-T05 — Night run of the aero pack on local models | 0.75 h | 0 h | 0.75 h | Planned | [F-039-T04](#f-039-t04) | [F-039-T06](#f-039-t06) |
-| 🟢 Small | <a id="f-039-t06"></a>F-039-T06 — Results summary: which model to trust for which calculation | 0.75 h | 0 h | 0.75 h | Planned | [F-039-T05](#f-039-t05) | — |
-| 🔴 Large | **Total** | 6 h (5 of 6 steps) | 0 h (0 of 6 steps recorded) | 6 h agent + 0.5 h owner | 0 of 6 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
+|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-039-t01"></a>F-039-T01 — Design: case families, reference formulas and tolerances | 1 h | 0 h | 1 h | Planned | — | [F-039-T02](#f-039-t02) | PR #139 plan |
+| 🟡 Medium | <a id="f-039-t02"></a>F-039-T02 — Reference calculator and numeric grader with fixtures | 2 h | 0 h | 2 h | Planned | [F-039-T01](#f-039-t01) | [F-039-T03](#f-039-t03) | PR #139 plan |
+| 🟡 Medium | <a id="f-039-t03"></a>F-039-T03 — Cases: about twelve numeric and three geometry cases | 1.5 h | 0 h | 1.5 h | Planned | [F-039-T02](#f-039-t02) | [F-039-T04](#f-039-t04) | PR #139 plan |
+| 🟢 Small | <a id="f-039-t04"></a>F-039-T04 — Owner review of the case set's realism | — | 0 h | 0.5 h owner | Planned | [F-039-T03](#f-039-t03) | [F-039-T05](#f-039-t05) | PR #139 plan |
+| 🟢 Small | <a id="f-039-t05"></a>F-039-T05 — Night run of the aero pack on local models | 0.75 h | 0 h | 0.75 h | Planned | [F-039-T04](#f-039-t04) | [F-039-T06](#f-039-t06) | PR #139 plan |
+| 🟢 Small | <a id="f-039-t06"></a>F-039-T06 — Results summary: which model to trust for which calculation | 0.75 h | 0 h | 0.75 h | Planned | [F-039-T05](#f-039-t05) | — | PR #139 plan |
+| 🔴 Large | **Total** | 6 h (5 of 6 steps) | 0 h (0 of 6 steps recorded) | 6 h agent + 0.5 h owner | 0 of 6 completed | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -741,7 +741,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Plan: (this PR); consumer nerv |
+| PR / evidence | Steps: F-039-T01: PR #139 plan · F-039-T02: PR #139 plan · F-039-T03: PR #139 plan · F-039-T04: PR #139 plan · F-039-T05: PR #139 plan · F-039-T06: PR #139 plan. Plan: [#139](https://github.com/voidbrain/gauntlet-protocol/pull/139); consumer nerv |
 | Opened | 2026-11-28 |
 | Verification | Pending |
 | Reviewed | 2026-11-28 |
