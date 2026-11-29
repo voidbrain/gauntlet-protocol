@@ -432,10 +432,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status |
-|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-008-t01"></a>B-008-T01 — Find why the cad-3d build case errored and report setup failures before the model runs | 1.25 h | 0 h | 1.25 h | Planned |
-| 🟡 Medium | **Total** | 1.25 h | 0 h (0 of 1 steps recorded) | 1.25 h | 0 of 1 completed |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-008-t01"></a>B-008-T01 — Find why the cad-3d build case errored and report setup failures before the model runs | 1.25 h | 0 h | 1.25 h | Planned | PR #140 record |
+| 🟡 Medium | **Total** | 1.25 h | 0 h (0 of 1 steps recorded) | 1.25 h | 0 of 1 completed | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -444,7 +444,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Consumer nerv [#893](https://github.com/voidbrain/nerv/pull/893) |
+| PR / evidence | Steps: B-008-T01: PR #140 record. [#140](https://github.com/voidbrain/gauntlet-protocol/pull/140); consumer nerv [#893](https://github.com/voidbrain/nerv/pull/893) |
 | Opened | 2026-11-29 |
 | Verification | Pending |
 | Reviewed | 2026-11-29 |
