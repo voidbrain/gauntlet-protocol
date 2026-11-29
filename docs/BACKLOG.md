@@ -4,7 +4,7 @@ Current work ledger, reviewed 27 November 2026 against main `c131b53`. PRs #123 
 [Roadmap](ROADMAP.md) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 44.5 h agent + 4.25 h owner across 58 open steps of 16 features and 2 other records. Generated from the task files.
+**Remaining effort:** 45.75 h agent + 4.25 h owner across 59 open steps of 16 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -410,6 +410,44 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-11-27 |
 | Verification | Pending |
 | Reviewed | 2026-11-27 |
+
+</details>
+
+---
+### <a id="b-008"></a>[🐞 B-008](#top)
+
+**cad-3d build case ends as an adapter error with no cause, and the rest of the pack is not run**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟠 Investigate | 🔹 P3 | 🟡 Medium | 1.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-008-T01 — Find why the cad-3d build case errored and report setup failures before the model runs (Planned).
+
+| | |
+|---|---|
+| **Issue** | In the consumer's 2026-11-29 night (nerv, quiet Mac, Docker running), the first OpenSCAD build case `spacer-cylinder-regression` ended as `error` "Adapter failed or violated identity/budget contract" for gemma4:12b (28 s, 959 tokens) and gemma4:26b without thinking (4 s, 134 tokens), and `l-bracket`, `open-tray` and `flanged-bushing` were not run ("Prior model execution has unverified consumption"). The six question cases passed. In the morning the image `openscad/openscad:2021.01` was not on the Mac, although `container-executor.mjs` inspects and pulls it before the case; the report and log name no cause. |
+| **Reproduce** | Not reproduced yet. Candidate: remove the image (`docker image rm openscad/openscad:2021.01`) or block the pull, then run `cad-3d` with the reference runner and a stand-in model. |
+| **Check** | A committed failing test first (fake engine whose pull fails or times out): the runner reports the engine or image problem as a named setup error before the model is asked, and the report carries the reason; the cause of the 2026-11-29 error is recorded. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-008-t01"></a>B-008-T01 — Find why the cad-3d build case errored and report setup failures before the model runs | 1.25 h | 0 h | 1.25 h | Planned | PR #140 record |
+| 🟡 Medium | **Total** | 1.25 h | 0 h (0 of 1 steps recorded) | 1.25 h | 0 of 1 completed | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-008.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-008-T01: PR #140 record. [#140](https://github.com/voidbrain/gauntlet-protocol/pull/140); consumer nerv [#893](https://github.com/voidbrain/nerv/pull/893) |
+| Opened | 2026-11-29 |
+| Verification | Pending |
+| Reviewed | 2026-11-29 |
 
 </details>
 
