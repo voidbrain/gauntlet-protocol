@@ -194,9 +194,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
 |---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-007-t01"></a>B-007-T01 — Investigate: reproduce "Inconsistent token totals" and find the producing path | 0.75 h | 0 h | 0 h | Implemented; verification pending | — | [B-007-T02](#b-007-t02) | PR #133 plan |
-| 🟢 Small | <a id="b-007-t02"></a>B-007-T02 — Make producer and validator agree on unknown usage (failing test first) | 1 h | 0 h | 0 h | Implemented; verification pending | [B-007-T01](#b-007-t01) | — | PR #133 plan |
-| 🟢 Small | <a id="b-007-t03"></a>B-007-T03 — Document the not-run cascade after an error or timeout, and decide whether it stays | 0.5 h | 0 h | 0 h | Implemented; verification pending | — | — | PR #133 plan |
+| 🟢 Small | <a id="b-007-t01"></a>B-007-T01 — Investigate: reproduce "Inconsistent token totals" and find the producing path | 0.75 h | 0 h | 0 h | Implemented; verification pending | — | [B-007-T02](#b-007-t02) | PR #133 plan; PR #145 implemented |
+| 🟢 Small | <a id="b-007-t02"></a>B-007-T02 — Make producer and validator agree on unknown usage (failing test first) | 1 h | 0 h | 0 h | Implemented; verification pending | [B-007-T01](#b-007-t01) | — | PR #133 plan; PR #145 implemented |
+| 🟢 Small | <a id="b-007-t03"></a>B-007-T03 — Document the not-run cascade after an error or timeout, and decide whether it stays | 0.5 h | 0 h | 0 h | Implemented; verification pending | — | — | PR #133 plan; PR #145 implemented |
 | 🟢 Small | **Total** | 2.25 h | 0 h (0 of 3 steps recorded) | 0 h | 0 of 3 completed | | | |
 
 <details>
@@ -206,7 +206,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-007-T01: PR #133 plan · B-007-T02: PR #133 plan · B-007-T03: PR #133 plan. Plan: [#133](https://github.com/voidbrain/gauntlet-protocol/pull/133) |
+| PR / evidence | Steps: B-007-T01: PR #133 plan; PR #145 implemented · B-007-T02: PR #133 plan; PR #145 implemented · B-007-T03: PR #133 plan; PR #145 implemented. Plan: [#133](https://github.com/voidbrain/gauntlet-protocol/pull/133); fix: [#145](https://github.com/voidbrain/gauntlet-protocol/pull/145) |
 | Opened | 2026-11-27 |
 | Verification | Unit/integration · Pending · `test/token-totals.test.ts` and full suite pass locally; CI pending |
 | Reviewed | 2026-12-01 |
