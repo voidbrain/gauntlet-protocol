@@ -1,0 +1,214 @@
+{
+  "aero-sizing-glider-160-regression": {
+    "passing": {
+      "answer": {
+        "wingAreaM2": 0.288,
+        "aspectRatio": 8.8889,
+        "macM": 0.183,
+        "wingLoadingNM2": 39.16
+      }
+    },
+    "failing": {
+      "answer": {
+        "wingAreaM2": 2880,
+        "aspectRatio": 8.8889,
+        "macM": 0.183,
+        "wingLoadingNM2": 39.16
+      }
+    },
+    "check": "out-of-tolerance:wingAreaM2"
+  },
+  "aero-sizing-solar-250-holdout": {
+    "passing": {
+      "answer": {
+        "wingAreaM2": 0.55,
+        "aspectRatio": 11.3636,
+        "macM": 0.2224,
+        "wingLoadingNM2": 32.99
+      }
+    },
+    "failing": {
+      "answer": {
+        "wingAreaM2": 0.55,
+        "aspectRatio": 7.9545,
+        "macM": 0.2224,
+        "wingLoadingNM2": 32.99
+      }
+    },
+    "check": "out-of-tolerance:aspectRatio"
+  },
+  "aero-speeds-glider-160-regression": {
+    "passing": {
+      "answer": {
+        "stallSpeedMs": 7.152,
+        "cruiseSpeedMs": 10.781,
+        "reynoldsCruise": 135100
+      }
+    },
+    "failing": {
+      "answer": {
+        "stallSpeedMs": 10.012,
+        "cruiseSpeedMs": 10.781,
+        "reynoldsCruise": 135100
+      }
+    },
+    "check": "out-of-tolerance:stallSpeedMs"
+  },
+  "aero-speeds-altitude-holdout": {
+    "passing": {
+      "answer": {
+        "stallSpeedMs": 8.444,
+        "cruiseSpeedMs": 12.429,
+        "reynoldsCruise": 158708
+      }
+    },
+    "failing": {
+      "answer": {
+        "stallSpeedMs": 8.444,
+        "cruiseSpeedMs": 12.429,
+        "reynoldsCruise": 15871
+      }
+    },
+    "check": "out-of-tolerance:reynoldsCruise"
+  },
+  "aero-stability-sm-regression": {
+    "passing": {
+      "answer": {
+        "neutralPointM": 0.0885,
+        "staticMarginFraction": 0.1778
+      }
+    },
+    "failing": {
+      "answer": {
+        "neutralPointM": 0.0885,
+        "staticMarginFraction": -0.1778
+      }
+    },
+    "check": "sign:staticMarginFraction"
+  },
+  "aero-stability-aft-cg-holdout": {
+    "passing": {
+      "answer": {
+        "staticMarginFraction": -0.055
+      }
+    },
+    "failing": {
+      "answer": {
+        "staticMarginFraction": 0.055
+      }
+    },
+    "check": "sign:staticMarginFraction"
+  },
+  "aero-tail-volume-regression": {
+    "passing": {
+      "answer": {
+        "vh": 0.4736,
+        "vv": 0.0282
+      }
+    },
+    "failing": {
+      "answer": {
+        "vh": 0.7104,
+        "vv": 0.0282
+      }
+    },
+    "check": "out-of-tolerance:vh"
+  },
+  "aero-tail-sizing-holdout": {
+    "passing": {
+      "answer": {
+        "hTailAreaM2": 0.073,
+        "vTailAreaM2": 0.0625
+      }
+    },
+    "failing": {
+      "answer": {
+        "hTailAreaM2": 730.4,
+        "vTailAreaM2": 0.0625
+      }
+    },
+    "check": "out-of-tolerance:hTailAreaM2"
+  },
+  "aero-power-endurance-regression": {
+    "passing": {
+      "answer": {
+        "cd": 0.0372,
+        "liftToDrag": 14.78,
+        "electricalPowerW": 29.26,
+        "thrustToWeight": 1.241,
+        "enduranceHours": 1.72,
+        "rangeKm": 80.49
+      }
+    },
+    "failing": {
+      "answer": {
+        "cd": 0.0372,
+        "liftToDrag": 14.78,
+        "electricalPowerW": 29.26,
+        "thrustToWeight": 1.241,
+        "enduranceHours": 2.236,
+        "rangeKm": 80.49
+      }
+    },
+    "check": "out-of-tolerance:enduranceHours"
+  },
+  "aero-power-endurance-holdout": {
+    "passing": {
+      "answer": {
+        "cl": 0.3727,
+        "cd": 0.0318,
+        "electricalPowerW": 50.48,
+        "enduranceHours": 1.173,
+        "rangeKm": 63.32
+      }
+    },
+    "failing": {
+      "answer": {
+        "cl": 0.3727,
+        "cd": 0.0318,
+        "electricalPowerW": 35.34,
+        "enduranceHours": 1.173,
+        "rangeKm": 63.32
+      }
+    },
+    "check": "out-of-tolerance:electricalPowerW"
+  },
+  "aero-solar-summer-250-regression": {
+    "passing": {
+      "answer": {
+        "peakPanelPowerW": 82.76,
+        "dailySolarHarvestWh": 537.97,
+        "energyMarginWh": 136.71,
+        "requiredBatteryWh": 178.33
+      }
+    },
+    "failing": {
+      "answer": {
+        "peakPanelPowerW": 82.76,
+        "dailySolarHarvestWh": 537.97,
+        "energyMarginWh": -136.71,
+        "requiredBatteryWh": 178.33
+      }
+    },
+    "check": "sign:energyMarginWh"
+  },
+  "aero-solar-autumn-300-holdout": {
+    "passing": {
+      "answer": {
+        "peakPanelPowerW": 75.24,
+        "dailySolarHarvestWh": 325.04,
+        "energyMarginWh": -237.23,
+        "requiredBatteryWh": 354.18
+      }
+    },
+    "failing": {
+      "answer": {
+        "peakPanelPowerW": 75.24,
+        "dailySolarHarvestWh": 325.04,
+        "energyMarginWh": 237.23,
+        "requiredBatteryWh": 354.18
+      }
+    },
+    "check": "sign:energyMarginWh"
+  }
+}

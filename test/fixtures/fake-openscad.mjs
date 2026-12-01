@@ -1,6 +1,7 @@
 // Deterministic stand-in for `openscad -q -o - --export-format asciistl model.scad` used by fast unit tests.
 // Generates closed ASCII STL meshes whose bounding box, signed volume, holes, slots and tilted faces match the input fixtures.
 import { readFileSync } from 'node:fs';
+import { naca4Coordinates } from '../../examples/aero-design-v1/calculator.mjs';
 
 const file = process.argv.at(-1) ?? 'model.scad';
 const src = readFileSync(file, 'utf8').trim();
@@ -190,6 +191,105 @@ function buildPartitionedPlate({ xs, ys, zTop, features = [], dropTop = false, o
   return tris;
 }
 
+// Watertight NACA 4-digit wing rib with circular main spar hole and circular lightening hole.
+// Splits the airfoil at xSplit = 0.45 * chord into two star-shaped halves, each triangulated radially around its hole.
+function buildNacaRib({ code, chordMm, thicknessMm, sparXFrac, sparDiameterMm, lightXFrac, lightDiameterMm }) {
+  const { upper, lower } = naca4Coordinates(code, chordMm, 40);
+  const xSplit = 0.45 * chordMm;
+  const lerpAtX = (pts, targetX) => {
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i];
+      const [x1, y1] = pts[i + 1];
+      if ((x0 <= targetX && x1 >= targetX) || (x1 <= targetX && x0 >= targetX)) {
+        const t = x1 === x0 ? 0 : (targetX - x0) / (x1 - x0);
+        return [targetX, y0 + t * (y1 - y0)];
+      }
+    }
+    return pts[Math.floor(pts.length / 2)];
+  };
+  const splitTop = lerpAtX(upper, xSplit);
+  const splitBot = lerpAtX(lower, xSplit);
+
+  // Build CCW outer boundary loops for front half (x <= xSplit) and rear half (x >= xSplit)
+  const frontUpper = upper.filter(([x]) => x < xSplit - 1e-4).reverse(); // xSplit -> 0
+  const frontLower = lower.filter(([x]) => x > 1e-4 && x < xSplit - 1e-4); // 0 -> xSplit
+  const frontLoop = [splitBot, splitTop, ...frontUpper, ...frontLower];
+
+  const rearLower = lower.filter(([x]) => x > xSplit + 1e-4); // xSplit -> chord
+  const rearUpper = upper.filter(([x]) => x > xSplit + 1e-4 && x < chordMm - 1e-4).reverse(); // chord -> xSplit
+  const rearLoop = [splitTop, splitBot, ...rearLower, ...rearUpper];
+
+  const camberAt = (xFrac) => {
+    const m = Number(code[0]) / 100;
+    const p = Number(code[1]) / 10;
+    if (m === 0 || p === 0) return 0;
+    return xFrac < p
+      ? ((m / (p * p)) * (2 * p * xFrac - xFrac * xFrac)) * chordMm
+      : ((m / ((1 - p) * (1 - p))) * (1 - 2 * p + 2 * p * xFrac - xFrac * xFrac)) * chordMm;
+  };
+
+  const tris = [];
+  const N = 32;
+  const addQuad = (a, b, c, d) => tris.push([a, b, c], [a, c, d]);
+
+  const meshHalfWithHole = (loop, cx, cy, r, skipFirstOuterWall) => {
+    // Compute monotonic circle vertex index k(j) for each loop vertex j around (cx, cy)
+    const circle = Array.from({ length: N }, (_, k) => {
+      const a = (2 * Math.PI * k) / N;
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    });
+    const angles = loop.map(([x, y]) => {
+      let a = Math.atan2(y - cy, x - cx);
+      if (a < 0) a += 2 * Math.PI;
+      return a;
+    });
+    // Unwrap monotonically around CCW loop and map to monotonic circle indices
+    const unwrapped = [angles[0]];
+    for (let j = 1; j < angles.length; j++) {
+      let a = angles[j];
+      while (a < unwrapped[j - 1] - Math.PI) a += 2 * Math.PI;
+      while (a > unwrapped[j - 1] + Math.PI) a -= 2 * Math.PI;
+      unwrapped.push(Math.max(unwrapped[j - 1], a));
+    }
+    const ks = unwrapped.map((a) => Math.round((a * N) / (2 * Math.PI)));
+    const M = loop.length;
+    const addCap = (z, flip) => {
+      const push = (a, b, c) => tris.push(flip ? [a, c, b] : [a, b, c]);
+      const P = (idx) => {
+        const pt = circle[((idx % N) + N) % N];
+        return [pt[0], pt[1], z];
+      };
+      for (let j = 0; j < M; j++) {
+        const j1 = (j + 1) % M;
+        const q0 = [loop[j][0], loop[j][1], z];
+        const q1 = [loop[j1][0], loop[j1][1], z];
+        const k0 = ks[j];
+        const k1 = j1 === 0 ? ks[0] + N : ks[j1];
+        push(q0, q1, P(k1));
+        for (let k = k0; k < k1; k++) push(q0, P(k + 1), P(k));
+      }
+    };
+    addCap(thicknessMm, false);
+    addCap(0, true);
+    // Outer airfoil walls (skip shared seam edge j = 0 between front and rear halves!)
+    for (let j = skipFirstOuterWall ? 1 : 0; j < M; j++) {
+      const [ax, ay] = loop[j];
+      const [bx, by] = loop[(j + 1) % M];
+      addQuad([ax, ay, 0], [bx, by, 0], [bx, by, thicknessMm], [ax, ay, thicknessMm]);
+    }
+    // Inner circular bore wall
+    for (let k = 0; k < N; k++) {
+      const [ax, ay] = circle[k];
+      const [bx, by] = circle[(k + 1) % N];
+      addQuad([ax, ay, thicknessMm], [bx, by, thicknessMm], [bx, by, 0], [ax, ay, 0]);
+    }
+  };
+
+  meshHalfWithHole(frontLoop, sparXFrac * chordMm, camberAt(sparXFrac), sparDiameterMm / 2, true);
+  meshHalfWithHole(rearLoop, lightXFrac * chordMm, camberAt(lightXFrac), lightDiameterMm / 2, true);
+  return tris;
+}
+
 function run() {
 // Reject broken syntax fixtures.
 if (
@@ -201,6 +301,27 @@ if (
   process.stderr.write('ERROR: Parser error in model.scad\n');
   process.exitCode = 1;
   return;
+}
+
+// F-039 NACA 4-digit wing rib fixtures (real watertight STL meshes).
+const aeroTag = /^\/\/\s*aero:([a-z0-9-]+):([a-z0-9-]+)$/m.exec(src);
+if (aeroTag) {
+  const [, id, variant] = aeroTag;
+  const specs = {
+    'aero-rib-naca0012-regression': { code: '0012', chordMm: 180, thicknessMm: 3, sparXFrac: 0.3, sparDiameterMm: 10, lightXFrac: 0.6, lightDiameterMm: 8 },
+    'aero-rib-naca2412-regression': { code: '2412', chordMm: 200, thicknessMm: 3, sparXFrac: 0.3, sparDiameterMm: 12, lightXFrac: 0.6, lightDiameterMm: 10 },
+    'aero-rib-naca4412-holdout': { code: '4412', chordMm: 160, thicknessMm: 4, sparXFrac: 0.3, sparDiameterMm: 8, lightXFrac: 0.6, lightDiameterMm: 6 },
+  };
+  const spec = specs[id];
+  if (spec) {
+    emitTris(
+      buildNacaRib({
+        ...spec,
+        sparXFrac: variant === 'wrong-spar' ? spec.sparXFrac + 0.03 : spec.sparXFrac,
+      }),
+    );
+    return;
+  }
 }
 
 // F-037 small-drone component fixtures (real watertight STL meshes).

@@ -13,6 +13,7 @@ export function engineIdentity(): string {
     'failures',
     'rubric',
     'defects',
+    'numeric',
     'engine',
   ])
     digest.update(name).update(readFileSync(new URL('./' + name + '.' + extension, import.meta.url)));

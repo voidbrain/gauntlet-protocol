@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "entry": "model.scad",
+  "prompt": "Modella in millimetri (`$fn = 64`) una centina alare profilo NACA 2412: corda 200 mm lungo X, estrusa per uno spessore di 3 mm lungo Z, con un foro passante circolare per il longherone principale di diametro 12.0 mm centrato al 30% della corda sulla linea media e un foro circolare di alleggerimento di diametro 10.0 mm centrato al 60% della corda sulla linea media. Deve essere un solido chiuso.",
+  "expected": {
+    "sizeX": {
+      "target": 200,
+      "tolerance": 0.5
+    },
+    "sizeY": {
+      "target": 24.31,
+      "tolerance": 0.5
+    },
+    "sizeZ": {
+      "target": 3,
+      "tolerance": 0.2
+    },
+    "volume": {
+      "target": 9235.8,
+      "tolerance": 461.8
+    },
+    "closedSolid": true,
+    "holes": [
+      {
+        "name": "main-spar",
+        "axis": "z",
+        "cx": -40,
+        "cy": 0.069,
+        "zMin": 0,
+        "zMax": 3,
+        "diameter": 12,
+        "centerTolerance": 0.25,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "lightening",
+        "axis": "z",
+        "cx": 20,
+        "cy": -0.125,
+        "zMin": 0,
+        "zMax": 3,
+        "diameter": 10,
+        "centerTolerance": 0.25,
+        "diameterTolerance": 0.2
+      }
+    ]
+  }
+}
