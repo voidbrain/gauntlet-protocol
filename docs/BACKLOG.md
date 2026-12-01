@@ -1,10 +1,10 @@
 # Gauntlet Protocol backlog
 
-Current work ledger, reviewed 27 November 2026 against main `c131b53`. PRs #123 and #126–#131 merged on green CI (#123 deps; #127, #129 harness v10.24.2; #130 coordinator prefix; #126 F-032–F-034; #128 F-035; #131 F-036). Closed B-003 (#99), B-004 (#118), F-022 (#112, #114), F-026 (#116), F-027 (#118, #122, #124) and F-021-T01/T03/T04/T06 (#113–#121).
+Current work ledger, reviewed 1 December 2026 against main `5834c69`. PRs #132–#140 merged on green CI (#132 reconcile; #133 B-006/B-007/F-021/F-036; #134/#135 NIGHTS; #136/#138 F-021-T09; #137 B-006-T01/T02; #139 F-037–F-039; #140 B-008). Verified B-006-T01/T02 and F-021-T08/T09; periodic full audit 2026-12-01 added.
 [Roadmap](ROADMAP.md) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 45.75 h agent + 4.25 h owner across 59 open steps of 16 features and 3 other records. Generated from the task files.
+**Remaining effort:** 44.75 h agent + 4.25 h owner across 59 open steps of 16 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -58,7 +58,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟢 Small | 0.5 h agent + 0.25 h owner | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-006-T01 — Design: how a free-text reply is graded by meaning, Italian and English (Implemented; verification pending).
+💻 **→** Next: B-006-T03 — Re-measure gemma4:12b on the fixed pack and record it (Planned).
 
 | | |
 |---|---|
@@ -70,11 +70,18 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
 |---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="b-006-t01"></a>B-006-T01 — Design: how a free-text reply is graded by meaning, Italian and English | 0.5 h | 0 h | 0 h | Implemented; verification pending | — | [B-006-T02](#b-006-t02) | 🤖 | PR #133 plan; PR #137 fix |
-| 🟢 Small | <a id="b-006-t02"></a>B-006-T02 — Grade the reply by meaning (failing test first) | 1.5 h | 0 h | 0 h | Implemented; verification pending | [B-006-T01](#b-006-t01) | [B-006-T03](#b-006-t03) | 🤖 | PR #133 plan; PR #137 fix |
-| 🟢 Small | <a id="b-006-t03"></a>B-006-T03 — Re-measure gemma4:12b on the fixed pack and record it | 0.5 h | 0 h | 0.5 h | Planned | [B-006-T02](#b-006-t02) | [B-006-T04](#b-006-t04) | ⏳ 🤖 | PR #133 plan |
+| 🟢 Small | <a id="b-006-t03"></a>B-006-T03 — Re-measure gemma4:12b on the fixed pack and record it | 0.5 h | 0 h | 0.5 h | Planned | — | [B-006-T04](#b-006-t04) | 🤖 | PR #133 plan |
 | 🟢 Small | <a id="b-006-t04"></a>B-006-T04 — Owner tags the release carrying the fixed bilingual pack | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [B-006-T03](#b-006-t03) | — | ⏳ 🧑‍🔧 | PR #133 plan |
-| 🟢 Small | **Total** | 2.5 h | 0 h (0 of 4 steps recorded) | 0.5 h agent + 0.25 h owner | 0 of 4 completed | | | | |
+| 🟢 Small | **Total** | 2.5 h | 0 h (0 of 4 steps recorded) | 0.5 h agent + 0.25 h owner | 2 of 4 completed | | | | |
+
+<details><summary>Done steps (2)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-006-t01"></a>B-006-T01 — Design: how a free-text reply is graded by meaning, Italian and English | 0.5 h | 0 h | Verified | PR #133 plan; PR #137 fix |
+| 🟢 Small | <a id="b-006-t02"></a>B-006-T02 — Grade the reply by meaning (failing test first) | 1.5 h | 0 h | Verified | PR #133 plan; PR #137 fix |
+
+</details>
 
 <details>
 <summary>Next action, estimates and PR history</summary>
@@ -83,10 +90,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-006-T01: PR #133 plan; PR #137 fix · B-006-T02: PR #133 plan; PR #137 fix · B-006-T03: PR #133 plan · B-006-T04: PR #133 plan. Plan: [#133](https://github.com/voidbrain/gauntlet-protocol/pull/133); owner approval 2026-11-27 ("ok") |
+| PR / evidence | Steps: B-006-T01: PR #133 plan; PR #137 fix · B-006-T02: PR #133 plan; PR #137 fix · B-006-T03: PR #133 plan · B-006-T04: PR #133 plan. Plan: [#133](https://github.com/voidbrain/gauntlet-protocol/pull/133); fix (T01, T02): [#137](https://github.com/voidbrain/gauntlet-protocol/pull/137); owner approval 2026-11-27 ("ok") |
 | Opened | 2026-11-27 |
-| Verification | Pending |
-| Reviewed | 2026-11-27 |
+| Verification | Unit/integration · 2026-12-01 · B-006-T01 and B-006-T02 verified on merged PR #137 green CI; B-006-T03 real-model rerun and T04 release pending |
+| Reviewed | 2026-12-01 |
 
 </details>
 
@@ -162,59 +169,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | PR / evidence | Steps: F-033-T01: PR #126 plan. [#126](https://github.com/voidbrain/gauntlet-protocol/pull/126) (plan); [#130](https://github.com/voidbrain/gauntlet-protocol/pull/130) (coordinator prefix); [review page](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-shared-assets/gauntlet-protocol.md); owner decision 2026-11-26 |
 | Opened | 2026-11-26 |
 | Verification | Pending |
-| Reviewed | 2026-11-27 |
-
-</details>
-
----
-### <a id="f-021"></a>[✨ F-021](#top)
-
-**image-generation-v1: runner and grader after a design decision**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h agent + 0.25 h owner | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-021-T08 — First real run: prove the judge, measure generator variance (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | The index maps 0 cases to audio-video. Image generation needs a new runner and a grader (VLM judge or similarity) whose design is not yet chosen. |
-| **Reproduce** | `npm run index:build` reports `audio-video: 0 mapped cases`. |
-| **Check** | A recorded design decision, then a runner and grader as decided, and examples/image-generation-v1.json, area audio-video; regression and holdout splits, a deterministic grader proven by fixtures, an area from the index taxonomy, an index entry and a tagged release; consumers adopt through their pin. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
-|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-021-t08"></a>F-021-T08 — First real run: prove the judge, measure generator variance | 1 h | 0 h | 0 h | Implemented; verification pending | — | [F-021-T05](#f-021-t05), [F-021-T09](#f-021-t09) | 🤖 | PR #114 planned; PR #133 night run recorded |
-| 🟢 Small | <a id="f-021-t09"></a>F-021-T09 — Make the three repeats real: ComfyUI served identical cached images | 1 h | 0 h | 1 h | Implemented; verification pending | [F-021-T08](#f-021-t08) | [F-021-T05](#f-021-t05) | 🤖 | PR #133 plan; PR #138 |
-| 🟢 Small | <a id="f-021-t05"></a>F-021-T05 — Release image-generation-v1 | — | 0 h | 0 h agent + 0.25 h owner | Planned | [F-021-T08](#f-021-t08), [F-021-T09](#f-021-t09) | — | ⏳ 🧑‍🔧 | — |
-| 🟢 Small | **Total** | 9.5 h (6 of 9 steps) | 0 h (0 of 9 steps recorded) | 1 h agent + 0.25 h owner | 6 of 9 completed | | | | |
-
-<details><summary>Done steps (6)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-021-t01"></a>F-021-T01 — Draft the image-generation design decision | 1 h | 0 h | Completed | PR #113 |
-| — | <a id="f-021-t02"></a>F-021-T02 — Decide the image-generation design | — | 0 h | Completed | PR #114 decision |
-| — | <a id="f-021-t03"></a>F-021-T03 — Image-generation runner | 4 h | 0 h | Completed | PR #115 re-estimate; PR #119 runner; int8 runs on MPS |
-| — | <a id="f-021-t04"></a>F-021-T04 — Image grader and pack | 2 h | 0 h | Completed | PR #121 grader and pack; judge proven on fixtures |
-| — | <a id="f-021-t06"></a>F-021-T06 — Host check: Ollama image generation, then record runtime A or B | 0.5 h | 0 h | Completed | PR #114 planned; PR #115 host check |
-| — | <a id="f-021-t07"></a>F-021-T07 — Pull the image generator and the vision judge models | — | 0 h | Completed | PR #114 planned; PR #115 pull commands; PR #117 models pulled; Comfy Desktop |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-021.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-021-T01: PR #113 · F-021-T02: PR #114 decision · F-021-T03: PR #115 re-estimate; PR #119 runner; int8 runs on MPS · F-021-T04: PR #121 grader and pack; judge proven on fixtures · F-021-T06: PR #114 planned; PR #115 host check · F-021-T07: PR #114 planned; PR #115 pull commands; PR #117 models pulled; Comfy Desktop · F-021-T08: PR #114 planned; PR #133 night run recorded · F-021-T09: PR #133 plan; PR #138. [#133](https://github.com/voidbrain/gauntlet-protocol/pull/133) (2026-11-27 night); Owner request 2026-11-24 (approved in the consumer session): fill the roadmap with a Domain packs milestone.; [#85](https://github.com/voidbrain/gauntlet-protocol/pull/85); [#113](https://github.com/voidbrain/gauntlet-protocol/pull/113); owner decision 2026-11-26, F-021-T02 ("Do you accept these as recommended? ok"); owner approval 2026-11-26 of the widened F-021-T06 check ("Qwen Image 2.1 and Ollama check ok"); [#115](https://github.com/voidbrain/gauntlet-protocol/pull/115); [#117](https://github.com/voidbrain/gauntlet-protocol/pull/117); [#119](https://github.com/voidbrain/gauntlet-protocol/pull/119); owner approval 2026-11-26 of F-021-T04 ("ok"); [#121](https://github.com/voidbrain/gauntlet-protocol/pull/121); [evidence archive](archive/evidence-2026.md#f-021) |
-| Opened | 2026-11-24 |
-| Verification | Unit/integration · 2026-11-27 · F-021-T01 (#113), F-021-T03 (#119 CI 45801135303), F-021-T04 (#121 CI 45804656435) and F-021-T06 (#115) green; F-021-T08 night run recorded (18 of 18 judged passed; repeats were cache hits), F-021-T09 and F-021-T05 release pending |
 | Reviewed | 2026-11-27 |
 
 </details>
@@ -692,10 +646,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-036-T01: PR #133 night lessons · F-036-T06: PR #133 night lessons. [#133](https://github.com/voidbrain/gauntlet-protocol/pull/133) (2026-11-27 night); Plan: [#131](https://github.com/voidbrain/gauntlet-protocol/pull/131); consumer nerv |
+| PR / evidence | Steps: F-036-T01: PR #133 night lessons · F-036-T06: PR #133 night lessons. [#133](https://github.com/voidbrain/gauntlet-protocol/pull/133) (2026-11-27 night); [#134](https://github.com/voidbrain/gauntlet-protocol/pull/134) (docs/NIGHTS.md); Plan: [#131](https://github.com/voidbrain/gauntlet-protocol/pull/131); consumer nerv |
 | Opened | 2026-11-26 |
 | Verification | Pending |
-| Reviewed | 2026-11-26 |
+| Reviewed | 2026-12-01 |
 | Planned nights | [NIGHTS.md](NIGHTS.md), run by hand until the planner exists |
 
 </details>
@@ -783,6 +737,59 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-11-28 |
 | Verification | Pending |
 | Reviewed | 2026-11-28 |
+
+</details>
+
+---
+### <a id="f-021"></a>[✨ F-021](#top)
+
+**image-generation-v1: runner and grader after a design decision**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | 🧑‍🔧 | — |
+
+🧑 **→** Next: [🧑‍🔧](guides/release.md) F-021-T05 — Release image-generation-v1 (Planned).
+
+| | |
+|---|---|
+| **Issue** | The index maps 0 cases to audio-video. Image generation needs a new runner and a grader (VLM judge or similarity) whose design is not yet chosen. |
+| **Reproduce** | `npm run index:build` reports `audio-video: 0 mapped cases`. |
+| **Check** | A recorded design decision, then a runner and grader as decided, and examples/image-generation-v1.json, area audio-video; regression and holdout splits, a deterministic grader proven by fixtures, an area from the index taxonomy, an index entry and a tagged release; consumers adopt through their pin. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
+|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-021-t05"></a>F-021-T05 — Release image-generation-v1 | — | 0 h | 0 h agent + 0.25 h owner | Planned | [🧑‍🔧](guides/release.md) | — |
+| 🟢 Small | **Total** | 9.5 h (6 of 9 steps) | 0 h (0 of 9 steps recorded) | 0.25 h owner | 8 of 9 completed | | |
+
+<details><summary>Done steps (8)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-021-t01"></a>F-021-T01 — Draft the image-generation design decision | 1 h | 0 h | Completed | PR #113 |
+| — | <a id="f-021-t02"></a>F-021-T02 — Decide the image-generation design | — | 0 h | Completed | PR #114 decision |
+| — | <a id="f-021-t03"></a>F-021-T03 — Image-generation runner | 4 h | 0 h | Completed | PR #115 re-estimate; PR #119 runner; int8 runs on MPS |
+| — | <a id="f-021-t04"></a>F-021-T04 — Image grader and pack | 2 h | 0 h | Completed | PR #121 grader and pack; judge proven on fixtures |
+| — | <a id="f-021-t06"></a>F-021-T06 — Host check: Ollama image generation, then record runtime A or B | 0.5 h | 0 h | Completed | PR #114 planned; PR #115 host check |
+| — | <a id="f-021-t07"></a>F-021-T07 — Pull the image generator and the vision judge models | — | 0 h | Completed | PR #114 planned; PR #115 pull commands; PR #117 models pulled; Comfy Desktop |
+| 🟢 Small | <a id="f-021-t08"></a>F-021-T08 — First real run: prove the judge, measure generator variance | 1 h | 0 h | Verified | PR #114 planned; PR #133 night run recorded |
+| 🟢 Small | <a id="f-021-t09"></a>F-021-T09 — Make the three repeats real: ComfyUI served identical cached images | 1 h | 0 h | Verified | PR #133 plan; PR #136 repeat seeds; PR #138 real-repeat night measured |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-021.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-021-T01: PR #113 · F-021-T02: PR #114 decision · F-021-T03: PR #115 re-estimate; PR #119 runner; int8 runs on MPS · F-021-T04: PR #121 grader and pack; judge proven on fixtures · F-021-T06: PR #114 planned; PR #115 host check · F-021-T07: PR #114 planned; PR #115 pull commands; PR #117 models pulled; Comfy Desktop · F-021-T08: PR #114 planned; PR #133 night run recorded · F-021-T09: PR #133 plan; PR #136 repeat seeds; PR #138 real-repeat night measured. [#133](https://github.com/voidbrain/gauntlet-protocol/pull/133) (2026-11-27 night); [#136](https://github.com/voidbrain/gauntlet-protocol/pull/136) (F-021-T09 repeat seeds); [#138](https://github.com/voidbrain/gauntlet-protocol/pull/138) (F-021-T09 real-repeat night 17/18); Owner request 2026-11-24 (approved in the consumer session): fill the roadmap with a Domain packs milestone.; [#85](https://github.com/voidbrain/gauntlet-protocol/pull/85); [#113](https://github.com/voidbrain/gauntlet-protocol/pull/113); owner decision 2026-11-26, F-021-T02 ("Do you accept these as recommended? ok"); owner approval 2026-11-26 of the widened F-021-T06 check ("Qwen Image 2.1 and Ollama check ok"); [#115](https://github.com/voidbrain/gauntlet-protocol/pull/115); [#117](https://github.com/voidbrain/gauntlet-protocol/pull/117); [#119](https://github.com/voidbrain/gauntlet-protocol/pull/119); owner approval 2026-11-26 of F-021-T04 ("ok"); [#121](https://github.com/voidbrain/gauntlet-protocol/pull/121); [evidence archive](archive/evidence-2026.md#f-021) |
+| Opened | 2026-11-24 |
+| Verification | Unit/integration · 2026-12-01 · F-021-T01–T04, T06–T09 verified on merged PRs #113–#121, #133, #136, #138 green CI (real-repeat night 17/18, 3 distinct images per case); F-021-T05 owner release ready |
+| Reviewed | 2026-12-01 |
 
 </details>
 
