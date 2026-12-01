@@ -36,6 +36,7 @@ function emitTris(tris) {
   process.stdout.write(
     `solid OpenSCAD_Model\n${tris.map(([a, b, c]) => triFacet(a, b, c)).join('\n')}\nendsolid OpenSCAD_Model\n`,
   );
+  process.exitCode = 0;
 }
 
 // Emit an axis-aligned box [x0, x1] x [y0, y1] x [z0, z1] as 12 counter-clockwise STL triangles.
@@ -189,6 +190,7 @@ function buildPartitionedPlate({ xs, ys, zTop, features = [], dropTop = false, o
   return tris;
 }
 
+function run() {
 // Reject broken syntax fixtures.
 if (
   src.includes('difference( {') ||
@@ -197,7 +199,8 @@ if (
   src.includes('union( {')
 ) {
   process.stderr.write('ERROR: Parser error in model.scad\n');
-  process.exit(1);
+  process.exitCode = 1;
+  return;
 }
 
 // F-037 small-drone component fixtures (real watertight STL meshes).
@@ -222,7 +225,7 @@ if (droneTag) {
         ],
       }),
     );
-    process.exit(0);
+    return;
   }
   if (id === 'fc-stack-spacer-20-regression') {
     const m2d = variant === 'wrong-diameter' ? 3.2 : 2.2;
@@ -240,7 +243,7 @@ if (droneTag) {
         ],
       }),
     );
-    process.exit(0);
+    return;
   }
   if (id === 'motor-mount-16x16-regression') {
     const mx = variant === 'hole-offset' ? 8.5 : 8.0;
@@ -258,7 +261,7 @@ if (droneTag) {
         ],
       }),
     );
-    process.exit(0);
+    return;
   }
   if (id === 'camera-mount-tilt-25-regression') {
     const angle = variant === 'wrong-angle' ? 30 : 25;
@@ -273,7 +276,7 @@ if (droneTag) {
         ],
       }),
     );
-    process.exit(0);
+    return;
   }
   if (id === 'motor-mount-19x19-holdout') {
     const mx = variant === 'hole-offset' ? 10.0 : 9.5;
@@ -291,7 +294,7 @@ if (droneTag) {
         ],
       }),
     );
-    process.exit(0);
+    return;
   }
   if (id === 'camera-mount-tilt-35-holdout') {
     const angle = variant === 'wrong-angle' ? 28 : 35;
@@ -306,7 +309,7 @@ if (droneTag) {
         ],
       }),
     );
-    process.exit(0);
+    return;
   }
   if (id === 'antenna-tube-holder-holdout') {
     const bore = variant === 'wrong-diameter' ? 4.6 : 3.4;
@@ -322,7 +325,7 @@ if (droneTag) {
         ],
       }),
     );
-    process.exit(0);
+    return;
   }
   if (id === 'battery-strap-plate-holdout') {
     const slotW = variant === 'wrong-slot' ? 2.0 : 3.5;
@@ -353,7 +356,7 @@ if (droneTag) {
       features: [{ kind: 'slot', cx: 16, cy: 0, sx: slotW, sy: 22, splitWest: true }],
     });
     emitTris([...leftSlot, ...midHoles, ...rightSlot]);
-    process.exit(0);
+    return;
   }
 }
 
@@ -363,12 +366,12 @@ if (src.includes('cylinder(h = 15, d = 12)') && src.includes('cylinder(h = 17, d
     [0, 0, 0, 12, 5, 15],
     [0, 5, 0, 7.0534722, 12, 7.5],
   ]);
-  process.exit(0);
+  return;
 }
 
 if (src.includes('cylinder(h = 10, d = 12)')) {
   emitBoxes([[0, 0, 0, 12, 12, 7.84]]);
-  process.exit(0);
+  return;
 }
 
 if (src.includes('cube([40, 25, 5]);') && src.includes('cube([5, 25, 30]);')) {
@@ -376,7 +379,7 @@ if (src.includes('cube([40, 25, 5]);') && src.includes('cube([5, 25, 30]);')) {
     [0, 0, 0, 40, 25, 5],
     [0, 0, 5, 5, 25, 30],
   ]);
-  process.exit(0);
+  return;
 }
 
 if (src.includes('cube([46, 26, 20]);')) {
@@ -387,7 +390,7 @@ if (src.includes('cube([46, 26, 20]);')) {
     [2, 0, 2, 48, 2, 20],
     [2, 28, 2, 48, 30, 20],
   ]);
-  process.exit(0);
+  return;
 }
 
 if (src.includes('cube([40, 20, 12]);')) {
@@ -395,7 +398,7 @@ if (src.includes('cube([40, 20, 12]);')) {
     [0, 0, 0, 50, 30, 5],
     [0, 0, 5, 5, 30, 12],
   ]);
-  process.exit(0);
+  return;
 }
 
 if (src.includes('cylinder(h = 4, d = 24)') && src.includes('cylinder(h = 16, d = 12)')) {
@@ -403,20 +406,23 @@ if (src.includes('cylinder(h = 4, d = 24)') && src.includes('cylinder(h = 16, d 
     [0, 0, 0, 24, 5, 16],
     [0, 5, 0, 10.61844, 24, 3.916],
   ]);
-  process.exit(0);
+  return;
 }
 
 if (src.includes('cylinder(h = 16, d = 12)')) {
   emitBoxes([[0, 0, 0, 12, 12, 12.5]]);
-  process.exit(0);
+  return;
 }
 
 // Generic single `cube([x, y, z]);` (including solid bounding-box anti-gaming attempts and l-bracket wrong).
 const cubeMatch = /^cube\(\[\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*\]\);$/m.exec(src);
 if (cubeMatch) {
   emitBoxes([[0, 0, 0, Number(cubeMatch[1]), Number(cubeMatch[2]), Number(cubeMatch[3])]]);
-  process.exit(0);
+  return;
 }
 
-process.stderr.write('ERROR: Unrecognized OpenSCAD input in fake-openscad.mjs\n');
-process.exit(1);
+  process.stderr.write('ERROR: Unrecognized OpenSCAD input in fake-openscad.mjs\n');
+  process.exitCode = 1;
+}
+
+run();
