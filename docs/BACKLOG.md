@@ -234,7 +234,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | PRs |
 |---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-008-t01"></a>B-008-T01 — Find why the cad-3d build case errored and report setup failures before the model runs | 1.25 h | 0 h | 0 h | Implemented; verification pending | PR #140 record |
+| 🟢 Small | <a id="b-008-t01"></a>B-008-T01 — Find why the cad-3d build case errored and report setup failures before the model runs | 1.25 h | 0 h | 0 h | Implemented; verification pending | PR #140 record; PR #146 implemented |
 | 🟢 Small | **Total** | 1.25 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | |
 
 <details>
@@ -244,7 +244,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-008-T01: PR #140 record. [#140](https://github.com/voidbrain/gauntlet-protocol/pull/140); consumer nerv [#893](https://github.com/voidbrain/nerv/pull/893) |
+| PR / evidence | Steps: B-008-T01: PR #140 record; PR #146 implemented. [#140](https://github.com/voidbrain/gauntlet-protocol/pull/140); consumer nerv [#893](https://github.com/voidbrain/nerv/pull/893); fix: [#146](https://github.com/voidbrain/gauntlet-protocol/pull/146) |
 | Opened | 2026-11-29 |
 | Verification | Unit/integration · Pending · `test/cad-3d.test.ts` and full suite pass locally; CI pending |
 | Reviewed | 2026-12-01 |
