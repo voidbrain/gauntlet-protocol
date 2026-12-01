@@ -11,7 +11,18 @@ import { containerExecutor } from '../examples/coding-v1/container-executor.mjs'
 import { gradeOpenScad, measureAsciiStl, readOpenScadTask, taskHash } from '../examples/cad-3d-v1/grade.mjs';
 
 const tasksDir = resolve('examples/cad-3d-v1/tasks');
-const ids = ['spacer-cylinder-regression', 'l-bracket-regression', 'open-tray-holdout', 'flanged-bushing-holdout'];
+const baseIds = ['spacer-cylinder-regression', 'l-bracket-regression', 'open-tray-holdout', 'flanged-bushing-holdout'];
+const droneIds = [
+  'fc-stack-plate-305-regression',
+  'fc-stack-spacer-20-regression',
+  'motor-mount-16x16-regression',
+  'camera-mount-tilt-25-regression',
+  'motor-mount-19x19-holdout',
+  'camera-mount-tilt-35-holdout',
+  'antenna-tube-holder-holdout',
+  'battery-strap-plate-holdout',
+];
+const ids = [...baseIds, ...droneIds];
 const task = (id: string) => join(tasksDir, id);
 const fixture = (path: string) => readFileSync(join('test/fixtures/cad-3d-v1', path), 'utf8');
 
@@ -53,7 +64,7 @@ test('cad-3d pack has model questions and OpenSCAD coding tasks in both splits',
 });
 
 test('OpenSCAD grader passes reference models, rejects wrong dimensions, solid bounding boxes and build failures', async () => {
-  for (const id of ids) {
+  for (const id of baseIds) {
     const spec = readOpenScadTask(task(id));
     const right = await gradeOpenScad({
       taskDir: task(id),
@@ -428,4 +439,115 @@ test('B-008: unpullable OpenSCAD image is reported in report.results[0].reason b
   } finally {
     server.close();
   }
+});
+
+// F-037-T02: failing-first contract tests for small-drone component cases and geometric grader checks.
+test('F-037: drone-part cases pass reference models and reject hole offset, diameter, tilt angle, slot, open-mesh and thin-wall defects', async () => {
+  const pack = validatePack(JSON.parse(readFileSync('examples/cad-3d-v1.json', 'utf8')));
+  assert.equal(pack.version, '1.1.0');
+  const droneCases = pack.cases.filter((c) => droneIds.includes(c.id));
+  assert.equal(droneCases.length, 8);
+  assert.equal(droneCases.filter((c) => c.split === 'regression').length, 4);
+  assert.equal(droneCases.filter((c) => c.split === 'holdout').length, 4);
+  const italianCount = droneIds.filter((id) =>
+    /\b(Modella|diametro|pareti|solido)\b/i.test(readOpenScadTask(task(id)).prompt),
+  ).length;
+  assert.equal(italianCount, 4);
+
+  for (const id of droneIds) {
+    const spec = readOpenScadTask(task(id));
+    const right = await gradeOpenScad({
+      taskDir: task(id),
+      candidate: fixture(`${id}/reference.scad`),
+      execute: fakeExecutor,
+    });
+    assert.deepEqual(
+      [id, right.status, right.reason, right.failedChecks],
+      [id, 'passed', 'all-passed', []],
+      `${id} reference should pass`,
+    );
+    assert.ok(right.checks > 4, `${id} should run geometric checks beyond box+volume`);
+
+    const wrong = await gradeOpenScad({
+      taskDir: task(id),
+      candidate: fixture(`${id}/wrong.scad`),
+      execute: fakeExecutor,
+    });
+    assert.equal(wrong.status, 'failed', `${id} wrong fixture must fail`);
+    assert.ok(wrong.failedChecks.length > 0, `${id} wrong fixture must name failed checks`);
+
+    const box = `cube([${spec.expected.sizeX.target}, ${spec.expected.sizeY.target}, ${spec.expected.sizeZ.target}]);\n`;
+    const gamed = await gradeOpenScad({ taskDir: task(id), candidate: box, execute: fakeExecutor });
+    assert.equal(gamed.status, 'failed', `${id} solid bounding box must fail`);
+
+    const broken = await gradeOpenScad({
+      taskDir: task(id),
+      candidate: fixture(`${id}/broken.scad`),
+      execute: fakeExecutor,
+    });
+    assert.deepEqual([id, broken.status, broken.reason, broken.passed], [id, 'failed', 'build-error', 0]);
+  }
+
+  // Specific geometric failure assertions:
+  const shiftedHole = await gradeOpenScad({
+    taskDir: task('fc-stack-plate-305-regression'),
+    candidate: fixture('fc-stack-plate-305-regression/wrong.scad'),
+    execute: fakeExecutor,
+  });
+  assert.ok(
+    shiftedHole.failedChecks.some((c) => c.startsWith('hole:m3-fl:')),
+    `expected shifted hole failure, got ${shiftedHole.failedChecks.join(', ')}`,
+  );
+
+  const wrongDia = await gradeOpenScad({
+    taskDir: task('fc-stack-spacer-20-regression'),
+    candidate: fixture('fc-stack-spacer-20-regression/wrong.scad'),
+    execute: fakeExecutor,
+  });
+  assert.ok(
+    wrongDia.failedChecks.some((c) => c.startsWith('hole:m2-fl:diameter')),
+    `expected wrong hole diameter failure, got ${wrongDia.failedChecks.join(', ')}`,
+  );
+
+  const wrongTilt = await gradeOpenScad({
+    taskDir: task('camera-mount-tilt-25-regression'),
+    candidate: fixture('camera-mount-tilt-25-regression/wrong.scad'),
+    execute: fakeExecutor,
+  });
+  assert.ok(
+    wrongTilt.failedChecks.includes('angle:camera-tilt'),
+    `expected wrong tilt angle failure, got ${wrongTilt.failedChecks.join(', ')}`,
+  );
+
+  const wrongSlot = await gradeOpenScad({
+    taskDir: task('battery-strap-plate-holdout'),
+    candidate: fixture('battery-strap-plate-holdout/wrong.scad'),
+    execute: fakeExecutor,
+  });
+  assert.ok(
+    wrongSlot.failedChecks.some((c) => c.startsWith('slot:strap-left')),
+    `expected wrong slot failure, got ${wrongSlot.failedChecks.join(', ')}`,
+  );
+
+  const openMesh = await gradeOpenScad({
+    taskDir: task('fc-stack-plate-305-regression'),
+    candidate: '// drone:fc-stack-plate-305-regression:open-mesh\ncube([37, 37, 3]);\n',
+    execute: fakeExecutor,
+  });
+  assert.equal(openMesh.status, 'failed');
+  assert.ok(
+    openMesh.failedChecks.includes('closedSolid'),
+    `expected closedSolid failure, got ${openMesh.failedChecks.join(', ')}`,
+  );
+
+  const thinWall = await gradeOpenScad({
+    taskDir: task('fc-stack-plate-305-regression'),
+    candidate: '// drone:fc-stack-plate-305-regression:thin-wall\ncube([34.6, 34.6, 3]);\n',
+    execute: fakeExecutor,
+  });
+  assert.equal(thinWall.status, 'failed');
+  assert.ok(
+    thinWall.failedChecks.includes('minWall'),
+    `expected minWall failure, got ${thinWall.failedChecks.join(', ')}`,
+  );
 });

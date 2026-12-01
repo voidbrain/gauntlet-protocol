@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "entry": "model.scad",
+  "prompt": "Model a top battery strap plate in millimetres (`$fn = 64`): 44 mm along X, 36 mm along Y, and 3 mm thick along Z, with two parallel rectangular through-slots for a battery strap — each 3.5 mm wide along X and 22 mm long along Y, centred at (-16, 0) and (+16, 0) — plus four M3 mounting through-holes (diameter 3.2 mm) on a centred 20 x 20 mm square pattern at (±10, ±10). Keep it a single closed solid with walls at least 2.0 mm thick.",
+  "expected": {
+    "sizeX": {
+      "target": 44,
+      "tolerance": 0.2
+    },
+    "sizeY": {
+      "target": 36,
+      "tolerance": 0.2
+    },
+    "sizeZ": {
+      "target": 3,
+      "tolerance": 0.2
+    },
+    "volume": {
+      "target": 4193.5,
+      "tolerance": 65
+    },
+    "closedSolid": true,
+    "minWallMm": 2,
+    "holes": [
+      {
+        "name": "m3-fl",
+        "axis": "z",
+        "cx": -10,
+        "cy": 10,
+        "zMin": 0,
+        "zMax": 3,
+        "diameter": 3.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "m3-fr",
+        "axis": "z",
+        "cx": 10,
+        "cy": 10,
+        "zMin": 0,
+        "zMax": 3,
+        "diameter": 3.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "m3-rl",
+        "axis": "z",
+        "cx": -10,
+        "cy": -10,
+        "zMin": 0,
+        "zMax": 3,
+        "diameter": 3.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "m3-rr",
+        "axis": "z",
+        "cx": 10,
+        "cy": -10,
+        "zMin": 0,
+        "zMax": 3,
+        "diameter": 3.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      }
+    ],
+    "slots": [
+      {
+        "name": "strap-left",
+        "axis": "z",
+        "cx": -16,
+        "cy": 0,
+        "zMin": 0,
+        "zMax": 3,
+        "sizeX": 3.5,
+        "sizeY": 22,
+        "tolerance": 0.2
+      },
+      {
+        "name": "strap-right",
+        "axis": "z",
+        "cx": 16,
+        "cy": 0,
+        "zMin": 0,
+        "zMax": 3,
+        "sizeX": 3.5,
+        "sizeY": 22,
+        "tolerance": 0.2
+      }
+    ]
+  }
+}
