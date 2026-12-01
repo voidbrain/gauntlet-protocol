@@ -58,9 +58,7 @@ const twoCasePack: Pack = {
   ],
 };
 
-function fakeProvider(
-  replies: Array<{ content: string; tokens?: number; doneReason?: string }>,
-): typeof fetch {
+function fakeProvider(replies: Array<{ content: string; tokens?: number; doneReason?: string }>): typeof fetch {
   let index = 0;
   return (async (input: unknown) => {
     const path = new URL(String(input)).pathname;
@@ -71,8 +69,7 @@ function fakeProvider(
         model_info: { 'general.file_type': 15 },
         details: { quantization_level: 'Q4_K_M' },
       };
-    else if (path === '/api/tags')
-      value = { models: [{ name: profile.model, size: 1024, digest: 'a'.repeat(64) }] };
+    else if (path === '/api/tags') value = { models: [{ name: profile.model, size: 1024, digest: 'a'.repeat(64) }] };
     else {
       const next = replies[index++] ?? { content: '{}', tokens: 5, doneReason: 'stop' };
       value = {
