@@ -1,6 +1,6 @@
 # Gauntlet Protocol backlog
 
-Current work ledger, reviewed 1 December 2026 against main `5834c69`. PRs #132–#140 merged on green CI (#132 reconcile; #133 B-006/B-007/F-021/F-036; #134/#135 NIGHTS; #136/#138 F-021-T09; #137 B-006-T01/T02; #139 F-037–F-039; #140 B-008). Verified B-006-T01/T02 and F-021-T08/T09; periodic full audit 2026-12-01 added.
+Current work ledger, reviewed 1 December 2026 against main `e35fc9c`. PRs #141 (night plan) and #142 (periodic audit) merged on green CI. Reconciling `project-harness v10.26.0` (from v10.24.2: optional step `runner` field in work-items/parallel-work/steps, `behaviour.mjs` B-127, `solution-profile.md` F-110).
 [Roadmap](ROADMAP.md) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
