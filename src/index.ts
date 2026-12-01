@@ -853,7 +853,10 @@ export async function run(
       started = options.resumedStarted ?? new Date().toISOString(),
       deadline = Math.min(Date.now() + limits.suiteMs, options.deadline ?? Number.MAX_SAFE_INTEGER),
       results: Result[] = [];
-    let tokens = [...resumed.values()].reduce((sum, result) => sum + (result.tokens ?? 0), 0),
+    let tokens = [...resumed.values()].reduce(
+        (sum, result) => (result.layer !== 'system' ? sum + (result.tokens ?? 0) : sum),
+        0,
+      ),
       known = [...resumed.values()].every((result) => result.layer === 'system' || result.tokens !== null),
       digest: string | null = null,
       modelReady = false,
@@ -867,7 +870,16 @@ export async function run(
           profileBefore === (profile ? hash(profile) : null),
         complete =
           results.length === pack.cases.length * limits.repeat &&
-          results.every((x) => (x.status !== 'not-run' || x.reason === 'skipped-current') && x.status !== 'error');
+          results.every((x) => (x.status !== 'not-run' || x.reason === 'skipped-current') && x.status !== 'error'),
+        reportUnknown =
+          !known ||
+          results.some(
+            (x) => x.layer !== 'system' && x.status !== 'not-run' && (x.tokens === null || x.status === 'error'),
+          ),
+        reportTokens = results.reduce(
+          (sum, x) => (x.layer !== 'system' && x.status !== 'not-run' && x.tokens !== null ? sum + x.tokens : sum),
+          0,
+        );
       return {
         schemaVersion: 1,
         id: reportId,
@@ -898,7 +910,7 @@ export async function run(
           results.every((x) => x.status === 'passed' || (x.status === 'not-run' && x.reason === 'skipped-current')),
         complete,
         promotion: false,
-        usage: { outputTokens: known ? tokens : null },
+        usage: { outputTokens: reportUnknown ? null : reportTokens },
         runtime: { provider: providerIdentity, node: process.version, platform: process.platform, arch: process.arch },
       };
     };

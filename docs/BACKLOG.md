@@ -4,7 +4,7 @@ Current work ledger, reviewed 1 December 2026 against main `e35fc9c`. PRs #141 (
 [Roadmap](ROADMAP.md) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 44.75 h agent + 4.25 h owner across 59 open steps of 16 features and 3 other records. Generated from the task files.
+**Remaining effort:** 42.5 h agent + 4.25 h owner across 59 open steps of 16 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -174,6 +174,46 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 </details>
 
 ---
+### <a id="b-007"></a>[🐞 B-007](#top)
+
+**A report with unknown usage is refused as "Inconsistent token totals", and the not-run cascade is undocumented**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-007-T01 — Investigate: reproduce "Inconsistent token totals" and find the producing path (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | On the 2026-11-27 night a follow-up cad-3d report (`cad-3d-rest-1`, four passed model cases, `usage.outputTokens` 2013) was refused by `gauntlet ledger` with `Inconsistent token totals` (src/index.ts:1666: a non-null total with an unknown or errored result, or a total that differs from the sum). The first cad-3d report of that night had one `error` result (a 52 s case with `tokens` 2048, `Adapter failed or violated identity/budget contract`) and nine `not-run` cases with `Prior model execution has unverified consumption`, usage null, `complete` false. The saved `cad-3d-rest-1.json` validates on current main (2013 = 474+321+404+814), so the cause is not yet known. Candidate: on a resumed run the producer sets `known` from `tokens !== null` only (src/index.ts:849) while the validator also treats `status: 'error'` as unknown (:1653), so an errored result with non-null tokens gives a non-null total the validator refuses. Second question: a per-case timeout sets `known = false` (:1250) and every later non-system case becomes `not-run` (:1001); this looks intended (the budget cannot be proved) but is written nowhere. Found by the coordinator in the night run; reported to the owner 2026-11-27. |
+| **Reproduce** | `node` import of `validateReport` on the saved report passes today; the refusal is not reproduced. Candidate: a resumed run whose earlier result is `error` with non-null `tokens` yields a report `validateReport` refuses (to be shown by the failing test in B-007-T01). |
+| **Check** | The cause is named; a report the engine writes is a report it accepts (or the report is never written with a total), proven by a failing test first; docs/PROTOCOL.md states the not-run cascade after an error or timeout and the record says whether it stays. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
+|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-007-t01"></a>B-007-T01 — Investigate: reproduce "Inconsistent token totals" and find the producing path | 0.75 h | 0 h | 0 h | Implemented; verification pending | — | [B-007-T02](#b-007-t02) | PR #133 plan; PR #145 implemented |
+| 🟢 Small | <a id="b-007-t02"></a>B-007-T02 — Make producer and validator agree on unknown usage (failing test first) | 1 h | 0 h | 0 h | Implemented; verification pending | [B-007-T01](#b-007-t01) | — | PR #133 plan; PR #145 implemented |
+| 🟢 Small | <a id="b-007-t03"></a>B-007-T03 — Document the not-run cascade after an error or timeout, and decide whether it stays | 0.5 h | 0 h | 0 h | Implemented; verification pending | — | — | PR #133 plan; PR #145 implemented |
+| 🟢 Small | **Total** | 2.25 h | 0 h (0 of 3 steps recorded) | 0 h | 0 of 3 completed | | | |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+[Full notes & evidence](work/records/B-007.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-007-T01: PR #133 plan; PR #145 implemented · B-007-T02: PR #133 plan; PR #145 implemented · B-007-T03: PR #133 plan; PR #145 implemented. Plan: [#133](https://github.com/voidbrain/gauntlet-protocol/pull/133); fix: [#145](https://github.com/voidbrain/gauntlet-protocol/pull/145) |
+| Opened | 2026-11-27 |
+| Verification | Unit/integration · Pending · `test/token-totals.test.ts` and full suite pass locally; CI pending |
+| Reviewed | 2026-12-01 |
+
+</details>
+
+---
 ### <a id="f-023"></a>[✨ F-023](#top)
 
 **scheduling-time-v1: date and time arithmetic**
@@ -324,46 +364,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-26 |
-
-</details>
-
----
-### <a id="b-007"></a>[🐞 B-007](#top)
-
-**A report with unknown usage is refused as "Inconsistent token totals", and the not-run cascade is undocumented**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟠 Investigate | 🔹 P3 | 🟡 Medium | 2.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-007-T01 — Investigate: reproduce "Inconsistent token totals" and find the producing path (Planned).
-
-| | |
-|---|---|
-| **Issue** | On the 2026-11-27 night a follow-up cad-3d report (`cad-3d-rest-1`, four passed model cases, `usage.outputTokens` 2013) was refused by `gauntlet ledger` with `Inconsistent token totals` (src/index.ts:1666: a non-null total with an unknown or errored result, or a total that differs from the sum). The first cad-3d report of that night had one `error` result (a 52 s case with `tokens` 2048, `Adapter failed or violated identity/budget contract`) and nine `not-run` cases with `Prior model execution has unverified consumption`, usage null, `complete` false. The saved `cad-3d-rest-1.json` validates on current main (2013 = 474+321+404+814), so the cause is not yet known. Candidate: on a resumed run the producer sets `known` from `tokens !== null` only (src/index.ts:849) while the validator also treats `status: 'error'` as unknown (:1653), so an errored result with non-null tokens gives a non-null total the validator refuses. Second question: a per-case timeout sets `known = false` (:1250) and every later non-system case becomes `not-run` (:1001); this looks intended (the budget cannot be proved) but is written nowhere. Found by the coordinator in the night run; reported to the owner 2026-11-27. |
-| **Reproduce** | `node` import of `validateReport` on the saved report passes today; the refusal is not reproduced. Candidate: a resumed run whose earlier result is `error` with non-null `tokens` yields a report `validateReport` refuses (to be shown by the failing test in B-007-T01). |
-| **Check** | The cause is named; a report the engine writes is a report it accepts (or the report is never written with a total), proven by a failing test first; docs/PROTOCOL.md states the not-run cascade after an error or timeout and the record says whether it stays. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
-|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-007-t01"></a>B-007-T01 — Investigate: reproduce "Inconsistent token totals" and find the producing path | 0.75 h | 0 h | 0.75 h | Planned | — | [B-007-T02](#b-007-t02) | PR #133 plan |
-| 🟢 Small | <a id="b-007-t03"></a>B-007-T03 — Document the not-run cascade after an error or timeout, and decide whether it stays | 0.5 h | 0 h | 0.5 h | Planned | — | — | PR #133 plan |
-| 🟢 Small | <a id="b-007-t02"></a>B-007-T02 — Make producer and validator agree on unknown usage (failing test first) | 1 h | 0 h | 1 h | Planned | [B-007-T01](#b-007-t01) | — | PR #133 plan |
-| 🟡 Medium | **Total** | 2.25 h | 0 h (0 of 3 steps recorded) | 2.25 h | 0 of 3 completed | | | |
-
-<details>
-<summary>Next action, estimates and PR history</summary>
-
-[Full notes & evidence](work/records/B-007.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-007-T01: PR #133 plan · B-007-T02: PR #133 plan · B-007-T03: PR #133 plan. Plan: [#133](https://github.com/voidbrain/gauntlet-protocol/pull/133) |
-| Opened | 2026-11-27 |
-| Verification | Pending |
-| Reviewed | 2026-11-27 |
 
 </details>
 
