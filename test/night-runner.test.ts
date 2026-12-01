@@ -274,7 +274,8 @@ test('F-036-T06: failed runtime start check skips stage with named reason; faile
       clock: () => clock,
       runtime: {
         async checkReady(stage: NightStage) {
-          if (stage.runtime === 'comfyui') return { ok: false, reason: 'ComfyUI /system_stats refused (venv missing torch)' };
+          if (stage.runtime === 'comfyui')
+            return { ok: false, reason: 'ComfyUI /system_stats refused (venv missing torch)' };
           return { ok: true };
         },
         async unload(stage: NightStage) {
@@ -299,7 +300,11 @@ test('F-036-T06: failed runtime start check skips stage with named reason; faile
 test('F-036-T06: default runtime adapter checks ComfyUI /system_stats and Ollama /api/tags and sends correct unload requests', async () => {
   const calls: Array<{ url: string; method: string; body: string | null }> = [];
   const fakeFetch = (async (url: unknown, init?: RequestInit) => {
-    calls.push({ url: String(url), method: init?.method ?? 'GET', body: typeof init?.body === 'string' ? init.body : null });
+    calls.push({
+      url: String(url),
+      method: init?.method ?? 'GET',
+      body: typeof init?.body === 'string' ? init.body : null,
+    });
     return new Response(JSON.stringify({ ok: true }), { status: 200 });
   }) as typeof fetch;
 
@@ -427,7 +432,10 @@ test('F-036-T07: morning summary reports passed/failed/skipped stages, exact gau
     assert.equal(summary.counts.failed, 1);
     assert.equal(summary.counts.skipped, 1);
     assert.equal(summary.ledgerCommands.length, 2);
-    assert.match(summary.ledgerCommands[0]!, /gauntlet ledger --ledger=ledger\.json --report=.*italian\.report\.json --pack=examples\/italian-quality-v1\.json/);
+    assert.match(
+      summary.ledgerCommands[0]!,
+      /gauntlet ledger --ledger=ledger\.json --report=.*italian\.report\.json --pack=examples\/italian-quality-v1\.json/,
+    );
     assert.equal(summary.reports.length, 2);
 
     // Actual reports feed back into F-036-T02 duration history!

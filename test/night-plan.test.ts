@@ -404,12 +404,7 @@ test('F-036-T04: dependency chain (campaign -> planner -> image -> extra) orders
   });
   assert.deepEqual(
     allFit.stages.slice(0, 4).map((s) => s.id),
-    [
-      'campaign-v1__gemma-12b',
-      'planner-v1__gemma-12b',
-      'image-v1__qwen-image',
-      'extra-v1__gemma-12b',
-    ],
+    ['campaign-v1__gemma-12b', 'planner-v1__gemma-12b', 'image-v1__qwen-image', 'extra-v1__gemma-12b'],
   );
   // 2) Tight window (30m): campaign (10m) + gap (2m) + planner (10m) fit; image (40m) skipped -> extra also skipped because it depends on image!
   const tight = buildNightPlan({

@@ -288,8 +288,8 @@ export async function runNightPlan(
     const stageStartMs = clock();
     const reportPath = join(outDir, `${stage.id}.report.json`);
     const firstCaseBudgetMs = plan.limits.caseMs + plan.coldStartAllowanceMs;
-    let execResult: NightStageExecutionResult = { exitCode: 1, error: 'Stage did not return an exit status' };
-    let unloaded = false;
+    let execResult: NightStageExecutionResult;
+    let unloaded: boolean;
 
     try {
       execResult = await options.executeStage({
@@ -384,10 +384,7 @@ export function validateNightRunRecord(input: unknown): NightRunRecord {
   return v as unknown as NightRunRecord;
 }
 
-export function summarizeNightRun(
-  runInput: unknown,
-  options: { ledgerPath?: string } = {},
-): NightRunSummary {
+export function summarizeNightRun(runInput: unknown, options: { ledgerPath?: string } = {}): NightRunSummary {
   const runRecord = validateNightRunRecord(runInput);
   const ledgerPath = options.ledgerPath ?? 'ledger.json';
   const counts = { passed: 0, failed: 0, skipped: 0 };

@@ -4,7 +4,7 @@
   "parent": "F-036",
   "title": "Join test and guide: plan, run and summarise on fake runtimes",
   "goal": "Proof the three parts meet",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Owner request 2026-11-26 in the consumer session (𖣂 nerv): \"maybe useful to suggest, planning for nights run\"; nerv runs campaigns through tools/gauntlet.mjs and is the first consumer.",
     "One test runs night-plan, the runner and night-summary end to end on fake runtimes and a fake clock, checking the ledger file is byte-identical afterwards",
@@ -32,12 +32,12 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1.0 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-11-26 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 1.0,
-    "baselineAgentHours": 1.0,
-    "estimateAgentHours": 1.0
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
   },
   "prs": []
 }

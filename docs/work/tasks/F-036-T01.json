@@ -4,7 +4,7 @@
   "parent": "F-036",
   "title": "Design: night-plan format, inputs and the 07:00 guard",
   "goal": "A written design the later steps build on",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Owner request 2026-11-26 in the consumer session (𖣂 nerv): \"maybe useful to suggest, planning for nights run\"; nerv runs campaigns through tools/gauntlet.mjs and is the first consumer.",
     "docs/decisions/night-plan.md records: the plan file (ordered stages of pack x model, estimated minutes, window, reason each is queued), where limits-night.json and the profiles come from and what the planner does when one is missing from the checkout (stop and name it, never guess), the owner priority file (for example Italian coverage first), the unload step per runtime (Ollama, ComfyUI), and that a run never writes the ledger",
@@ -30,10 +30,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.75 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-11-26 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 0.75,
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
     "baselineAgentHours": 0.75,
     "estimateAgentHours": 0.75
   },

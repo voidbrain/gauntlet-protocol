@@ -203,7 +203,11 @@ export function estimateDurationHistory(reports: Report[]): DurationHistory {
       if (r.status === 'not-run') continue;
       (caseDurations[r.id] ??= []).push(r.durationMs);
       if (r.performance) {
-        if (typeof r.performance.loadMs === 'number' && Number.isFinite(r.performance.loadMs) && r.performance.loadMs > 0)
+        if (
+          typeof r.performance.loadMs === 'number' &&
+          Number.isFinite(r.performance.loadMs) &&
+          r.performance.loadMs > 0
+        )
           loadMs.push(r.performance.loadMs);
         if (r.performance.phase === 'cold-model') coldDurationsMs.push(r.durationMs);
         else if (r.performance.phase === 'warm-model') warmDurationsMs.push(r.durationMs);
@@ -248,7 +252,8 @@ export function estimateStageDuration(input: {
   const wantedDigest = bareDigest(input.modelDigest);
 
   const candidates = input.history.observations.filter(
-    (o) => o.pack === pack.id && (o.profile === profile.id || (o.profileHash !== null && o.profileHash === profileHash)),
+    (o) =>
+      o.pack === pack.id && (o.profile === profile.id || (o.profileHash !== null && o.profileHash === profileHash)),
   );
 
   const matching: StageDurationObservation[] = [];
@@ -465,7 +470,8 @@ export function selectNightCandidates(
         pendingCases: bucket.cases,
         reasons: [...bucket.reasons],
         dependsOn: pairDeps.get(id) ?? [],
-        priorityRank: explicitPair !== undefined ? explicitPair + 1 : explicitPack !== undefined ? explicitPack + 1 : null,
+        priorityRank:
+          explicitPair !== undefined ? explicitPair + 1 : explicitPack !== undefined ? explicitPack + 1 : null,
       });
     }
   }
@@ -506,7 +512,11 @@ export function selectNightCandidates(
   };
 }
 
-export function parseNightWindow(spec: string, nowMs: number, windowDate?: string): { spec: string; startMs: number; endMs: number } {
+export function parseNightWindow(
+  spec: string,
+  nowMs: number,
+  windowDate?: string,
+): { spec: string; startMs: number; endMs: number } {
   const match = /^([01]\d|2[0-3]):([0-5]\d)-([01]\d|2[0-3]):([0-5]\d)$/.exec(spec.trim());
   if (!match) throw Error(`Invalid window "${spec}": expected HH:MM-HH:MM (for example 01:00-07:00)`);
   const [, sh, sm, eh, em] = match;
@@ -559,28 +569,30 @@ function orderByDependencies(candidates: NightCandidate[]): NightCandidate[] {
   return ordered;
 }
 
-export function buildNightPlan(input: {
-  packs: Pack[];
-  profiles: Profile[];
-  ledger: Ledger | { schemaVersion: 1; entries: Ledger['entries'] };
-  limits?: Limits;
-  limitsPath?: string | null;
-  reports?: Report[];
-  history?: DurationHistory;
-  priorities?: NightPriorities;
-  window?: string;
-  windowDate?: string;
-  maxAgeDays?: number;
-  now?: number;
-  unloadGapMinutes?: number;
-  defaultCaseMs?: number;
-  defaultLoadMs?: number;
-  defaultColdStartMs?: number;
-  coldStartAllowanceMs?: number;
-  judgeColdStartAllowanceMs?: number;
-  packPaths?: Map<string, string>;
-  profilePaths?: Map<string, string>;
-} & IntendedIdentity): NightPlan {
+export function buildNightPlan(
+  input: {
+    packs: Pack[];
+    profiles: Profile[];
+    ledger: Ledger | { schemaVersion: 1; entries: Ledger['entries'] };
+    limits?: Limits;
+    limitsPath?: string | null;
+    reports?: Report[];
+    history?: DurationHistory;
+    priorities?: NightPriorities;
+    window?: string;
+    windowDate?: string;
+    maxAgeDays?: number;
+    now?: number;
+    unloadGapMinutes?: number;
+    defaultCaseMs?: number;
+    defaultLoadMs?: number;
+    defaultColdStartMs?: number;
+    coldStartAllowanceMs?: number;
+    judgeColdStartAllowanceMs?: number;
+    packPaths?: Map<string, string>;
+    profilePaths?: Map<string, string>;
+  } & IntendedIdentity,
+): NightPlan {
   const nowMs = input.now ?? Date.now();
   const limits = validateLimits(input.limits ?? defaults);
   const unloadGapMinutes = input.unloadGapMinutes ?? DEFAULT_UNLOAD_GAP_MINUTES;
