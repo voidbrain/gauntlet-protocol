@@ -65,6 +65,12 @@ const report = (fields) =>
     }),
   );
 
+const sanitizeError = (text) =>
+  String(text)
+    .replace(/[\r\n\0]+/g, ' ')
+    .trim()
+    .slice(0, 256) || 'Runner setup failed';
+
 // Check the toolchain before the model is asked, so a missing engine costs no generation.
 const execute = openscadFlag ? standInExecutor(openscadFlag) : containerExecutor({ docker });
 try {
@@ -72,12 +78,13 @@ try {
   await execute.prepare?.(['openscad']);
 } catch (error) {
   const message = String(error?.message ?? error);
-  process.stderr.write(
-    (message.startsWith('container engine') || message.startsWith('OpenSCAD stand-in')
+  const setupError = sanitizeError(
+    message.startsWith('container engine') || message.startsWith('OpenSCAD stand-in')
       ? message
-      : 'OpenSCAD image unavailable: run `docker pull ' + images.openscad + '` while online') + '\n',
+      : 'OpenSCAD image unavailable: run `docker pull ' + images.openscad + '` while online',
   );
-  report({ complete: false, results: [{ id: current.id, status: 'error', checks: 0 }] });
+  process.stderr.write(setupError + '\n');
+  report({ complete: false, error: setupError, results: [{ id: current.id, status: 'error', checks: 0 }] });
   process.exit(0);
 }
 
@@ -105,8 +112,9 @@ if (asked.truncated) {
   const timeoutMs = Math.max(1000, Math.min(30000, budget.timeoutMs - (Date.now() - started) - 10000));
   const graded = await gradeOpenScad({ taskDir, candidate: asked.candidate, execute, timeoutMs });
   if (graded.status === 'error') {
-    process.stderr.write(graded.message + '\n');
-    report({ complete: false, results: [{ id: current.id, status: 'error', checks: 0 }] });
+    const gradeError = sanitizeError(graded.message);
+    process.stderr.write(gradeError + '\n');
+    report({ complete: false, error: gradeError, results: [{ id: current.id, status: 'error', checks: 0 }] });
     process.exit(0);
   }
   status = graded.status;

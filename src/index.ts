@@ -593,6 +593,7 @@ export interface ExternalEvidence {
   configurationHash?: string;
   modelDigest?: string;
   outputTokens?: number;
+  error?: string;
 }
 export function validateExternal(input: unknown, layer: Layer): ExternalEvidence {
   const x = record(input);
@@ -608,6 +609,7 @@ export function validateExternal(input: unknown, layer: Layer): ExternalEvidence
     'caseHash',
     'fixtureHash',
     'runtimeIdentity',
+    'error',
   ]);
   if (
     x.schemaVersion !== 1 ||
@@ -639,6 +641,17 @@ export function validateExternal(input: unknown, layer: Layer): ExternalEvidence
     seen.add(r.id);
   }
   if (x.outputTokens !== undefined && !integer(x.outputTokens, 0, 1000000)) throw Error('Invalid token measurement');
+  if (x.error !== undefined) {
+    if (
+      typeof x.error !== 'string' ||
+      !x.error.trim() ||
+      x.error.length > 256 ||
+      /[\r\n\0]/.test(x.error) ||
+      x.complete !== false ||
+      !x.results.every((y) => record(y).status === 'error')
+    )
+      throw Error('Invalid adapter error reason');
+  }
   for (const k of ['configurationHash', 'modelDigest', 'caseHash', 'fixtureHash'])
     if (x[k] !== undefined && (typeof x[k] !== 'string' || !/^([a-f0-9]{64}|sha256:[a-f0-9]{64})$/.test(String(x[k]))))
       throw Error('Invalid external provenance');
@@ -733,9 +746,14 @@ async function external(
     });
     if (lstatSync(out).size > maxBytes) throw Error('Evidence byte budget exceeded');
     const e = validateExternal(readJSON(out), layer);
-    if (layer !== 'system' && (e.caseHash !== hash(currentCase) || !e.fixtureHash || !e.runtimeIdentity))
+    const setupError =
+      e.complete === false && typeof e.error === 'string' && e.results.every((x) => x.status === 'error');
+    if (
+      layer !== 'system' &&
+      (e.caseHash !== hash(currentCase) || !e.fixtureHash || (!setupError && !e.runtimeIdentity))
+    )
       throw Error('Evidence lacks case and fixture identity');
-    if (layer !== 'system' && (!profile || e.configurationHash !== hash(profile) || !e.modelDigest))
+    if (layer !== 'system' && (!profile || e.configurationHash !== hash(profile) || (!setupError && !e.modelDigest)))
       throw Error('Model/agent evidence lacks exact configuration identity');
     return e;
   } finally {
@@ -860,7 +878,16 @@ export async function run(
       known = [...resumed.values()].every((result) => result.layer === 'system' || result.tokens !== null),
       digest: string | null = null,
       modelReady = false,
-      providerIdentity: string | null = null;
+      providerIdentity: string | null = null,
+      directProviderIdentity: string | null = null;
+    const runnerIdentities = new Map<string, string>();
+    const runnerMatchesDirectProvider = (direct: string, runnerId: string): boolean => {
+      if (direct === runnerId) return true;
+      const directMatch = /^ollama:(.+)$/.exec(direct);
+      const runnerMatch = /^ollama-([^+]+)\+.+$/.exec(runnerId);
+      if (directMatch && runnerMatch) return directMatch[1] === runnerMatch[1];
+      return true;
+    };
     let caseDeadline = 0;
     const report = (): Report => {
       const sourceStable =
@@ -1053,6 +1080,12 @@ export async function run(
             r.adapterHash = hash(e);
             r.fixtureHash = e.fixtureHash;
             r.checks = e.results.reduce((n, x) => n + x.checks, 0);
+            if (e.complete === false && typeof e.error === 'string' && e.results.every((x) => x.status === 'error')) {
+              r.status = 'error';
+              r.reason = e.error;
+              if (c.layer !== 'system') known = false;
+              continue;
+            }
             r.status =
               e.sourceStable && e.complete && r.checks > 0 && e.results.every((x) => x.status === 'passed')
                 ? 'passed'
@@ -1074,8 +1107,16 @@ export async function run(
               }
               if (digest && e.modelDigest !== digest) throw Error('Model identity changed');
               digest = e.modelDigest ?? digest;
-              if (providerIdentity && providerIdentity !== e.runtimeIdentity) throw Error('Adapter runtime changed');
-              providerIdentity = e.runtimeIdentity ?? providerIdentity;
+              const priorRunner = runnerIdentities.get(c.runner);
+              if (priorRunner && priorRunner !== e.runtimeIdentity) throw Error('Adapter runtime changed');
+              if (
+                directProviderIdentity &&
+                e.runtimeIdentity &&
+                !runnerMatchesDirectProvider(directProviderIdentity, e.runtimeIdentity)
+              )
+                throw Error('Adapter runtime changed');
+              if (e.runtimeIdentity) runnerIdentities.set(c.runner, e.runtimeIdentity);
+              providerIdentity ??= e.runtimeIdentity ?? null;
             }
           } else {
             if (!profile) throw Error('Model profile required');
@@ -1089,7 +1130,12 @@ export async function run(
               runtimeIdentity = await inspectRuntime(profile, metadataRequest, {
                 signal: AbortSignal.any([cancellation.signal, AbortSignal.timeout(remaining())]),
               });
+              if (digest && runtimeIdentity.modelDigest !== digest) throw Error('Model identity changed');
               digest = runtimeIdentity.modelDigest;
+              for (const priorRunner of runnerIdentities.values())
+                if (!runnerMatchesDirectProvider(runtimeIdentity.provider, priorRunner))
+                  throw Error('Adapter runtime changed');
+              directProviderIdentity = runtimeIdentity.provider;
               providerIdentity = runtimeIdentity.provider;
               modelReady = true;
             }
