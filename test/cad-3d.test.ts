@@ -189,17 +189,36 @@ async function fakeModel(variant: 'reference' | 'wrong', requests: string[]) {
     request.on('end', () => {
       const send = (value: unknown) => response.end(JSON.stringify(value));
       if (request.url === '/api/version') return send({ version: 'fixture-v1' });
-      if (request.url === '/api/tags') return send({ models: [{ name: 'fixture:1b', digest: 'b'.repeat(64) }] });
+      if (request.url === '/api/show')
+        return send({
+          model_info: { 'general.file_type': 15 },
+          details: { quantization_level: 'Q4_K_M' },
+        });
+      if (request.url === '/api/tags')
+        return send({ models: [{ name: 'fixture:1b', size: 1024, digest: 'b'.repeat(64) }] });
       requests.push(body);
       const prompt = (JSON.parse(body).messages as { content: string }[]).map((m) => m.content).join('\n');
       const id = ids.find((caseId) => prompt.includes(readOpenScadTask(task(caseId)).prompt));
-      const code = fixture(`${String(id)}/${variant}.scad`);
+      if (id) {
+        const code = fixture(`${String(id)}/${variant}.scad`);
+        return send({
+          model: 'fixture:1b',
+          message: { role: 'assistant', content: 'Here is the OpenSCAD model.\n\n```openscad\n' + code + '```\n' },
+          done: true,
+          done_reason: 'stop',
+          eval_count: 35,
+        });
+      }
+      const fullPack = validatePack(JSON.parse(readFileSync('examples/cad-3d-v1.json', 'utf8')));
+      const modelCase = fullPack.cases.find(
+        (c) => c.layer === 'model' && c.messages?.some((m) => prompt.includes(m.content)),
+      );
       send({
         model: 'fixture:1b',
-        message: { role: 'assistant', content: 'Here is the OpenSCAD model.\n\n```openscad\n' + code + '```\n' },
+        message: { role: 'assistant', content: JSON.stringify(modelCase?.expected?.value ?? {}) },
         done: true,
         done_reason: 'stop',
-        eval_count: 35,
+        eval_count: 15,
       });
     });
   });
@@ -345,4 +364,68 @@ test('OpenSCAD grader reports an engine client that fails to start as an error, 
   });
   assert.deepEqual([graded.status, graded.reason, graded.passed], ['error', 'executor-error', 0]);
   assert.match(String(graded.message), /container engine failed/);
+});
+
+// B-008: mixed model + cad-3d-reference pack must not fail on direct-vs-runner runtimeIdentity mismatch.
+test('B-008: full cad-3d pack runs model questions and OpenSCAD coding tasks together without adapter runtime error', async () => {
+  const full = validatePack(JSON.parse(readFileSync('examples/cad-3d-v1.json', 'utf8')));
+  const limits = { ...defaults, caseMs: 120000, suiteMs: 600000 };
+  const requests: string[] = [];
+  const { server, endpoint } = await fakeModel('reference', requests);
+  try {
+    const report = await run(full, profile(endpoint), limits, {
+      execute: true,
+      allowModels: true,
+      registry,
+    });
+    assert.equal(report.passed, true, JSON.stringify(report.results));
+    assert.equal(report.complete, true);
+    assert.equal(report.results.length, full.cases.length);
+    assert.ok(report.results.every((r) => r.status === 'passed'));
+  } finally {
+    server.close();
+  }
+});
+
+// B-008: a missing or unpullable OpenSCAD image is named in the report before the model is asked.
+test('B-008: unpullable OpenSCAD image is reported in report.results[0].reason before asking the model', async () => {
+  const full = validatePack(JSON.parse(readFileSync('examples/cad-3d-v1.json', 'utf8')));
+  const codingOnly = validatePack({ ...full, cases: full.cases.filter((c) => c.layer === 'coding') });
+  const failingPull = validateRegistry(
+    {
+      schemaVersion: 1,
+      runners: {
+        'cad-3d-reference': {
+          command: process.execPath,
+          args: [
+            resolve('examples/cad-3d-v1/runner.mjs'),
+            '{report}',
+            '{configuration}',
+            '{budget}',
+            '{case}',
+            '--docker=' + resolve('test/fixtures/failing-pull-docker.mjs'),
+          ],
+          cwd: process.cwd(),
+          layers: ['coding'],
+          allowModels: true,
+        },
+      },
+    },
+    process.cwd(),
+  );
+  const requests: string[] = [];
+  const { server, endpoint } = await fakeModel('reference', requests);
+  try {
+    const report = await run(codingOnly, profile(endpoint), defaults, {
+      execute: true,
+      allowModels: true,
+      registry: failingPull,
+    });
+    assert.equal(report.passed, false);
+    assert.equal(report.results[0].status, 'error');
+    assert.match(String(report.results[0].reason), /OpenSCAD image unavailable/i);
+    assert.equal(requests.length, 0);
+  } finally {
+    server.close();
+  }
 });
