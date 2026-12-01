@@ -98,7 +98,7 @@ An optional JSON file passed with `--priorities` lets the owner rank what matter
   "schemaVersion": 1,
   "packs": ["italian-quality-v1", "bilingual-it-en-v1", "coding-v1"],
   "profiles": ["gemma4-12b-q4-8192", "qwen3-coder-30b"],
-  "areas": ["bilingual"],
+  "areas": ["language-translation"],
   "pairs": [
     {
       "pack": "image-generation-v1",

@@ -267,7 +267,7 @@ test('F-036-T03: nothing pending yields zero candidates', () => {
 
 test('F-036-T03: all pending yields all pack x profile candidates and stale beyond maxAgeDays', () => {
   const p1 = makePack('coding-v1', ['c1', 'c2']);
-  const p2 = makePack('italian-quality-v1', ['it1'], 'bilingual');
+  const p2 = makePack('italian-quality-v1', ['it1'], 'language-translation');
   const prof1 = makeProfile('gemma-12b', 'gemma4:12b');
   const prof2 = makeProfile('qwen-30b', 'qwen3-coder:30b');
   const res = selectNightCandidates([p1, p2], [prof1, prof2], emptyLedger());
@@ -277,8 +277,8 @@ test('F-036-T03: all pending yields all pack x profile candidates and stale beyo
 
 test('F-036-T03: owner priority file overrides order (Italian coverage first) and reports unknown packs', () => {
   const p1 = makePack('coding-v1', ['c1']);
-  const p2 = makePack('italian-quality-v1', ['it1'], 'bilingual');
-  const p3 = makePack('bilingual-it-en-v1', ['bi1'], 'bilingual');
+  const p2 = makePack('italian-quality-v1', ['it1'], 'language-translation');
+  const p3 = makePack('bilingual-it-en-v1', ['bi1'], 'language-translation');
   const prof = makeProfile('gemma-12b', 'gemma4:12b');
   const priorities: NightPriorities = validateNightPriorities({
     schemaVersion: 1,
