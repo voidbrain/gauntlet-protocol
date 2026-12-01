@@ -1862,3 +1862,21 @@ export type {
   PreflightIssue,
   PreflightResult,
 } from './night-plan.ts';
+export {
+  createDefaultRuntimeAdapter,
+  runNightPlan,
+  validateNightRunRecord,
+  summarizeNightRun,
+  formatNightSummary,
+} from './night-runner.ts';
+export type {
+  NightRuntimeCheckResult,
+  NightRuntimeAdapter,
+  NightStageExecutionContext,
+  NightStageExecutionResult,
+  NightStageStatus,
+  NightStageRecord,
+  NightRunRecord,
+  NightSummaryStage,
+  NightRunSummary,
+} from './night-runner.ts';

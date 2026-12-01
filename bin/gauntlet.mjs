@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-import { resolve, dirname, relative } from 'node:path';
-import { existsSync, readFileSync, writeFileSync, mkdirSync, lstatSync, renameSync } from 'node:fs';
+import { resolve, dirname, relative, join } from 'node:path';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, lstatSync, renameSync, rmSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import {
   readJSON,
   readEvidence,
@@ -26,10 +28,30 @@ import {
   runtimeHash,
   scenarioHash,
   validateReport,
+  preflightNightInputs,
+  buildNightPlan,
+  formatNightPlan,
+  runNightPlan,
+  summarizeNightRun,
+  formatNightSummary,
 } from '../dist/index.js';
 const [command, ...args] = process.argv.slice(2),
   options = {};
 try {
+  if (command === '--help' || command === '-h' || command === 'help') {
+    console.log(
+      [
+        'Usage: gauntlet <command> [options]',
+        '',
+        'Commands:',
+        '  machine, validate, index, plan, run, inspect-failures, compare, qualify, ledger, identity, pending',
+        '  night-plan     Propose a sequential overnight queue fitting a time window (runs nothing)',
+        '  night-run      Execute an approved night plan sequentially with end-time guard and unload steps',
+        '  night-summary  Print the morning summary and exact gauntlet ledger merge commands',
+      ].join('\n'),
+    );
+    process.exit(0);
+  }
   const allowed = {
     'inspect-failures': ['directory', 'report'],
     machine: ['id', 'version'],
@@ -86,12 +108,45 @@ try {
       'source-key',
     ],
     qualify: ['report', 'review', 'requirements', 'out'],
+    'night-plan': [
+      'ledger',
+      'packs',
+      'profiles',
+      'limits',
+      'window',
+      'window-date',
+      'priorities',
+      'reports',
+      'max-age-days',
+      'unload-gap-minutes',
+      'now',
+      'out',
+      'json',
+      'model-digest',
+      'runtime-hash',
+      'scenario-hash',
+      'source-key',
+    ],
+    'night-run': [
+      'plan',
+      'out-dir',
+      'execute',
+      'allow-models',
+      'allow-expensive',
+      'registry',
+      'machine-profile',
+      'scenario',
+      'confirm-scenario',
+      'json',
+    ],
+    'night-summary': ['run', 'ledger', 'json'],
   };
   if (!allowed[command])
     throw Error(
-      'Use machine, validate, index, plan, run, inspect-failures, compare, qualify, ledger, identity or pending',
+      'Use machine, validate, index, plan, run, inspect-failures, compare, qualify, ledger, identity, pending, night-plan, night-run or night-summary',
     );
-  for (const arg of args) {
+  for (let i = 0; i < args.length; i += 1) {
+    const arg = args[i];
     const m = /^--([a-z-]+)(?:=(.+))?$/.exec(arg);
     if (!m || !allowed[command].includes(m[1]) || Object.hasOwn(options, m[1]))
       throw Error('Unknown or duplicate argument');
@@ -106,8 +161,13 @@ try {
       'json',
       'pending',
     ].includes(m[1]);
-    if (boolean === !!m[2]) throw Error('Invalid argument value');
-    options[m[1]] = boolean ? true : m[2];
+    let value = m[2];
+    if (!boolean && value === undefined && i + 1 < args.length && !args[i + 1].startsWith('--')) {
+      i += 1;
+      value = args[i];
+    }
+    if (boolean === !!value) throw Error('Invalid argument value');
+    options[m[1]] = boolean ? true : value;
   }
   const required = (k) => {
     if (typeof options[k] !== 'string') throw Error('Missing --' + k);
@@ -229,6 +289,112 @@ try {
       exportProfile(readEvidence(required('report')), load('review'), load('requirements')),
     );
     console.log('Reviewed profile evidence exported; production permissions unchanged.');
+  } else if (command === 'night-plan') {
+    const days = options['max-age-days'];
+    if (days !== undefined && !/^\d+$/.test(days)) throw Error('Invalid --max-age-days');
+    const gap = options['unload-gap-minutes'];
+    if (gap !== undefined && !/^\d+$/.test(gap)) throw Error('Invalid --unload-gap-minutes');
+    const nowMs = options.now !== undefined ? Date.parse(options.now) : Date.now();
+    if (Number.isNaN(nowMs)) throw Error('Invalid --now timestamp');
+    const preflight = preflightNightInputs({
+      packPaths: required('packs').split(','),
+      profilePaths: required('profiles').split(','),
+      limitsPath: required('limits'),
+      ledgerPath: required('ledger'),
+      ...(options.priorities ? { prioritiesPath: options.priorities } : {}),
+      ...(options.reports ? { reportPaths: options.reports.split(',') } : {}),
+    });
+    if (!preflight.ok || !preflight.limits) {
+      const lines = ['Night-plan preflight failed:'];
+      for (const issue of preflight.issues) lines.push(`  - [${issue.kind}] ${issue.message}\n    Fix: ${issue.fix}`);
+      throw Error(lines.join('\n'));
+    }
+    const packPaths = new Map(preflight.packs.map((p) => [p.value.id, p.path]));
+    const profilePaths = new Map(preflight.profiles.map((p) => [p.value.id, p.path]));
+    const nightPlan = buildNightPlan({
+      packs: preflight.packs.map((p) => p.value),
+      profiles: preflight.profiles.map((p) => p.value),
+      ledger: preflight.ledger,
+      limits: preflight.limits,
+      limitsPath: options.limits,
+      reports: preflight.reports,
+      ...(preflight.priorities ? { priorities: preflight.priorities } : {}),
+      ...(options.window ? { window: options.window } : {}),
+      ...(options['window-date'] ? { windowDate: options['window-date'] } : {}),
+      ...(days !== undefined ? { maxAgeDays: Number(days) } : {}),
+      ...(gap !== undefined ? { unloadGapMinutes: Number(gap) } : {}),
+      now: nowMs,
+      packPaths,
+      profilePaths,
+      ...(options['model-digest'] !== undefined ? { modelDigest: options['model-digest'] } : {}),
+      ...(options['runtime-hash'] !== undefined ? { runtimeHash: options['runtime-hash'] } : {}),
+      ...(options['scenario-hash'] !== undefined
+        ? { scenarioHash: options['scenario-hash'] === 'none' ? null : options['scenario-hash'] }
+        : {}),
+      ...(options['source-key'] !== undefined ? { sourceKey: options['source-key'] } : {}),
+    });
+    if (options.out) {
+      const outPath = resolve(options.out);
+      if (!outPath.endsWith('.json') || outPath.split(/[\\/]/).includes('.git'))
+        throw Error('Plan output requires a .json path outside git metadata');
+      if (lstatSync(outPath, { throwIfNoEntry: false })?.isSymbolicLink())
+        throw Error('Plan output path must not be a symlink');
+      mkdirSync(dirname(outPath), { recursive: true, mode: 0o700 });
+      writeFileSync(outPath, JSON.stringify(nightPlan, null, 2) + '\n', { mode: 0o600 });
+    }
+    if (options.json) console.log(JSON.stringify(nightPlan, null, 2));
+    else console.log(formatNightPlan(nightPlan));
+  } else if (command === 'night-run') {
+    if (!options.execute) throw Error('Execution is explicit: --execute --plan=<plan.json> --out-dir=<dir>');
+    const planDoc = load('plan');
+    const outDir = resolve(required('out-dir'));
+    const cliPath = fileURLToPath(import.meta.url);
+    const runRecord = await runNightPlan(planDoc, {
+      outDir,
+      executeStage: async (ctx) => {
+        if (!ctx.stage.packPath || !ctx.stage.profilePath)
+          return { exitCode: 1, error: `Stage ${ctx.stage.id} is missing packPath or profilePath` };
+        const stageLimitsPath = join(outDir, `${ctx.stage.id}.limits.json`);
+        const stageLimits = {
+          ...ctx.plan.limits,
+          caseMs: Math.min(900000, ctx.firstCaseBudgetMs),
+        };
+        writeFileSync(stageLimitsPath, JSON.stringify(stageLimits, null, 2) + '\n', { mode: 0o600 });
+        try {
+          const childArgs = [
+            cliPath,
+            'run',
+            `--pack=${ctx.stage.packPath}`,
+            `--profile=${ctx.stage.profilePath}`,
+            `--limits=${stageLimitsPath}`,
+            `--out=${ctx.reportPath}`,
+            '--execute',
+            ...(options['allow-models'] ? ['--allow-models'] : []),
+            ...(options['allow-expensive'] ? ['--allow-expensive'] : []),
+            ...(options.registry ? [`--registry=${options.registry}`] : []),
+            ...(options['machine-profile'] ? [`--machine-profile=${options['machine-profile']}`] : []),
+            ...(options.scenario ? [`--scenario=${options.scenario}`] : []),
+            ...(options['confirm-scenario'] ? ['--confirm-scenario'] : []),
+          ];
+          const child = spawnSync(process.execPath, childArgs, { encoding: 'utf8' });
+          return {
+            exitCode: child.status ?? 1,
+            ...(child.status !== 0 && child.stderr ? { error: child.stderr.trim() } : {}),
+          };
+        } finally {
+          rmSync(stageLimitsPath, { force: true });
+        }
+      },
+    });
+    if (options.json) console.log(JSON.stringify(runRecord, null, 2));
+    else console.log(formatNightSummary(summarizeNightRun(runRecord)));
+    if (runRecord.stages.some((s) => s.status === 'failed')) process.exitCode = 1;
+  } else if (command === 'night-summary') {
+    const summary = summarizeNightRun(load('run'), {
+      ...(options.ledger ? { ledgerPath: options.ledger } : {}),
+    });
+    if (options.json) console.log(JSON.stringify(summary, null, 2));
+    else console.log(formatNightSummary(summary));
   } else {
     if (!!options['machine-profile'] !== !!options.scenario)
       throw Error('Machine profile and scenario must be supplied together');
