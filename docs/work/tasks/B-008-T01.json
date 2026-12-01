@@ -2,7 +2,7 @@
   "version": 1,
   "id": "B-008-T01",
   "parent": "B-008",
-  "status": "planned",
+  "status": "implemented",
   "title": "Find why the cad-3d build case errored and report setup failures before the model runs",
   "goal": "A missing or unpullable OpenSCAD image is a named setup error, never an adapter error that stops the pack",
   "acceptance": [
@@ -31,10 +31,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1.25 h agent",
-    "basis": "Estimated 2026-11-29 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-29",
-    "agentHours": 1.25,
+    "estimate": "0 remaining",
+    "basis": "Fixed 2026-12-01 in src/index.ts and examples/cad-3d-v1/runner.mjs after committed failing tests in test/cad-3d.test.ts; 2026-12-01 recurrence and mixed-layer runtimeIdentity root cause recorded in B-008.md.",
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
     "baselineAgentHours": 1.25,
     "estimateAgentHours": 1.25
   },
