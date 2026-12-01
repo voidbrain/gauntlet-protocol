@@ -150,3 +150,7 @@ PR #129 reconciles the harness to v10.24.2 (from 10.24.1; project-harness B-129)
 ## 2026-11-27 — main `c131b53`
 
 PRs #123 and #126–#131 merged on green CI (#123 deps; #127, #129 harness v10.24.2; #130 coordinator prefix; #126 F-032–F-034; #128 F-035; #131 F-036). Closed B-003 (#99), B-004 (#118), F-022 (#112, #114), F-026 (#116), F-027 (#118, #122, #124) and F-021-T01/T03/T04/T06 (#113–#121).
+
+## 2026-12-01 — main `5834c69`
+
+PRs #132–#140 merged on green CI (#132 reconcile; #133 B-006/B-007/F-021/F-036; #134/#135 NIGHTS; #136/#138 F-021-T09; #137 B-006-T01/T02; #139 F-037–F-039; #140 B-008). Verified B-006-T01/T02 and F-021-T08/T09; periodic full audit 2026-12-01 added.

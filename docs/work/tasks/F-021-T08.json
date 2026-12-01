@@ -2,7 +2,7 @@
   "version": 1,
   "id": "F-021-T08",
   "parent": "F-021",
-  "status": "implemented",
+  "status": "verified",
   "title": "First real run: prove the judge, measure generator variance",
   "goal": "First real run: prove the judge, measure generator variance",
   "acceptance": [

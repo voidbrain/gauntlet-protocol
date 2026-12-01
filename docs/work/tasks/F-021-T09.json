@@ -2,7 +2,7 @@
   "version": 1,
   "id": "F-021-T09",
   "parent": "F-021",
-  "status": "implemented",
+  "status": "verified",
   "title": "Make the three repeats real: ComfyUI served identical cached images",
   "goal": "Repeats of a case differ in seed or bypass the ComfyUI cache, so generator variance is measured",
   "acceptance": [
@@ -35,8 +35,8 @@
     "size": "small",
     "estimate": "1 h agent",
     "basis": "Estimated 2026-11-27 at agent speed. Not a measurement. Re-measured 2026-11-28 night (owner-approved queue, Qwen Image 2.1 Turbo int8 via ComfyUI, judge gemma4:12b): 6 cases x 3 repeats, every case 3 distinct images (no cache reuse), judge 17 of 18 passed.",
-    "reviewed": "2026-11-28",
-    "agentHours": 1,
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },
@@ -46,7 +46,12 @@
       "note": "plan"
     },
     {
-      "pr": 138
+      "pr": 136,
+      "note": "repeat seeds"
+    },
+    {
+      "pr": 138,
+      "note": "real-repeat night measured"
     }
   ]
 }
