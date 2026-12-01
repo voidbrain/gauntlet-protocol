@@ -4,7 +4,7 @@
   "parent": "F-036",
   "title": "Candidates: stale and never-run pack x model pairs with owner priorities (failing test first)",
   "goal": "The list of what is worth running",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Owner request 2026-11-26 in the consumer session (𖣂 nerv): \"maybe useful to suggest, planning for nights run\"; nerv runs campaigns through tools/gauntlet.mjs and is the first consumer.",
     "A committed failing test first, then a function that turns the ledger's pending and stale cases (the pendingCases rules, max-age-days) into pack x model candidates, ordered by an owner priority file; Italian coverage can be ranked first",
@@ -32,12 +32,17 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1.0 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-11-26 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 1.0,
-    "baselineAgentHours": 1.0,
-    "estimateAgentHours": 1.0
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
   },
-  "prs": []
+  "prs": [
+    {
+      "pr": 147,
+      "note": "implemented and verified"
+    }
+  ]
 }

@@ -1831,3 +1831,52 @@ export {
 export type { MachineProfile, LoadScenario, ExecutionEnvironment } from './environments.ts';
 
 export { failureDestination, inspectFailures };
+
+export {
+  stageId,
+  inferStageRuntime,
+  estimateDurationHistory,
+  estimateStageDuration,
+  validateNightPriorities,
+  selectNightCandidates,
+  parseNightWindow,
+  buildNightPlan,
+  validateNightPlan,
+  preflightNightInputs,
+  formatNightPlan,
+} from './night-plan.ts';
+export type {
+  NightRuntimeKind,
+  EstimateBasis,
+  StageDurationObservation,
+  DurationHistory,
+  StageDurationEstimate,
+  NightPriorityPair,
+  NightPriorities,
+  NightCandidate,
+  NightCandidateSelection,
+  NightStage,
+  NightSkippedStage,
+  NightWindow,
+  NightPlan,
+  PreflightIssue,
+  PreflightResult,
+} from './night-plan.ts';
+export {
+  createDefaultRuntimeAdapter,
+  runNightPlan,
+  validateNightRunRecord,
+  summarizeNightRun,
+  formatNightSummary,
+} from './night-runner.ts';
+export type {
+  NightRuntimeCheckResult,
+  NightRuntimeAdapter,
+  NightStageExecutionContext,
+  NightStageExecutionResult,
+  NightStageStatus,
+  NightStageRecord,
+  NightRunRecord,
+  NightSummaryStage,
+  NightRunSummary,
+} from './night-runner.ts';

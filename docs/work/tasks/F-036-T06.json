@@ -4,7 +4,7 @@
   "parent": "F-036",
   "title": "Night runner: execute an approved plan sequentially with the end-time guard (failing test first)",
   "goal": "Runs the plan unattended and safely",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Owner request 2026-11-26 in the consumer session (𖣂 nerv): \"maybe useful to suggest, planning for nights run\"; nerv runs campaigns through tools/gauntlet.mjs and is the first consumer.",
     "A committed failing test first, then a runner that takes only an approved plan file, runs stages one at a time, checks before each that the stage's estimate still ends before the window end and skips with a reason otherwise, unloads the model (Ollama) or frees the generator (ComfyUI) after each stage, and stops cleanly on a failed stage while recording it",
@@ -35,10 +35,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1.5 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-11-26 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 1.5,
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5
   },
@@ -46,6 +46,10 @@
     {
       "pr": 133,
       "note": "night lessons"
+    },
+    {
+      "pr": 147,
+      "note": "implemented and verified"
     }
   ]
 }

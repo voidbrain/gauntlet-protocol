@@ -4,7 +4,7 @@
   "parent": "F-036",
   "title": "Duration history: per pack and model estimates from saved reports (failing test first)",
   "goal": "A pure function giving minutes for a pack x model",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Owner request 2026-11-26 in the consumer session (𖣂 nerv): \"maybe useful to suggest, planning for nights run\"; nerv runs campaigns through tools/gauntlet.mjs and is the first consumer.",
     "A committed failing test first, then a function in src/ that reads per-case durationMs from saved reports and returns an estimate per pack x model (median per case x cases x repeats, plus model load time), marking an estimate with no history as a stated default rather than a measurement",
@@ -32,12 +32,17 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1.0 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-11-26 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 1.0,
-    "baselineAgentHours": 1.0,
-    "estimateAgentHours": 1.0
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
   },
-  "prs": []
+  "prs": [
+    {
+      "pr": 147,
+      "note": "implemented and verified"
+    }
+  ]
 }
