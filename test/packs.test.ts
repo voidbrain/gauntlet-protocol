@@ -793,3 +793,58 @@ test('aero-design pack covers fixed-wing and solar numeric cases plus NACA rib g
     true,
   );
 });
+
+const exactFixturePack = async (packPath: string, fixturePath: string, area: string) => {
+  const pack = load(packPath);
+  const fixtures = JSON.parse(readFileSync(fixturePath, 'utf8')) as Record<
+    string,
+    { language: 'it' | 'en'; passing: unknown; wrong: unknown }
+  >;
+  assert.deepEqual(Object.keys(fixtures).sort(), pack.cases.map((entry) => entry.id).sort());
+  assert.deepEqual(new Set(pack.cases.map((entry) => entry.split)), new Set(['regression', 'holdout']));
+  assert.equal(
+    pack.cases.every(
+      (entry) =>
+        entry.area === area &&
+        entry.layer === 'model' &&
+        entry.expected?.kind === 'json' &&
+        entry.responseFormat === 'json',
+    ),
+    true,
+  );
+  const italian = pack.cases.filter((entry) => fixtures[entry.id]!.language === 'it').length;
+  assert.ok(italian * 2 >= pack.cases.length - 1 && italian * 2 <= pack.cases.length + 1, 'about half Italian');
+  const passing = await run(pack, profile, defaults, {
+    execute: true,
+    allowModels: true,
+    fetch: provider(pack.cases.map((entry) => fixtures[entry.id]!.passing)),
+  });
+  assert.equal(passing.passed, true);
+  const failing = await run(pack, profile, defaults, {
+    execute: true,
+    allowModels: true,
+    fetch: provider(pack.cases.map((entry) => fixtures[entry.id]!.wrong)),
+  });
+  assert.deepEqual(
+    failing.results.filter((result) => result.status !== 'failed').map((result) => result.id),
+    [],
+  );
+  return pack;
+};
+
+test('scheduling-time pack grades exact date and time answers in both splits with passing and wrong fixtures', async () => {
+  const pack = await exactFixturePack(
+    'examples/scheduling-time-v1.json',
+    'test/fixtures/scheduling-time-v1.json',
+    'scheduling-time',
+  );
+  const kind = (id: string) => id.replace(/-(regression|holdout)$/, '');
+  const kinds = new Set(pack.cases.map((entry) => kind(entry.id)));
+  for (const name of kinds)
+    assert.deepEqual(
+      new Set(pack.cases.filter((entry) => kind(entry.id) === name).map((entry) => entry.split)),
+      new Set(['regression', 'holdout']),
+      name,
+    );
+  assert.ok(kinds.has('rome-summer-time'));
+});
