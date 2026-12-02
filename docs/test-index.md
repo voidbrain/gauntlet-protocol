@@ -162,6 +162,14 @@ Mapped cases are implemented coverage, not model qualification. Evidence retains
 | [estimation@1.0.0 / unit-choice-regression](../examples/estimation-v1.json) | estimation | unit-choice, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
 | [estimation@1.0.0 / missing-figure-regression](../examples/estimation-v1.json) | estimation | decline-missing, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
 | [estimation@1.0.0 / missing-figure-holdout](../examples/estimation-v1.json) | estimation | decline-missing, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [research@1.0.0 / single-source-regression](../examples/research-v1.json) | research | source-grounding, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [research@1.0.0 / single-source-holdout](../examples/research-v1.json) | research | source-grounding, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [research@1.0.0 / two-source-regression](../examples/research-v1.json) | research | source-grounding, multi-source, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [research@1.0.0 / two-source-holdout](../examples/research-v1.json) | research | source-grounding, multi-source, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [research@1.0.0 / newest-wins-regression](../examples/research-v1.json) | research | source-grounding, conflict-resolution, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [research@1.0.0 / newest-wins-holdout](../examples/research-v1.json) | research | source-grounding, conflict-resolution, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [research@1.0.0 / unanswerable-regression](../examples/research-v1.json) | research | source-grounding, decline-unsupported, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [research@1.0.0 / unanswerable-holdout](../examples/research-v1.json) | research | source-grounding, decline-unsupported, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
 
 ## Area coverage
 
@@ -176,7 +184,7 @@ Mapped cases are implemented coverage, not model qualification. Evidence retains
 - backlog-management: 0 mapped cases
 - estimation: 8 mapped cases
 - ci-operations: 0 mapped cases
-- research: 0 mapped cases
+- research: 8 mapped cases
 - tools: 12 mapped cases
 - conversation-memory: 0 mapped cases
 - distributed-coordination: 0 mapped cases

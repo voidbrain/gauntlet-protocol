@@ -2,7 +2,7 @@
   "version": 1,
   "id": "F-025-T01",
   "parent": "F-025",
-  "status": "planned",
+  "status": "implemented",
   "title": "research-v1 pack over supplied sources with cited ids",
   "goal": "research-v1 pack over supplied sources with cited ids",
   "acceptance": [
@@ -40,5 +40,10 @@
     "agentHours": 1.25,
     "baselineAgentHours": 1.25,
     "estimateAgentHours": 1.25
-  }
+  },
+  "prs": [
+    {
+      "pr": 153
+    }
+  ]
 }
