@@ -2,7 +2,7 @@
   "version": 1,
   "id": "F-023-T01",
   "parent": "F-023",
-  "status": "planned",
+  "status": "implemented",
   "title": "scheduling-time-v1 pack with exact date and time answers",
   "goal": "scheduling-time-v1 pack with exact date and time answers",
   "acceptance": [
