@@ -745,3 +745,51 @@ test('code-review pack cannot be passed by vague, whole-file or every-line findi
       assert.equal(gradeDefects({ findings }, expectation).passed, false, `${entry.id} ${name}`);
   }
 });
+
+test('aero-design pack covers fixed-wing and solar numeric cases plus NACA rib geometry in both splits', async () => {
+  const pack = load('examples/aero-design-v1.json');
+  const numericCases = pack.cases.filter((entry) => entry.layer === 'model');
+  const geometryCases = pack.cases.filter((entry) => entry.layer === 'coding');
+  assert.equal(numericCases.length, 12);
+  assert.equal(geometryCases.length, 3);
+  assert.deepEqual(new Set(pack.cases.map((entry) => entry.split)), new Set(['regression', 'holdout']));
+  assert.equal(
+    numericCases.every(
+      (entry) =>
+        entry.area === 'math' &&
+        entry.expected?.kind === 'numeric' &&
+        entry.responseFormat === 'json' &&
+        entry.capabilities.includes('structured-output'),
+    ),
+    true,
+  );
+  assert.equal(
+    geometryCases.every(
+      (entry) =>
+        entry.area === 'cad-3d' &&
+        entry.runner === 'cad-3d-reference' &&
+        entry.requirements?.includes('coding-sandbox'),
+    ),
+    true,
+  );
+  const fixtures = JSON.parse(readFileSync('test/fixtures/aero-design-v1/numeric.json', 'utf8')) as Record<
+    string,
+    { passing: { answer: Record<string, number> }; failing: { answer: Record<string, number> } }
+  >;
+  const numericPack = validatePack({ ...pack, cases: numericCases });
+  const passing = await run(numericPack, profile, defaults, {
+    execute: true,
+    allowModels: true,
+    fetch: provider(numericCases.map((entry) => fixtures[entry.id].passing)),
+  });
+  assert.equal(passing.passed, true);
+  const failing = await run(numericPack, profile, defaults, {
+    execute: true,
+    allowModels: true,
+    fetch: provider(numericCases.map((entry) => fixtures[entry.id].failing)),
+  });
+  assert.equal(
+    failing.results.every((result) => result.status === 'failed'),
+    true,
+  );
+});

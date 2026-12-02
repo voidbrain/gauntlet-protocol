@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "cad-3d",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "slicer-wall-layers-regression",
@@ -179,6 +179,94 @@
     },
     {
       "id": "flanged-bushing-holdout",
+      "layer": "coding",
+      "split": "holdout",
+      "capabilities": ["code-generation", "openscad", "cad-3d"],
+      "critical": true,
+      "expensive": false,
+      "runner": "cad-3d-reference",
+      "area": "cad-3d",
+      "requirements": ["coding-sandbox"]
+    },
+    {
+      "id": "fc-stack-plate-305-regression",
+      "layer": "coding",
+      "split": "regression",
+      "capabilities": ["code-generation", "openscad", "cad-3d"],
+      "critical": true,
+      "expensive": false,
+      "runner": "cad-3d-reference",
+      "area": "cad-3d",
+      "requirements": ["coding-sandbox"]
+    },
+    {
+      "id": "fc-stack-spacer-20-regression",
+      "layer": "coding",
+      "split": "regression",
+      "capabilities": ["code-generation", "openscad", "cad-3d"],
+      "critical": true,
+      "expensive": false,
+      "runner": "cad-3d-reference",
+      "area": "cad-3d",
+      "requirements": ["coding-sandbox"]
+    },
+    {
+      "id": "motor-mount-16x16-regression",
+      "layer": "coding",
+      "split": "regression",
+      "capabilities": ["code-generation", "openscad", "cad-3d"],
+      "critical": true,
+      "expensive": false,
+      "runner": "cad-3d-reference",
+      "area": "cad-3d",
+      "requirements": ["coding-sandbox"]
+    },
+    {
+      "id": "camera-mount-tilt-25-regression",
+      "layer": "coding",
+      "split": "regression",
+      "capabilities": ["code-generation", "openscad", "cad-3d"],
+      "critical": true,
+      "expensive": false,
+      "runner": "cad-3d-reference",
+      "area": "cad-3d",
+      "requirements": ["coding-sandbox"]
+    },
+    {
+      "id": "motor-mount-19x19-holdout",
+      "layer": "coding",
+      "split": "holdout",
+      "capabilities": ["code-generation", "openscad", "cad-3d"],
+      "critical": true,
+      "expensive": false,
+      "runner": "cad-3d-reference",
+      "area": "cad-3d",
+      "requirements": ["coding-sandbox"]
+    },
+    {
+      "id": "camera-mount-tilt-35-holdout",
+      "layer": "coding",
+      "split": "holdout",
+      "capabilities": ["code-generation", "openscad", "cad-3d"],
+      "critical": true,
+      "expensive": false,
+      "runner": "cad-3d-reference",
+      "area": "cad-3d",
+      "requirements": ["coding-sandbox"]
+    },
+    {
+      "id": "antenna-tube-holder-holdout",
+      "layer": "coding",
+      "split": "holdout",
+      "capabilities": ["code-generation", "openscad", "cad-3d"],
+      "critical": true,
+      "expensive": false,
+      "runner": "cad-3d-reference",
+      "area": "cad-3d",
+      "requirements": ["coding-sandbox"]
+    },
+    {
+      "id": "battery-strap-plate-holdout",
       "layer": "coding",
       "split": "holdout",
       "capabilities": ["code-generation", "openscad", "cad-3d"],

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "entry": "model.scad",
+  "prompt": "Model a rectangular flight-controller mounting plate in millimetres (`$fn = 64`): 37 mm along X, 37 mm along Y, and 3 mm thick along Z, with four M3 through-holes (diameter 3.2 mm) arranged on a centred 30.5 x 30.5 mm square pattern at (X, Y) = (±15.25, ±15.25) relative to the plate centre. Keep it a single closed solid with walls at least 1.4 mm thick.",
+  "expected": {
+    "sizeX": {
+      "target": 37,
+      "tolerance": 0.2
+    },
+    "sizeY": {
+      "target": 37,
+      "tolerance": 0.2
+    },
+    "sizeZ": {
+      "target": 3,
+      "tolerance": 0.2
+    },
+    "volume": {
+      "target": 4010.5,
+      "tolerance": 60
+    },
+    "closedSolid": true,
+    "minWallMm": 1.4,
+    "holes": [
+      {
+        "name": "m3-fl",
+        "axis": "z",
+        "cx": -15.25,
+        "cy": 15.25,
+        "zMin": 0,
+        "zMax": 3,
+        "diameter": 3.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "m3-fr",
+        "axis": "z",
+        "cx": 15.25,
+        "cy": 15.25,
+        "zMin": 0,
+        "zMax": 3,
+        "diameter": 3.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "m3-rl",
+        "axis": "z",
+        "cx": -15.25,
+        "cy": -15.25,
+        "zMin": 0,
+        "zMax": 3,
+        "diameter": 3.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "m3-rr",
+        "axis": "z",
+        "cx": 15.25,
+        "cy": -15.25,
+        "zMin": 0,
+        "zMax": 3,
+        "diameter": 3.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      }
+    ]
+  }
+}

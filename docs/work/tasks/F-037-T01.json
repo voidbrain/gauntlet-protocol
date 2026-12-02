@@ -4,7 +4,7 @@
   "parent": "F-037",
   "title": "Design: drone-part case list, tolerances and Italian prompts",
   "goal": "A written case list the grader and cases build on",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Owner request 2026-11-28 in the consumer session (𖣂 nerv chat): \"3d print components for drones\"; nerv runs gauntlet packs and is the first consumer.",
     "A short design section (decision page or the pack README) lists each case with its dimensions, tolerances (for example ±0.2 mm on hole centres, ±1° on angles), split (regression or holdout) and prompt language; what the existing cad-3d grader already measures and what it needs added"
@@ -34,7 +34,7 @@
     "estimate": "0.5 h agent",
     "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
     "reviewed": "2026-11-28",
-    "agentHours": 0.5,
+    "agentHours": 0,
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5
   },
@@ -42,6 +42,10 @@
     {
       "pr": 139,
       "note": "plan"
+    },
+    {
+      "pr": 148,
+      "note": "cad-3d drone-part design"
     }
   ]
 }

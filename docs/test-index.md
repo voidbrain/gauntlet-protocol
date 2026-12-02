@@ -91,16 +91,24 @@ Mapped cases are implemented coverage, not model qualification. Evidence retains
 | [embedded@1.0.0 / pwm-servo-rpigpio-regression](../examples/embedded-v1.json) | embedded | code-generation, python, raspberry-pi | coding / regression | true / false | registered:embedded-reference / python3 | Unmeasured |
 | [embedded@1.0.0 / button-toggle-gpiozero-holdout](../examples/embedded-v1.json) | embedded | code-generation, python, raspberry-pi | coding / holdout | true / false | registered:embedded-reference / python3 | Unmeasured |
 | [embedded@1.0.0 / edge-counter-rpigpio-holdout](../examples/embedded-v1.json) | embedded | code-generation, python, raspberry-pi | coding / holdout | true / false | registered:embedded-reference / python3 | Unmeasured |
-| [cad-3d@1.0.0 / slicer-wall-layers-regression](../examples/cad-3d-v1.json) | cad-3d | slicing-parameters, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
-| [cad-3d@1.0.0 / slicer-flow-limit-holdout](../examples/cad-3d-v1.json) | cad-3d | slicing-parameters, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
-| [cad-3d@1.0.0 / material-outdoor-bracket-regression](../examples/cad-3d-v1.json) | cad-3d | printing-materials, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
-| [cad-3d@1.0.0 / material-damp-isolation-holdout](../examples/cad-3d-v1.json) | cad-3d | printing-materials, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
-| [cad-3d@1.0.0 / tolerance-clearance-pin-regression](../examples/cad-3d-v1.json) | cad-3d | dimensional-tolerances, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
-| [cad-3d@1.0.0 / tolerance-shrinkage-compensation-holdout](../examples/cad-3d-v1.json) | cad-3d | dimensional-tolerances, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
-| [cad-3d@1.0.0 / spacer-cylinder-regression](../examples/cad-3d-v1.json) | cad-3d | code-generation, openscad, cad-3d | coding / regression | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
-| [cad-3d@1.0.0 / l-bracket-regression](../examples/cad-3d-v1.json) | cad-3d | code-generation, openscad, cad-3d | coding / regression | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
-| [cad-3d@1.0.0 / open-tray-holdout](../examples/cad-3d-v1.json) | cad-3d | code-generation, openscad, cad-3d | coding / holdout | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
-| [cad-3d@1.0.0 / flanged-bushing-holdout](../examples/cad-3d-v1.json) | cad-3d | code-generation, openscad, cad-3d | coding / holdout | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
+| [cad-3d@1.1.0 / slicer-wall-layers-regression](../examples/cad-3d-v1.json) | cad-3d | slicing-parameters, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [cad-3d@1.1.0 / slicer-flow-limit-holdout](../examples/cad-3d-v1.json) | cad-3d | slicing-parameters, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [cad-3d@1.1.0 / material-outdoor-bracket-regression](../examples/cad-3d-v1.json) | cad-3d | printing-materials, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [cad-3d@1.1.0 / material-damp-isolation-holdout](../examples/cad-3d-v1.json) | cad-3d | printing-materials, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [cad-3d@1.1.0 / tolerance-clearance-pin-regression](../examples/cad-3d-v1.json) | cad-3d | dimensional-tolerances, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [cad-3d@1.1.0 / tolerance-shrinkage-compensation-holdout](../examples/cad-3d-v1.json) | cad-3d | dimensional-tolerances, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [cad-3d@1.1.0 / spacer-cylinder-regression](../examples/cad-3d-v1.json) | cad-3d | code-generation, openscad, cad-3d | coding / regression | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
+| [cad-3d@1.1.0 / l-bracket-regression](../examples/cad-3d-v1.json) | cad-3d | code-generation, openscad, cad-3d | coding / regression | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
+| [cad-3d@1.1.0 / open-tray-holdout](../examples/cad-3d-v1.json) | cad-3d | code-generation, openscad, cad-3d | coding / holdout | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
+| [cad-3d@1.1.0 / flanged-bushing-holdout](../examples/cad-3d-v1.json) | cad-3d | code-generation, openscad, cad-3d | coding / holdout | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
+| [cad-3d@1.1.0 / fc-stack-plate-305-regression](../examples/cad-3d-v1.json) | cad-3d | code-generation, openscad, cad-3d | coding / regression | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
+| [cad-3d@1.1.0 / fc-stack-spacer-20-regression](../examples/cad-3d-v1.json) | cad-3d | code-generation, openscad, cad-3d | coding / regression | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
+| [cad-3d@1.1.0 / motor-mount-16x16-regression](../examples/cad-3d-v1.json) | cad-3d | code-generation, openscad, cad-3d | coding / regression | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
+| [cad-3d@1.1.0 / camera-mount-tilt-25-regression](../examples/cad-3d-v1.json) | cad-3d | code-generation, openscad, cad-3d | coding / regression | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
+| [cad-3d@1.1.0 / motor-mount-19x19-holdout](../examples/cad-3d-v1.json) | cad-3d | code-generation, openscad, cad-3d | coding / holdout | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
+| [cad-3d@1.1.0 / camera-mount-tilt-35-holdout](../examples/cad-3d-v1.json) | cad-3d | code-generation, openscad, cad-3d | coding / holdout | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
+| [cad-3d@1.1.0 / antenna-tube-holder-holdout](../examples/cad-3d-v1.json) | cad-3d | code-generation, openscad, cad-3d | coding / holdout | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
+| [cad-3d@1.1.0 / battery-strap-plate-holdout](../examples/cad-3d-v1.json) | cad-3d | code-generation, openscad, cad-3d | coding / holdout | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
 | [italian-quality@1.0.0 / summary-service-regression](../examples/italian-quality-v1.json) | language-translation | italian-quality, summarization | model / regression | true / false | rubric-v1 / local-model-runtime | Unmeasured |
 | [italian-quality@1.0.0 / summary-report-holdout](../examples/italian-quality-v1.json) | language-translation | italian-quality, summarization | model / holdout | true / false | rubric-v1 / local-model-runtime | Unmeasured |
 | [italian-quality@1.0.0 / rewrite-anglicisms-regression](../examples/italian-quality-v1.json) | language-translation | italian-quality, rewriting | model / regression | true / false | rubric-v1 / local-model-runtime | Unmeasured |
@@ -119,6 +127,21 @@ Mapped cases are implemented coverage, not model qualification. Evidence retains
 | [image-generation@1.0.0 / yellow-balls-holdout](../examples/image-generation-v1.json) | audio-video | image-generation, prompt-adherence, object-count | model / holdout | true / true | registered:image-generation-reference / local-image-runtime, local-vision-judge | Unmeasured |
 | [image-generation@1.0.0 / triangle-above-square-holdout](../examples/image-generation-v1.json) | audio-video | image-generation, prompt-adherence, spatial-layout | model / holdout | true / true | registered:image-generation-reference / local-image-runtime, local-vision-judge | Unmeasured |
 | [image-generation@1.0.0 / blue-circles-holdout](../examples/image-generation-v1.json) | audio-video | image-generation, prompt-adherence, object-count | model / holdout | true / true | registered:image-generation-reference / local-image-runtime, local-vision-judge | Unmeasured |
+| [aero-design@1.0.0 / aero-sizing-glider-160-regression](../examples/aero-design-v1.json) | math | aero-sizing, structured-output | model / regression | true / false | numeric-v1 / local-model-runtime | Unmeasured |
+| [aero-design@1.0.0 / aero-sizing-solar-250-holdout](../examples/aero-design-v1.json) | math | aero-sizing, structured-output | model / holdout | true / false | numeric-v1 / local-model-runtime | Unmeasured |
+| [aero-design@1.0.0 / aero-speeds-glider-160-regression](../examples/aero-design-v1.json) | math | aero-speeds, structured-output | model / regression | true / false | numeric-v1 / local-model-runtime | Unmeasured |
+| [aero-design@1.0.0 / aero-speeds-altitude-holdout](../examples/aero-design-v1.json) | math | aero-speeds, structured-output | model / holdout | true / false | numeric-v1 / local-model-runtime | Unmeasured |
+| [aero-design@1.0.0 / aero-stability-sm-regression](../examples/aero-design-v1.json) | math | aero-stability, structured-output | model / regression | true / false | numeric-v1 / local-model-runtime | Unmeasured |
+| [aero-design@1.0.0 / aero-stability-aft-cg-holdout](../examples/aero-design-v1.json) | math | aero-stability, structured-output | model / holdout | true / false | numeric-v1 / local-model-runtime | Unmeasured |
+| [aero-design@1.0.0 / aero-tail-volume-regression](../examples/aero-design-v1.json) | math | aero-tail, structured-output | model / regression | true / false | numeric-v1 / local-model-runtime | Unmeasured |
+| [aero-design@1.0.0 / aero-tail-sizing-holdout](../examples/aero-design-v1.json) | math | aero-tail, structured-output | model / holdout | true / false | numeric-v1 / local-model-runtime | Unmeasured |
+| [aero-design@1.0.0 / aero-power-endurance-regression](../examples/aero-design-v1.json) | math | aero-power, structured-output | model / regression | true / false | numeric-v1 / local-model-runtime | Unmeasured |
+| [aero-design@1.0.0 / aero-power-endurance-holdout](../examples/aero-design-v1.json) | math | aero-power, structured-output | model / holdout | true / false | numeric-v1 / local-model-runtime | Unmeasured |
+| [aero-design@1.0.0 / aero-solar-summer-250-regression](../examples/aero-design-v1.json) | math | solar-energy, structured-output | model / regression | true / false | numeric-v1 / local-model-runtime | Unmeasured |
+| [aero-design@1.0.0 / aero-solar-autumn-300-holdout](../examples/aero-design-v1.json) | math | solar-energy, structured-output | model / holdout | true / false | numeric-v1 / local-model-runtime | Unmeasured |
+| [aero-design@1.0.0 / aero-rib-naca0012-regression](../examples/aero-design-v1.json) | cad-3d | code-generation, openscad, cad-3d, aero-geometry | coding / regression | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
+| [aero-design@1.0.0 / aero-rib-naca2412-regression](../examples/aero-design-v1.json) | cad-3d | code-generation, openscad, cad-3d, aero-geometry | coding / regression | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
+| [aero-design@1.0.0 / aero-rib-naca4412-holdout](../examples/aero-design-v1.json) | cad-3d | code-generation, openscad, cad-3d, aero-geometry | coding / holdout | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
 
 ## Area coverage
 
@@ -127,9 +150,9 @@ Mapped cases are implemented coverage, not model qualification. Evidence retains
 - coding: 4 mapped cases
 - embedded: 8 mapped cases
 - code-review: 6 mapped cases
-- math: 4 mapped cases
+- math: 16 mapped cases
 - logic-planning: 4 mapped cases
-- cad-3d: 10 mapped cases
+- cad-3d: 21 mapped cases
 - backlog-management: 0 mapped cases
 - estimation: 0 mapped cases
 - ci-operations: 0 mapped cases

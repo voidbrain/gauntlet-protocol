@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "entry": "model.scad",
+  "prompt": "Modella in millimetri (`$fn = 64`) un supporto per tubo antenna ricevitore: base rettangolare di 24 mm lungo X, 12 mm lungo Y e spessore 3 mm lungo Z (da Z = 0 a Z = 3) con due fori passanti M2 di diametro 2.2 mm a (±8, 0) dal centro, più un collare cilindrico verticale centrato in (0, 0) da Z = 3 a Z = 15 mm con diametro esterno 8.4 mm e un foro passante coassiale per il tubo antenna di diametro 3.4 mm lungo tutta l'altezza da Z = 0 a Z = 15 mm. Deve essere un solido chiuso con pareti spesse almeno 1.8 mm.",
+  "expected": {
+    "sizeX": {
+      "target": 24,
+      "tolerance": 0.2
+    },
+    "sizeY": {
+      "target": 12,
+      "tolerance": 0.2
+    },
+    "sizeZ": {
+      "target": 15,
+      "tolerance": 0.2
+    },
+    "volume": {
+      "target": 1370,
+      "tolerance": 35
+    },
+    "closedSolid": true,
+    "minWallMm": 1.8,
+    "holes": [
+      {
+        "name": "m2-left",
+        "axis": "z",
+        "cx": -8,
+        "cy": 0,
+        "zMin": 0,
+        "zMax": 3,
+        "diameter": 2.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "m2-right",
+        "axis": "z",
+        "cx": 8,
+        "cy": 0,
+        "zMin": 0,
+        "zMax": 3,
+        "diameter": 2.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "antenna-bore",
+        "axis": "z",
+        "cx": 0,
+        "cy": 0,
+        "zMin": 0,
+        "zMax": 15,
+        "diameter": 3.4,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      }
+    ]
+  }
+}

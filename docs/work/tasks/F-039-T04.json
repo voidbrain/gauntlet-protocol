@@ -5,6 +5,7 @@
   "title": "Owner review of the case set's realism",
   "goal": "The cases describe aircraft the owner would really design",
   "status": "planned",
+  "ownerLink": "docs/decisions/aero-design.md",
   "acceptance": [
     "The owner reads the case list (one line each) and marks unrealistic inputs; changes are made before the night run"
   ],
@@ -34,7 +35,8 @@
     "estimate": "0.5 h owner",
     "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
     "reviewed": "2026-11-28",
-    "ownerHours": 0.5
+    "ownerHours": 0.5,
+    "ownerKind": "decision"
   },
   "prs": [
     {

@@ -71,7 +71,9 @@ export function catalog(packs: Pack[], reports: Report[] = []): CatalogEntry[] {
               ? 'json-rubric-v1'
               : c.expected!.kind === 'defects'
                 ? 'defects-v1'
-                : 'exact-' + c.expected!.kind + '-v1',
+                : c.expected!.kind === 'numeric'
+                  ? 'numeric-v1'
+                  : 'exact-' + c.expected!.kind + '-v1',
         requirements: c.requirements ?? [],
         evidence: reports
           .filter((r) => r.packHash === packHash)

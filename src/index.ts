@@ -3,6 +3,13 @@ import { validateExecutionEnvironment, admitEnvironment, type ExecutionEnvironme
 import { engineIdentity } from './engine.ts';
 import { gradeDefects, validateDefects, type DefectExpectation } from './defects.ts';
 import {
+  gradeNumeric,
+  validateNumeric,
+  type NumericExpectation,
+  type NumericFieldSpec,
+  type NumericGradeResult,
+} from './numeric.ts';
+import {
   gradeJsonRubric,
   gradeRubric,
   validateJsonRubric,
@@ -66,7 +73,7 @@ export interface Case {
   }[];
   responseFormat?: 'json' | Record<string, unknown>;
   expected?: {
-    kind: 'text' | 'json' | 'json-rubric' | 'rubric' | 'defects';
+    kind: 'text' | 'json' | 'json-rubric' | 'rubric' | 'defects' | 'numeric';
     value: unknown;
   };
 }
@@ -394,7 +401,7 @@ export function validatePack(input: unknown): Pack {
         };
         check(schema);
       }
-      if (!['json', 'json-rubric', 'defects'].includes(String(record(c.expected).kind)))
+      if (!['json', 'json-rubric', 'defects', 'numeric'].includes(String(record(c.expected).kind)))
         throw Error('Response format requires JSON grading');
     }
     seen.add(c.id);
@@ -422,7 +429,7 @@ export function validatePack(input: unknown): Pack {
       const e = record(c.expected);
       fields(e, ['kind', 'value']);
       if (
-        !['text', 'json', 'json-rubric', 'rubric', 'defects'].includes(String(e.kind)) ||
+        !['text', 'json', 'json-rubric', 'rubric', 'defects', 'numeric'].includes(String(e.kind)) ||
         !Object.hasOwn(e, 'value') ||
         (e.kind === 'text' && typeof e.value !== 'string')
       )
@@ -430,6 +437,7 @@ export function validatePack(input: unknown): Pack {
       if (e.kind === 'rubric') validateRubric(e.value);
       if (e.kind === 'json-rubric') validateJsonRubric(e.value);
       if (e.kind === 'defects') validateDefects(e.value);
+      if (e.kind === 'numeric') validateNumeric(e.value);
     }
   }
   return v as unknown as Pack;
@@ -1269,7 +1277,12 @@ export async function run(
               throw Error('Output truncated');
             }
             let observed: unknown = message.content.trim();
-            if (c.expected!.kind === 'json' || c.expected!.kind === 'json-rubric' || c.expected!.kind === 'defects') {
+            if (
+              c.expected!.kind === 'json' ||
+              c.expected!.kind === 'json-rubric' ||
+              c.expected!.kind === 'defects' ||
+              c.expected!.kind === 'numeric'
+            ) {
               try {
                 observed = JSON.parse(message.content) as unknown;
               } catch {
@@ -1300,6 +1313,10 @@ export async function run(
               const graded = gradeDefects(observed, c.expected!.value as DefectExpectation);
               r.status = graded.passed ? 'passed' : 'failed';
               r.reason = graded.passed ? null : 'Defect checks failed: ' + graded.failures.join(', ');
+            } else if (c.expected!.kind === 'numeric') {
+              const graded = gradeNumeric(observed, c.expected!.value as NumericExpectation);
+              r.status = graded.passed ? 'passed' : 'failed';
+              r.reason = graded.passed ? null : 'Numeric checks failed: ' + graded.failures.join(', ');
             } else {
               r.status = isDeepStrictEqual(observed, c.expected!.value) ? 'passed' : 'failed';
               r.reason = r.status === 'passed' ? null : 'Independent acceptance mismatch';
@@ -1831,6 +1848,8 @@ export {
 export type { MachineProfile, LoadScenario, ExecutionEnvironment } from './environments.ts';
 
 export { failureDestination, inspectFailures };
+export { gradeNumeric, validateNumeric };
+export type { NumericExpectation, NumericFieldSpec, NumericGradeResult };
 
 export {
   stageId,

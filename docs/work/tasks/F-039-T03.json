@@ -4,7 +4,7 @@
   "parent": "F-039",
   "title": "Cases: about twelve numeric and three geometry cases",
   "goal": "examples/aero-design-v1.json has regression and holdout cases",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Neutral invented aircraft (for example a 1.6 m span glider, a 2.5 m solar wing at a given latitude and month), about half the prompts in Italian; geometry cases: a NACA 4-digit rib with a spar hole and a lightening hole, graded by the cad-3d grader"
   ],
@@ -35,7 +35,7 @@
     "estimate": "1.5 h agent",
     "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
     "reviewed": "2026-11-28",
-    "agentHours": 1.5,
+    "agentHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5
   },
@@ -43,6 +43,10 @@
     {
       "pr": 139,
       "note": "plan"
+    },
+    {
+      "pr": 148,
+      "note": "aero-design-v1 pack and NACA rib cases"
     }
   ]
 }

@@ -17,6 +17,7 @@ import { gradeOpenScad, readOpenScadTask, taskHash } from './grade.mjs';
 const [out, configurationFile, budgetFile, caseFile, ...flags] = process.argv.slice(2);
 const flag = (name) => flags.find((item) => item.startsWith(`--${name}=`))?.slice(name.length + 3);
 const openscadFlag = flag('openscad');
+const tasksFlag = flag('tasks');
 const docker = flag('docker') ?? 'docker';
 const here = dirname(fileURLToPath(import.meta.url));
 const hash = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
@@ -47,7 +48,10 @@ const budget = JSON.parse(readFileSync(budgetFile, 'utf8'));
 const current = JSON.parse(readFileSync(caseFile, 'utf8'));
 if (!/^[a-z0-9-]+$/.test(current.id) || !current.requirements?.includes('coding-sandbox'))
   throw Error('Not a cad-3d-v1 OpenSCAD case');
-const taskDir = join(here, 'tasks', current.id);
+const candidateDirs = tasksFlag
+  ? [join(tasksFlag, current.id)]
+  : [join(here, 'tasks', current.id), join(here, '..', 'aero-design-v1', 'tasks', current.id)];
+const taskDir = candidateDirs.find((dir) => existsSync(join(dir, 'task.json'))) ?? candidateDirs[0];
 const task = readOpenScadTask(taskDir);
 const starter = readFileSync(join(taskDir, 'starter.scad'), 'utf8');
 
