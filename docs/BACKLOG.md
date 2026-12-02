@@ -434,8 +434,8 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
-| — | <a id="f-037-t01"></a>F-037-T01 — Design: drone-part case list, tolerances and Italian prompts | 0.5 h | 0 h | Completed | PR #139 plan |
-| — | <a id="f-037-t02"></a>F-037-T02 — Cases and grader checks for hole patterns, diameters and angles | 2 h | 0 h | Completed | PR #139 plan |
+| — | <a id="f-037-t01"></a>F-037-T01 — Design: drone-part case list, tolerances and Italian prompts | 0.5 h | 0 h | Completed | PR #139 plan; PR #148 cad-3d drone-part design |
+| — | <a id="f-037-t02"></a>F-037-T02 — Cases and grader checks for hole patterns, diameters and angles | 2 h | 0 h | Completed | PR #139 plan; PR #148 cad-3d v1.1 drone cases and geometric grader |
 
 </details>
 
@@ -446,7 +446,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-037-T01: PR #139 plan · F-037-T02: PR #139 plan · F-037-T03: PR #139 plan · F-037-T04: PR #139 plan. Plan: [#139](https://github.com/voidbrain/gauntlet-protocol/pull/139); consumer nerv |
+| PR / evidence | Steps: F-037-T01: PR #139 plan; PR #148 cad-3d drone-part design · F-037-T02: PR #139 plan; PR #148 cad-3d v1.1 drone cases and geometric grader · F-037-T03: PR #139 plan · F-037-T04: PR #139 plan. Plan: [#139](https://github.com/voidbrain/gauntlet-protocol/pull/139); T01–T02: [#148](https://github.com/voidbrain/gauntlet-protocol/pull/148); consumer nerv |
 | Opened | 2026-11-28 |
 | Verification | Pending |
 | Reviewed | 2026-11-28 |
@@ -751,9 +751,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
-| — | <a id="f-039-t01"></a>F-039-T01 — Design: case families, reference formulas and tolerances | 1 h | 0 h | Completed | PR #139 plan |
-| — | <a id="f-039-t02"></a>F-039-T02 — Reference calculator and numeric grader with fixtures | 2 h | 0 h | Completed | PR #139 plan |
-| — | <a id="f-039-t03"></a>F-039-T03 — Cases: about twelve numeric and three geometry cases | 1.5 h | 0 h | Completed | PR #139 plan |
+| — | <a id="f-039-t01"></a>F-039-T01 — Design: case families, reference formulas and tolerances | 1 h | 0 h | Completed | PR #139 plan; PR #148 aero-design.md design |
+| — | <a id="f-039-t02"></a>F-039-T02 — Reference calculator and numeric grader with fixtures | 2 h | 0 h | Completed | PR #139 plan; PR #148 numeric tolerance grader and aero calculator |
+| — | <a id="f-039-t03"></a>F-039-T03 — Cases: about twelve numeric and three geometry cases | 1.5 h | 0 h | Completed | PR #139 plan; PR #148 aero-design-v1 pack and NACA rib cases |
 
 </details>
 
@@ -764,7 +764,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-039-T01: PR #139 plan · F-039-T02: PR #139 plan · F-039-T03: PR #139 plan · F-039-T04: PR #139 plan · F-039-T05: PR #139 plan · F-039-T06: PR #139 plan. Plan: [#139](https://github.com/voidbrain/gauntlet-protocol/pull/139); consumer nerv |
+| PR / evidence | Steps: F-039-T01: PR #139 plan; PR #148 aero-design.md design · F-039-T02: PR #139 plan; PR #148 numeric tolerance grader and aero calculator · F-039-T03: PR #139 plan; PR #148 aero-design-v1 pack and NACA rib cases · F-039-T04: PR #139 plan · F-039-T05: PR #139 plan · F-039-T06: PR #139 plan. Plan: [#139](https://github.com/voidbrain/gauntlet-protocol/pull/139); T01–T03: [#148](https://github.com/voidbrain/gauntlet-protocol/pull/148); consumer nerv |
 | Opened | 2026-11-28 |
 | Verification | Pending |
 | Reviewed | 2026-11-28 |
@@ -792,7 +792,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
 |---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-038-t01"></a>F-038-T01 — Design: runtime, generators and mesh grader | 1 h | 0 h | 1 h | Planned | — | [F-038-T02](#f-038-t02), [F-038-T03](#f-038-t03) | PR #139 plan |
+| 🟢 Small | <a id="f-038-t01"></a>F-038-T01 — Design: runtime, generators and mesh grader | 1 h | 0 h | 1 h | Planned | — | [F-038-T02](#f-038-t02), [F-038-T03](#f-038-t03) | PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval |
 | 🟢 Small | <a id="f-038-t02"></a>F-038-T02 — Host check: install the chosen image-to-3D generator and run one example | — | 0 h | 0.5 h owner | Planned | [F-038-T01](#f-038-t01) | [F-038-T05](#f-038-t05) | PR #139 plan |
 | 🟡 Medium | <a id="f-038-t03"></a>F-038-T03 — Runner and deterministic mesh grader with fixtures | 2.5 h | 0 h | 2.5 h | Planned | [F-038-T01](#f-038-t01) | [F-038-T04](#f-038-t04) | PR #139 plan |
 | 🟢 Small | <a id="f-038-t04"></a>F-038-T04 — Cases: avatars, props and printable organic shapes | 1 h | 0 h | 1 h | Planned | [F-038-T03](#f-038-t03) | [F-038-T05](#f-038-t05) | PR #139 plan |
@@ -807,7 +807,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-038-T01: PR #139 plan · F-038-T02: PR #139 plan · F-038-T03: PR #139 plan · F-038-T04: PR #139 plan · F-038-T05: PR #139 plan · F-038-T06: PR #139 plan. Plan: [#139](https://github.com/voidbrain/gauntlet-protocol/pull/139); consumer nerv |
+| PR / evidence | Steps: F-038-T01: PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval · F-038-T02: PR #139 plan · F-038-T03: PR #139 plan · F-038-T04: PR #139 plan · F-038-T05: PR #139 plan · F-038-T06: PR #139 plan. Plan: [#139](https://github.com/voidbrain/gauntlet-protocol/pull/139); T01 draft: [#148](https://github.com/voidbrain/gauntlet-protocol/pull/148); consumer nerv |
 | Opened | 2026-11-28 |
 | Verification | Pending |
 | Reviewed | 2026-11-28 |

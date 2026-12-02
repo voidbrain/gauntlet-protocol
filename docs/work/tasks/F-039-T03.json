@@ -43,6 +43,10 @@
     {
       "pr": 139,
       "note": "plan"
+    },
+    {
+      "pr": 148,
+      "note": "aero-design-v1 pack and NACA rib cases"
     }
   ]
 }
