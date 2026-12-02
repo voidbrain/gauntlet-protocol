@@ -41,5 +41,10 @@
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },
-  "prs": []
+  "prs": [
+    {
+      "pr": 150,
+      "note": "gauntlet scout CLI command and docs"
+    }
+  ]
 }
