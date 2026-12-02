@@ -1,0 +1,110 @@
+{
+  "weekday-regression": {
+    "language": "en",
+    "passing": {
+      "answer": 1
+    },
+    "wrong": {
+      "answer": 7
+    }
+  },
+  "weekday-holdout": {
+    "language": "it",
+    "passing": {
+      "answer": 4
+    },
+    "wrong": {
+      "answer": 3
+    }
+  },
+  "midnight-duration-regression": {
+    "language": "it",
+    "passing": {
+      "answer": 455
+    },
+    "wrong": {
+      "answer": -985
+    }
+  },
+  "midnight-duration-holdout": {
+    "language": "en",
+    "passing": {
+      "answer": 165
+    },
+    "wrong": {
+      "answer": 195
+    }
+  },
+  "relative-date-regression": {
+    "language": "en",
+    "passing": {
+      "answer": "2027-02-07"
+    },
+    "wrong": {
+      "answer": "2027-02-08"
+    }
+  },
+  "relative-date-holdout": {
+    "language": "it",
+    "passing": {
+      "answer": "2028-03-01"
+    },
+    "wrong": {
+      "answer": "2028-03-02"
+    }
+  },
+  "slot-overlap-regression": {
+    "language": "it",
+    "passing": {
+      "answer": 40
+    },
+    "wrong": {
+      "answer": 0
+    }
+  },
+  "slot-overlap-holdout": {
+    "language": "en",
+    "passing": {
+      "answer": 35
+    },
+    "wrong": {
+      "answer": 45
+    }
+  },
+  "zone-conversion-regression": {
+    "language": "en",
+    "passing": {
+      "answer": "2027-07-14T14:30:00Z"
+    },
+    "wrong": {
+      "answer": "2027-07-14T15:30:00Z"
+    }
+  },
+  "zone-conversion-holdout": {
+    "language": "it",
+    "passing": {
+      "answer": "2027-12-03T13:15:00Z"
+    },
+    "wrong": {
+      "answer": "2027-12-03T12:15:00Z"
+    }
+  },
+  "rome-summer-time-regression": {
+    "language": "it",
+    "passing": {
+      "answer": 420
+    },
+    "wrong": {
+      "answer": 480
+    }
+  },
+  "rome-summer-time-holdout": {
+    "language": "en",
+    "passing": {
+      "answer": 390
+    },
+    "wrong": {
+      "answer": 330
+    }
+  }
+}

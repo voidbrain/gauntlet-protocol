@@ -142,6 +142,18 @@ Mapped cases are implemented coverage, not model qualification. Evidence retains
 | [aero-design@1.0.0 / aero-rib-naca0012-regression](../examples/aero-design-v1.json) | cad-3d | code-generation, openscad, cad-3d, aero-geometry | coding / regression | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
 | [aero-design@1.0.0 / aero-rib-naca2412-regression](../examples/aero-design-v1.json) | cad-3d | code-generation, openscad, cad-3d, aero-geometry | coding / regression | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
 | [aero-design@1.0.0 / aero-rib-naca4412-holdout](../examples/aero-design-v1.json) | cad-3d | code-generation, openscad, cad-3d, aero-geometry | coding / holdout | true / false | registered:cad-3d-reference / coding-sandbox | Unmeasured |
+| [scheduling-time@1.0.0 / weekday-regression](../examples/scheduling-time-v1.json) | scheduling-time | date-arithmetic, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [scheduling-time@1.0.0 / weekday-holdout](../examples/scheduling-time-v1.json) | scheduling-time | date-arithmetic, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [scheduling-time@1.0.0 / midnight-duration-regression](../examples/scheduling-time-v1.json) | scheduling-time | time-arithmetic, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [scheduling-time@1.0.0 / midnight-duration-holdout](../examples/scheduling-time-v1.json) | scheduling-time | time-arithmetic, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [scheduling-time@1.0.0 / relative-date-regression](../examples/scheduling-time-v1.json) | scheduling-time | date-arithmetic, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [scheduling-time@1.0.0 / relative-date-holdout](../examples/scheduling-time-v1.json) | scheduling-time | date-arithmetic, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [scheduling-time@1.0.0 / slot-overlap-regression](../examples/scheduling-time-v1.json) | scheduling-time | time-arithmetic, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [scheduling-time@1.0.0 / slot-overlap-holdout](../examples/scheduling-time-v1.json) | scheduling-time | time-arithmetic, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [scheduling-time@1.0.0 / zone-conversion-regression](../examples/scheduling-time-v1.json) | scheduling-time | time-zones, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [scheduling-time@1.0.0 / zone-conversion-holdout](../examples/scheduling-time-v1.json) | scheduling-time | time-zones, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [scheduling-time@1.0.0 / rome-summer-time-regression](../examples/scheduling-time-v1.json) | scheduling-time | time-zones, time-arithmetic, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [scheduling-time@1.0.0 / rome-summer-time-holdout](../examples/scheduling-time-v1.json) | scheduling-time | time-zones, time-arithmetic, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
 
 ## Area coverage
 
@@ -165,4 +177,4 @@ Mapped cases are implemented coverage, not model qualification. Evidence retains
 - documents-data: 4 mapped cases
 - language-translation: 10 mapped cases
 - audio-video: 6 mapped cases
-- scheduling-time: 0 mapped cases
+- scheduling-time: 12 mapped cases
