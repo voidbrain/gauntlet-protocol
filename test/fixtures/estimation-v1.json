@@ -1,0 +1,76 @@
+{
+  "critical-path-regression": {
+    "language": "it",
+    "passing": {
+      "answer": 12
+    },
+    "wrong": {
+      "answer": 14
+    }
+  },
+  "critical-path-holdout": {
+    "language": "en",
+    "passing": {
+      "answer": 11
+    },
+    "wrong": {
+      "answer": 16
+    }
+  },
+  "calibration-regression": {
+    "language": "en",
+    "passing": {
+      "answer": 10
+    },
+    "wrong": {
+      "answer": 6.4
+    }
+  },
+  "calibration-holdout": {
+    "language": "it",
+    "passing": {
+      "answer": 9
+    },
+    "wrong": {
+      "answer": 16
+    }
+  },
+  "three-point-regression": {
+    "language": "it",
+    "passing": {
+      "answer": 6
+    },
+    "wrong": {
+      "answer": 7
+    }
+  },
+  "unit-choice-regression": {
+    "language": "en",
+    "passing": {
+      "answer": 2
+    },
+    "wrong": {
+      "answer": 7.5
+    }
+  },
+  "missing-figure-regression": {
+    "language": "it",
+    "passing": {
+      "answer": null,
+      "reason": "missing"
+    },
+    "wrong": {
+      "answer": 7.5
+    }
+  },
+  "missing-figure-holdout": {
+    "language": "en",
+    "passing": {
+      "answer": null,
+      "reason": "missing"
+    },
+    "wrong": {
+      "answer": 10
+    }
+  }
+}

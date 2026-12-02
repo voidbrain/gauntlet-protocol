@@ -145,7 +145,8 @@ test('generated catalog maps cases and evidence without claiming unmeasured area
     codeReview = validatePack(JSON.parse(readFileSync('examples/code-review-v1.json', 'utf8'))),
     imageGeneration = validatePack(JSON.parse(readFileSync('examples/image-generation-v1.json', 'utf8'))),
     aeroDesign = validatePack(JSON.parse(readFileSync('examples/aero-design-v1.json', 'utf8'))),
-    schedulingTime = validatePack(JSON.parse(readFileSync('examples/scheduling-time-v1.json', 'utf8')));
+    schedulingTime = validatePack(JSON.parse(readFileSync('examples/scheduling-time-v1.json', 'utf8'))),
+    estimation = validatePack(JSON.parse(readFileSync('examples/estimation-v1.json', 'utf8')));
   assert.equal(
     generated,
     catalogMarkdown(
@@ -167,6 +168,7 @@ test('generated catalog maps cases and evidence without claiming unmeasured area
         imageGeneration,
         aeroDesign,
         schedulingTime,
+        estimation,
       ]),
       {
         'neutral-smoke': '../examples/smoke-v1.json',
@@ -186,6 +188,7 @@ test('generated catalog maps cases and evidence without claiming unmeasured area
         'image-generation': '../examples/image-generation-v1.json',
         'aero-design': '../examples/aero-design-v1.json',
         'scheduling-time': '../examples/scheduling-time-v1.json',
+        'estimation': '../examples/estimation-v1.json',
       },
     ),
   );

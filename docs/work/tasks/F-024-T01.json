@@ -2,7 +2,7 @@
   "version": 1,
   "id": "F-024-T01",
   "parent": "F-024",
-  "status": "planned",
+  "status": "implemented",
   "title": "estimation-v1 pack: evidence in the prompt, decline on missing figures",
   "goal": "estimation-v1 pack: evidence in the prompt, decline on missing figures",
   "acceptance": [
@@ -40,5 +40,10 @@
     "agentHours": 0.75,
     "baselineAgentHours": 0.75,
     "estimateAgentHours": 0.75
-  }
+  },
+  "prs": [
+    {
+      "pr": 152
+    }
+  ]
 }

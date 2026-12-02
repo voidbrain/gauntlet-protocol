@@ -848,3 +848,13 @@ test('scheduling-time pack grades exact date and time answers in both splits wit
     );
   assert.ok(kinds.has('rome-summer-time'));
 });
+
+test('estimation pack grades evidence-based figures and declines on missing ones, with passing and wrong fixtures', async () => {
+  const pack = await exactFixturePack('examples/estimation-v1.json', 'test/fixtures/estimation-v1.json', 'estimation');
+  const declines = pack.cases.filter(
+    (entry) => (entry.expected as { value: { answer: unknown } }).value.answer === null,
+  );
+  assert.deepEqual(new Set(declines.map((entry) => entry.split)), new Set(['regression', 'holdout']));
+  for (const entry of declines)
+    assert.deepEqual((entry.expected as { value: unknown }).value, { answer: null, reason: 'missing' });
+});
