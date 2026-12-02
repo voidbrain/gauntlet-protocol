@@ -4,7 +4,7 @@
   "parent": "F-040",
   "title": "Scout library: Ollama and Hugging Face metadata parsers, machine/licence/ledger filters",
   "goal": "Read-only candidate scouting returns new and updated open-weight models that fit declared machines and are not yet covered in the ledger",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Committed failing tests first covering Ollama and Hugging Face parsing, machine memory budget filtering, open-weight licence filtering, ledger deduplication (new vs updated) and partial source failure handling",
     "Strict HTTPS host allow-list (ollama.com, huggingface.co), bounded response reads, proposalOnly: true — never downloads weights or runs models"
@@ -35,7 +35,7 @@
     "estimate": "1.5 h agent",
     "basis": "Estimated 2026-12-02 at agent speed. Not a measurement.",
     "reviewed": "2026-12-02",
-    "agentHours": 1.5,
+    "agentHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5
   },

@@ -4,7 +4,7 @@
   "parent": "F-040",
   "title": "CLI command `gauntlet scout` and protocol documentation",
   "goal": "Users and agents can run `gauntlet scout` to get a JSON or Markdown proposal table without downloading or running any model",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "`bin/gauntlet.mjs scout` supports --machines, --ledger, --profiles, --query, --since-days, --allow-licences, --sources, --limit, --catalog, --json and --out",
     "CLI integration tests verify Markdown and JSON output, --out safety checks and invalid flag refusal; no new procedure added"
@@ -37,7 +37,7 @@
     "estimate": "1 h agent",
     "basis": "Estimated 2026-12-02 at agent speed. Not a measurement.",
     "reviewed": "2026-12-02",
-    "agentHours": 1,
+    "agentHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },
