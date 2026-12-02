@@ -4,7 +4,7 @@
   "parent": "F-039",
   "title": "Design: case families, reference formulas and tolerances",
   "goal": "A written design naming every formula and tolerance the grader uses",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Owner request 2026-11-28 in the consumer session (𖣂 nerv chat): \"extend to autonomous wing design, maybe solar, also including physics, calculations, ratios\"; nerv is the first consumer.",
     "docs/decisions/aero-design.md lists the case families (sizing ratios, speeds, stability, tail volumes, power and endurance, solar balance, rib and spar geometry), the standard formulas with a cited textbook or open source for each, the answer format (JSON with named numbers and units) and tolerances (relative for derived values, absolute for angles)"
@@ -34,7 +34,7 @@
     "estimate": "1 h agent",
     "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
     "reviewed": "2026-11-28",
-    "agentHours": 1,
+    "agentHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },

@@ -32,15 +32,18 @@ export function speedsAndReynolds({
   return { stallSpeedMs, cruiseSpeedMs, reynoldsCruise };
 }
 
+/**
+ * @param {{ macM: number, xAcWingM?: number, xCgM: number, vh?: number, etaTail?: number, tailLiftSlopeRatio?: number, downwashSlope?: number, neutralPointM?: number }} params
+ */
 export function stabilityStaticMargin({
   macM,
-  xAcWingM,
+  xAcWingM = 0,
   xCgM,
-  vh,
-  etaTail,
-  tailLiftSlopeRatio,
-  downwashSlope,
-  neutralPointM: explicitNp,
+  vh = 0,
+  etaTail = 1,
+  tailLiftSlopeRatio = 1,
+  downwashSlope = 0,
+  neutralPointM: explicitNp = undefined,
 }) {
   const neutralPointM =
     explicitNp !== undefined ? explicitNp : xAcWingM + etaTail * vh * tailLiftSlopeRatio * (1 - downwashSlope) * macM;
@@ -60,13 +63,16 @@ export function tailSizing({ wingAreaM2, spanM, macM, hTailArmM, vTailArmM, targ
   return { hTailAreaM2, vTailAreaM2 };
 }
 
+/**
+ * @param {{ massKg: number, wingAreaM2: number, aspectRatio: number, cd0: number, oswaldE: number, clCruise?: number, cruiseSpeedMs: number, propEfficiency: number, avionicsPowerW: number, maxThrustN: number, batteryVoltageV: number, batteryCapacityAh: number, depthOfDischarge: number, rho?: number, g?: number }} params
+ */
 export function dragPowerEndurance({
   massKg,
   wingAreaM2,
   aspectRatio,
   cd0,
   oswaldE,
-  clCruise,
+  clCruise = undefined,
   cruiseSpeedMs,
   propEfficiency,
   avionicsPowerW,
@@ -146,11 +152,7 @@ export function naca4Coordinates(code, chordMm, samples = 40) {
     const yt =
       5 *
       t *
-      (0.2969 * Math.sqrt(xFrac) -
-        0.126 * xFrac -
-        0.3516 * xFrac ** 2 +
-        0.2843 * xFrac ** 3 -
-        0.1036 * xFrac ** 4);
+      (0.2969 * Math.sqrt(xFrac) - 0.126 * xFrac - 0.3516 * xFrac ** 2 + 0.2843 * xFrac ** 3 - 0.1036 * xFrac ** 4);
     let yc = 0;
     let dyc = 0;
     if (m > 0 && p > 0) {
@@ -206,8 +208,8 @@ export function naca4RibGeometry({
     const p = Number(code[1]) / 10;
     if (m === 0 || p === 0) return 0;
     return xFrac < p
-      ? ((m / (p * p)) * (2 * p * xFrac - xFrac * xFrac)) * chordMm
-      : ((m / ((1 - p) * (1 - p))) * (1 - 2 * p + 2 * p * xFrac - xFrac * xFrac)) * chordMm;
+      ? (m / (p * p)) * (2 * p * xFrac - xFrac * xFrac) * chordMm
+      : (m / ((1 - p) * (1 - p))) * (1 - 2 * p + 2 * p * xFrac - xFrac * xFrac) * chordMm;
   };
   return {
     sizeX: maxX - minX,

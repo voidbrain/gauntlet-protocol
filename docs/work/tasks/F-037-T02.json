@@ -4,7 +4,7 @@
   "parent": "F-037",
   "title": "Cases and grader checks for hole patterns, diameters and angles",
   "goal": "The new drone-part cases run and are graded deterministically",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "A committed failing fixture test first: a part with a hole 0.5 mm off, and one with a wrong tilt angle, fail; the correct reference parts pass",
     "About eight cases as designed in F-037-T01, about half with Italian prompts, each with a reference solution that passes its own grader",
@@ -37,7 +37,7 @@
     "estimate": "2 h agent",
     "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
     "reviewed": "2026-11-28",
-    "agentHours": 2,
+    "agentHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2
   },

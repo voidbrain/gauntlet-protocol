@@ -31,7 +31,8 @@ const plain = (value) => value !== null && typeof value === 'object' && !Array.i
 const only = (value, keys) => plain(value) && Object.keys(value).every((key) => keys.includes(key));
 const finite = (value) => typeof value === 'number' && Number.isFinite(value);
 const positive = (value) => finite(value) && value > 0;
-const validBound = (bound) => only(bound, ['target', 'tolerance']) && positive(bound.target) && positive(bound.tolerance);
+const validBound = (bound) =>
+  only(bound, ['target', 'tolerance']) && positive(bound.target) && positive(bound.tolerance);
 
 const validHole = (hole) =>
   only(hole, ['name', 'axis', 'cx', 'cy', 'zMin', 'zMax', 'diameter', 'centerTolerance', 'diameterTolerance']) &&

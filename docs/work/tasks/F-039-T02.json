@@ -4,7 +4,7 @@
   "parent": "F-039",
   "title": "Reference calculator and numeric grader with fixtures",
   "goal": "Numeric answers are graded deterministically against the reference",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "A committed failing fixture test first: a wrong unit (for example cm² for m²), a static margin with the wrong sign and an out-of-tolerance endurance fail; correct answers pass",
     "The reference calculator is pure code with unit tests against hand-checked textbook examples"
@@ -36,7 +36,7 @@
     "estimate": "2 h agent",
     "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
     "reviewed": "2026-11-28",
-    "agentHours": 2,
+    "agentHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2
   },

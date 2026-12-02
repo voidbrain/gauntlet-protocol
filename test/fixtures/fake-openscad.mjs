@@ -224,8 +224,8 @@ function buildNacaRib({ code, chordMm, thicknessMm, sparXFrac, sparDiameterMm, l
     const p = Number(code[1]) / 10;
     if (m === 0 || p === 0) return 0;
     return xFrac < p
-      ? ((m / (p * p)) * (2 * p * xFrac - xFrac * xFrac)) * chordMm
-      : ((m / ((1 - p) * (1 - p))) * (1 - 2 * p + 2 * p * xFrac - xFrac * xFrac)) * chordMm;
+      ? (m / (p * p)) * (2 * p * xFrac - xFrac * xFrac) * chordMm
+      : (m / ((1 - p) * (1 - p))) * (1 - 2 * p + 2 * p * xFrac - xFrac * xFrac) * chordMm;
   };
 
   const tris = [];
@@ -291,256 +291,280 @@ function buildNacaRib({ code, chordMm, thicknessMm, sparXFrac, sparDiameterMm, l
 }
 
 function run() {
-// Reject broken syntax fixtures.
-if (
-  src.includes('difference( {') ||
-  src.includes('cube([40, 25, 5]\n}') ||
-  src.includes('cube([50, 30, );') ||
-  src.includes('union( {')
-) {
-  process.stderr.write('ERROR: Parser error in model.scad\n');
-  process.exitCode = 1;
-  return;
-}
-
-// F-039 NACA 4-digit wing rib fixtures (real watertight STL meshes).
-const aeroTag = /^\/\/\s*aero:([a-z0-9-]+):([a-z0-9-]+)$/m.exec(src);
-if (aeroTag) {
-  const [, id, variant] = aeroTag;
-  const specs = {
-    'aero-rib-naca0012-regression': { code: '0012', chordMm: 180, thicknessMm: 3, sparXFrac: 0.3, sparDiameterMm: 10, lightXFrac: 0.6, lightDiameterMm: 8 },
-    'aero-rib-naca2412-regression': { code: '2412', chordMm: 200, thicknessMm: 3, sparXFrac: 0.3, sparDiameterMm: 12, lightXFrac: 0.6, lightDiameterMm: 10 },
-    'aero-rib-naca4412-holdout': { code: '4412', chordMm: 160, thicknessMm: 4, sparXFrac: 0.3, sparDiameterMm: 8, lightXFrac: 0.6, lightDiameterMm: 6 },
-  };
-  const spec = specs[id];
-  if (spec) {
-    emitTris(
-      buildNacaRib({
-        ...spec,
-        sparXFrac: variant === 'wrong-spar' ? spec.sparXFrac + 0.03 : spec.sparXFrac,
-      }),
-    );
+  // Reject broken syntax fixtures.
+  if (
+    src.includes('difference( {') ||
+    src.includes('cube([40, 25, 5]\n}') ||
+    src.includes('cube([50, 30, );') ||
+    src.includes('union( {')
+  ) {
+    process.stderr.write('ERROR: Parser error in model.scad\n');
+    process.exitCode = 1;
     return;
   }
-}
 
-// F-037 small-drone component fixtures (real watertight STL meshes).
-const droneTag = /^\/\/\s*drone:([a-z0-9-]+):([a-z0-9-]+)$/m.exec(src);
-if (droneTag) {
-  const [, id, variant] = droneTag;
-  const deg = (d) => (d * Math.PI) / 180;
-  if (id === 'fc-stack-plate-305-regression') {
-    const flX = variant === 'hole-offset' ? -14.75 : -15.25;
-    const half = variant === 'thin-wall' ? 17.3 : 18.5;
-    emitTris(
-      buildPartitionedPlate({
-        xs: [-half, 0, half],
-        ys: [-half, 0, half],
+  // F-039 NACA 4-digit wing rib fixtures (real watertight STL meshes).
+  const aeroTag = /^\/\/\s*aero:([a-z0-9-]+):([a-z0-9-]+)$/m.exec(src);
+  if (aeroTag) {
+    const [, id, variant] = aeroTag;
+    const specs = {
+      'aero-rib-naca0012-regression': {
+        code: '0012',
+        chordMm: 180,
+        thicknessMm: 3,
+        sparXFrac: 0.3,
+        sparDiameterMm: 10,
+        lightXFrac: 0.6,
+        lightDiameterMm: 8,
+      },
+      'aero-rib-naca2412-regression': {
+        code: '2412',
+        chordMm: 200,
+        thicknessMm: 3,
+        sparXFrac: 0.3,
+        sparDiameterMm: 12,
+        lightXFrac: 0.6,
+        lightDiameterMm: 10,
+      },
+      'aero-rib-naca4412-holdout': {
+        code: '4412',
+        chordMm: 160,
+        thicknessMm: 4,
+        sparXFrac: 0.3,
+        sparDiameterMm: 8,
+        lightXFrac: 0.6,
+        lightDiameterMm: 6,
+      },
+    };
+    const spec = specs[id];
+    if (spec) {
+      emitTris(
+        buildNacaRib({
+          ...spec,
+          sparXFrac: variant === 'wrong-spar' ? spec.sparXFrac + 0.03 : spec.sparXFrac,
+        }),
+      );
+      return;
+    }
+  }
+
+  // F-037 small-drone component fixtures (real watertight STL meshes).
+  const droneTag = /^\/\/\s*drone:([a-z0-9-]+):([a-z0-9-]+)$/m.exec(src);
+  if (droneTag) {
+    const [, id, variant] = droneTag;
+    const deg = (d) => (d * Math.PI) / 180;
+    if (id === 'fc-stack-plate-305-regression') {
+      const flX = variant === 'hole-offset' ? -14.75 : -15.25;
+      const half = variant === 'thin-wall' ? 17.3 : 18.5;
+      emitTris(
+        buildPartitionedPlate({
+          xs: [-half, 0, half],
+          ys: [-half, 0, half],
+          zTop: () => 3,
+          dropTop: variant === 'open-mesh',
+          features: [
+            { kind: 'hole', cx: flX, cy: 15.25, d: 3.2 },
+            { kind: 'hole', cx: 15.25, cy: 15.25, d: 3.2 },
+            { kind: 'hole', cx: -15.25, cy: -15.25, d: 3.2 },
+            { kind: 'hole', cx: 15.25, cy: -15.25, d: 3.2 },
+          ],
+        }),
+      );
+      return;
+    }
+    if (id === 'fc-stack-spacer-20-regression') {
+      const m2d = variant === 'wrong-diameter' ? 3.2 : 2.2;
+      emitTris(
+        buildPartitionedPlate({
+          xs: [-13.5, -5.5, 5.5, 13.5],
+          ys: [-13.5, -5.5, 5.5, 13.5],
+          zTop: () => 4,
+          features: [
+            { kind: 'hole', cx: -10, cy: 10, d: m2d },
+            { kind: 'hole', cx: 10, cy: 10, d: m2d },
+            { kind: 'hole', cx: -10, cy: -10, d: m2d },
+            { kind: 'hole', cx: 10, cy: -10, d: m2d },
+            { kind: 'hole', cx: 0, cy: 0, d: 8.0 },
+          ],
+        }),
+      );
+      return;
+    }
+    if (id === 'motor-mount-16x16-regression') {
+      const mx = variant === 'hole-offset' ? 8.5 : 8.0;
+      emitTris(
+        buildPartitionedPlate({
+          xs: [-12, -4.5, 4.5, 12],
+          ys: [-12, -4.5, 4.5, 12],
+          zTop: () => 3.5,
+          features: [
+            { kind: 'hole', cx: -mx, cy: 8, d: 2.2 },
+            { kind: 'hole', cx: mx, cy: 8, d: 2.2 },
+            { kind: 'hole', cx: -mx, cy: -8, d: 2.2 },
+            { kind: 'hole', cx: mx, cy: -8, d: 2.2 },
+            { kind: 'hole', cx: 0, cy: 0, d: 6.0 },
+          ],
+        }),
+      );
+      return;
+    }
+    if (id === 'camera-mount-tilt-25-regression') {
+      const angle = variant === 'wrong-angle' ? 30 : 25;
+      emitTris(
+        buildPartitionedPlate({
+          xs: [-14, 0, 14],
+          ys: [-12, 0, 12],
+          zTop: (y) => 3 + (y + 12) * Math.tan(deg(angle)),
+          features: [
+            { kind: 'hole', cx: -10, cy: -6, d: 2.2 },
+            { kind: 'hole', cx: 10, cy: -6, d: 2.2 },
+          ],
+        }),
+      );
+      return;
+    }
+    if (id === 'motor-mount-19x19-holdout') {
+      const mx = variant === 'hole-offset' ? 10.0 : 9.5;
+      emitTris(
+        buildPartitionedPlate({
+          xs: [-14, -5.5, 5.5, 14],
+          ys: [-14, -5.5, 5.5, 14],
+          zTop: () => 4,
+          features: [
+            { kind: 'hole', cx: -mx, cy: 9.5, d: 3.2 },
+            { kind: 'hole', cx: mx, cy: 9.5, d: 3.2 },
+            { kind: 'hole', cx: -mx, cy: -9.5, d: 3.2 },
+            { kind: 'hole', cx: mx, cy: -9.5, d: 3.2 },
+            { kind: 'hole', cx: 0, cy: 0, d: 8.0 },
+          ],
+        }),
+      );
+      return;
+    }
+    if (id === 'camera-mount-tilt-35-holdout') {
+      const angle = variant === 'wrong-angle' ? 28 : 35;
+      emitTris(
+        buildPartitionedPlate({
+          xs: [-13, 0, 13],
+          ys: [-11, 0, 11],
+          zTop: (y) => 3 + (y + 11) * Math.tan(deg(angle)),
+          features: [
+            { kind: 'hole', cx: -9, cy: -5.5, d: 2.2 },
+            { kind: 'hole', cx: 9, cy: -5.5, d: 2.2 },
+          ],
+        }),
+      );
+      return;
+    }
+    if (id === 'antenna-tube-holder-holdout') {
+      const bore = variant === 'wrong-diameter' ? 4.6 : 3.4;
+      emitTris(
+        buildPartitionedPlate({
+          xs: [-12, -5.5, 5.5, 12],
+          ys: [-6, 6],
+          zTop: () => 3,
+          features: [
+            { kind: 'hole', cx: -8, cy: 0, d: 2.2 },
+            { kind: 'hole', cx: 8, cy: 0, d: 2.2 },
+            { kind: 'collar', cx: 0, cy: 0, dOut: 8.4, dIn: bore, zTop: 15 },
+          ],
+        }),
+      );
+      return;
+    }
+    if (id === 'battery-strap-plate-holdout') {
+      const slotW = variant === 'wrong-slot' ? 2.0 : 3.5;
+      const leftSlot = buildPartitionedPlate({
+        xs: [-22, -13],
+        ys: [-18, 18],
         zTop: () => 3,
-        dropTop: variant === 'open-mesh',
-        features: [
-          { kind: 'hole', cx: flX, cy: 15.25, d: 3.2 },
-          { kind: 'hole', cx: 15.25, cy: 15.25, d: 3.2 },
-          { kind: 'hole', cx: -15.25, cy: -15.25, d: 3.2 },
-          { kind: 'hole', cx: 15.25, cy: -15.25, d: 3.2 },
-        ],
-      }),
-    );
-    return;
-  }
-  if (id === 'fc-stack-spacer-20-regression') {
-    const m2d = variant === 'wrong-diameter' ? 3.2 : 2.2;
-    emitTris(
-      buildPartitionedPlate({
-        xs: [-13.5, -5.5, 5.5, 13.5],
-        ys: [-13.5, -5.5, 5.5, 13.5],
-        zTop: () => 4,
-        features: [
-          { kind: 'hole', cx: -10, cy: 10, d: m2d },
-          { kind: 'hole', cx: 10, cy: 10, d: m2d },
-          { kind: 'hole', cx: -10, cy: -10, d: m2d },
-          { kind: 'hole', cx: 10, cy: -10, d: m2d },
-          { kind: 'hole', cx: 0, cy: 0, d: 8.0 },
-        ],
-      }),
-    );
-    return;
-  }
-  if (id === 'motor-mount-16x16-regression') {
-    const mx = variant === 'hole-offset' ? 8.5 : 8.0;
-    emitTris(
-      buildPartitionedPlate({
-        xs: [-12, -4.5, 4.5, 12],
-        ys: [-12, -4.5, 4.5, 12],
-        zTop: () => 3.5,
-        features: [
-          { kind: 'hole', cx: -mx, cy: 8, d: 2.2 },
-          { kind: 'hole', cx: mx, cy: 8, d: 2.2 },
-          { kind: 'hole', cx: -mx, cy: -8, d: 2.2 },
-          { kind: 'hole', cx: mx, cy: -8, d: 2.2 },
-          { kind: 'hole', cx: 0, cy: 0, d: 6.0 },
-        ],
-      }),
-    );
-    return;
-  }
-  if (id === 'camera-mount-tilt-25-regression') {
-    const angle = variant === 'wrong-angle' ? 30 : 25;
-    emitTris(
-      buildPartitionedPlate({
-        xs: [-14, 0, 14],
-        ys: [-12, 0, 12],
-        zTop: (y) => 3 + (y + 12) * Math.tan(deg(angle)),
-        features: [
-          { kind: 'hole', cx: -10, cy: -6, d: 2.2 },
-          { kind: 'hole', cx: 10, cy: -6, d: 2.2 },
-        ],
-      }),
-    );
-    return;
-  }
-  if (id === 'motor-mount-19x19-holdout') {
-    const mx = variant === 'hole-offset' ? 10.0 : 9.5;
-    emitTris(
-      buildPartitionedPlate({
-        xs: [-14, -5.5, 5.5, 14],
-        ys: [-14, -5.5, 5.5, 14],
-        zTop: () => 4,
-        features: [
-          { kind: 'hole', cx: -mx, cy: 9.5, d: 3.2 },
-          { kind: 'hole', cx: mx, cy: 9.5, d: 3.2 },
-          { kind: 'hole', cx: -mx, cy: -9.5, d: 3.2 },
-          { kind: 'hole', cx: mx, cy: -9.5, d: 3.2 },
-          { kind: 'hole', cx: 0, cy: 0, d: 8.0 },
-        ],
-      }),
-    );
-    return;
-  }
-  if (id === 'camera-mount-tilt-35-holdout') {
-    const angle = variant === 'wrong-angle' ? 28 : 35;
-    emitTris(
-      buildPartitionedPlate({
+        omitSides: { east: true },
+        features: [{ kind: 'slot', cx: -16, cy: 0, sx: slotW, sy: 22, splitEast: true }],
+      });
+      const midHoles = buildPartitionedPlate({
         xs: [-13, 0, 13],
-        ys: [-11, 0, 11],
-        zTop: (y) => 3 + (y + 11) * Math.tan(deg(angle)),
-        features: [
-          { kind: 'hole', cx: -9, cy: -5.5, d: 2.2 },
-          { kind: 'hole', cx: 9, cy: -5.5, d: 2.2 },
-        ],
-      }),
-    );
-    return;
-  }
-  if (id === 'antenna-tube-holder-holdout') {
-    const bore = variant === 'wrong-diameter' ? 4.6 : 3.4;
-    emitTris(
-      buildPartitionedPlate({
-        xs: [-12, -5.5, 5.5, 12],
-        ys: [-6, 6],
+        ys: [-18, 0, 18],
         zTop: () => 3,
+        omitSides: { west: true, east: true },
         features: [
-          { kind: 'hole', cx: -8, cy: 0, d: 2.2 },
-          { kind: 'hole', cx: 8, cy: 0, d: 2.2 },
-          { kind: 'collar', cx: 0, cy: 0, dOut: 8.4, dIn: bore, zTop: 15 },
+          { kind: 'hole', cx: -10, cy: 10, d: 3.2 },
+          { kind: 'hole', cx: 10, cy: 10, d: 3.2 },
+          { kind: 'hole', cx: -10, cy: -10, d: 3.2 },
+          { kind: 'hole', cx: 10, cy: -10, d: 3.2 },
         ],
-      }),
-    );
+      });
+      const rightSlot = buildPartitionedPlate({
+        xs: [13, 22],
+        ys: [-18, 18],
+        zTop: () => 3,
+        omitSides: { west: true },
+        features: [{ kind: 'slot', cx: 16, cy: 0, sx: slotW, sy: 22, splitWest: true }],
+      });
+      emitTris([...leftSlot, ...midHoles, ...rightSlot]);
+      return;
+    }
+  }
+
+  // Known v1.0.0 reference and wrong fixtures: emit disjoint boxes with exact target bounding box and volume.
+  if (src.includes('cylinder(h = 15, d = 12)') && src.includes('cylinder(h = 17, d = 6)')) {
+    emitBoxes([
+      [0, 0, 0, 12, 5, 15],
+      [0, 5, 0, 7.0534722, 12, 7.5],
+    ]);
     return;
   }
-  if (id === 'battery-strap-plate-holdout') {
-    const slotW = variant === 'wrong-slot' ? 2.0 : 3.5;
-    const leftSlot = buildPartitionedPlate({
-      xs: [-22, -13],
-      ys: [-18, 18],
-      zTop: () => 3,
-      omitSides: { east: true },
-      features: [{ kind: 'slot', cx: -16, cy: 0, sx: slotW, sy: 22, splitEast: true }],
-    });
-    const midHoles = buildPartitionedPlate({
-      xs: [-13, 0, 13],
-      ys: [-18, 0, 18],
-      zTop: () => 3,
-      omitSides: { west: true, east: true },
-      features: [
-        { kind: 'hole', cx: -10, cy: 10, d: 3.2 },
-        { kind: 'hole', cx: 10, cy: 10, d: 3.2 },
-        { kind: 'hole', cx: -10, cy: -10, d: 3.2 },
-        { kind: 'hole', cx: 10, cy: -10, d: 3.2 },
-      ],
-    });
-    const rightSlot = buildPartitionedPlate({
-      xs: [13, 22],
-      ys: [-18, 18],
-      zTop: () => 3,
-      omitSides: { west: true },
-      features: [{ kind: 'slot', cx: 16, cy: 0, sx: slotW, sy: 22, splitWest: true }],
-    });
-    emitTris([...leftSlot, ...midHoles, ...rightSlot]);
+
+  if (src.includes('cylinder(h = 10, d = 12)')) {
+    emitBoxes([[0, 0, 0, 12, 12, 7.84]]);
     return;
   }
-}
 
-// Known v1.0.0 reference and wrong fixtures: emit disjoint boxes with exact target bounding box and volume.
-if (src.includes('cylinder(h = 15, d = 12)') && src.includes('cylinder(h = 17, d = 6)')) {
-  emitBoxes([
-    [0, 0, 0, 12, 5, 15],
-    [0, 5, 0, 7.0534722, 12, 7.5],
-  ]);
-  return;
-}
+  if (src.includes('cube([40, 25, 5]);') && src.includes('cube([5, 25, 30]);')) {
+    emitBoxes([
+      [0, 0, 0, 40, 25, 5],
+      [0, 0, 5, 5, 25, 30],
+    ]);
+    return;
+  }
 
-if (src.includes('cylinder(h = 10, d = 12)')) {
-  emitBoxes([[0, 0, 0, 12, 12, 7.84]]);
-  return;
-}
+  if (src.includes('cube([46, 26, 20]);')) {
+    emitBoxes([
+      [0, 0, 0, 50, 30, 2],
+      [0, 0, 2, 2, 30, 20],
+      [48, 0, 2, 50, 30, 20],
+      [2, 0, 2, 48, 2, 20],
+      [2, 28, 2, 48, 30, 20],
+    ]);
+    return;
+  }
 
-if (src.includes('cube([40, 25, 5]);') && src.includes('cube([5, 25, 30]);')) {
-  emitBoxes([
-    [0, 0, 0, 40, 25, 5],
-    [0, 0, 5, 5, 25, 30],
-  ]);
-  return;
-}
+  if (src.includes('cube([40, 20, 12]);')) {
+    emitBoxes([
+      [0, 0, 0, 50, 30, 5],
+      [0, 0, 5, 5, 30, 12],
+    ]);
+    return;
+  }
 
-if (src.includes('cube([46, 26, 20]);')) {
-  emitBoxes([
-    [0, 0, 0, 50, 30, 2],
-    [0, 0, 2, 2, 30, 20],
-    [48, 0, 2, 50, 30, 20],
-    [2, 0, 2, 48, 2, 20],
-    [2, 28, 2, 48, 30, 20],
-  ]);
-  return;
-}
+  if (src.includes('cylinder(h = 4, d = 24)') && src.includes('cylinder(h = 16, d = 12)')) {
+    emitBoxes([
+      [0, 0, 0, 24, 5, 16],
+      [0, 5, 0, 10.61844, 24, 3.916],
+    ]);
+    return;
+  }
 
-if (src.includes('cube([40, 20, 12]);')) {
-  emitBoxes([
-    [0, 0, 0, 50, 30, 5],
-    [0, 0, 5, 5, 30, 12],
-  ]);
-  return;
-}
+  if (src.includes('cylinder(h = 16, d = 12)')) {
+    emitBoxes([[0, 0, 0, 12, 12, 12.5]]);
+    return;
+  }
 
-if (src.includes('cylinder(h = 4, d = 24)') && src.includes('cylinder(h = 16, d = 12)')) {
-  emitBoxes([
-    [0, 0, 0, 24, 5, 16],
-    [0, 5, 0, 10.61844, 24, 3.916],
-  ]);
-  return;
-}
-
-if (src.includes('cylinder(h = 16, d = 12)')) {
-  emitBoxes([[0, 0, 0, 12, 12, 12.5]]);
-  return;
-}
-
-// Generic single `cube([x, y, z]);` (including solid bounding-box anti-gaming attempts and l-bracket wrong).
-const cubeMatch = /^cube\(\[\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*\]\);$/m.exec(src);
-if (cubeMatch) {
-  emitBoxes([[0, 0, 0, Number(cubeMatch[1]), Number(cubeMatch[2]), Number(cubeMatch[3])]]);
-  return;
-}
+  // Generic single `cube([x, y, z]);` (including solid bounding-box anti-gaming attempts and l-bracket wrong).
+  const cubeMatch = /^cube\(\[\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*\]\);$/m.exec(src);
+  if (cubeMatch) {
+    emitBoxes([[0, 0, 0, Number(cubeMatch[1]), Number(cubeMatch[2]), Number(cubeMatch[3])]]);
+    return;
+  }
 
   process.stderr.write('ERROR: Unrecognized OpenSCAD input in fake-openscad.mjs\n');
   process.exitCode = 1;
