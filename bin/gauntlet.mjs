@@ -34,6 +34,8 @@ import {
   runNightPlan,
   summarizeNightRun,
   formatNightSummary,
+  scoutCandidates,
+  formatScoutReport,
 } from '../dist/index.js';
 const [command, ...args] = process.argv.slice(2),
   options = {};
@@ -48,6 +50,7 @@ try {
         '  night-plan     Propose a sequential overnight queue fitting a time window (runs nothing)',
         '  night-run      Execute an approved night plan sequentially with end-time guard and unload steps',
         '  night-summary  Print the morning summary and exact gauntlet ledger merge commands',
+        '  scout          List new or updated open-weight model candidates fitting your machines (proposes only)',
       ].join('\n'),
     );
     process.exit(0);
@@ -108,6 +111,19 @@ try {
       'source-key',
     ],
     qualify: ['report', 'review', 'requirements', 'out'],
+    scout: [
+      'machines',
+      'ledger',
+      'profiles',
+      'query',
+      'since-days',
+      'allow-licences',
+      'sources',
+      'limit',
+      'catalog',
+      'json',
+      'out',
+    ],
     'night-plan': [
       'ledger',
       'packs',
@@ -289,6 +305,39 @@ try {
       exportProfile(readEvidence(required('report')), load('review'), load('requirements')),
     );
     console.log('Reviewed profile evidence exported; production permissions unchanged.');
+  } else if (command === 'scout') {
+    const machines = required('machines')
+      .split(',')
+      .map((p) => readJSON(resolve(p)));
+    const ledger =
+      options.ledger && existsSync(resolve(options.ledger)) ? readJSON(resolve(options.ledger)) : emptyLedger();
+    const profiles = options.profiles ? options.profiles.split(',').map((p) => readJSON(resolve(p))) : [];
+    const days = options['since-days'];
+    if (days !== undefined && !/^\d+$/.test(days)) throw Error('Invalid --since-days');
+    const limit = options.limit;
+    if (limit !== undefined && !/^\d+$/.test(limit)) throw Error('Invalid --limit');
+    const sources = options.sources ? options.sources.split(',') : undefined;
+    const allowedLicences = options['allow-licences'] ? options['allow-licences'].split(',') : undefined;
+    const catalogEntries = options.catalog ? readJSON(resolve(options.catalog)) : undefined;
+    const report = await scoutCandidates({
+      machines,
+      ledger,
+      profiles,
+      ...(options.query ? { query: options.query } : {}),
+      ...(days !== undefined ? { sinceDays: Number(days) } : {}),
+      ...(limit !== undefined ? { limit: Number(limit) } : {}),
+      ...(sources ? { sources } : {}),
+      ...(allowedLicences ? { allowedLicences } : {}),
+      ...(catalogEntries ? { catalog: catalogEntries } : {}),
+    });
+    const rendered = options.json ? JSON.stringify(report, null, 2) + '\n' : formatScoutReport(report);
+    if (options.out) {
+      const out = resolve(options.out);
+      if (out.split(/[\\/]/).includes('.git')) throw Error('Refusing to write inside .git');
+      mkdirSync(dirname(out), { recursive: true });
+      writeFileSync(out, rendered);
+      console.log(JSON.stringify({ out, candidates: report.candidates.length, proposalOnly: true }));
+    } else process.stdout.write(rendered);
   } else if (command === 'night-plan') {
     const days = options['max-age-days'];
     if (days !== undefined && !/^\d+$/.test(days)) throw Error('Invalid --max-age-days');

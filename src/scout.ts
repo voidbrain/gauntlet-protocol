@@ -1,0 +1,477 @@
+// Read-only model-candidate scout (F-040): discovers new or updated open-weight models from the Ollama library
+// and Hugging Face that fit declared machine memory budgets and licence rules and are not yet covered in the ledger.
+// Strictly proposal-only: never pulls weights, never writes consumer config, and never runs any model.
+import { validateMachineProfile, type MachineProfile } from './environments.ts';
+import { evidenceProfile, hash, validateProfile, type Profile } from './index.ts';
+import { validateLedger, type Ledger } from './ledger.ts';
+
+export type ScoutSource = 'ollama' | 'huggingface';
+export type ScoutSizeBasis = 'exact' | 'estimated-q4' | 'unknown';
+
+export interface RawScoutEntry {
+  source: ScoutSource;
+  name: string;
+  sizeBytes: number | null;
+  sizeBasis: ScoutSizeBasis;
+  licence: string;
+  releasedAt: string | null;
+  url: string;
+  notes?: string;
+}
+
+export interface ScoutCandidate extends RawScoutEntry {
+  id: string;
+  status: 'new' | 'updated';
+  licenceStatus: 'allowed' | 'unverified';
+  fitsMachines: string[];
+}
+
+export interface ScoutReport {
+  schemaVersion: 1;
+  proposalOnly: true;
+  generatedAt: string;
+  sources: ScoutSource[];
+  query: string | null;
+  machines: { id: string; memoryBytes: number; budgetBytes: number }[];
+  candidates: ScoutCandidate[];
+  skipped: {
+    alreadyInLedger: number;
+    tooLarge: number;
+    licenceExcluded: number;
+    tooOld: number;
+  };
+  sourceErrors: { source: ScoutSource; message: string }[];
+}
+
+export interface ScoutOptions {
+  machines: MachineProfile[];
+  ledger?: Ledger | { schemaVersion: 1; entries: Ledger['entries'] };
+  profiles?: Profile[];
+  knownModels?: string[];
+  sources?: ScoutSource[];
+  query?: string;
+  sinceDays?: number;
+  allowedLicences?: string[];
+  allowUnknownLicence?: boolean;
+  maxMemoryFraction?: number;
+  limit?: number;
+  nowMs?: number;
+  timeoutMs?: number;
+  catalog?: RawScoutEntry[];
+  fetch?: typeof fetch;
+}
+
+export const DEFAULT_ALLOWED_LICENCES = [
+  'apache-2.0',
+  'mit',
+  'bsd-3-clause',
+  'bsd-2-clause',
+  'cc-by-4.0',
+  'gemma',
+  'llama3',
+  'llama3.1',
+  'llama3.2',
+  'llama3.3',
+  'qwen',
+  'qwen-research',
+  'mistral',
+  'open-weights',
+];
+
+const ALLOWED_HOSTS = new Set(['huggingface.co', 'ollama.com']);
+const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
+const BYTES_PER_B_PARAM_Q4 = 0.65 * 1024 ** 3; // ~0.65 GiB per billion params at Q4_K_M
+
+function normalizeModelKey(name: string): string {
+  return name
+    .trim()
+    .toLowerCase()
+    .replace(/^hf\.co\//, '');
+}
+
+function normalizeLicence(raw: string | null | undefined): string {
+  if (!raw || typeof raw !== 'string') return 'unknown';
+  const cleaned = raw
+    .trim()
+    .toLowerCase()
+    .replace(/^license:/, '');
+  return cleaned || 'unknown';
+}
+
+function parseParamTagToBytes(tag: string): number | null {
+  const m = /^(\d+(?:\.\d+)?)([bm])$/i.exec(tag.trim());
+  if (!m) return null;
+  const n = Number(m[1]);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  const billions = m[2].toLowerCase() === 'm' ? n / 1000 : n;
+  return Math.round(billions * BYTES_PER_B_PARAM_Q4);
+}
+
+function parseRelativeDate(text: string, nowMs: number): string | null {
+  const iso = Date.parse(text);
+  if (!Number.isNaN(iso) && /^\d{4}-\d{2}-\d{2}/.test(text.trim())) return new Date(iso).toISOString();
+  const rel = /(\d+)\s+(minute|hour|day|week|month|year)s?\s+ago/i.exec(text);
+  if (!rel) return null;
+  const n = Number(rel[1]);
+  const unit = rel[2].toLowerCase();
+  const unitMs: Record<string, number> = {
+    minute: 60_000,
+    hour: 3_600_000,
+    day: 86_400_000,
+    week: 7 * 86_400_000,
+    month: 30 * 86_400_000,
+    year: 365 * 86_400_000,
+  };
+  return new Date(nowMs - n * unitMs[unit]).toISOString();
+}
+
+export function parseHuggingFaceModels(payload: unknown): RawScoutEntry[] {
+  if (!Array.isArray(payload)) throw Error('Invalid Hugging Face response');
+  const out: RawScoutEntry[] = [];
+  for (const raw of payload) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) continue;
+    const item = raw as Record<string, unknown>;
+    if (typeof item.id !== 'string' || !item.id.trim()) continue;
+    const id = item.id.trim();
+    const tags = Array.isArray(item.tags) ? item.tags.filter((t): t is string => typeof t === 'string') : [];
+    const licenceTag = tags.find((t) => t.toLowerCase().startsWith('license:'));
+    const licence = normalizeLicence(licenceTag ?? (typeof item.license === 'string' ? item.license : 'unknown'));
+
+    let sizeBytes: number | null = null;
+    let sizeBasis: ScoutSizeBasis = 'unknown';
+    const siblings = Array.isArray(item.siblings) ? (item.siblings as Record<string, unknown>[]) : [];
+    const ggufs = siblings.filter(
+      (s) =>
+        s &&
+        typeof s === 'object' &&
+        typeof s.rfilename === 'string' &&
+        s.rfilename.toLowerCase().endsWith('.gguf') &&
+        typeof s.size === 'number' &&
+        Number.isFinite(s.size) &&
+        s.size > 0,
+    );
+    const preferredGguf =
+      ggufs.find((s) => /q4_k_m|q4_0|iq4|q4/i.test(String(s.rfilename))) ??
+      ggufs.sort((a, b) => Number(a.size) - Number(b.size))[0];
+    if (preferredGguf) {
+      sizeBytes = Number(preferredGguf.size);
+      sizeBasis = 'exact';
+    } else if (
+      item.safetensors &&
+      typeof item.safetensors === 'object' &&
+      typeof (item.safetensors as Record<string, unknown>).total === 'number' &&
+      Number.isFinite((item.safetensors as Record<string, unknown>).total) &&
+      ((item.safetensors as Record<string, unknown>).total as number) > 0
+    ) {
+      const params = (item.safetensors as Record<string, unknown>).total as number;
+      sizeBytes = Math.round((params / 1e9) * BYTES_PER_B_PARAM_Q4);
+      sizeBasis = 'estimated-q4';
+    }
+
+    const rawDate =
+      typeof item.lastModified === 'string'
+        ? item.lastModified
+        : typeof item.createdAt === 'string'
+          ? item.createdAt
+          : null;
+    const releasedAt = rawDate && !Number.isNaN(Date.parse(rawDate)) ? new Date(rawDate).toISOString() : null;
+    out.push({
+      source: 'huggingface',
+      name: id,
+      sizeBytes,
+      sizeBasis,
+      licence,
+      releasedAt,
+      url: `https://huggingface.co/${id}`,
+    });
+  }
+  return out;
+}
+
+export function parseOllamaLibraryHtml(html: string, nowMs = Date.now()): RawScoutEntry[] {
+  if (typeof html !== 'string') throw Error('Invalid Ollama library response');
+  const out: RawScoutEntry[] = [];
+  const blockPattern = /<a\b[^>]*href="\/library\/([a-zA-Z0-9._-]+)"[^>]*>([\s\S]*?)<\/a>/g;
+  const seen = new Set<string>();
+  let match: RegExpExecArray | null;
+  while ((match = blockPattern.exec(html)) !== null) {
+    const slug = match[1].trim();
+    const inner = match[2];
+    if (!slug || seen.has(slug)) continue;
+    seen.add(slug);
+    const sizeMatches = [...inner.matchAll(/<span[^>]*x-test-size[^>]*>([^<]+)<\/span>/gi)].map((m) => m[1].trim());
+    const sizes = sizeMatches.length ? sizeMatches : [''];
+    const updatedMatch = /<span[^>]*x-test-updated[^>]*>([^<]+)<\/span>/i.exec(inner);
+    const releasedAt = updatedMatch ? parseRelativeDate(updatedMatch[1], nowMs) : null;
+    const descMatch = /<p[^>]*>([\s\S]*?)<\/p>/i.exec(inner);
+    const notes = descMatch
+      ? descMatch[1]
+          .replace(/<[^>]+>/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+      : undefined;
+    for (const tag of sizes) {
+      const name = tag ? `${slug}:${tag.toLowerCase()}` : slug;
+      const est = tag ? parseParamTagToBytes(tag) : null;
+      out.push({
+        source: 'ollama',
+        name,
+        sizeBytes: est,
+        sizeBasis: est !== null ? 'estimated-q4' : 'unknown',
+        licence: 'unknown',
+        releasedAt,
+        url: `https://ollama.com/library/${slug}`,
+        ...(notes ? { notes } : {}),
+      });
+    }
+  }
+  return out;
+}
+
+async function boundedTextFetch(urlString: string, fetcher: typeof fetch, timeoutMs: number): Promise<string> {
+  const url = new URL(urlString);
+  if (url.protocol !== 'https:' || !ALLOWED_HOSTS.has(url.hostname))
+    throw Error('Scout only allows HTTPS metadata requests to huggingface.co and ollama.com');
+  const response = await fetcher(url.toString(), {
+    method: 'GET',
+    redirect: 'error',
+    headers: { accept: 'application/json, text/html;q=0.9' },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!response.ok) throw Error(`HTTP ${response.status}`);
+  const reader = response.body?.getReader();
+  if (!reader) return await response.text();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const part = await reader.read();
+      if (part.done) break;
+      total += part.value.length;
+      if (total > MAX_RESPONSE_BYTES) throw Error('Scout response exceeded 2 MiB budget');
+      chunks.push(part.value);
+    }
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
+function ledgerCoverageByModel(
+  ledger: Ledger | { schemaVersion: 1; entries: Ledger['entries'] } | undefined,
+  profiles: Profile[],
+  knownModels: string[],
+): Map<string, number> {
+  const map = new Map<string, number>();
+  for (const name of knownModels) map.set(normalizeModelKey(name), Number.POSITIVE_INFINITY);
+  if (!ledger) return map;
+  const validatedLedger = validateLedger(ledger);
+  const hashToModel = new Map<string, string>();
+  for (const p of profiles) {
+    const valid = validateProfile(p);
+    hashToModel.set(hash(evidenceProfile(valid)), normalizeModelKey(valid.model));
+  }
+  for (const entry of validatedLedger.entries) {
+    if (!entry.profileHash) continue;
+    const model = hashToModel.get(entry.profileHash);
+    if (!model) continue;
+    const ts = Date.parse(entry.finished);
+    if (Number.isNaN(ts)) continue;
+    const prev = map.get(model) ?? -Infinity;
+    if (ts > prev) map.set(model, ts);
+  }
+  return map;
+}
+
+export async function scoutCandidates(options: ScoutOptions): Promise<ScoutReport> {
+  if (!Array.isArray(options.machines) || !options.machines.length)
+    throw Error('Scout requires at least one validated machine profile');
+  const maxMemoryFraction = options.maxMemoryFraction ?? 0.7;
+  if (!Number.isFinite(maxMemoryFraction) || maxMemoryFraction <= 0 || maxMemoryFraction > 1)
+    throw Error('Invalid maxMemoryFraction');
+  const machines = options.machines.map((m) => {
+    const valid = validateMachineProfile(m);
+    return {
+      id: valid.id,
+      memoryBytes: valid.memoryBytes,
+      budgetBytes: Math.floor(valid.memoryBytes * maxMemoryFraction),
+    };
+  });
+  const sources: ScoutSource[] = options.sources?.length ? [...new Set(options.sources)] : ['ollama', 'huggingface'];
+  if (sources.some((s) => s !== 'ollama' && s !== 'huggingface')) throw Error('Invalid scout source');
+  const limit = options.limit ?? 20;
+  if (!Number.isSafeInteger(limit) || limit < 1 || limit > 100) throw Error('Invalid scout limit');
+  const nowMs = options.nowMs ?? Date.now();
+  const timeoutMs = options.timeoutMs ?? 15_000;
+  const query = options.query?.trim() ? options.query.trim() : null;
+  const allowedLicences = new Set((options.allowedLicences ?? DEFAULT_ALLOWED_LICENCES).map(normalizeLicence));
+  const allowUnknownLicence = options.allowUnknownLicence ?? true;
+  const fetcher = options.fetch ?? fetch;
+
+  const rawEntries: RawScoutEntry[] = [];
+  const sourceErrors: { source: ScoutSource; message: string }[] = [];
+
+  if (options.catalog) {
+    for (const item of options.catalog) {
+      if (!sources.includes(item.source)) continue;
+      if (query && !`${item.name} ${item.notes ?? ''}`.toLowerCase().includes(query.toLowerCase())) continue;
+      rawEntries.push({
+        ...item,
+        licence: normalizeLicence(item.licence),
+      });
+    }
+  } else {
+    for (const source of sources) {
+      try {
+        if (source === 'huggingface') {
+          const params = new URLSearchParams({
+            sort: 'lastModified',
+            direction: '-1',
+            limit: String(Math.min(100, limit * 2)),
+            full: 'true',
+          });
+          if (query) params.set('search', query);
+          else params.set('filter', 'gguf');
+          const text = await boundedTextFetch(
+            `https://huggingface.co/api/models?${params.toString()}`,
+            fetcher,
+            timeoutMs,
+          );
+          rawEntries.push(...parseHuggingFaceModels(JSON.parse(text) as unknown));
+        } else {
+          const params = new URLSearchParams({ o: 'newest' });
+          if (query) params.set('q', query);
+          const text = await boundedTextFetch(`https://ollama.com/search?${params.toString()}`, fetcher, timeoutMs);
+          rawEntries.push(...parseOllamaLibraryHtml(text, nowMs));
+        }
+      } catch (error) {
+        sourceErrors.push({
+          source,
+          message: error instanceof Error ? error.message : String(error),
+        });
+      }
+    }
+  }
+
+  const coverage = ledgerCoverageByModel(options.ledger, options.profiles ?? [], options.knownModels ?? []);
+  const skipped = { alreadyInLedger: 0, tooLarge: 0, licenceExcluded: 0, tooOld: 0 };
+  const candidates: ScoutCandidate[] = [];
+  const seenIds = new Set<string>();
+
+  for (const entry of rawEntries) {
+    const normalized = normalizeModelKey(entry.name);
+    const id = `${entry.source}:${normalized}`;
+    if (seenIds.has(id)) continue;
+    seenIds.add(id);
+
+    // Recency check
+    const releasedMs = entry.releasedAt ? Date.parse(entry.releasedAt) : NaN;
+    if (options.sinceDays !== undefined && Number.isFinite(releasedMs)) {
+      if (nowMs - releasedMs > options.sinceDays * 86_400_000) {
+        skipped.tooOld++;
+        continue;
+      }
+    }
+
+    // Licence check
+    const licence = normalizeLicence(entry.licence);
+    const isUnknown = licence === 'unknown';
+    if (isUnknown && !allowUnknownLicence) {
+      skipped.licenceExcluded++;
+      continue;
+    }
+    if (!isUnknown && !allowedLicences.has(licence)) {
+      skipped.licenceExcluded++;
+      continue;
+    }
+
+    // Machine memory fit check
+    const fitsMachines =
+      entry.sizeBytes === null
+        ? machines.map((m) => m.id)
+        : machines.filter((m) => entry.sizeBytes! <= m.budgetBytes).map((m) => m.id);
+    if (entry.sizeBytes !== null && fitsMachines.length === 0) {
+      skipped.tooLarge++;
+      continue;
+    }
+
+    // Ledger coverage check (new vs updated vs already covered)
+    const coveredAt = coverage.get(normalized);
+    let status: 'new' | 'updated' = 'new';
+    if (coveredAt !== undefined) {
+      if (Number.isFinite(releasedMs) && releasedMs > coveredAt) status = 'updated';
+      else {
+        skipped.alreadyInLedger++;
+        continue;
+      }
+    }
+
+    candidates.push({
+      ...entry,
+      id,
+      status,
+      licence,
+      licenceStatus: isUnknown ? 'unverified' : 'allowed',
+      fitsMachines,
+    });
+  }
+
+  candidates.sort((a, b) => {
+    const ta = a.releasedAt ? Date.parse(a.releasedAt) : 0;
+    const tb = b.releasedAt ? Date.parse(b.releasedAt) : 0;
+    return tb - ta || a.id.localeCompare(b.id);
+  });
+
+  return {
+    schemaVersion: 1,
+    proposalOnly: true,
+    generatedAt: new Date(nowMs).toISOString(),
+    sources,
+    query,
+    machines,
+    candidates: candidates.slice(0, limit),
+    skipped,
+    sourceErrors,
+  };
+}
+
+function formatSize(bytes: number | null, basis: ScoutSizeBasis): string {
+  if (bytes === null) return 'unknown';
+  const gib = (bytes / 1024 ** 3).toFixed(1);
+  return basis === 'estimated-q4' ? `~${gib} GiB (est. Q4)` : `${gib} GiB`;
+}
+
+export function formatScoutReport(report: ScoutReport): string {
+  const lines: string[] = [
+    '# Model-candidate scout proposals',
+    '',
+    'Proposal list only — no model was downloaded or run. Verify licence and quantization before pulling.',
+    '',
+    `- Generated: ${report.generatedAt}`,
+    `- Sources: ${report.sources.join(', ')}${report.query ? ` (query: \`${report.query}\`)` : ''}`,
+    `- Machines: ${report.machines.map((m) => `${m.id} (budget ${(m.budgetBytes / 1024 ** 3).toFixed(1)} / ${(m.memoryBytes / 1024 ** 3).toFixed(1)} GiB)`).join(', ')}`,
+    `- Skipped: ${report.skipped.alreadyInLedger} in ledger, ${report.skipped.tooLarge} too large, ${report.skipped.licenceExcluded} licence excluded, ${report.skipped.tooOld} older than window`,
+    '',
+  ];
+  if (report.sourceErrors.length) {
+    lines.push('## Source warnings', '');
+    for (const err of report.sourceErrors) lines.push(`- **${err.source}**: ${err.message}`);
+    lines.push('');
+  }
+  if (!report.candidates.length) {
+    lines.push('No matching new or updated model candidates found.');
+    return lines.join('\n') + '\n';
+  }
+  lines.push(
+    '| Candidate | Source | Status | Size | Licence | Released | Fits | Source link |',
+    '|---|---|---|---|---|---|---|---|',
+  );
+  for (const c of report.candidates) {
+    const lic = c.licenceStatus === 'unverified' ? `${c.licence} (check card)` : c.licence;
+    const rel = c.releasedAt ? c.releasedAt.slice(0, 10) : 'unknown';
+    lines.push(
+      `| \`${c.name}\` | ${c.source} | ${c.status} | ${formatSize(c.sizeBytes, c.sizeBasis)} | ${lic} | ${rel} | ${c.fitsMachines.join(', ')} | ${c.url} |`,
+    );
+  }
+  return lines.join('\n') + '\n';
+}

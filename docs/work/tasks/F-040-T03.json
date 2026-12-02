@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "F-040-T03",
+  "parent": "F-040",
+  "title": "Owner: run `gauntlet scout` and review proposed model candidates",
+  "goal": "Owner sees real candidate proposals for their machines and decides whether any merit a profile and night run",
+  "status": "planned",
+  "ownerLink": "docs/MAC-PROFILES.md",
+  "acceptance": [
+    "Owner runs `gauntlet scout --machines=<machine.json> --ledger=<ledger.json> --profiles=<profiles>` (optionally with --query) and confirms the proposal list is useful and accurate"
+  ],
+  "dependsOn": [
+    "F-040-T02"
+  ],
+  "resources": [
+    "docs/work/records/F-040.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "owner-release"
+  ],
+  "privacy": "Public model metadata only; no weights pulled without owner action.",
+  "validation": [
+    "Owner confirmation recorded in F-040"
+  ],
+  "escalation": [
+    "Any model pull or evaluation run requires explicit owner approval"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "Estimated 2026-12-02 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-02",
+    "ownerHours": 0.25,
+    "ownerKind": "procedure"
+  },
+  "prs": []
+}

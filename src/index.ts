@@ -1899,3 +1899,11 @@ export type {
   NightSummaryStage,
   NightRunSummary,
 } from './night-runner.ts';
+export {
+  DEFAULT_ALLOWED_LICENCES,
+  parseHuggingFaceModels,
+  parseOllamaLibraryHtml,
+  scoutCandidates,
+  formatScoutReport,
+} from './scout.ts';
+export type { ScoutSource, ScoutSizeBasis, RawScoutEntry, ScoutCandidate, ScoutReport, ScoutOptions } from './scout.ts';

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "F-040-T02",
+  "parent": "F-040",
+  "title": "CLI command `gauntlet scout` and protocol documentation",
+  "goal": "Users and agents can run `gauntlet scout` to get a JSON or Markdown proposal table without downloading or running any model",
+  "status": "closed",
+  "acceptance": [
+    "`bin/gauntlet.mjs scout` supports --machines, --ledger, --profiles, --query, --since-days, --allow-licences, --sources, --limit, --catalog, --json and --out",
+    "CLI integration tests verify Markdown and JSON output, --out safety checks and invalid flag refusal; no new procedure added"
+  ],
+  "dependsOn": [
+    "F-040-T01"
+  ],
+  "resources": [
+    "bin/gauntlet.mjs",
+    "docs/PROTOCOL.md",
+    "test/scout.test.ts",
+    "docs/work/records/F-040.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Public model metadata and neutral invented test fixtures only; no credentials or tokens sent.",
+  "validation": [
+    "npm test",
+    "npm run build",
+    "npm run check:work",
+    "npm run check:backlog"
+  ],
+  "escalation": [
+    "No new process rules or procedures (process freeze)"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-02 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-02",
+    "agentHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "prs": [
+    {
+      "pr": 150,
+      "note": "gauntlet scout CLI command and docs"
+    }
+  ]
+}
