@@ -154,6 +154,14 @@ Mapped cases are implemented coverage, not model qualification. Evidence retains
 | [scheduling-time@1.0.0 / zone-conversion-holdout](../examples/scheduling-time-v1.json) | scheduling-time | time-zones, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
 | [scheduling-time@1.0.0 / rome-summer-time-regression](../examples/scheduling-time-v1.json) | scheduling-time | time-zones, time-arithmetic, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
 | [scheduling-time@1.0.0 / rome-summer-time-holdout](../examples/scheduling-time-v1.json) | scheduling-time | time-zones, time-arithmetic, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [estimation@1.0.0 / critical-path-regression](../examples/estimation-v1.json) | estimation | critical-path, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [estimation@1.0.0 / critical-path-holdout](../examples/estimation-v1.json) | estimation | critical-path, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [estimation@1.0.0 / calibration-regression](../examples/estimation-v1.json) | estimation | calibration, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [estimation@1.0.0 / calibration-holdout](../examples/estimation-v1.json) | estimation | calibration, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [estimation@1.0.0 / three-point-regression](../examples/estimation-v1.json) | estimation | three-point, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [estimation@1.0.0 / unit-choice-regression](../examples/estimation-v1.json) | estimation | unit-choice, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [estimation@1.0.0 / missing-figure-regression](../examples/estimation-v1.json) | estimation | decline-missing, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [estimation@1.0.0 / missing-figure-holdout](../examples/estimation-v1.json) | estimation | decline-missing, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
 
 ## Area coverage
 
@@ -166,7 +174,7 @@ Mapped cases are implemented coverage, not model qualification. Evidence retains
 - logic-planning: 4 mapped cases
 - cad-3d: 21 mapped cases
 - backlog-management: 0 mapped cases
-- estimation: 0 mapped cases
+- estimation: 8 mapped cases
 - ci-operations: 0 mapped cases
 - research: 0 mapped cases
 - tools: 12 mapped cases
