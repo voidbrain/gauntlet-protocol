@@ -154,10 +154,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-009-t01"></a>B-009-T01 — Tool-use pack v2: state the decision shape, add native tool-calling cases | 2 h | 0 h | 2 h | Planned | packs |
-| 🟡 Medium | **Total** | 2 h | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-009-t01"></a>B-009-T01 — Tool-use pack v2: state the decision shape, add native tool-calling cases | 2 h | 0 h | 2 h | Planned | packs | PR #157 record |
+| 🟡 Medium | **Total** | 2 h | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -166,7 +166,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: B-009-T01: PR #157 record. [#157](https://github.com/voidbrain/gauntlet-protocol/pull/157) |
 | Opened | 2026-12-03 |
 | Verification | Unit/integration · Pending · not started |
 | Reviewed | 2026-12-03 |
