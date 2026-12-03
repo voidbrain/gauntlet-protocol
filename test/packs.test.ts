@@ -78,6 +78,23 @@ test('structured-output robustness pack has both splits and deterministic semant
   assert.equal(failing.results[0].status, 'failed');
 });
 
+// B-009: a model can only pass what it is told. Every key a tool-use case grades, and every fixed value it expects
+// (an action or a reason, not the tool or its arguments, which the case's own task names), is stated in the case's
+// messages or its response schema.
+test('tool-use cases state the decision shape they grade (B-009)', () => {
+  const pack = load('examples/tool-use-v1.json');
+  assert.equal(pack.version, '2.0.0');
+  for (const entry of pack.cases) {
+    const told = entry.messages.map((m) => m.content).join('\n') + JSON.stringify(entry.responseFormat ?? '');
+    const value = entry.expected!.value as Record<string, unknown>;
+    for (const key of Object.keys(value)) assert.match(told, new RegExp(`"${key}"`), `${entry.id}: key ${key}`);
+    for (const key of ['action', 'reason'])
+      if (typeof value[key] === 'string')
+        assert.ok(told.includes(`"${value[key]}"`), `${entry.id}: ${key} value ${String(value[key])}`);
+    assert.notEqual(entry.responseFormat, undefined, `${entry.id}: response schema`);
+  }
+});
+
 test('tool-use pack covers selection, refusal and schema-shaped arguments', async () => {
   const pack = load('examples/tool-use-v1.json');
   assert.deepEqual(new Set(pack.cases.map((entry) => entry.split)), new Set(['regression', 'holdout']));
