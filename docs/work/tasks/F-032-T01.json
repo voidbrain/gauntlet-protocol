@@ -38,14 +38,17 @@
     "estimate": "2.0 h agent",
     "basis": "A grader kind with three rules, fixtures and docs. Estimated 2026-11-26 at agent speed from the coordinator:F-016 shared-asset review. Not a measurement.",
     "reviewed": "2026-11-26",
-    "agentHours": 2.0,
-    "baselineAgentHours": 2.0,
-    "estimateAgentHours": 2.0
+    "agentHours": 2,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
   },
   "prs": [
     {
       "pr": 126,
       "note": "plan"
     }
+  ],
+  "areas": [
+    "runner-and-tools"
   ]
 }

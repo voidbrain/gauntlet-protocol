@@ -49,5 +49,8 @@
       "pr": 148,
       "note": "mesh-generation.md decision draft for owner approval"
     }
+  ],
+  "areas": [
+    "packs"
   ]
 }

@@ -42,5 +42,8 @@
       "note": "plan"
     }
   ],
-  "ownerLink": "docs/guides/release.md"
+  "ownerLink": "docs/guides/release.md",
+  "areas": [
+    "packs"
+  ]
 }

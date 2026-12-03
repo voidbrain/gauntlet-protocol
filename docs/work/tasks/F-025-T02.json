@@ -36,5 +36,8 @@
     "agentHours": 0,
     "ownerHours": 0.25,
     "ownerKind": "procedure"
-  }
+  },
+  "areas": [
+    "packs"
+  ]
 }
