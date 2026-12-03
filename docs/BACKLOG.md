@@ -29,11 +29,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
-|---|---|---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="f-032-t01"></a>F-032-T01 — json-match grader with fixtures and PROTOCOL text | 2 h | 0 h | 2 h | Planned | — | [F-032-T02](#f-032-t02), [F-035-T04](#f-035-t04) | 🤖 | PR #126 plan |
-| 🟢 Small | <a id="f-032-t02"></a>F-032-T02 — Owner tags the release carrying json-match | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-032-T01](#f-032-t01) | — | ⏳ 🧑‍🔧 | PR #126 plan |
-| 🟡 Medium | **Total** | 2 h | 0 h (0 of 2 steps recorded) | 2 h agent + 0.25 h owner | 0 of 2 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟡 Medium | <a id="f-032-t01"></a>F-032-T01 — json-match grader with fixtures and PROTOCOL text | 2 h | 0 h | 2 h | Planned | — | [F-032-T02](#f-032-t02), [F-035-T04](#f-035-t04) | runner-and-tools | 🤖 | PR #126 plan |
+| 🟢 Small | <a id="f-032-t02"></a>F-032-T02 — Owner tags the release carrying json-match | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-032-T01](#f-032-t01) | — | runner-and-tools | ⏳ 🧑‍🔧 | PR #126 plan |
+| 🟡 Medium | **Total** | 2 h | 0 h (0 of 2 steps recorded) | 2 h agent + 0.25 h owner | 0 of 2 completed | | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -68,11 +68,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
-|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="b-006-t03"></a>B-006-T03 — Re-measure gemma4:12b on the fixed pack and record it | 0.5 h | 0 h | 0.5 h | Planned | — | [B-006-T04](#b-006-t04) | 🤖 | PR #133 plan |
-| 🟢 Small | <a id="b-006-t04"></a>B-006-T04 — Owner tags the release carrying the fixed bilingual pack | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [B-006-T03](#b-006-t03) | — | ⏳ 🧑‍🔧 | PR #133 plan |
-| 🟢 Small | **Total** | 2.5 h | 0 h (0 of 4 steps recorded) | 0.5 h agent + 0.25 h owner | 2 of 4 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="b-006-t03"></a>B-006-T03 — Re-measure gemma4:12b on the fixed pack and record it | 0.5 h | 0 h | 0.5 h | Planned | — | [B-006-T04](#b-006-t04) | packs | 🤖 | PR #133 plan |
+| 🟢 Small | <a id="b-006-t04"></a>B-006-T04 — Owner tags the release carrying the fixed bilingual pack | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [B-006-T03](#b-006-t03) | — | packs | ⏳ 🧑‍🔧 | PR #133 plan |
+| 🟢 Small | **Total** | 2.5 h | 0 h (0 of 4 steps recorded) | 0.5 h agent + 0.25 h owner | 2 of 4 completed | | | | | |
 
 <details><summary>Done steps (2)</summary>
 
@@ -116,10 +116,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-034-t01"></a>F-034-T01 — Write docs/guides/project-packs.md | 0.75 h | 0 h | 0.75 h | Planned | PR #126 plan |
-| 🟢 Small | **Total** | 0.75 h | 0 h (0 of 1 steps recorded) | 0.75 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-034-t01"></a>F-034-T01 — Write docs/guides/project-packs.md | 0.75 h | 0 h | 0.75 h | Planned | packs | PR #126 plan |
+| 🟢 Small | **Total** | 0.75 h | 0 h (0 of 1 steps recorded) | 0.75 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -154,10 +154,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-033-t01"></a>F-033-T01 — gauntlet validate --tools with fixtures | 1.5 h | 0 h | 1.5 h | Planned | PR #126 plan |
-| 🟡 Medium | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-033-t01"></a>F-033-T01 — gauntlet validate --tools with fixtures | 1.5 h | 0 h | 1.5 h | Planned | runner-and-tools | PR #126 plan |
+| 🟡 Medium | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -192,12 +192,12 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
-|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-007-t01"></a>B-007-T01 — Investigate: reproduce "Inconsistent token totals" and find the producing path | 0.75 h | 0 h | 0 h | Implemented; verification pending | — | [B-007-T02](#b-007-t02) | PR #133 plan; PR #145 implemented |
-| 🟢 Small | <a id="b-007-t02"></a>B-007-T02 — Make producer and validator agree on unknown usage (failing test first) | 1 h | 0 h | 0 h | Implemented; verification pending | [B-007-T01](#b-007-t01) | — | PR #133 plan; PR #145 implemented |
-| 🟢 Small | <a id="b-007-t03"></a>B-007-T03 — Document the not-run cascade after an error or timeout, and decide whether it stays | 0.5 h | 0 h | 0 h | Implemented; verification pending | — | — | PR #133 plan; PR #145 implemented |
-| 🟢 Small | **Total** | 2.25 h | 0 h (0 of 3 steps recorded) | 0 h | 0 of 3 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-007-t01"></a>B-007-T01 — Investigate: reproduce "Inconsistent token totals" and find the producing path | 0.75 h | 0 h | 0 h | Implemented; verification pending | — | [B-007-T02](#b-007-t02) | runner-and-tools | PR #133 plan; PR #145 implemented |
+| 🟢 Small | <a id="b-007-t02"></a>B-007-T02 — Make producer and validator agree on unknown usage (failing test first) | 1 h | 0 h | 0 h | Implemented; verification pending | [B-007-T01](#b-007-t01) | — | runner-and-tools | PR #133 plan; PR #145 implemented |
+| 🟢 Small | <a id="b-007-t03"></a>B-007-T03 — Document the not-run cascade after an error or timeout, and decide whether it stays | 0.5 h | 0 h | 0 h | Implemented; verification pending | — | — | runner-and-tools | PR #133 plan; PR #145 implemented |
+| 🟢 Small | **Total** | 2.25 h | 0 h (0 of 3 steps recorded) | 0 h | 0 of 3 completed | | | | |
 
 <details>
 <summary>Next action, estimates and PR history</summary>
@@ -232,10 +232,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-008-t01"></a>B-008-T01 — Find why the cad-3d build case errored and report setup failures before the model runs | 1.25 h | 0 h | 0 h | Implemented; verification pending | PR #140 record; PR #146 implemented |
-| 🟢 Small | **Total** | 1.25 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-008-t01"></a>B-008-T01 — Find why the cad-3d build case errored and report setup failures before the model runs | 1.25 h | 0 h | 0 h | Implemented; verification pending | runner-and-tools | PR #140 record; PR #146 implemented |
+| 🟢 Small | **Total** | 1.25 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -270,11 +270,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
-|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-023-t01"></a>F-023-T01 — scheduling-time-v1 pack with exact date and time answers | 1 h | 0 h | 1 h | Implemented; verification pending | — | [F-023-T02](#f-023-t02) | 🤖 | PR #151 |
-| 🟢 Small | <a id="f-023-t02"></a>F-023-T02 — Release scheduling-time-v1 | — | 0 h | 0 h agent + 0.25 h owner | Planned | [F-023-T01](#f-023-t01) | — | ⏳ 🧑‍🔧 | — |
-| 🟢 Small | **Total** | 1 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 1 h agent + 0.25 h owner | 0 of 2 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-023-t01"></a>F-023-T01 — scheduling-time-v1 pack with exact date and time answers | 1 h | 0 h | 1 h | Implemented; verification pending | — | [F-023-T02](#f-023-t02) | packs | 🤖 | PR #151 |
+| 🟢 Small | <a id="f-023-t02"></a>F-023-T02 — Release scheduling-time-v1 | — | 0 h | 0 h agent + 0.25 h owner | Planned | [F-023-T01](#f-023-t01) | — | packs | ⏳ 🧑‍🔧 | — |
+| 🟢 Small | **Total** | 1 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 1 h agent + 0.25 h owner | 0 of 2 completed | | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -309,11 +309,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
-|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-024-t01"></a>F-024-T01 — estimation-v1 pack: evidence in the prompt, decline on missing figures | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | — | [F-024-T02](#f-024-t02) | 🤖 | PR #152 |
-| 🟢 Small | <a id="f-024-t02"></a>F-024-T02 — Release estimation-v1 | — | 0 h | 0 h agent + 0.25 h owner | Planned | [F-024-T01](#f-024-t01) | — | ⏳ 🧑‍🔧 | — |
-| 🟢 Small | **Total** | 0.75 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.75 h agent + 0.25 h owner | 0 of 2 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-024-t01"></a>F-024-T01 — estimation-v1 pack: evidence in the prompt, decline on missing figures | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | — | [F-024-T02](#f-024-t02) | packs | 🤖 | PR #152 |
+| 🟢 Small | <a id="f-024-t02"></a>F-024-T02 — Release estimation-v1 | — | 0 h | 0 h agent + 0.25 h owner | Planned | [F-024-T01](#f-024-t01) | — | packs | ⏳ 🧑‍🔧 | — |
+| 🟢 Small | **Total** | 0.75 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.75 h agent + 0.25 h owner | 0 of 2 completed | | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -348,10 +348,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-030-t01"></a>F-030-T01 — Roadmap status tool and CI check | 1 h | 0 h | 1 h | Planned | PR #125 plan |
-| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-030-t01"></a>F-030-T01 — Roadmap status tool and CI check | 1 h | 0 h | 1 h | Planned | maintenance | PR #125 plan |
+| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -386,10 +386,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-031-t01"></a>F-031-T01 — SBOM step in CI | 0.5 h | 0 h | 0.5 h | Planned | PR #125 plan |
-| 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-031-t01"></a>F-031-T01 — SBOM step in CI | 0.5 h | 0 h | 0.5 h | Planned | maintenance | PR #125 plan |
+| 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -424,11 +424,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
-|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-037-t03"></a>F-037-T03 — Night run of the drone-part cases on local models | 0.75 h | 0 h | 0.75 h | Planned | — | [F-037-T04](#f-037-t04) | PR #139 plan |
-| 🟢 Small | <a id="f-037-t04"></a>F-037-T04 — Owner print check of the two best generated parts | — | 0 h | 0.5 h owner | Planned | [F-037-T03](#f-037-t03) | — | PR #139 plan |
-| 🟢 Small | **Total** | 3.25 h (3 of 4 steps) | 0 h (0 of 4 steps recorded) | 0.75 h agent + 0.5 h owner | 2 of 4 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-037-t03"></a>F-037-T03 — Night run of the drone-part cases on local models | 0.75 h | 0 h | 0.75 h | Planned | — | [F-037-T04](#f-037-t04) | packs | PR #139 plan |
+| 🟢 Small | <a id="f-037-t04"></a>F-037-T04 — Owner print check of the two best generated parts | — | 0 h | 0.5 h owner | Planned | [F-037-T03](#f-037-t03) | — | packs | PR #139 plan |
+| 🟢 Small | **Total** | 3.25 h (3 of 4 steps) | 0 h (0 of 4 steps recorded) | 0.75 h agent + 0.5 h owner | 2 of 4 completed | | | | |
 
 <details><summary>Done steps (2)</summary>
 
@@ -472,11 +472,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who |
-|---|---|---|---|---|---|---|---|:---:|
-| 🟡 Medium | <a id="f-025-t01"></a>F-025-T01 — research-v1 pack over supplied sources with cited ids | 1.25 h | 0 h | 1.25 h | Planned | — | [F-025-T02](#f-025-t02) | 🤖 |
-| 🟢 Small | <a id="f-025-t02"></a>F-025-T02 — Release research-v1 | — | 0 h | 0 h agent + 0.25 h owner | Planned | [F-025-T01](#f-025-t01) | — | ⏳ 🧑‍🔧 |
-| 🟡 Medium | **Total** | 1.25 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 1.25 h agent + 0.25 h owner | 0 of 2 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who |
+|---|---|---|---|---|---|---|---|---|:---:|
+| 🟡 Medium | <a id="f-025-t01"></a>F-025-T01 — research-v1 pack over supplied sources with cited ids | 1.25 h | 0 h | 1.25 h | Planned | — | [F-025-T02](#f-025-t02) | packs | 🤖 |
+| 🟢 Small | <a id="f-025-t02"></a>F-025-T02 — Release research-v1 | — | 0 h | 0 h agent + 0.25 h owner | Planned | [F-025-T01](#f-025-t01) | — | packs | ⏳ 🧑‍🔧 |
+| 🟡 Medium | **Total** | 1.25 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 1.25 h agent + 0.25 h owner | 0 of 2 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -511,11 +511,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
-|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-028-t01"></a>F-028-T01 — Threat-map checker with the closed-gap rule | 1 h | 0 h | 1 h | Planned | — | [F-028-T02](#f-028-t02) | PR #125 plan |
-| 🟡 Medium | <a id="f-028-t02"></a>F-028-T02 — Write the threat map | 1.5 h | 0 h | 1.5 h | Planned | [F-028-T01](#f-028-t01) | — | PR #125 plan |
-| 🟡 Medium | **Total** | 2.5 h | 0 h (0 of 2 steps recorded) | 2.5 h | 0 of 2 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-028-t01"></a>F-028-T01 — Threat-map checker with the closed-gap rule | 1 h | 0 h | 1 h | Planned | — | [F-028-T02](#f-028-t02) | maintenance | PR #125 plan |
+| 🟡 Medium | <a id="f-028-t02"></a>F-028-T02 — Write the threat map | 1.5 h | 0 h | 1.5 h | Planned | [F-028-T01](#f-028-t01) | — | maintenance | PR #125 plan |
+| 🟡 Medium | **Total** | 2.5 h | 0 h (0 of 2 steps recorded) | 2.5 h | 0 of 2 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -550,11 +550,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
-|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-029-t01"></a>F-029-T01 — Licence allow-list tool | 1.5 h | 0 h | 1.5 h | Planned | — | [F-029-T02](#f-029-t02) | PR #125 plan |
-| 🟢 Small | <a id="f-029-t02"></a>F-029-T02 — Run the licence check in CI | 0.5 h | 0 h | 0.5 h | Planned | [F-029-T01](#f-029-t01) | — | PR #125 plan |
-| 🟡 Medium | **Total** | 2 h | 0 h (0 of 2 steps recorded) | 2 h | 0 of 2 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-029-t01"></a>F-029-T01 — Licence allow-list tool | 1.5 h | 0 h | 1.5 h | Planned | — | [F-029-T02](#f-029-t02) | maintenance | PR #125 plan |
+| 🟢 Small | <a id="f-029-t02"></a>F-029-T02 — Run the licence check in CI | 0.5 h | 0 h | 0.5 h | Planned | [F-029-T01](#f-029-t01) | — | maintenance | PR #125 plan |
+| 🟡 Medium | **Total** | 2 h | 0 h (0 of 2 steps recorded) | 2 h | 0 of 2 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -589,16 +589,16 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who |
-|---|---|---|---|---|---|---|---|:---:|
-| 🟢 Small | <a id="f-035-t01"></a>F-035-T01 — Design: image-case format, fixtures and graders | 0.75 h | 0 h | 0.75 h | Planned | — | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03) | 🤖 |
-| 🟢 Small | <a id="f-035-t02"></a>F-035-T02 — OCR-with-tolerance and checklist graders (failing test first) | 1 h | 0 h | 1 h | Planned | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | ⏳ 🤖 |
-| 🟢 Small | <a id="f-035-t03"></a>F-035-T03 — Fixture images drawn by code | 1 h | 0 h | 1 h | Planned | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | ⏳ 🤖 |
-| 🟢 Small | <a id="f-035-t04"></a>F-035-T04 — Cases: image plus question, Italian and English | 1 h | 0 h | 1 h | Planned | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03), [F-032-T01](#f-032-t01) | [F-035-T05](#f-035-t05) | ⏳ 🤖 |
-| 🟢 Small | <a id="f-035-t05"></a>F-035-T05 — Pack file, runner and index entry | 0.75 h | 0 h | 0.75 h | Planned | [F-035-T04](#f-035-t04) | [F-035-T06](#f-035-t06) | ⏳ 🤖 |
-| 🟢 Small | <a id="f-035-t06"></a>F-035-T06 — Run the pack against gemma4:12b | 0.5 h | 0 h | 0.5 h | Planned | [F-035-T05](#f-035-t05) | [F-035-T07](#f-035-t07) | ⏳ 🤖 |
-| 🟢 Small | <a id="f-035-t07"></a>F-035-T07 — Owner tags the release carrying vision-v1 | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-035-T06](#f-035-t06) | — | ⏳ 🧑‍🔧 |
-| 🔴 Large | **Total** | 5 h | 0 h (0 of 7 steps recorded) | 5 h agent + 0.25 h owner | 0 of 7 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who |
+|---|---|---|---|---|---|---|---|---|:---:|
+| 🟢 Small | <a id="f-035-t01"></a>F-035-T01 — Design: image-case format, fixtures and graders | 0.75 h | 0 h | 0.75 h | Planned | — | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03) | packs | 🤖 |
+| 🟢 Small | <a id="f-035-t02"></a>F-035-T02 — OCR-with-tolerance and checklist graders (failing test first) | 1 h | 0 h | 1 h | Planned | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs | ⏳ 🤖 |
+| 🟢 Small | <a id="f-035-t03"></a>F-035-T03 — Fixture images drawn by code | 1 h | 0 h | 1 h | Planned | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs | ⏳ 🤖 |
+| 🟢 Small | <a id="f-035-t04"></a>F-035-T04 — Cases: image plus question, Italian and English | 1 h | 0 h | 1 h | Planned | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03), [F-032-T01](#f-032-t01) | [F-035-T05](#f-035-t05) | packs | ⏳ 🤖 |
+| 🟢 Small | <a id="f-035-t05"></a>F-035-T05 — Pack file, runner and index entry | 0.75 h | 0 h | 0.75 h | Planned | [F-035-T04](#f-035-t04) | [F-035-T06](#f-035-t06) | packs | ⏳ 🤖 |
+| 🟢 Small | <a id="f-035-t06"></a>F-035-T06 — Run the pack against gemma4:12b | 0.5 h | 0 h | 0.5 h | Planned | [F-035-T05](#f-035-t05) | [F-035-T07](#f-035-t07) | packs | ⏳ 🤖 |
+| 🟢 Small | <a id="f-035-t07"></a>F-035-T07 — Owner tags the release carrying vision-v1 | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-035-T06](#f-035-t06) | — | packs | ⏳ 🧑‍🔧 |
+| 🔴 Large | **Total** | 5 h | 0 h (0 of 7 steps recorded) | 5 h agent + 0.25 h owner | 0 of 7 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -633,10 +633,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
-|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-021-t05"></a>F-021-T05 — Release image-generation-v1 | — | 0 h | 0 h agent + 0.25 h owner | Planned | [🧑‍🔧](guides/release.md) | — |
-| 🟢 Small | **Total** | 9.5 h (6 of 9 steps) | 0 h (0 of 9 steps recorded) | 0.25 h owner | 8 of 9 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
+|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-021-t05"></a>F-021-T05 — Release image-generation-v1 | — | 0 h | 0 h agent + 0.25 h owner | Planned | packs | [🧑‍🔧](guides/release.md) | — |
+| 🟢 Small | **Total** | 9.5 h (6 of 9 steps) | 0 h (0 of 9 steps recorded) | 0.25 h owner | 8 of 9 completed | | | |
 
 <details><summary>Done steps (8)</summary>
 
@@ -686,10 +686,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
-|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-036-t09"></a>F-036-T09 — Owner approves a first real night plan and reviews the morning report | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [🧑‍🔧](MAC-PROFILES.md) | — |
-| 🟢 Small | **Total** | 8 h | 0 h (0 of 9 steps recorded) | 0.5 h owner | 8 of 9 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
+|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-036-t09"></a>F-036-T09 — Owner approves a first real night plan and reviews the morning report | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | runner-and-tools | [🧑‍🔧](MAC-PROFILES.md) | — |
+| 🟢 Small | **Total** | 8 h | 0 h (0 of 9 steps recorded) | 0.5 h owner | 8 of 9 completed | | | |
 
 <details><summary>Done steps (8)</summary>
 
@@ -740,10 +740,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
-|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-040-t03"></a>F-040-T03 — Owner: run &#96;gauntlet scout&#96; and review proposed model candidates | — | 0 h | 0.25 h owner | Planned | [🧑‍🔧](MAC-PROFILES.md) | — |
-| 🟢 Small | **Total** | 2.5 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 0.25 h owner | 2 of 3 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
+|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-040-t03"></a>F-040-T03 — Owner: run &#96;gauntlet scout&#96; and review proposed model candidates | — | 0 h | 0.25 h owner | Planned | runner-and-tools | [🧑‍🔧](MAC-PROFILES.md) | — |
+| 🟢 Small | **Total** | 2.5 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 0.25 h owner | 2 of 3 completed | | | |
 
 <details><summary>Done steps (2)</summary>
 
@@ -787,12 +787,12 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
-|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-039-t04"></a>F-039-T04 — Owner review of the case set's realism | — | 0 h | 0.5 h owner | Planned | — | [F-039-T05](#f-039-t05) | [🤔](decisions/aero-design.md) | PR #139 plan |
-| 🟢 Small | <a id="f-039-t05"></a>F-039-T05 — Night run of the aero pack on local models | 0.75 h | 0 h | 0.75 h | Planned | [F-039-T04](#f-039-t04) | [F-039-T06](#f-039-t06) | ⏳ 🤖 | PR #139 plan |
-| 🟢 Small | <a id="f-039-t06"></a>F-039-T06 — Results summary: which model to trust for which calculation | 0.75 h | 0 h | 0.75 h | Planned | [F-039-T05](#f-039-t05) | — | ⏳ 🤖 | PR #139 plan |
-| 🟡 Medium | **Total** | 6 h (5 of 6 steps) | 0 h (0 of 6 steps recorded) | 1.5 h agent + 0.5 h owner | 3 of 6 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-039-t04"></a>F-039-T04 — Owner review of the case set's realism | — | 0 h | 0.5 h owner | Planned | — | [F-039-T05](#f-039-t05) | packs | [🤔](decisions/aero-design.md) | PR #139 plan |
+| 🟢 Small | <a id="f-039-t05"></a>F-039-T05 — Night run of the aero pack on local models | 0.75 h | 0 h | 0.75 h | Planned | [F-039-T04](#f-039-t04) | [F-039-T06](#f-039-t06) | packs | ⏳ 🤖 | PR #139 plan |
+| 🟢 Small | <a id="f-039-t06"></a>F-039-T06 — Results summary: which model to trust for which calculation | 0.75 h | 0 h | 0.75 h | Planned | [F-039-T05](#f-039-t05) | — | packs | ⏳ 🤖 | PR #139 plan |
+| 🟡 Medium | **Total** | 6 h (5 of 6 steps) | 0 h (0 of 6 steps recorded) | 1.5 h agent + 0.5 h owner | 3 of 6 completed | | | | | |
 
 <details><summary>Done steps (3)</summary>
 
@@ -837,15 +837,15 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
-|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-038-t01"></a>F-038-T01 — Design: runtime, generators and mesh grader | 1 h | 0 h | 1 h | Planned | — | [F-038-T02](#f-038-t02), [F-038-T03](#f-038-t03) | PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval |
-| 🟢 Small | <a id="f-038-t02"></a>F-038-T02 — Host check: install the chosen image-to-3D generator and run one example | — | 0 h | 0.5 h owner | Planned | [F-038-T01](#f-038-t01) | [F-038-T05](#f-038-t05) | PR #139 plan |
-| 🟡 Medium | <a id="f-038-t03"></a>F-038-T03 — Runner and deterministic mesh grader with fixtures | 2.5 h | 0 h | 2.5 h | Planned | [F-038-T01](#f-038-t01) | [F-038-T04](#f-038-t04) | PR #139 plan |
-| 🟢 Small | <a id="f-038-t04"></a>F-038-T04 — Cases: avatars, props and printable organic shapes | 1 h | 0 h | 1 h | Planned | [F-038-T03](#f-038-t03) | [F-038-T05](#f-038-t05) | PR #139 plan |
-| 🟢 Small | <a id="f-038-t05"></a>F-038-T05 — Night run of the mesh pack | 0.75 h | 0 h | 0.75 h | Planned | [F-038-T04](#f-038-t04), [F-038-T02](#f-038-t02) | [F-038-T06](#f-038-t06) | PR #139 plan |
-| 🟢 Small | <a id="f-038-t06"></a>F-038-T06 — Owner visual review of generated meshes | — | 0 h | 0.5 h owner | Planned | [F-038-T05](#f-038-t05) | — | PR #139 plan |
-| 🔴 Large | **Total** | 5.25 h (4 of 6 steps) | 0 h (0 of 6 steps recorded) | 5.25 h agent + 1 h owner | 0 of 6 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-038-t01"></a>F-038-T01 — Design: runtime, generators and mesh grader | 1 h | 0 h | 1 h | Planned | — | [F-038-T02](#f-038-t02), [F-038-T03](#f-038-t03) | packs | PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval |
+| 🟢 Small | <a id="f-038-t02"></a>F-038-T02 — Host check: install the chosen image-to-3D generator and run one example | — | 0 h | 0.5 h owner | Planned | [F-038-T01](#f-038-t01) | [F-038-T05](#f-038-t05) | packs | PR #139 plan |
+| 🟡 Medium | <a id="f-038-t03"></a>F-038-T03 — Runner and deterministic mesh grader with fixtures | 2.5 h | 0 h | 2.5 h | Planned | [F-038-T01](#f-038-t01) | [F-038-T04](#f-038-t04) | packs | PR #139 plan |
+| 🟢 Small | <a id="f-038-t04"></a>F-038-T04 — Cases: avatars, props and printable organic shapes | 1 h | 0 h | 1 h | Planned | [F-038-T03](#f-038-t03) | [F-038-T05](#f-038-t05) | packs | PR #139 plan |
+| 🟢 Small | <a id="f-038-t05"></a>F-038-T05 — Night run of the mesh pack | 0.75 h | 0 h | 0.75 h | Planned | [F-038-T04](#f-038-t04), [F-038-T02](#f-038-t02) | [F-038-T06](#f-038-t06) | packs | PR #139 plan |
+| 🟢 Small | <a id="f-038-t06"></a>F-038-T06 — Owner visual review of generated meshes | — | 0 h | 0.5 h owner | Planned | [F-038-T05](#f-038-t05) | — | packs | PR #139 plan |
+| 🔴 Large | **Total** | 5.25 h (4 of 6 steps) | 0 h (0 of 6 steps recorded) | 5.25 h agent + 1 h owner | 0 of 6 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>

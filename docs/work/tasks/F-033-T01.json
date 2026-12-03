@@ -45,5 +45,8 @@
       "pr": 126,
       "note": "plan"
     }
+  ],
+  "areas": [
+    "runner-and-tools"
   ]
 }

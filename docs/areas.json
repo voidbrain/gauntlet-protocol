@@ -1,0 +1,16 @@
+{
+  "areas": [
+    {
+      "id": "packs",
+      "title": "Domain packs"
+    },
+    {
+      "id": "runner-and-tools",
+      "title": "Runner, graders and tools"
+    },
+    {
+      "id": "maintenance",
+      "title": "Threat map, licences, SBOM, roadmap"
+    }
+  ]
+}

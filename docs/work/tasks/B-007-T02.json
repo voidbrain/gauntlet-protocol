@@ -36,8 +36,8 @@
     "basis": "Fixed 2026-12-01 in src/index.ts (producer computes usage.outputTokens from results and known using validator invariant; system resumed tokens excluded) with passing specs in test/token-totals.test.ts.",
     "reviewed": "2026-12-01",
     "agentHours": 0,
-    "baselineAgentHours": 1.0,
-    "estimateAgentHours": 1.0
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
   },
   "prs": [
     {
@@ -48,5 +48,8 @@
       "pr": 145,
       "note": "implemented"
     }
+  ],
+  "areas": [
+    "runner-and-tools"
   ]
 }
