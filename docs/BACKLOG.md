@@ -156,8 +156,8 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-009-t01"></a>B-009-T01 — Tool-use pack 2.0.0: every case states the decision shape it grades | 1 h | 0 h | 1 h | Implemented; verification pending | — | [B-009-T02](#b-009-t02) | packs | PR #157 record |
-| 🟡 Medium | <a id="b-009-t02"></a>B-009-T02 — Native tool calling: cases offer tools through the runtime and grade the tool call | 3 h | 0 h | 3 h | Planned | [B-009-T01](#b-009-t01) | — | packs | — |
+| 🟢 Small | <a id="b-009-t01"></a>B-009-T01 — Tool-use pack 2.0.0: every case states the decision shape it grades | 1 h | 0 h | 1 h | Implemented; verification pending | — | [B-009-T02](#b-009-t02) | packs | PR #157 record; PR #158 implemented |
+| 🟡 Medium | <a id="b-009-t02"></a>B-009-T02 — Native tool calling: cases offer tools through the runtime and grade the tool call | 3 h | 0 h | 3 h | Planned | [B-009-T01](#b-009-t01) | — | packs | PR #158 planned |
 | 🟡 Medium | **Total** | 4 h | 0 h (0 of 2 steps recorded) | 4 h | 0 of 2 completed | | | | |
 
 <details>
@@ -167,7 +167,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-009-T01: PR #157 record. [#157](https://github.com/voidbrain/gauntlet-protocol/pull/157) |
+| PR / evidence | Steps: B-009-T01: PR #157 record; PR #158 implemented · B-009-T02: PR #158 planned. [#157](https://github.com/voidbrain/gauntlet-protocol/pull/157) (record); fix: [#158](https://github.com/voidbrain/gauntlet-protocol/pull/158) |
 | Opened | 2026-12-03 |
 | Verification | Unit/integration · Pending · not started |
 | Reviewed | 2026-12-03 |
