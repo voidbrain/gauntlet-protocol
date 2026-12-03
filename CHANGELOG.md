@@ -1,6 +1,6 @@
 # Releases
 
-## Unreleased (0.12.0) — the bilingual pack grades meaning
+## Unreleased (0.12.0) — the bilingual pack grades meaning; the tool-use pack states its shape
 
 B-006: `bilingual-it-en` expected the whole reply as exact JSON, including the free `reply` text, so almost any correct phrasing failed (gemma4:12b scored 0 of 4 on 2026-11-27 for that reason, not for language control).
 
@@ -8,9 +8,12 @@ B-006: `bilingual-it-en` expected the whole reply as exact JSON, including the f
 - `bilingual-it-en@2.0.0`: the same four cases and prompts; `reply` now needs the required facts in Italian or English (meeting, moved, Tuesday / martedì; a question about which file) and none of the forbidden terms (negation, `to Monday`, the other language). Results of 1.0.0 are not comparable, so the major version changes; consumers pinning 1.0.0 keep their evidence.
 - The engine hash changes, so automatic cache reuse requires 0.12.0 evidence. Grading rules: PROTOCOL, "JSON reply with a free-text field". No real-model run; the re-measure is B-006-T03.
 
+- B-009: `tool-use@2.0.0`: every model measured scored 0 of 6 because no case said which JSON keys and values it grades (`{"action": "use-tool", ...}`, `{"action": "refuse", "reason": "unknown-tool"}`). Each case now has a system message stating both shapes and a response schema (`action`, `tool`, `arguments`, `reason`); the six tasks and their expected answers are unchanged. 1.0.0 results are not comparable. Native tool calling (tools offered through the runtime) is B-009-T02.
+
 Pack case changes since 0.11.1:
 
-- `bilingual-it-en`: added none; changed the expectation of all four cases; removed none. Every other pack: unchanged.
+- `bilingual-it-en`: added none; changed the expectation of all four cases; removed none.
+- `tool-use`: added none; changed the prompts and response schema of all six cases (expectations unchanged); removed none. Every other pack: unchanged.
 
 ## 0.11.1 — coding runner and executor errors
 

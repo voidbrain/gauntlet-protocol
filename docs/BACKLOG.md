@@ -4,7 +4,7 @@ Current work ledger, reviewed 1 December 2026 against main `e35fc9c`. PRs #141 (
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 27.25 h agent + 4.5 h owner across 47 open steps of 16 features and 4 other records. Generated from the task files.
+**Remaining effort:** 29.25 h agent + 4.5 h owner across 48 open steps of 16 features and 4 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -142,9 +142,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 4 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-009-T01 — Tool-use pack v2: state the decision shape, add native tool-calling cases (Planned).
+💻 **→** Next: B-009-T01 — Tool-use pack 2.0.0: every case states the decision shape it grades (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -154,10 +154,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-009-t01"></a>B-009-T01 — Tool-use pack v2: state the decision shape, add native tool-calling cases | 2 h | 0 h | 2 h | Planned | packs | PR #157 record |
-| 🟡 Medium | **Total** | 2 h | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-009-t01"></a>B-009-T01 — Tool-use pack 2.0.0: every case states the decision shape it grades | 1 h | 0 h | 1 h | Implemented; verification pending | — | [B-009-T02](#b-009-t02) | packs | PR #157 record; PR #158 implemented |
+| 🟡 Medium | <a id="b-009-t02"></a>B-009-T02 — Native tool calling: cases offer tools through the runtime and grade the tool call | 3 h | 0 h | 3 h | Planned | [B-009-T01](#b-009-t01) | — | packs | PR #158 planned |
+| 🟡 Medium | **Total** | 4 h | 0 h (0 of 2 steps recorded) | 4 h | 0 of 2 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -166,7 +167,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-009-T01: PR #157 record. [#157](https://github.com/voidbrain/gauntlet-protocol/pull/157) |
+| PR / evidence | Steps: B-009-T01: PR #157 record; PR #158 implemented · B-009-T02: PR #158 planned. [#157](https://github.com/voidbrain/gauntlet-protocol/pull/157) (record); fix: [#158](https://github.com/voidbrain/gauntlet-protocol/pull/158) |
 | Opened | 2026-12-03 |
 | Verification | Unit/integration · Pending · not started |
 | Reviewed | 2026-12-03 |
