@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "B-009-T01",
+  "parent": "B-009",
+  "status": "planned",
+  "title": "Tool-use pack v2: state the decision shape, add native tool-calling cases",
+  "goal": "A model that uses tools correctly passes the tool-use pack",
+  "acceptance": [
+    "A committed failing test first: a reference answer that follows the stated instructions passes every case",
+    "Each text case states the decision shape it grades (in the prompt or as a response schema); new cases offer tools through the runtime's native tool-calling interface and grade the call's tool name and arguments, plus a refusal when the tool is not offered",
+    "Pack version bumped; holdout cases kept separate; the consumer is told the old 0/6 results are not comparable"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "examples/**",
+    "src/**",
+    "test/**",
+    "docs/work/records/B-009.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm test",
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-03",
+    "agentHours": 2,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  },
+  "areas": [
+    "packs"
+  ],
+  "prs": [
+    {
+      "pr": 157,
+      "note": "record"
+    }
+  ]
+}
