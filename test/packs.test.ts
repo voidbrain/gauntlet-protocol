@@ -85,7 +85,7 @@ test('tool-use cases state the decision shape they grade (B-009)', () => {
   const pack = load('examples/tool-use-v1.json');
   assert.equal(pack.version, '2.0.0');
   for (const entry of pack.cases) {
-    const told = entry.messages.map((m) => m.content).join('\n') + JSON.stringify(entry.responseFormat ?? '');
+    const told = (entry.messages ?? []).map((m) => m.content).join('\n') + JSON.stringify(entry.responseFormat ?? '');
     const value = entry.expected!.value as Record<string, unknown>;
     for (const key of Object.keys(value)) assert.match(told, new RegExp(`"${key}"`), `${entry.id}: key ${key}`);
     for (const key of ['action', 'reason'])
