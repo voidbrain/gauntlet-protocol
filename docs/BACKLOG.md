@@ -1,10 +1,10 @@
 # Gauntlet Protocol backlog
 
 Current work ledger, reviewed 1 December 2026 against main `e35fc9c`. PRs #141 (night plan) and #142 (periodic audit) merged on green CI. Reconciling `project-harness v10.26.0` (from v10.24.2: optional step `runner` field in work-items/parallel-work/steps, `behaviour.mjs` B-127, `solution-profile.md` F-110).
-[Roadmap](ROADMAP.md) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
+[Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 26.25 h agent + 4.5 h owner across 47 open steps of 17 features and 3 other records. Generated from the task files.
+**Remaining effort:** 25.25 h agent + 4.5 h owner across 46 open steps of 16 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -336,9 +336,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: F-030-T01 — Roadmap status tool and CI check (Planned).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -348,10 +348,17 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-030-t01"></a>F-030-T01 — Roadmap status tool and CI check | 1 h | 0 h | 1 h | Planned | maintenance | PR #125 plan |
-| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-030-t01"></a>F-030-T01 — Roadmap status tool and CI check | 1 h | 0 h | Completed | PR #125 plan |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>

@@ -1,4 +1,6 @@
-# Gauntlet Protocol roadmap
+# Gauntlet Protocol roadmap (archived 2026-12-03)
+
+History only. Owner 2026-12-03 (coordinator:F-035-T05): the Domain packs milestone moved into the packs area of [docs/areas.json](../areas.json); the recorded skips below stay here and in [remaining areas](../decisions/remaining-areas.md).
 
 Where the protocol is going next. Each milestone lists its records; steps and estimates live in the records. Planned 2026-11-13 and 2026-11-24 at the owner's request.
 

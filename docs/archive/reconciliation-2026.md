@@ -166,3 +166,4 @@ PR [#154](https://github.com/voidbrain/gauntlet-protocol/pull/154) reconciles `p
 ## 2026-12-03 — areas (🚦 Coordinator:F-035-T03)
 
 PR [#155](https://github.com/voidbrain/gauntlet-protocol/pull/155) adds `docs/areas.json` (this project's ordered area list) and tags every open step with its record's area. Owner decision 2026-12-03; the owner confirms the lists in 🚦 Coordinator:F-035-T04.
+- 2026-12-03: owner ("go with all", coordinator:F-035-T05): docs/ROADMAP.md archived as [docs/archive/roadmap-2026.md](roadmap-2026.md); the Domain packs milestone moved into the packs area of docs/areas.json; F-030 (roadmap status check) closed as superseded.

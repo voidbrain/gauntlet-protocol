@@ -1,6 +1,6 @@
 # Domain packs: owner decisions
 
-Design choices the [roadmap](../ROADMAP.md) "Domain packs" milestone needs from the owner. Each section gives the question, the options and a recommendation. Answer by replying with the section name and the option letter; the agent records the answer and its date in the backlog record.
+Design choices the "Domain packs" milestone of the [roadmap](../archive/roadmap-2026.md), now the packs area needs from the owner. Each section gives the question, the options and a recommendation. Answer by replying with the section name and the option letter; the agent records the answer and its date in the backlog record.
 
 ## Coding sandbox
 
