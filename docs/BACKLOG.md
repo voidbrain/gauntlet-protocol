@@ -1,10 +1,10 @@
 # Gauntlet Protocol backlog
 
 Current work ledger, reviewed 1 December 2026 against main `e35fc9c`. PRs #141 (night plan) and #142 (periodic audit) merged on green CI. Reconciling `project-harness v10.26.0` (from v10.24.2: optional step `runner` field in work-items/parallel-work/steps, `behaviour.mjs` B-127, `solution-profile.md` F-110).
-[Roadmap](ROADMAP.md) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
+[Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 26.25 h agent + 4.5 h owner across 47 open steps of 17 features and 3 other records. Generated from the task files.
+**Remaining effort:** 25.25 h agent + 4.5 h owner across 46 open steps of 16 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -325,44 +325,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | PR / evidence | Steps: F-024-T01: PR #152. Owner decision 2026-11-26, F-022-T02 ("Do you accept these as recommended? ok") |
 | Opened | 2026-11-26 |
 | Verification | Pending. |
-| Reviewed | 2026-11-26 |
-
-</details>
-
----
-### <a id="f-030"></a>[✨ F-030](#top)
-
-**Roadmap status check**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-030-T01 — Roadmap status tool and CI check (Planned).
-
-| | |
-|---|---|
-| **Issue** | gauntlet-protocol keeps `docs/ROADMAP.md` by hand; nerv generates milestone status from the records (`tools/roadmap-status.mjs`, BACKLOG-RULES "Roadmap"), so a milestone cannot say "done" while its steps are open. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), inventory 15; class B item B3. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 21). |
-| **Reproduce** | Read `docs/ROADMAP.md` of gauntlet-protocol and compare each milestone's status with its records: nothing checks them. |
-| **Check** | A roadmap status tool generates milestone status from the records and `--check` in `check:fast` and CI fails when `docs/ROADMAP.md` is stale (F-030-T01). |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-030-t01"></a>F-030-T01 — Roadmap status tool and CI check | 1 h | 0 h | 1 h | Planned | maintenance | PR #125 plan |
-| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-030.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-030-T01: PR #125 plan. [#125](https://github.com/voidbrain/gauntlet-protocol/pull/125) (plan); [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); owner decision 2026-11-26 |
-| Opened | 2026-11-26 |
-| Verification | Pending |
 | Reviewed | 2026-11-26 |
 
 </details>

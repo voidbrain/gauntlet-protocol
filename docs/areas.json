@@ -2,7 +2,9 @@
   "areas": [
     {
       "id": "packs",
-      "title": "Domain packs"
+      "title": "Domain packs",
+      "scope": "Packs for the capability areas the index maps at 0 cases, in this order: coding with a sandboxed reference runner; embedded (Arduino, ESP32, Raspberry Pi); logic and math; Italian quality; CAD and 3D printing; code review; then image generation after a design decision, and a pack-or-skip decision for estimation, research, scheduling-time and backlog-management (roadmap milestone 4)",
+      "acceptance": "Each pack has regression and holdout splits, a deterministic grader proven by fixtures, an area from the index taxonomy, an index entry and a tagged release; each remaining area has a pack record or a recorded skip. Recorded skips: backlog-management and live web research (decisions/remaining-areas.md)"
     },
     {
       "id": "runner-and-tools",
@@ -10,7 +12,7 @@
     },
     {
       "id": "maintenance",
-      "title": "Threat map, licences, SBOM, roadmap"
+      "title": "Threat map, licences, SBOM"
     }
   ]
 }
