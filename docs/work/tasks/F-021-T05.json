@@ -3,11 +3,12 @@
   "id": "F-021-T05",
   "parent": "F-021",
   "status": "planned",
-  "title": "Release image-generation-v1",
+  "title": "Agent: release image-generation-v1",
   "goal": "Release image-generation-v1",
   "acceptance": [
     "Owner tags the release that ships image-generation-v1 after green CI on main",
-    "CHANGELOG names the new cases; consumers adopt through their pin"
+    "CHANGELOG names the new cases; consumers adopt through their pin",
+    "Owner 2026-12-04 in a 𖣂 nerv session (\"revaluate human steps, convert to agent where possible\"): the agent runs this check itself (browser automation with screenshots, the CLI, logs or CI on this Mac, the dev stack or the base) and records the evidence; a part only a person or a physical device can show goes back to the owner as a new step"
   ],
   "dependsOn": [
     "F-021-T08",
@@ -22,7 +23,7 @@
   ],
   "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
   "validation": [
-    "Tag pushed by the owner; consumers see the new cases as pending"
+    "Evidence (screenshot, command output or log) in the record"
   ],
   "escalation": [
     "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
@@ -30,14 +31,13 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h owner",
-    "basis": "Estimated 2026-11-24 in the domain-packs plan (owner request); owner time only.",
-    "reviewed": "2026-11-24",
-    "agentHours": 0,
-    "ownerHours": 0.25,
-    "ownerKind": "procedure"
+    "estimate": "0.5 h agent",
+    "basis": "Re-estimated 2026-12-04 at agent speed: owner check became agent work. Not a measurement.",
+    "reviewed": "2026-12-04",
+    "agentHours": 0.5,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
   },
-  "ownerLink": "docs/guides/release.md",
   "areas": [
     "packs"
   ]
