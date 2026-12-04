@@ -2,11 +2,12 @@
   "version": 1,
   "id": "B-006-T04",
   "parent": "B-006",
-  "title": "Owner tags the release carrying the fixed bilingual pack",
+  "title": "Agent tags the release carrying the fixed bilingual pack",
   "goal": "A tagged release the consumers can pin",
   "status": "planned",
   "acceptance": [
-    "The owner follows docs/guides/release.md and tags the release carrying the new bilingual-it-en version"
+    "The owner follows docs/guides/release.md and tags the release carrying the new bilingual-it-en version",
+    "Owner 2026-12-04 in a 𖣂 nerv session (\"revaluate human steps, convert to agent where possible\"): the agent runs this check itself (browser automation with screenshots, the CLI, logs or CI on this Mac, the dev stack or the base) and records the evidence; a part only a person or a physical device can show goes back to the owner as a new step"
   ],
   "dependsOn": [
     "B-006-T03"
@@ -20,29 +21,31 @@
   ],
   "privacy": "Neutral invented data only; no secrets, tokens or personal data in Git; no private reports or consumer data.",
   "validation": [
-    "Release tag exists"
+    "Release tag exists",
+    "Evidence (screenshot, command output or log) in the record"
   ],
   "escalation": [
     "Material scope growth or effort increase goes to the owner before adoption"
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h owner",
-    "basis": "Estimated 2026-11-27 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-27",
-    "agentHours": 0,
-    "baselineAgentHours": 0,
-    "estimateAgentHours": 0,
-    "ownerHours": 0.25,
-    "ownerKind": "procedure"
+    "estimate": "0.5 h agent",
+    "basis": "Re-estimated 2026-12-04 at agent speed: owner check became agent work. Not a measurement.",
+    "reviewed": "2026-12-04",
+    "agentHours": 0.5,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
   },
   "prs": [
     {
       "pr": 133,
       "note": "plan"
+    },
+    {
+      "pr": 159,
+      "note": "owner check became agent work"
     }
   ],
-  "ownerLink": "docs/guides/release.md",
   "areas": [
     "packs"
   ]

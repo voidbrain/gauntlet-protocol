@@ -2,11 +2,12 @@
   "version": 1,
   "id": "F-038-T02",
   "parent": "F-038",
-  "title": "Host check: install the chosen image-to-3D generator and run one example",
+  "title": "Agent: install the chosen image-to-3D generator and run one example",
   "goal": "The chosen generator runs on the owner's Mac and its memory and time per mesh are known",
   "status": "planned",
   "acceptance": [
-    "The owner or an agent with the owner's approval installs the chosen generator in the existing ComfyUI (or as decided), runs one neutral example image to a GLB, and records time per mesh and peak memory; weights and licences are noted"
+    "The owner or an agent with the owner's approval installs the chosen generator in the existing ComfyUI (or as decided), runs one neutral example image to a GLB, and records time per mesh and peak memory; weights and licences are noted",
+    "Owner 2026-12-04 in a 𖣂 nerv session (\"revaluate human steps, convert to agent where possible\"): the agent runs this check itself (browser automation with screenshots, the CLI, logs or CI on this Mac, the dev stack or the base) and records the evidence; a part only a person or a physical device can show goes back to the owner as a new step"
   ],
   "dependsOn": [
     "F-038-T01"
@@ -23,7 +24,7 @@
   ],
   "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
   "validation": [
-    "Owner confirmation recorded in the record"
+    "Evidence (screenshot, command output or log) in the record"
   ],
   "escalation": [
     "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
@@ -31,15 +32,21 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h owner",
-    "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-28",
-    "ownerHours": 0.5
+    "estimate": "0.5 h agent",
+    "basis": "Re-estimated 2026-12-04 at agent speed: owner check became agent work. Not a measurement.",
+    "reviewed": "2026-12-04",
+    "agentHours": 0.5,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
   },
   "prs": [
     {
       "pr": 139,
       "note": "plan"
+    },
+    {
+      "pr": 159,
+      "note": "owner check became agent work"
     }
   ],
   "areas": [
