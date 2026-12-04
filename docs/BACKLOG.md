@@ -4,7 +4,7 @@ Current work ledger, reviewed 1 December 2026 against main `e35fc9c`. PRs #141 (
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 33.25 h agent + 2.25 h owner across 48 open steps of 16 features and 4 other records. Generated from the task files.
+**Remaining effort:** 35.25 h agent + 2.25 h owner across 49 open steps of 16 features and 5 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -171,6 +171,44 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-03 |
 | Verification | Unit/integration · Pending · not started |
 | Reviewed | 2026-12-03 |
+
+</details>
+
+---
+### <a id="b-010"></a>[🐞 B-010](#top)
+
+**`gauntlet scout` marks models of unknown size as fitting and lists unranked noise**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-010-T01 — Scout says a model fits only when its size is known, and lists only text-generation models (Planned).
+
+| | |
+|---|---|
+| **Issue** | NERV owner 2026-12-04, asking for a stronger model for Neo Tokyo-3 ("more powerful for mac?"); the agent ran `gauntlet scout` for a 36 GB Apple M3 Pro profile. 25 of 25 proposals: size unknown but "fits"; newest uploads of the day, not the strongest; non-text models included. |
+| **Reproduce** | `gauntlet scout --machines=<36 GB darwin arm64 profile> --limit=25` on 2026-12-04. |
+| **Check** | B-010-T01 tests; a rerun lists sized, grouped, ranked text models; feeds F-040-T03. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-010-t01"></a>B-010-T01 — Scout says a model fits only when its size is known, and lists only text-generation models | 2 h | 0 h | 2 h | Planned | packs | PR #160 recorded |
+| 🟡 Medium | **Total** | 2 h | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-010.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-010-T01: PR #160 recorded. Recorded in [#160](https://github.com/voidbrain/gauntlet-protocol/pull/160) |
+| Opened | 2026-12-04 |
+| Verification | Pending |
+| Reviewed | 2026-12-04 |
 
 </details>
 
