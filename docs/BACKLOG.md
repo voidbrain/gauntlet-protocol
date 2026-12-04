@@ -32,7 +32,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="f-032-t01"></a>F-032-T01 — json-match grader with fixtures and PROTOCOL text | 2 h | 0 h | 2 h | Planned | — | [F-032-T02](#f-032-t02), [F-035-T04](#f-035-t04) | runner-and-tools | PR #126 plan |
-| 🟢 Small | <a id="f-032-t02"></a>F-032-T02 — Agent tags the release carrying json-match | 0.5 h | 0 h | 0.5 h | Planned | [F-032-T01](#f-032-t01) | — | runner-and-tools | PR #126 plan |
+| 🟢 Small | <a id="f-032-t02"></a>F-032-T02 — Agent tags the release carrying json-match | 0.5 h | 0 h | 0.5 h | Planned | [F-032-T01](#f-032-t01) | — | runner-and-tools | PR #126 plan; PR #311 owner check became agent work |
 | 🟡 Medium | **Total** | 2.5 h | 0 h (0 of 2 steps recorded) | 2.5 h | 0 of 2 completed | | | | |
 
 <details>
@@ -42,7 +42,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-032-T01: PR #126 plan · F-032-T02: PR #126 plan. [#126](https://github.com/voidbrain/gauntlet-protocol/pull/126) (plan); [#130](https://github.com/voidbrain/gauntlet-protocol/pull/130) (coordinator prefix); [review page](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-shared-assets/gauntlet-protocol.md); owner decision 2026-11-26 |
+| PR / evidence | Steps: F-032-T01: PR #126 plan · F-032-T02: PR #126 plan; PR #311 owner check became agent work. [#126](https://github.com/voidbrain/gauntlet-protocol/pull/126) (plan); [#130](https://github.com/voidbrain/gauntlet-protocol/pull/130) (coordinator prefix); [review page](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-shared-assets/gauntlet-protocol.md); owner decision 2026-11-26 |
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-27 |
@@ -71,7 +71,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="b-006-t03"></a>B-006-T03 — Re-measure gemma4:12b on the fixed pack and record it | 0.5 h | 0 h | 0.5 h | Planned | — | [B-006-T04](#b-006-t04) | packs | PR #133 plan |
-| 🟢 Small | <a id="b-006-t04"></a>B-006-T04 — Agent tags the release carrying the fixed bilingual pack | 0.5 h | 0 h | 0.5 h | Planned | [B-006-T03](#b-006-t03) | — | packs | PR #133 plan |
+| 🟢 Small | <a id="b-006-t04"></a>B-006-T04 — Agent tags the release carrying the fixed bilingual pack | 0.5 h | 0 h | 0.5 h | Planned | [B-006-T03](#b-006-t03) | — | packs | PR #133 plan; PR #311 owner check became agent work |
 | 🟢 Small | **Total** | 3 h | 0 h (0 of 4 steps recorded) | 1 h | 2 of 4 completed | | | | |
 
 <details><summary>Done steps (2)</summary>
@@ -90,7 +90,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-006-T01: PR #133 plan; PR #137 fix · B-006-T02: PR #133 plan; PR #137 fix · B-006-T03: PR #133 plan · B-006-T04: PR #133 plan. Plan: [#133](https://github.com/voidbrain/gauntlet-protocol/pull/133); fix (T01, T02): [#137](https://github.com/voidbrain/gauntlet-protocol/pull/137); owner approval 2026-11-27 ("ok") |
+| PR / evidence | Steps: B-006-T01: PR #133 plan; PR #137 fix · B-006-T02: PR #133 plan; PR #137 fix · B-006-T03: PR #133 plan · B-006-T04: PR #133 plan; PR #311 owner check became agent work. Plan: [#133](https://github.com/voidbrain/gauntlet-protocol/pull/133); fix (T01, T02): [#137](https://github.com/voidbrain/gauntlet-protocol/pull/137); owner approval 2026-11-27 ("ok") |
 | Opened | 2026-11-27 |
 | Verification | Unit/integration · 2026-12-01 · B-006-T01 and B-006-T02 verified on merged PR #137 green CI; B-006-T03 real-model rerun and T04 release pending |
 | Reviewed | 2026-12-01 |
@@ -311,7 +311,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
 |---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-021-t05"></a>F-021-T05 — Agent: release image-generation-v1 | 0.5 h | 0 h | 0.5 h | Planned | packs | 🤖 | — |
+| 🟢 Small | <a id="f-021-t05"></a>F-021-T05 — Agent: release image-generation-v1 | 0.5 h | 0 h | 0.5 h | Planned | packs | 🤖 | PR #311 owner check became agent work |
 | 🟢 Small | **Total** | 10 h (7 of 9 steps) | 0 h (0 of 9 steps recorded) | 0.5 h | 8 of 9 completed | | | |
 
 <details><summary>Done steps (8)</summary>
@@ -336,7 +336,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-021-T01: PR #113 · F-021-T02: PR #114 decision · F-021-T03: PR #115 re-estimate; PR #119 runner; int8 runs on MPS · F-021-T04: PR #121 grader and pack; judge proven on fixtures · F-021-T06: PR #114 planned; PR #115 host check · F-021-T07: PR #114 planned; PR #115 pull commands; PR #117 models pulled; Comfy Desktop · F-021-T08: PR #114 planned; PR #133 night run recorded · F-021-T09: PR #133 plan; PR #136 repeat seeds; PR #138 real-repeat night measured. [#133](https://github.com/voidbrain/gauntlet-protocol/pull/133) (2026-11-27 night); [#136](https://github.com/voidbrain/gauntlet-protocol/pull/136) (F-021-T09 repeat seeds); [#138](https://github.com/voidbrain/gauntlet-protocol/pull/138) (F-021-T09 real-repeat night 17/18); Owner request 2026-11-24 (approved in the consumer session): fill the roadmap with a Domain packs milestone.; [#85](https://github.com/voidbrain/gauntlet-protocol/pull/85); [#113](https://github.com/voidbrain/gauntlet-protocol/pull/113); owner decision 2026-11-26, F-021-T02 ("Do you accept these as recommended? ok"); owner approval 2026-11-26 of the widened F-021-T06 check ("Qwen Image 2.1 and Ollama check ok"); [#115](https://github.com/voidbrain/gauntlet-protocol/pull/115); [#117](https://github.com/voidbrain/gauntlet-protocol/pull/117); [#119](https://github.com/voidbrain/gauntlet-protocol/pull/119); owner approval 2026-11-26 of F-021-T04 ("ok"); [#121](https://github.com/voidbrain/gauntlet-protocol/pull/121); [evidence archive](archive/evidence-2026.md#f-021) |
+| PR / evidence | Steps: F-021-T01: PR #113 · F-021-T02: PR #114 decision · F-021-T03: PR #115 re-estimate; PR #119 runner; int8 runs on MPS · F-021-T04: PR #121 grader and pack; judge proven on fixtures · F-021-T05: PR #311 owner check became agent work · F-021-T06: PR #114 planned; PR #115 host check · F-021-T07: PR #114 planned; PR #115 pull commands; PR #117 models pulled; Comfy Desktop · F-021-T08: PR #114 planned; PR #133 night run recorded · F-021-T09: PR #133 plan; PR #136 repeat seeds; PR #138 real-repeat night measured. [#133](https://github.com/voidbrain/gauntlet-protocol/pull/133) (2026-11-27 night); [#136](https://github.com/voidbrain/gauntlet-protocol/pull/136) (F-021-T09 repeat seeds); [#138](https://github.com/voidbrain/gauntlet-protocol/pull/138) (F-021-T09 real-repeat night 17/18); Owner request 2026-11-24 (approved in the consumer session): fill the roadmap with a Domain packs milestone.; [#85](https://github.com/voidbrain/gauntlet-protocol/pull/85); [#113](https://github.com/voidbrain/gauntlet-protocol/pull/113); owner decision 2026-11-26, F-021-T02 ("Do you accept these as recommended? ok"); owner approval 2026-11-26 of the widened F-021-T06 check ("Qwen Image 2.1 and Ollama check ok"); [#115](https://github.com/voidbrain/gauntlet-protocol/pull/115); [#117](https://github.com/voidbrain/gauntlet-protocol/pull/117); [#119](https://github.com/voidbrain/gauntlet-protocol/pull/119); owner approval 2026-11-26 of F-021-T04 ("ok"); [#121](https://github.com/voidbrain/gauntlet-protocol/pull/121); [evidence archive](archive/evidence-2026.md#f-021) |
 | Opened | 2026-11-24 |
 | Verification | Unit/integration · 2026-12-01 · F-021-T01–T04, T06–T09 verified on merged PRs #113–#121, #133, #136, #138 green CI (real-repeat night 17/18, 3 distinct images per case); F-021-T05 owner release ready |
 | Reviewed | 2026-12-01 |
@@ -451,7 +451,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-023-t01"></a>F-023-T01 — scheduling-time-v1 pack with exact date and time answers | 1 h | 0 h | 1 h | Implemented; verification pending | — | [F-023-T02](#f-023-t02) | packs | PR #151 |
-| 🟢 Small | <a id="f-023-t02"></a>F-023-T02 — Agent: release scheduling-time-v1 | 0.5 h | 0 h | 0.5 h | Planned | [F-023-T01](#f-023-t01) | — | packs | — |
+| 🟢 Small | <a id="f-023-t02"></a>F-023-T02 — Agent: release scheduling-time-v1 | 0.5 h | 0 h | 0.5 h | Planned | [F-023-T01](#f-023-t01) | — | packs | PR #311 owner check became agent work |
 | 🟡 Medium | **Total** | 1.5 h | 0 h (0 of 2 steps recorded) | 1.5 h | 0 of 2 completed | | | | |
 
 <details>
@@ -461,7 +461,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-023-T01: PR #151. Owner decision 2026-11-26, F-022-T02 ("Do you accept these as recommended? ok") |
+| PR / evidence | Steps: F-023-T01: PR #151 · F-023-T02: PR #311 owner check became agent work. Owner decision 2026-11-26, F-022-T02 ("Do you accept these as recommended? ok") |
 | Opened | 2026-11-26 |
 | Verification | Pending. |
 | Reviewed | 2026-11-26 |
@@ -490,7 +490,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-024-t01"></a>F-024-T01 — estimation-v1 pack: evidence in the prompt, decline on missing figures | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | — | [F-024-T02](#f-024-t02) | packs | PR #152 |
-| 🟢 Small | <a id="f-024-t02"></a>F-024-T02 — Agent: release estimation-v1 | 0.5 h | 0 h | 0.5 h | Planned | [F-024-T01](#f-024-t01) | — | packs | — |
+| 🟢 Small | <a id="f-024-t02"></a>F-024-T02 — Agent: release estimation-v1 | 0.5 h | 0 h | 0.5 h | Planned | [F-024-T01](#f-024-t01) | — | packs | PR #311 owner check became agent work |
 | 🟡 Medium | **Total** | 1.25 h | 0 h (0 of 2 steps recorded) | 1.25 h | 0 of 2 completed | | | | |
 
 <details>
@@ -500,7 +500,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-024-T01: PR #152. Owner decision 2026-11-26, F-022-T02 ("Do you accept these as recommended? ok") |
+| PR / evidence | Steps: F-024-T01: PR #152 · F-024-T02: PR #311 owner check became agent work. Owner decision 2026-11-26, F-022-T02 ("Do you accept these as recommended? ok") |
 | Opened | 2026-11-26 |
 | Verification | Pending. |
 | Reviewed | 2026-11-26 |
@@ -526,11 +526,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
-|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-025-t01"></a>F-025-T01 — research-v1 pack over supplied sources with cited ids | 1.25 h | 0 h | 1.25 h | Planned | — | [F-025-T02](#f-025-t02) | packs |
-| 🟢 Small | <a id="f-025-t02"></a>F-025-T02 — Agent: release research-v1 | 0.5 h | 0 h | 0.5 h | Planned | [F-025-T01](#f-025-t01) | — | packs |
-| 🟡 Medium | **Total** | 1.75 h | 0 h (0 of 2 steps recorded) | 1.75 h | 0 of 2 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-025-t01"></a>F-025-T01 — research-v1 pack over supplied sources with cited ids | 1.25 h | 0 h | 1.25 h | Planned | — | [F-025-T02](#f-025-t02) | packs | — |
+| 🟢 Small | <a id="f-025-t02"></a>F-025-T02 — Agent: release research-v1 | 0.5 h | 0 h | 0.5 h | Planned | [F-025-T01](#f-025-t01) | — | packs | PR #311 owner check became agent work |
+| 🟡 Medium | **Total** | 1.75 h | 0 h (0 of 2 steps recorded) | 1.75 h | 0 of 2 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -539,7 +539,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Owner decision 2026-11-26, F-022-T02 ("Do you accept these as recommended? ok") |
+| PR / evidence | Steps: F-025-T02: PR #311 owner check became agent work. Owner decision 2026-11-26, F-022-T02 ("Do you accept these as recommended? ok") |
 | Opened | 2026-11-26 |
 | Verification | Pending. |
 | Reviewed | 2026-11-26 |
@@ -643,16 +643,16 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
-|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-035-t01"></a>F-035-T01 — Design: image-case format, fixtures and graders | 0.75 h | 0 h | 0.75 h | Planned | — | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03) | packs |
-| 🟢 Small | <a id="f-035-t02"></a>F-035-T02 — OCR-with-tolerance and checklist graders (failing test first) | 1 h | 0 h | 1 h | Planned | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs |
-| 🟢 Small | <a id="f-035-t03"></a>F-035-T03 — Fixture images drawn by code | 1 h | 0 h | 1 h | Planned | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs |
-| 🟢 Small | <a id="f-035-t04"></a>F-035-T04 — Cases: image plus question, Italian and English | 1 h | 0 h | 1 h | Planned | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03), [F-032-T01](#f-032-t01) | [F-035-T05](#f-035-t05) | packs |
-| 🟢 Small | <a id="f-035-t05"></a>F-035-T05 — Pack file, runner and index entry | 0.75 h | 0 h | 0.75 h | Planned | [F-035-T04](#f-035-t04) | [F-035-T06](#f-035-t06) | packs |
-| 🟢 Small | <a id="f-035-t06"></a>F-035-T06 — Run the pack against gemma4:12b | 0.5 h | 0 h | 0.5 h | Planned | [F-035-T05](#f-035-t05) | [F-035-T07](#f-035-t07) | packs |
-| 🟢 Small | <a id="f-035-t07"></a>F-035-T07 — Agent tags the release carrying vision-v1 | 0.5 h | 0 h | 0.5 h | Planned | [F-035-T06](#f-035-t06) | — | packs |
-| 🔴 Large | **Total** | 5.5 h | 0 h (0 of 7 steps recorded) | 5.5 h | 0 of 7 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-035-t01"></a>F-035-T01 — Design: image-case format, fixtures and graders | 0.75 h | 0 h | 0.75 h | Planned | — | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03) | packs | — |
+| 🟢 Small | <a id="f-035-t02"></a>F-035-T02 — OCR-with-tolerance and checklist graders (failing test first) | 1 h | 0 h | 1 h | Planned | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs | — |
+| 🟢 Small | <a id="f-035-t03"></a>F-035-T03 — Fixture images drawn by code | 1 h | 0 h | 1 h | Planned | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs | — |
+| 🟢 Small | <a id="f-035-t04"></a>F-035-T04 — Cases: image plus question, Italian and English | 1 h | 0 h | 1 h | Planned | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03), [F-032-T01](#f-032-t01) | [F-035-T05](#f-035-t05) | packs | — |
+| 🟢 Small | <a id="f-035-t05"></a>F-035-T05 — Pack file, runner and index entry | 0.75 h | 0 h | 0.75 h | Planned | [F-035-T04](#f-035-t04) | [F-035-T06](#f-035-t06) | packs | — |
+| 🟢 Small | <a id="f-035-t06"></a>F-035-T06 — Run the pack against gemma4:12b | 0.5 h | 0 h | 0.5 h | Planned | [F-035-T05](#f-035-t05) | [F-035-T07](#f-035-t07) | packs | — |
+| 🟢 Small | <a id="f-035-t07"></a>F-035-T07 — Agent tags the release carrying vision-v1 | 0.5 h | 0 h | 0.5 h | Planned | [F-035-T06](#f-035-t06) | — | packs | PR #311 owner check became agent work |
+| 🔴 Large | **Total** | 5.5 h | 0 h (0 of 7 steps recorded) | 5.5 h | 0 of 7 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -661,7 +661,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Plan: pending; nerv:F-142; [#128](https://github.com/voidbrain/gauntlet-protocol/pull/128) |
+| PR / evidence | Steps: F-035-T07: PR #311 owner check became agent work. Plan: pending; nerv:F-142; [#128](https://github.com/voidbrain/gauntlet-protocol/pull/128) |
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-26 |
@@ -841,7 +841,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-038-t01"></a>F-038-T01 — Design: runtime, generators and mesh grader | 1 h | 0 h | 1 h | Planned | — | [F-038-T02](#f-038-t02), [F-038-T03](#f-038-t03) | packs | PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval |
-| 🟢 Small | <a id="f-038-t02"></a>F-038-T02 — Agent: install the chosen image-to-3D generator and run one example | 0.5 h | 0 h | 0.5 h | Planned | [F-038-T01](#f-038-t01) | [F-038-T05](#f-038-t05) | packs | PR #139 plan |
+| 🟢 Small | <a id="f-038-t02"></a>F-038-T02 — Agent: install the chosen image-to-3D generator and run one example | 0.5 h | 0 h | 0.5 h | Planned | [F-038-T01](#f-038-t01) | [F-038-T05](#f-038-t05) | packs | PR #139 plan; PR #311 owner check became agent work |
 | 🟡 Medium | <a id="f-038-t03"></a>F-038-T03 — Runner and deterministic mesh grader with fixtures | 2.5 h | 0 h | 2.5 h | Planned | [F-038-T01](#f-038-t01) | [F-038-T04](#f-038-t04) | packs | PR #139 plan |
 | 🟢 Small | <a id="f-038-t04"></a>F-038-T04 — Cases: avatars, props and printable organic shapes | 1 h | 0 h | 1 h | Planned | [F-038-T03](#f-038-t03) | [F-038-T05](#f-038-t05) | packs | PR #139 plan |
 | 🟢 Small | <a id="f-038-t05"></a>F-038-T05 — Night run of the mesh pack | 0.75 h | 0 h | 0.75 h | Planned | [F-038-T04](#f-038-t04), [F-038-T02](#f-038-t02) | [F-038-T06](#f-038-t06) | packs | PR #139 plan |
@@ -855,7 +855,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-038-T01: PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval · F-038-T02: PR #139 plan · F-038-T03: PR #139 plan · F-038-T04: PR #139 plan · F-038-T05: PR #139 plan · F-038-T06: PR #139 plan. Plan: [#139](https://github.com/voidbrain/gauntlet-protocol/pull/139); T01 draft: [#148](https://github.com/voidbrain/gauntlet-protocol/pull/148); consumer nerv |
+| PR / evidence | Steps: F-038-T01: PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval · F-038-T02: PR #139 plan; PR #311 owner check became agent work · F-038-T03: PR #139 plan · F-038-T04: PR #139 plan · F-038-T05: PR #139 plan · F-038-T06: PR #139 plan. Plan: [#139](https://github.com/voidbrain/gauntlet-protocol/pull/139); T01 draft: [#148](https://github.com/voidbrain/gauntlet-protocol/pull/148); consumer nerv |
 | Opened | 2026-11-28 |
 | Verification | Pending |
 | Reviewed | 2026-11-28 |

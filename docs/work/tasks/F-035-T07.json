@@ -37,7 +37,12 @@
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5
   },
-  "prs": [],
+  "prs": [
+    {
+      "pr": 311,
+      "note": "owner check became agent work"
+    }
+  ],
   "areas": [
     "packs"
   ]
