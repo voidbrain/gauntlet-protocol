@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "B-010-T01",
+  "parent": "B-010",
+  "status": "planned",
+  "title": "Scout says a model fits only when its size is known, and lists only text-generation models",
+  "goal": "A scout list that answers \"what stronger model fits this machine\"",
+  "acceptance": [
+    "NERV owner 2026-12-04, asking for a stronger model for Neo Tokyo-3 (\"more powerful for mac?\"); the agent ran `gauntlet scout` for a 36 GB Apple M3 Pro profile: all 25 proposals had size \"unknown\" yet were marked as fitting; they were the newest uploads of the day, including a TTS model, a 400M extractor and a staging repo; nothing ranked them",
+    "Failing test first: a candidate of unknown size is reported as \"size unknown\", never as fitting; non-text-generation repos are skipped; sizes come from the GGUF/MLX files' listed sizes where the source gives them",
+    "Proposals are grouped by base model (one row per base, its builds listed) and sorted by fit then downloads or likes, not by upload time"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/scout.ts",
+    "test/**",
+    "docs/**",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm test",
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-03 after reading the engine. Not a measurement.",
+    "reviewed": "2026-12-03",
+    "agentHours": 2,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2,
+    "ownerHours": 0
+  },
+  "areas": [
+    "packs"
+  ]
+}
