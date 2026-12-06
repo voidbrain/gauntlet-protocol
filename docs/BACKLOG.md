@@ -195,7 +195,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-010-t01"></a>B-010-T01 — Scout says a model fits only when its size is known, and lists only text-generation models | 2 h | 0 h | 2 h | Implemented; verification pending | packs | PR #160 recorded |
+| 🟡 Medium | <a id="b-010-t01"></a>B-010-T01 — Scout says a model fits only when its size is known, and lists only text-generation models | 2 h | 0 h | 2 h | Implemented; verification pending | packs | PR #160 recorded; PR #161 implemented |
 | 🟡 Medium | **Total** | 2 h | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
 
 <details>
@@ -205,7 +205,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-010-T01: PR #160 recorded. Recorded in [#160](https://github.com/voidbrain/gauntlet-protocol/pull/160) |
+| PR / evidence | Steps: B-010-T01: PR #160 recorded; PR #161 implemented. Recorded in [#160](https://github.com/voidbrain/gauntlet-protocol/pull/160) |
 | Opened | 2026-12-04 |
 | Verification | Pending |
 | Reviewed | 2026-12-04 |
