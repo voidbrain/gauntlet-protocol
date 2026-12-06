@@ -4,11 +4,12 @@
   "parent": "F-030",
   "title": "Roadmap status tool and CI check",
   "goal": "ROADMAP milestone status comes from the records and CI fails when it is stale",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "`tools/roadmap-status.mjs` writes the milestone status block of `docs/ROADMAP.md`; `--check` fails when it is stale; both are npm scripts and `--check` is in `check:fast` and CI",
     "Fixtures: all steps closed, one open, a milestone naming an unknown record",
-    "Failing test committed first: the stale-roadmap fixture expects `--check` to fail against an empty tool; the change never edits that test to pass"
+    "Failing test committed first: the stale-roadmap fixture expects `--check` to fail against an empty tool; the change never edits that test to pass",
+    "Closed 2026-12-03 without work: the roadmap became docs/areas.json (owner 2026-12-03, coordinator:F-035-T05), so there is no roadmap status to check"
   ],
   "dependsOn": [],
   "resources": [
@@ -31,10 +32,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
+    "estimate": "0 h remaining",
     "basis": "The report's 1 h (a copy) plus a failing-first fixture. Estimated 2026-11-26 at agent speed from the report's effort column. Not a measurement.",
     "reviewed": "2026-11-26",
-    "agentHours": 1,
+    "agentHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },
@@ -42,6 +43,13 @@
     {
       "pr": 125,
       "note": "plan"
+    },
+    {
+      "pr": 156,
+      "note": "Superseded by areas"
     }
+  ],
+  "areas": [
+    "maintenance"
   ]
 }

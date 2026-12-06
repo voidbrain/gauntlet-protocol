@@ -158,3 +158,12 @@ PRs #132–#140 merged on green CI (#132 reconcile; #133 B-006/B-007/F-021/F-036
 ## 2026-12-01 — main `e35fc9c`
 
 PRs #141 (night plan) and #142 (periodic audit) merged on green CI. Reconciling `project-harness v10.26.0` (from v10.24.2: optional step `runner` field in work-items/parallel-work/steps, `behaviour.mjs` B-127, `solution-profile.md` F-110).
+
+## 2026-12-03 — harness v10.27.0
+
+PR [#154](https://github.com/voidbrain/gauntlet-protocol/pull/154) reconciles `project-harness` to v10.27.0 (from v10.26.0: optional step `areas` field in work-items/parallel-work/steps). One-time owner exception (🚦 Coordinator:F-035-T01): reconciled although the harness backlog is not empty; 10.27.1 and 11.0.0 skipped.
+
+## 2026-12-03 — areas (🚦 Coordinator:F-035-T03)
+
+PR [#155](https://github.com/voidbrain/gauntlet-protocol/pull/155) adds `docs/areas.json` (this project's ordered area list) and tags every open step with its record's area. Owner decision 2026-12-03; the owner confirms the lists in 🚦 Coordinator:F-035-T04.
+- 2026-12-03: owner ("go with all", coordinator:F-035-T05): docs/ROADMAP.md archived as [docs/archive/roadmap-2026.md](roadmap-2026.md); the Domain packs milestone moved into the packs area of docs/areas.json; F-030 (roadmap status check) closed as superseded.

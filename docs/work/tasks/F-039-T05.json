@@ -44,5 +44,8 @@
       "pr": 139,
       "note": "plan"
     }
+  ],
+  "areas": [
+    "packs"
   ]
 }

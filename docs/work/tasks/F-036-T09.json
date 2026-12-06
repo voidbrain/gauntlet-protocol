@@ -39,5 +39,8 @@
     "ownerKind": "procedure"
   },
   "prs": [],
-  "ownerLink": "docs/MAC-PROFILES.md"
+  "ownerLink": "docs/MAC-PROFILES.md",
+  "areas": [
+    "runner-and-tools"
+  ]
 }

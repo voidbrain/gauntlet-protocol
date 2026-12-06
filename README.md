@@ -61,7 +61,7 @@ node bin/gauntlet.mjs compare --reports=results/gemma-first.json,results/qwen-fi
 
 Only run after reviewing the plan and installing the model separately. Output paths must be new JSON files. The supplied ten neutral cases are smoke tests, **not a production coding or general intelligence qualification**. Heldout labels require the owner to keep actual acceptance cases separate from tuning data; labels alone do not provide isolation.
 
-[Protocol and runner contract](docs/PROTOCOL.md) · [Mac comparison profiles](docs/MAC-PROFILES.md) · [Procedures](docs/agents/procedures.md) · [Backlog](docs/BACKLOG.md) · [Audit register](docs/audits/README.md).
+[Protocol and runner contract](docs/PROTOCOL.md) · [Project domain packs guide](docs/guides/project-packs.md) · [Mac comparison profiles](docs/MAC-PROFILES.md) · [Procedures](docs/agents/procedures.md) · [Backlog](docs/BACKLOG.md) · [Audit register](docs/audits/README.md).
 
 Development checks: `npm run typecheck`, `npm run build`, `npm test`. Tests use fake providers and neutral subprocess fixtures; they do not run a model. No UI, hosted service, telemetry, model downloads or global Ollama setting changes are included.
 

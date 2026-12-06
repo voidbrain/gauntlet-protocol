@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "B-009-T01",
+  "parent": "B-009",
+  "status": "implemented",
+  "title": "Tool-use pack 2.0.0: every case states the decision shape it grades",
+  "goal": "A model that follows the stated instructions can pass the text tool-use cases",
+  "acceptance": [
+    "A committed failing test first (test/packs.test.ts): every key a case grades, and its fixed action and reason values, are stated in the case's messages or response schema",
+    "Each case has a system message with both shapes and a response schema; the six tasks and expected answers are unchanged; pack version 2.0.0; the changelog says 1.0.0 results are not comparable",
+    "Re-scoped 2026-12-03 while implementing: native tool calling needs an engine change (tools in the request, tool_calls in the reply, a new expected kind), so it moved to B-009-T02; the owner is told the effort growth before T02 starts"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "examples/**",
+    "src/**",
+    "test/**",
+    "docs/work/records/B-009.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm test",
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Implemented 2026-12-03; agent hours estimated, not measured.",
+    "reviewed": "2026-12-03",
+    "agentHours": 1,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 1
+  },
+  "areas": [
+    "packs"
+  ],
+  "prs": [
+    {
+      "pr": 157,
+      "note": "record"
+    },
+    {
+      "pr": 158,
+      "note": "implemented"
+    }
+  ]
+}
