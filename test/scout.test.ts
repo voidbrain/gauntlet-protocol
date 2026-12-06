@@ -324,3 +324,86 @@ test('F-040-T02: CLI `gauntlet scout` prints Markdown or JSON from --catalog and
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+// B-010-T01 (NERV owner 2026-12-04): unknown sizes never fit, only text-generation models are listed, MLX sizes come
+// from the listed files, and proposals are grouped by base model and ranked by fit then downloads, not upload time.
+test('B-010-T01: unknown size never fits, non-text models are skipped, rows are grouped by base and ranked', async () => {
+  const hf = [
+    {
+      id: 'newest/tts-voice',
+      lastModified: '2026-12-04T12:00:00.000Z',
+      pipeline_tag: 'text-to-speech',
+      tags: ['license:apache-2.0'],
+      siblings: [{ rfilename: 'voice-Q4_K_M.gguf', size: 300_000_000 }],
+    },
+    {
+      id: 'newest/mystery-model',
+      lastModified: '2026-12-04T11:00:00.000Z',
+      pipeline_tag: 'text-generation',
+      tags: ['license:apache-2.0'],
+      downloads: 5,
+    },
+    {
+      id: 'quant/alpha-14b-GGUF',
+      lastModified: '2026-12-01T00:00:00.000Z',
+      pipeline_tag: 'text-generation',
+      tags: ['license:apache-2.0', 'base_model:quantized:lab/alpha-14b'],
+      downloads: 900,
+      likes: 10,
+      siblings: [{ rfilename: 'alpha-14b-Q4_K_M.gguf', size: 9_000_000_000 }],
+    },
+    {
+      id: 'mlx-community/alpha-14b-4bit',
+      lastModified: '2026-12-02T00:00:00.000Z',
+      pipeline_tag: 'text-generation',
+      tags: ['license:apache-2.0', 'mlx', 'base_model:lab/alpha-14b'],
+      downloads: 400,
+      siblings: [
+        { rfilename: 'model-00001-of-00002.safetensors', size: 5_000_000_000 },
+        { rfilename: 'model-00002-of-00002.safetensors', size: 3_000_000_000 },
+      ],
+    },
+    {
+      id: 'quant/beta-3b-GGUF',
+      lastModified: '2026-12-03T00:00:00.000Z',
+      pipeline_tag: 'text-generation',
+      tags: ['license:mit', 'base_model:lab/beta-3b'],
+      downloads: 50,
+      siblings: [{ rfilename: 'beta-3b-Q4_K_M.gguf', size: 2_000_000_000 }],
+    },
+  ];
+  const entries = parseHuggingFaceModels(hf);
+  const mlx = entries.find((e) => e.name === 'mlx-community/alpha-14b-4bit')!;
+  assert.equal(mlx.sizeBytes, 8_000_000_000);
+  assert.equal(mlx.sizeBasis, 'exact');
+  const fakeFetch = (async () => new Response(JSON.stringify(hf), { status: 200 })) as typeof fetch;
+  const report = await scoutCandidates({
+    machines: [mac36, small16],
+    sources: ['huggingface'],
+    nowMs: Date.parse('2026-12-05T00:00:00.000Z'),
+    fetch: fakeFetch,
+  });
+  const names = report.candidates.map((c) => c.name);
+  assert.ok(!names.includes('newest/tts-voice'));
+  assert.equal(report.skipped.notTextGeneration, 1);
+  const mystery = report.candidates.find((c) => c.name === 'newest/mystery-model')!;
+  assert.deepEqual(mystery.fitsMachines, []);
+  // ranked by fit (machines fitted), then downloads; unknown size last, whatever its upload time
+  assert.deepEqual(names, [
+    'quant/beta-3b-GGUF',
+    'quant/alpha-14b-GGUF',
+    'mlx-community/alpha-14b-4bit',
+    'newest/mystery-model',
+  ]);
+  assert.deepEqual(
+    report.groups.map((g) => [g.base, g.builds]),
+    [
+      ['lab/beta-3b', ['huggingface:quant/beta-3b-gguf']],
+      ['lab/alpha-14b', ['huggingface:quant/alpha-14b-gguf', 'huggingface:mlx-community/alpha-14b-4bit']],
+      ['newest/mystery-model', ['huggingface:newest/mystery-model']],
+    ],
+  );
+  const md = formatScoutReport(report);
+  assert.match(md, /`lab\/alpha-14b`[^\n]*alpha-14b-GGUF[^\n]*alpha-14b-4bit/);
+  assert.match(md, /`newest\/mystery-model`[^\n]*\| size unknown \|/);
+});
