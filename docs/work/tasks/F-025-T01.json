@@ -2,13 +2,14 @@
   "version": 1,
   "id": "F-025-T01",
   "parent": "F-025",
-  "status": "implemented",
+  "status": "closed",
   "title": "research-v1 pack over supplied sources with cited ids",
   "goal": "research-v1 pack over supplied sources with cited ids",
   "acceptance": [
     "examples/research-v1.json: three to five short invented documents with ids in each prompt; the JSON answer carries the value and the source ids it relies on, both graded exactly; includes a two-source question, a newest-date-wins conflict and an unanswerable question expecting {\"answer\": null, \"sources\": []}",
     "Area research; regression and holdout splits; live web research is out (recorded in the roadmap) and domain corpora stay with consumers",
-    "Passing and wrong fixtures prove exact grading, including a right answer with a wrong source id; index entry regenerated; public holdouts documented as exposed"
+    "Passing and wrong fixtures prove exact grading, including a right answer with a wrong source id; index entry regenerated; public holdouts documented as exposed",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#153), green main CI run 47633558718."
   ],
   "dependsOn": [],
   "resources": [
@@ -37,7 +38,7 @@
     "estimate": "1.25 h agent",
     "basis": "Planned 2026-11-26 after the owner accepted the proposal on its decision page, at observed agent speed for one-PR pack steps. Not a measurement. Larger than the other two packs for the source-id grading and the conflict cases.",
     "reviewed": "2026-11-26",
-    "agentHours": 1.25,
+    "agentHours": 0,
     "baselineAgentHours": 1.25,
     "estimateAgentHours": 1.25
   },

@@ -4,13 +4,14 @@
   "parent": "F-034",
   "title": "Write docs/guides/project-packs.md",
   "goal": "A project can write its pack from the guide",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner decision 2026-11-26 in chat: \"ok to all\" (accepts proposals 1 to 3 of the shared-asset review, coordinator:F-016-T09); same message: \"nerv and all modules will need to work with Italian\".",
     "The guide covers pinning, file layout and splits, invented data, `gauntlet validate` in CI (and `--tools` when F-033 lands), recording skips, tagging so a consumer can run the pack",
     "A section \"Languages\": project packs include Italian phrasings alongside English (owner 2026-11-26), each capability has both, expected tool calls are language-independent, and when a grader would fail free text the pack uses json-match (F-032)",
     "The guide is linked from the README",
-    "2026-12-06, implemented (Antigravity queue): wrote docs/guides/project-packs.md covering pinning, layout/splits, invented data, Languages (Italian alongside English with examples, language-independent tool calls, json-match), CI validate (and --tools once F-033 lands), skips and consumer tag runs; linked from README.md."
+    "2026-12-06, implemented (Antigravity queue): wrote docs/guides/project-packs.md covering pinning, layout/splits, invented data, Languages (Italian alongside English with examples, language-independent tool calls, json-match), CI validate (and --tools once F-033 lands), skips and consumer tag runs; linked from README.md.",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#126, #162), green main CI run 47633558718."
   ],
   "dependsOn": [],
   "resources": [
@@ -35,7 +36,7 @@
     "estimate": "0.75 h agent",
     "basis": "One guide of about 100 lines. Estimated 2026-11-26 at agent speed from the coordinator:F-016 shared-asset review. Not a measurement.",
     "reviewed": "2026-11-26",
-    "agentHours": 0.75,
+    "agentHours": 0,
     "baselineAgentHours": 0.75,
     "estimateAgentHours": 0.75
   },

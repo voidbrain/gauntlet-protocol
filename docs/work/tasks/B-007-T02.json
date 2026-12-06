@@ -4,10 +4,11 @@
   "parent": "B-007",
   "title": "Make producer and validator agree on unknown usage (failing test first)",
   "goal": "A report the engine writes is a report the engine accepts",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The T01 failing test passes after the fix, which changes one side only (the producer sets usage null when any model result is an error, or the validator rule is relaxed with the reason recorded); no existing test edited to pass",
-    "A report that mixes a non-null total with errored or timed-out results is either never written or accepted, and the ledger command no longer refuses a report the same engine produced"
+    "A report that mixes a non-null total with errored or timed-out results is either never written or accepted, and the ledger command no longer refuses a report the same engine produced",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#133, #145), green main CI run 47633558718."
   ],
   "dependsOn": [
     "B-007-T01"
