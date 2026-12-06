@@ -875,3 +875,25 @@ test('estimation pack grades evidence-based figures and declines on missing ones
   for (const entry of declines)
     assert.deepEqual((entry.expected as { value: unknown }).value, { answer: null, reason: 'missing' });
 });
+
+test('research pack grades the value and the cited source ids exactly, with passing and wrong fixtures', async () => {
+  const pack = await exactFixturePack('examples/research-v1.json', 'test/fixtures/research-v1.json', 'research');
+  const fixtures = JSON.parse(readFileSync('test/fixtures/research-v1.json', 'utf8')) as Record<
+    string,
+    { passing: { answer: unknown; sources: string[] }; wrong: { answer: unknown; sources: string[] } }
+  >;
+  assert.ok(
+    Object.values(fixtures).some(
+      (entry) => entry.wrong.answer === entry.passing.answer && entry.passing.answer !== null,
+    ),
+    'a right answer with wrong source ids fails',
+  );
+  for (const kind of ['two-source', 'newest-wins', 'unanswerable'])
+    assert.deepEqual(
+      new Set(pack.cases.filter((entry) => entry.id.startsWith(kind)).map((entry) => entry.split)),
+      new Set(['regression', 'holdout']),
+      kind,
+    );
+  for (const entry of pack.cases.filter((item) => item.id.startsWith('unanswerable')))
+    assert.deepEqual((entry.expected as { value: unknown }).value, { answer: null, sources: [] });
+});

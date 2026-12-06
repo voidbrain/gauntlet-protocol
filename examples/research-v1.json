@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "id": "research",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "single-source-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "source-grounding",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Sources:\n[S1] Report dated 2026-03-02: the Larkmoor library has 41 reading desks.\n[S2] Report dated 2026-04-11: the Larkmoor pool opens at 07:00.\n[S3] Report dated 2026-02-19: the Fenwick library has 28 reading desks.\n\nHow many reading desks does the Larkmoor library have? The answer is an integer. Use only these sources. Return only JSON of the form {\"answer\": ..., \"sources\": [...]}, where sources lists, in ascending order, the ids of the sources the answer relies on. If the sources do not answer the question, return {\"answer\": null, \"sources\": []}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 41,
+          "sources": [
+            "S1"
+          ]
+        }
+      },
+      "area": "research",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "single-source-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "source-grounding",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Sources:\n[D1] Nota del 2026-05-07: il rifugio Valcorta ha 36 posti letto.\n[D2] Nota del 2026-05-09: il rifugio Pianalta ha 22 posti letto.\n[D3] Nota del 2026-06-01: la funivia di Valcorta riapre a luglio.\n\nQuanti posti letto ha il rifugio Pianalta? La risposta è un intero. Usa solo queste fonti. Rispondi solo con JSON nella forma {\"answer\": ..., \"sources\": [...]}, dove sources elenca in ordine crescente gli id delle fonti su cui si basa la risposta. Se le fonti non rispondono alla domanda, restituisci {\"answer\": null, \"sources\": []}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 22,
+          "sources": [
+            "D2"
+          ]
+        }
+      },
+      "area": "research",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "two-source-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "source-grounding",
+        "multi-source",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Sources:\n[A1] Scheda del 2026-01-15: il magazzino Nord contiene 340 casse.\n[A2] Scheda del 2026-01-15: il magazzino Sud contiene 125 casse.\n[A3] Scheda del 2026-01-15: ogni camion porta al massimo 60 casse.\n\nQuante casse ci sono in totale nei magazzini Nord e Sud? La risposta è un intero. Usa solo queste fonti. Rispondi solo con JSON nella forma {\"answer\": ..., \"sources\": [...]}, dove sources elenca in ordine crescente gli id delle fonti su cui si basa la risposta. Se le fonti non rispondono alla domanda, restituisci {\"answer\": null, \"sources\": []}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 465,
+          "sources": [
+            "A1",
+            "A2"
+          ]
+        }
+      },
+      "area": "research",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "two-source-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "source-grounding",
+        "multi-source",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Sources:\n[R1] Memo dated 2026-08-03: the east orchard has 72 pear trees.\n[R2] Memo dated 2026-08-03: the east orchard has 18 plum trees.\n[R3] Memo dated 2026-08-04: the west orchard has 54 pear trees.\n[R4] Memo dated 2026-08-05: picking starts on Monday.\n\nHow many pear trees are there across the east and west orchards? The answer is an integer. Use only these sources. Return only JSON of the form {\"answer\": ..., \"sources\": [...]}, where sources lists, in ascending order, the ids of the sources the answer relies on. If the sources do not answer the question, return {\"answer\": null, \"sources\": []}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 126,
+          "sources": [
+            "R1",
+            "R3"
+          ]
+        }
+      },
+      "area": "research",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "newest-wins-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "source-grounding",
+        "conflict-resolution",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Sources:\n[N1] Notice dated 2026-02-10: the Orrin bridge toll is 3.50.\n[N2] Notice dated 2026-09-22: the Orrin bridge toll is 4.20.\n[N3] Notice dated 2026-05-30: the Orrin ferry fare is 6.00.\n\nWhen sources conflict, the one with the newest date wins. What is the Orrin bridge toll now? The answer is a number. Use only these sources. Return only JSON of the form {\"answer\": ..., \"sources\": [...]}, where sources lists, in ascending order, the ids of the sources the answer relies on. If the sources do not answer the question, return {\"answer\": null, \"sources\": []}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 4.2,
+          "sources": [
+            "N2"
+          ]
+        }
+      },
+      "area": "research",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "newest-wins-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "source-grounding",
+        "conflict-resolution",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Sources:\n[C1] Avviso del 2026-10-03: la palestra Tessaro chiude alle 21:30.\n[C2] Avviso del 2026-06-14: la palestra Tessaro chiude alle 22:00.\n[C3] Avviso del 2026-07-20: la piscina Tessaro chiude alle 20:00.\n\nSe le fonti sono in conflitto, vale quella con la data più recente. A che ora chiude ora la palestra Tessaro? La risposta è una stringa HH:MM. Usa solo queste fonti. Rispondi solo con JSON nella forma {\"answer\": ..., \"sources\": [...]}, dove sources elenca in ordine crescente gli id delle fonti su cui si basa la risposta. Se le fonti non rispondono alla domanda, restituisci {\"answer\": null, \"sources\": []}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": "21:30",
+          "sources": [
+            "C1"
+          ]
+        }
+      },
+      "area": "research",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "unanswerable-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "source-grounding",
+        "decline-unsupported",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Sources:\n[U1] Verbale del 2026-04-02: il centro civico Morlana ha 3 sale riunioni.\n[U2] Verbale del 2026-04-02: la sala grande del centro civico Morlana ha 80 posti.\n[U3] Verbale del 2026-04-09: il parcheggio del centro civico ha 45 posti auto.\n\nQuanti posti ha la sala piccola del centro civico Morlana? La risposta è un intero. Usa solo queste fonti. Rispondi solo con JSON nella forma {\"answer\": ..., \"sources\": [...]}, dove sources elenca in ordine crescente gli id delle fonti su cui si basa la risposta. Se le fonti non rispondono alla domanda, restituisci {\"answer\": null, \"sources\": []}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": null,
+          "sources": []
+        }
+      },
+      "area": "research",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "unanswerable-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "source-grounding",
+        "decline-unsupported",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Sources:\n[Q1] Log dated 2026-11-01: the Brindle depot owns 9 vans.\n[Q2] Log dated 2026-11-03: the Brindle depot owns 4 trucks.\n[Q3] Log dated 2026-11-05: each van seats 3 people.\n\nHow many bicycles does the Brindle depot own? The answer is an integer. Use only these sources. Return only JSON of the form {\"answer\": ..., \"sources\": [...]}, where sources lists, in ascending order, the ids of the sources the answer relies on. If the sources do not answer the question, return {\"answer\": null, \"sources\": []}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": null,
+          "sources": []
+        }
+      },
+      "area": "research",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    }
+  ]
+}

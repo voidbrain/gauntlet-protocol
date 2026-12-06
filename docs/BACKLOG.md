@@ -554,7 +554,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟡 Medium | 1.75 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-025-T01 — research-v1 pack over supplied sources with cited ids (Planned).
+💻 **→** Next: F-025-T01 — research-v1 pack over supplied sources with cited ids (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -566,7 +566,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-025-t01"></a>F-025-T01 — research-v1 pack over supplied sources with cited ids | 1.25 h | 0 h | 1.25 h | Planned | — | [F-025-T02](#f-025-t02) | packs | — |
+| 🟡 Medium | <a id="f-025-t01"></a>F-025-T01 — research-v1 pack over supplied sources with cited ids | 1.25 h | 0 h | 1.25 h | Implemented; verification pending | — | [F-025-T02](#f-025-t02) | packs | PR #153 |
 | 🟢 Small | <a id="f-025-t02"></a>F-025-T02 — Agent: release research-v1 | 0.5 h | 0 h | 0.5 h | Planned | [F-025-T01](#f-025-t01) | — | packs | PR #159 owner check became agent work |
 | 🟡 Medium | **Total** | 1.75 h | 0 h (0 of 2 steps recorded) | 1.75 h | 0 of 2 completed | | | | |
 
@@ -577,7 +577,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-025-T02: PR #159 owner check became agent work. Owner decision 2026-11-26, F-022-T02 ("Do you accept these as recommended? ok") |
+| PR / evidence | Steps: F-025-T01: PR #153 · F-025-T02: PR #159 owner check became agent work. Owner decision 2026-11-26, F-022-T02 ("Do you accept these as recommended? ok") |
 | Opened | 2026-11-26 |
 | Verification | Pending. |
 | Reviewed | 2026-11-26 |
