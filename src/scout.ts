@@ -17,6 +17,11 @@ export interface RawScoutEntry {
   releasedAt: string | null;
   url: string;
   notes?: string;
+  // B-010-T01: the source's task (Hugging Face pipeline_tag), base model, downloads and likes, when given
+  task?: string | null;
+  base?: string | null;
+  downloads?: number | null;
+  likes?: number | null;
 }
 
 export interface ScoutCandidate extends RawScoutEntry {
@@ -34,7 +39,10 @@ export interface ScoutReport {
   query: string | null;
   machines: { id: string; memoryBytes: number; budgetBytes: number }[];
   candidates: ScoutCandidate[];
+  // B-010-T01: one row per base model, its builds (candidate ids) in rank order
+  groups: { base: string; fitsMachines: string[]; builds: string[] }[];
   skipped: {
+    notTextGeneration: number;
     alreadyInLedger: number;
     tooLarge: number;
     licenceExcluded: number;
@@ -153,8 +161,23 @@ export function parseHuggingFaceModels(payload: unknown): RawScoutEntry[] {
     const preferredGguf =
       ggufs.find((s) => /q4_k_m|q4_0|iq4|q4/i.test(String(s.rfilename))) ??
       ggufs.sort((a, b) => Number(a.size) - Number(b.size))[0];
+    // B-010-T01: an MLX build's size is the sum of its listed weight files
+    const weights = siblings.filter(
+      (s) =>
+        s &&
+        typeof s === 'object' &&
+        typeof s.rfilename === 'string' &&
+        s.rfilename.toLowerCase().endsWith('.safetensors') &&
+        typeof s.size === 'number' &&
+        Number.isFinite(s.size) &&
+        s.size > 0,
+    );
+    const isMlx = tags.some((t) => t.toLowerCase() === 'mlx');
     if (preferredGguf) {
       sizeBytes = Number(preferredGguf.size);
+      sizeBasis = 'exact';
+    } else if (isMlx && weights.length) {
+      sizeBytes = weights.reduce((sum, s) => sum + Number(s.size), 0);
       sizeBasis = 'exact';
     } else if (
       item.safetensors &&
@@ -168,6 +191,7 @@ export function parseHuggingFaceModels(payload: unknown): RawScoutEntry[] {
       sizeBasis = 'estimated-q4';
     }
 
+    const baseTag = tags.find((t) => /^base_model:(?:[a-z]+:)?[^:]+\/[^:]+$/i.test(t));
     const rawDate =
       typeof item.lastModified === 'string'
         ? item.lastModified
@@ -183,6 +207,10 @@ export function parseHuggingFaceModels(payload: unknown): RawScoutEntry[] {
       licence,
       releasedAt,
       url: `https://huggingface.co/${id}`,
+      task: typeof item.pipeline_tag === 'string' ? item.pipeline_tag : null,
+      base: baseTag ? baseTag.replace(/^base_model:(?:[a-z]+:)?/i, '') : null,
+      downloads: typeof item.downloads === 'number' && Number.isFinite(item.downloads) ? item.downloads : null,
+      likes: typeof item.likes === 'number' && Number.isFinite(item.likes) ? item.likes : null,
     });
   }
   return out;
@@ -354,7 +382,7 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
   }
 
   const coverage = ledgerCoverageByModel(options.ledger, options.profiles ?? [], options.knownModels ?? []);
-  const skipped = { alreadyInLedger: 0, tooLarge: 0, licenceExcluded: 0, tooOld: 0 };
+  const skipped = { notTextGeneration: 0, alreadyInLedger: 0, tooLarge: 0, licenceExcluded: 0, tooOld: 0 };
   const candidates: ScoutCandidate[] = [];
   const seenIds = new Set<string>();
 
@@ -363,6 +391,12 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
     const id = `${entry.source}:${normalized}`;
     if (seenIds.has(id)) continue;
     seenIds.add(id);
+
+    // B-010-T01: only text-generation models answer "what model fits"
+    if (entry.task && entry.task !== 'text-generation') {
+      skipped.notTextGeneration++;
+      continue;
+    }
 
     // Recency check
     const releasedMs = entry.releasedAt ? Date.parse(entry.releasedAt) : NaN;
@@ -388,7 +422,7 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
     // Machine memory fit check
     const fitsMachines =
       entry.sizeBytes === null
-        ? machines.map((m) => m.id)
+        ? [] // B-010-T01: a model of unknown size is never said to fit
         : machines.filter((m) => entry.sizeBytes! <= m.budgetBytes).map((m) => m.id);
     if (entry.sizeBytes !== null && fitsMachines.length === 0) {
       skipped.tooLarge++;
@@ -416,11 +450,24 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
     });
   }
 
-  candidates.sort((a, b) => {
-    const ta = a.releasedAt ? Date.parse(a.releasedAt) : 0;
-    const tb = b.releasedAt ? Date.parse(b.releasedAt) : 0;
-    return tb - ta || a.id.localeCompare(b.id);
-  });
+  // B-010-T01: ranked by fit (machines fitted; unknown size last), then downloads, then likes, never upload time
+  candidates.sort(
+    (a, b) =>
+      b.fitsMachines.length - a.fitsMachines.length ||
+      (b.downloads ?? -1) - (a.downloads ?? -1) ||
+      (b.likes ?? -1) - (a.likes ?? -1) ||
+      a.id.localeCompare(b.id),
+  );
+  const listed = candidates.slice(0, limit);
+  const groups: ScoutReport['groups'] = [];
+  for (const c of listed) {
+    const base = c.base ?? c.name;
+    const g = groups.find((x) => x.base === base);
+    if (g) {
+      g.builds.push(c.id);
+      for (const m of c.fitsMachines) if (!g.fitsMachines.includes(m)) g.fitsMachines.push(m);
+    } else groups.push({ base, fitsMachines: [...c.fitsMachines], builds: [c.id] });
+  }
 
   return {
     schemaVersion: 1,
@@ -429,7 +476,8 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
     sources,
     query,
     machines,
-    candidates: candidates.slice(0, limit),
+    candidates: listed,
+    groups,
     skipped,
     sourceErrors,
   };
@@ -450,7 +498,7 @@ export function formatScoutReport(report: ScoutReport): string {
     `- Generated: ${report.generatedAt}`,
     `- Sources: ${report.sources.join(', ')}${report.query ? ` (query: \`${report.query}\`)` : ''}`,
     `- Machines: ${report.machines.map((m) => `${m.id} (budget ${(m.budgetBytes / 1024 ** 3).toFixed(1)} / ${(m.memoryBytes / 1024 ** 3).toFixed(1)} GiB)`).join(', ')}`,
-    `- Skipped: ${report.skipped.alreadyInLedger} in ledger, ${report.skipped.tooLarge} too large, ${report.skipped.licenceExcluded} licence excluded, ${report.skipped.tooOld} older than window`,
+    `- Skipped: ${report.skipped.notTextGeneration} not text generation, ${report.skipped.alreadyInLedger} in ledger, ${report.skipped.tooLarge} too large, ${report.skipped.licenceExcluded} licence excluded, ${report.skipped.tooOld} older than window`,
     '',
   ];
   if (report.sourceErrors.length) {
@@ -462,16 +510,20 @@ export function formatScoutReport(report: ScoutReport): string {
     lines.push('No matching new or updated model candidates found.');
     return lines.join('\n') + '\n';
   }
-  lines.push(
-    '| Candidate | Source | Status | Size | Licence | Released | Fits | Source link |',
-    '|---|---|---|---|---|---|---|---|',
-  );
-  for (const c of report.candidates) {
-    const lic = c.licenceStatus === 'unverified' ? `${c.licence} (check card)` : c.licence;
-    const rel = c.releasedAt ? c.releasedAt.slice(0, 10) : 'unknown';
-    lines.push(
-      `| \`${c.name}\` | ${c.source} | ${c.status} | ${formatSize(c.sizeBytes, c.sizeBasis)} | ${lic} | ${rel} | ${c.fitsMachines.join(', ')} | ${c.url} |`,
-    );
+  // B-010-T01: one row per base model, its builds listed with size, licence and link, in rank order
+  lines.push('| Base model | Builds | Fits |', '|---|---|---|');
+  const byId = new Map(report.candidates.map((c) => [c.id, c]));
+  for (const g of report.groups) {
+    const builds = g.builds
+      .map((id) => byId.get(id)!)
+      .map((c) => {
+        const lic = c.licenceStatus === 'unverified' ? `${c.licence} (check card)` : c.licence;
+        const rel = c.releasedAt ? c.releasedAt.slice(0, 10) : 'unknown';
+        return `[\`${c.name}\`](${c.url}) (${c.source}, ${c.status}, ${formatSize(c.sizeBytes, c.sizeBasis)}, ${lic}, ${rel})`;
+      })
+      .join('<br>');
+    const fits = g.fitsMachines.length ? g.fitsMachines.join(', ') : 'size unknown';
+    lines.push(`| \`${g.base}\` | ${builds} | ${fits} |`);
   }
   return lines.join('\n') + '\n';
 }

@@ -350,7 +350,7 @@ test('B-010-T01: unknown size never fits, non-text models are skipped, rows are 
       tags: ['license:apache-2.0', 'base_model:quantized:lab/alpha-14b'],
       downloads: 900,
       likes: 10,
-      siblings: [{ rfilename: 'alpha-14b-Q4_K_M.gguf', size: 9_000_000_000 }],
+      siblings: [{ rfilename: 'alpha-14b-Q4_K_M.gguf', size: 13_000_000_000 }],
     },
     {
       id: 'mlx-community/alpha-14b-4bit',
@@ -359,8 +359,8 @@ test('B-010-T01: unknown size never fits, non-text models are skipped, rows are 
       tags: ['license:apache-2.0', 'mlx', 'base_model:lab/alpha-14b'],
       downloads: 400,
       siblings: [
-        { rfilename: 'model-00001-of-00002.safetensors', size: 5_000_000_000 },
-        { rfilename: 'model-00002-of-00002.safetensors', size: 3_000_000_000 },
+        { rfilename: 'model-00001-of-00002.safetensors', size: 6_000_000_000 },
+        { rfilename: 'model-00002-of-00002.safetensors', size: 7_000_000_000 },
       ],
     },
     {
@@ -374,7 +374,7 @@ test('B-010-T01: unknown size never fits, non-text models are skipped, rows are 
   ];
   const entries = parseHuggingFaceModels(hf);
   const mlx = entries.find((e) => e.name === 'mlx-community/alpha-14b-4bit')!;
-  assert.equal(mlx.sizeBytes, 8_000_000_000);
+  assert.equal(mlx.sizeBytes, 13_000_000_000);
   assert.equal(mlx.sizeBasis, 'exact');
   const fakeFetch = (async () => new Response(JSON.stringify(hf), { status: 200 })) as typeof fetch;
   const report = await scoutCandidates({
