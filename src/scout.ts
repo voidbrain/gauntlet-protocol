@@ -191,7 +191,7 @@ export function parseHuggingFaceModels(payload: unknown): RawScoutEntry[] {
       sizeBasis = 'estimated-q4';
     }
 
-    const baseTag = tags.find((t) => /^base_model:(?:[a-z]+:)?[^:]+\/[^:]+$/i.test(t));
+    const baseTag = tags.find((t) => /^base_model:(?:[a-z]+:)?[^:/]+\/[^:/]+$/i.test(t));
     const rawDate =
       typeof item.lastModified === 'string'
         ? item.lastModified
