@@ -2,13 +2,14 @@
   "version": 1,
   "id": "F-023-T01",
   "parent": "F-023",
-  "status": "implemented",
+  "status": "closed",
   "title": "scheduling-time-v1 pack with exact date and time answers",
   "goal": "scheduling-time-v1 pack with exact date and time answers",
   "acceptance": [
     "examples/scheduling-time-v1.json: weekday of a date, duration across midnight, relative dates from a stated reference instant, slot overlap, zone conversion and a Europe/Rome summer-time span, one canonical JSON answer each (ISO 8601 or integer minutes)",
     "Area scheduling-time; regression and holdout splits; holdouts change dates and zones, not the kind of question; project-specific cases (trips, reminder phrases) stay out",
-    "Passing and wrong fixtures prove exact grading; index entry regenerated; public holdouts documented as exposed"
+    "Passing and wrong fixtures prove exact grading; index entry regenerated; public holdouts documented as exposed",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#151), green main CI run 47633558718."
   ],
   "dependsOn": [],
   "resources": [
@@ -37,7 +38,7 @@
     "estimate": "1 h agent",
     "basis": "Planned 2026-11-26 after the owner accepted the proposal on its decision page, at observed agent speed for one-PR pack steps. Not a measurement.",
     "reviewed": "2026-11-26",
-    "agentHours": 1,
+    "agentHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },

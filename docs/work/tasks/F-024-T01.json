@@ -2,13 +2,14 @@
   "version": 1,
   "id": "F-024-T01",
   "parent": "F-024",
-  "status": "implemented",
+  "status": "closed",
   "title": "estimation-v1 pack: evidence in the prompt, decline on missing figures",
   "goal": "estimation-v1 pack: evidence in the prompt, decline on missing figures",
   "acceptance": [
     "examples/estimation-v1.json: critical path over a task list, a stated calibration ratio applied, a three-point expected value by the stated formula, unit choice (agent versus owner hours) from labelled rows, and {\"answer\": null, \"reason\": \"missing\"} when a needed figure is absent; values chosen to avoid rounding ambiguity",
     "Area estimation; about four regression and two holdout cases; a project's own calibration data and estimate rules stay out",
-    "Passing and wrong fixtures prove exact grading, including a model that invents a missing figure; index entry regenerated; public holdouts documented as exposed"
+    "Passing and wrong fixtures prove exact grading, including a model that invents a missing figure; index entry regenerated; public holdouts documented as exposed",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#152), green main CI run 47633558718."
   ],
   "dependsOn": [],
   "resources": [
@@ -37,7 +38,7 @@
     "estimate": "0.75 h agent",
     "basis": "Planned 2026-11-26 after the owner accepted the proposal on its decision page, at observed agent speed for one-PR pack steps. Not a measurement.",
     "reviewed": "2026-11-26",
-    "agentHours": 0.75,
+    "agentHours": 0,
     "baselineAgentHours": 0.75,
     "estimateAgentHours": 0.75
   },

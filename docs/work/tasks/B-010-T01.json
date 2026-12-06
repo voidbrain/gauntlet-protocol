@@ -2,14 +2,15 @@
   "version": 1,
   "id": "B-010-T01",
   "parent": "B-010",
-  "status": "implemented",
+  "status": "closed",
   "title": "Scout says a model fits only when its size is known, and lists only text-generation models",
   "goal": "A scout list that answers \"what stronger model fits this machine\"",
   "acceptance": [
     "NERV owner 2026-12-04, asking for a stronger model for Neo Tokyo-3 (\"more powerful for mac?\"); the agent ran `gauntlet scout` for a 36 GB Apple M3 Pro profile: all 25 proposals had size \"unknown\" yet were marked as fitting; they were the newest uploads of the day, including a TTS model, a 400M extractor and a staging repo; nothing ranked them",
     "Failing test first: a candidate of unknown size is reported as \"size unknown\", never as fitting; non-text-generation repos are skipped; sizes come from the GGUF/MLX files' listed sizes where the source gives them",
     "Proposals are grouped by base model (one row per base, its builds listed) and sorted by fit then downloads or likes, not by upload time",
-    "2026-12-06, implemented (Antigravity queue): unknown size fits no machine and reads \"size unknown\"; non-text-generation pipeline_tag skipped (skipped.notTextGeneration); MLX size is the sum of listed .safetensors files; `groups` by base_model tag and ranking by fit, downloads, likes. Not yet checked by a live scout rerun (no network run here)"
+    "2026-12-06, implemented (Antigravity queue): unknown size fits no machine and reads \"size unknown\"; non-text-generation pipeline_tag skipped (skipped.notTextGeneration); MLX size is the sum of listed .safetensors files; `groups` by base_model tag and ranking by fit, downloads, likes. Not yet checked by a live scout rerun (no network run here)",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#160, #161), green main CI run 47633558718."
   ],
   "dependsOn": [],
   "resources": [
@@ -35,7 +36,7 @@
     "estimate": "2 h agent",
     "basis": "Estimated 2026-12-03 after reading the engine. Not a measurement.",
     "reviewed": "2026-12-03",
-    "agentHours": 2,
+    "agentHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2,
     "ownerHours": 0

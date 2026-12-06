@@ -2,13 +2,14 @@
   "version": 1,
   "id": "B-008-T01",
   "parent": "B-008",
-  "status": "implemented",
+  "status": "closed",
   "title": "Find why the cad-3d build case errored and report setup failures before the model runs",
   "goal": "A missing or unpullable OpenSCAD image is a named setup error, never an adapter error that stops the pack",
   "acceptance": [
     "Reproduce with the image removed or the pull failing (fake engine in a test; no real model)",
     "A committed failing test first; the fix names the engine or image problem in the report before the model is asked, as F-019-T02 does for a missing engine",
-    "The cause of the 2026-11-29 consumer night error is recorded in B-008"
+    "The cause of the 2026-11-29 consumer night error is recorded in B-008",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#140, #146), green main CI run 47633558718."
   ],
   "dependsOn": [],
   "resources": [

@@ -4,10 +4,11 @@
   "parent": "B-007",
   "title": "Document the not-run cascade after an error or timeout, and decide whether it stays",
   "goal": "The \"unverified consumption\" cascade is written down and its keep-or-change decision recorded",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "docs/PROTOCOL.md states: a model, coding or end-to-end case that ends in `error` (timeout, adapter failure, budget breach) makes the suite's token use unverified (src/index.ts:1001, 1043, 1250), every later non-system case is `not-run` with `Prior model execution has unverified consumption`, the report's `usage.outputTokens` is null and the report is not `complete`; a night operator reruns the not-run cases in a new run (as the 2026-11-27 night did for cad-3d, 9 cases after one 52 s error)",
-    "The record says whether the cascade is intended (the budget cannot be proved) and names the alternative (charge the profile's `maxOutputTokens` for the failed case and go on); a behaviour change is a separate step the owner approves, not made here"
+    "The record says whether the cascade is intended (the budget cannot be proved) and names the alternative (charge the profile's `maxOutputTokens` for the failed case and go on); a behaviour change is a separate step the owner approves, not made here",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#133, #145), green main CI run 47633558718."
   ],
   "dependsOn": [],
   "resources": [
