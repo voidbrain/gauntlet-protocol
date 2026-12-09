@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "F-042-T01",
+  "parent": "F-042",
+  "status": "planned",
+  "title": "Reconcile to 🦺 Harness 12.5.0 (from 10.27.0)",
+  "goal": "Gauntlet runs the same rules and tools as the other projects",
+  "acceptance": [
+    "Audit 2026-12-09: .harness.json names 10.27.0; the template is at 12.5.0 (majors 11.0.0 and 12.0.0 between). Follow APPLY.md \"Reconciling\" and each release's upgrade notes; copied files from the 12.5.0 tag, adapted files reconciled by hand, forked files merged with check-harness --merge",
+    "The archive check (🦺 Harness:F-135, archive check in every project's CI) passes: docs/archive/backlog-2026.md F-001 (and any other archived record the check names) gains its closing date from its own archived evidence (F-001: PR #2), added as a dated line, not a rewrite of the record",
+    "check:fast, npm test and CI pass; the reconcile gets a fresh-context review before merge"
+  ],
+  "dependsOn": [],
+  "resources": [
+    ".harness.json",
+    "docs/**",
+    "tools/**",
+    ".github/**",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm test",
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "A harness change that cannot be placed as project or template goes to the owner",
+    "Rewriting published history or an archive needs the owner's OK"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "3 h agent",
+    "basis": "Estimated 2026-12-09: two majors and about 30 releases of upgrade notes; NERV's 10.27.0 to 12.2.0 reconcile took about this. Not a measurement.",
+    "reviewed": "2026-12-09",
+    "agentHours": 3,
+    "baselineAgentHours": 3,
+    "estimateAgentHours": 3
+  },
+  "areas": [
+    "packs"
+  ],
+  "prs": [
+    {
+      "pr": 166,
+      "note": "recorded by the 2026-12-09 audit"
+    }
+  ]
+}

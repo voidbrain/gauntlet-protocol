@@ -4,7 +4,7 @@ Current work ledger, reviewed 1 December 2026 against main `e35fc9c`. PRs #141 (
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 28.5 h agent + 2.25 h owner across 39 open steps of 15 features and 2 other records. Generated from the task files.
+**Remaining effort:** 33.5 h agent + 2.25 h owner across 41 open steps of 16 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -98,51 +98,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 </details>
 
 ---
-### <a id="b-010"></a>[🐞 B-010](#top)
-
-**`gauntlet scout` marks models of unknown size as fitting and lists unranked noise**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | NERV owner 2026-12-04, asking for a stronger model for Neo Tokyo-3 ("more powerful for mac?"); the agent ran `gauntlet scout` for a 36 GB Apple M3 Pro profile. 25 of 25 proposals: size unknown but "fits"; newest uploads of the day, not the strongest; non-text models included. |
-| **Reproduce** | `gauntlet scout --machines=<36 GB darwin arm64 profile> --limit=25` on 2026-12-04. |
-| **Check** | B-010-T01 tests; a rerun lists sized, grouped, ranked text models; feeds F-040-T03. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | 2 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-010-t01"></a>B-010-T01 — Scout says a model fits only when its size is known, and lists only text-generation models | 2 h | 0 h | Completed | PR #160 recorded; PR #161 implemented |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-010.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-010-T01: PR #160 recorded; PR #161 implemented. Recorded in [#160](https://github.com/voidbrain/gauntlet-protocol/pull/160) |
-| Opened | 2026-12-04 |
-| Verification | Pending |
-| Reviewed | 2026-12-04 |
-
-</details>
-
----
 ### <a id="b-009"></a>[🐞 B-009](#top)
 
 **The tool-use pack cannot be passed: the expected JSON shape is never stated, and no case uses a real tool call**
@@ -189,6 +144,52 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 </details>
 
 ---
+### <a id="b-010"></a>[🐞 B-010](#top)
+
+**`gauntlet scout` marks models of unknown size as fitting and lists unranked noise**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-010-T02 — Live scout still lists 25 of 25 candidates as size unknown: read the size from the model's files (Planned).
+
+| | |
+|---|---|
+| **Issue** | NERV owner 2026-12-04, asking for a stronger model for Neo Tokyo-3 ("more powerful for mac?"); the agent ran `gauntlet scout` for a 36 GB Apple M3 Pro profile. 25 of 25 proposals: size unknown but "fits"; newest uploads of the day, not the strongest; non-text models included. |
+| **Reproduce** | `gauntlet scout --machines=<36 GB darwin arm64 profile> --limit=25` on 2026-12-04. |
+| **Check** | B-010-T01 tests; a rerun lists sized, grouped, ranked text models; feeds F-040-T03. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-010-t02"></a>B-010-T02 — Live scout still lists 25 of 25 candidates as size unknown: read the size from the model's files | 2 h | 0 h | 2 h | Planned | packs | PR #166 recorded by the 2026-12-09 audit |
+| 🟡 Medium | **Total** | 4 h | 0 h (0 of 2 steps recorded) | 2 h | 1 of 2 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-010-t01"></a>B-010-T01 — Scout says a model fits only when its size is known, and lists only text-generation models | 2 h | 0 h | Completed | PR #160 recorded; PR #161 implemented |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-010.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-010-T01: PR #160 recorded; PR #161 implemented · B-010-T02: PR #166 recorded by the 2026-12-09 audit. Recorded in [#160](https://github.com/voidbrain/gauntlet-protocol/pull/160) |
+| Opened | 2026-12-04 |
+| Verification | Pending |
+| Reviewed | 2026-12-04 |
+
+</details>
+
+---
 ### <a id="f-033"></a>[✨ F-033](#top)
 
 **Check a pack against a tool table: gauntlet validate --tools**
@@ -223,6 +224,44 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-27 |
+
+</details>
+
+---
+### <a id="f-042"></a>[✨ F-042](#top)
+
+**Reconcile Gauntlet to the current 🦺 Harness**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-042-T01 — Reconcile to 🦺 Harness 12.5.0 (from 10.27.0) (Planned).
+
+| | |
+|---|---|
+| **Issue** | Periodic audit 2026-12-09: Gauntlet is on 🦺 Harness 10.27.0 while the template is at 12.5.0, and no record tracked the gap. `npm run check:archive-recap` fails (F-001: archived record has no closing date); the check is not yet in Gauntlet's CI, and 🦺 Harness:F-135 puts it there. |
+| **Reproduce** | `grep version .harness.json` reads 10.27.0; `npm run check:archive-recap` fails on F-001. |
+| **Check** | F-042-T01: `.harness.json` names 12.5.0 or later, every upgrade note applied, the archive check passes in CI, and a fresh-context review is recorded. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-042-t01"></a>F-042-T01 — Reconcile to 🦺 Harness 12.5.0 (from 10.27.0) | 3 h | 0 h | 3 h | Planned | packs | PR #166 recorded by the 2026-12-09 audit |
+| 🟡 Medium | **Total** | 3 h | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-042.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-042-T01: PR #166 recorded by the 2026-12-09 audit. [#166](https://github.com/voidbrain/gauntlet-protocol/pull/166) (audit) |
+| Opened | 2026-12-09 |
+| Verification | Pending |
+| Reviewed | 2026-12-09 |
 
 </details>
 

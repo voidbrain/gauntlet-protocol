@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-09T10:36:00.000Z",
+  "baseline": "229073a1e7f3144132a423dc058287b1f4eb9fe9",
+  "report": "docs/audits/2026-12-09-periodic-audit.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "Reviewed the src/ and bin/ changes since 5834c69 (catalog, engine, index, night-plan, night-runner, numeric, scout; bin/gauntlet.mjs); format:check, lint, typecheck, build and check:tooling pass; no TODO/FIXME in src/ or bin/.",
+      "limits": "No live model or live Docker execution run."
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "Traced gauntlet scout end to end with a live read-only run for a 36 GB darwin arm64 profile: 25 of 25 candidates size unknown, none fitting (B-010-T02); night-plan window parsing and the B-007/B-008 fixes reviewed against their records.",
+      "limits": "Night runner reviewed through fixtures only; no real night run in this audit."
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "npm run test:coverage on Node 26: 183 tests, 176 pass, 0 fail, 7 skipped (arduino-cli and container engine absent locally; CI runs the container ones); src/ coverage 95.0% lines, 84.2% branches (15 files); coverage-table --check passes.",
+      "limits": "Fake providers and fixtures; B-010-T01's fixture tests pass while the live listing fails, so fixtures do not match the live response shape."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "README, docs/PROTOCOL.md (scout section read against the live run), test index (check:index) and impact map (check:impact) pass; guides/project-packs.md present (F-034).",
+      "limits": "PROTOCOL describes scout sizing that the live run does not deliver (tracked on B-010-T02)."
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "check:rules, check:rule-load, check:maintenance, check:integrations, check:harness and check:queue pass; .harness.json names 10.27.0 against template 12.5.0, untracked until F-042; check:archive-recap fails on F-001 (no closing date).",
+      "limits": "Behaviour runner not invoked; reconcile-preview not run (F-042-T01 does it)."
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "src/scout.ts: HTTPS-only host allow-list (huggingface.co, ollama.com), redirect: error, no credentials; no secret patterns in tracked files; npm audit --omit=dev: 0 vulnerabilities.",
+      "limits": "Static inspection; no live penetration test; FreeHand evaluation (F-041, open PR #165) will run an unsandboxed tool and must stay in disposable folders."
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "ci:status: 22 PRs merged since the last audit (#141-#164), all on green CI; main Scheduled run 2026-12-09 success; Maintenance freshness failed 2026-12-08 on the stale audit this report refreshes; package 0.11.1, newest tag v0.11.1.",
+      "limits": "Release steps F-021-T05, F-023-T02, F-024-T02, F-025-T02 still open; CI checks out project-harness at v8.6.0 (informational, carried from the last audit)."
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "Reviewed all 21 active records and 125 task files (check:work, check:backlog pass); B-010 reopened with B-010-T02 after the live check failed; F-042 opened for the harness gap; verified steps B-006-T01/T02 and F-021-T08/T09 still wait on their records' remaining steps.",
+      "limits": "Owner steps (F-036-T09, F-037-T04, F-038-T06, F-039-T04, F-040-T03) and real-model runs remain open."
+    }
+  }
+}
