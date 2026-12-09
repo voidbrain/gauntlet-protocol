@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-041-T01",
+  "parent": "F-041",
+  "title": "Evaluate FreeHand against Claude Code on Gauntlet cases, and read EvalOpt and SkillOpt",
+  "goal": "Know whether a minimal harness (one bash tool, a short prompt, self-managed context) does better or worse than Claude Code on our cases, with a hosted and a local model, and what EvalOpt and SkillOpt offer Gauntlet and 🦺 Harness skills",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-09 (\"Gauntlet evaluation ok\"), after reading https://microsoft.github.io/FreeHand/ (Microsoft Research, MIT, alpha, December 2026; paper arXiv 2612.02442): FreeHand and Claude Code each run the same small set of Gauntlet cases (3 to 5, chosen from existing packs) in throwaway worktrees, once with one hosted model and once with one local Ollama model through FreeHand's OpenAI-compatible endpoint; results (pass, time, tokens or cost) are recorded in the ledger and a short report in docs/",
+    "FreeHand has no sandbox: it runs only in a disposable folder with no access to the owner's tokens, ~/.nerv* folders or repositories' primary checkouts",
+    "The report also reads EvalOpt (https://microsoft.github.io/EvalOpt/) and SkillOpt (https://microsoft.github.io/SkillOpt/) and says, per idea, whether it fits Gauntlet's judging or 🦺 Harness skills, as proposals only; any follow-up is a record in the repository that owns it"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/work/records/F-041.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Public benchmark cases and invented fixtures only; no owner data, tokens or credentials reach FreeHand or a hosted model.",
+  "validation": [
+    "npm test",
+    "Owner reads the report"
+  ],
+  "escalation": [
+    "A hosted-model run that costs money, or an API key for it, needs the owner's OK first",
+    "No model downloads without the owner's OK"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-09 at agent speed: 1.5 h runs and report, 0.5 h papers. Not a measurement.",
+    "reviewed": "2026-12-09",
+    "agentHours": 2,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  },
+  "prs": [
+    {
+      "pr": 165,
+      "note": "recorded"
+    }
+  ]
+}
