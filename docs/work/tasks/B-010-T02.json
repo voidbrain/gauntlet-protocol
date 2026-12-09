@@ -42,5 +42,10 @@
   "areas": [
     "packs"
   ],
-  "prs": []
+  "prs": [
+    {
+      "pr": 166,
+      "note": "recorded by the 2026-12-09 audit"
+    }
+  ]
 }
