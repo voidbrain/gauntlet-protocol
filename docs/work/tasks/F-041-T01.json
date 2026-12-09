@@ -41,5 +41,8 @@
       "pr": 165,
       "note": "recorded"
     }
+  ],
+  "areas": [
+    "runner-and-tools"
   ]
 }
