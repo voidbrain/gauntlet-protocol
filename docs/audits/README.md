@@ -9,3 +9,5 @@ Current per-area freshness: `npm run check:audits`. Procedures: [discovery index
 [Evidence tools release review](2026-11-09-evidence-tools.md), 2026-11-09T06:28:51.024Z: full eight-area inspection; next after seven days or material contract/security/runtime changes. No live-model acceptance inferred.
 
 [Periodic full audit](2026-12-01-periodic-audit.md), 2026-12-01T07:25:00.000Z: full eight-area inspection at `5834c69`; next after seven days or material contract/security/runtime changes. No live-model acceptance inferred.
+
+[Periodic full audit](2026-12-09-periodic-audit.md), 2026-12-09T10:36:00.000Z: full eight-area inspection at `229073a`; one live read-only scout run; next after seven days or material contract/security/runtime changes. No live-model acceptance inferred.
