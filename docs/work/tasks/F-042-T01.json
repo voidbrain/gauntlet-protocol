@@ -10,9 +10,13 @@
     "The archive check (🦺 Harness:F-135, archive check in every project's CI) passes: docs/archive/backlog-2026.md F-001 (and any other archived record the check names) gains its closing date from its own archived evidence (F-001: PR #2), added as a dated line, not a rewrite of the record",
     "check:fast, npm test and CI pass; the reconcile gets a fresh-context review before merge",
     "NERV owner 2026-12-10: \"yes\" to built backlog views in every project (project-harness F-140): if F-140-T01's release is out, reconcile to it instead and move to built views (docs/BACKLOG.md removed from git and ignored, published on backlog-views); if not, built views wait for the next reconcile",
-    "NERV owner 2026-12-10 \"yes\" to the optional harness parts below, adopted in this reconcile: Records as JSON plus prose (Harness 12.4.0, node tools/work-items.mjs migrate), so the live index and NERV read them without parsing Markdown; CI actions pinned by commit (ciActionPins in .harness.json, as nerv)"
+    "NERV owner 2026-12-10 \"yes\" to the optional harness parts below, adopted in this reconcile: Records as JSON plus prose (Harness 12.4.0, node tools/work-items.mjs migrate), so the live index and NERV read them without parsing Markdown; CI actions pinned by commit (ciActionPins in .harness.json, as nerv)",
+    "The UI baseline (project-harness:F-139-T04, owner 2026-12-10 \"all projects! force in next reconcile, again and again!\"): docs/ui-baseline.json adopted at the counts of 2026-12-10 (no UI: all counts 0, kept at 0); its check runs in CI, the counts can only go down, and every later reconcile lowers them",
+    "The lander lands in trains by default (project-harness:B-152, 12.7.0); the reconcile targets 12.7.0 or later"
   ],
-  "dependsOn": [],
+  "dependsOn": [
+    "project-harness:F-139-T04"
+  ],
   "resources": [
     ".harness.json",
     "docs/**",
@@ -51,6 +55,10 @@
     },
     {
       "pr": 169,
+      "note": "recorded"
+    },
+    {
+      "pr": 170,
       "note": "recorded"
     }
   ]
