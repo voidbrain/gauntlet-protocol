@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "B-007-T02",
+  "parent": "B-007",
+  "title": "Make producer and validator agree on unknown usage (failing test first)",
+  "goal": "A report the engine writes is a report the engine accepts",
+  "status": "closed",
+  "acceptance": [
+    "The T01 failing test passes after the fix, which changes one side only (the producer sets usage null when any model result is an error, or the validator rule is relaxed with the reason recorded); no existing test edited to pass",
+    "A report that mixes a non-null total with errored or timed-out results is either never written or accepted, and the ledger command no longer refuses a report the same engine produced",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#133, #145), green main CI run 47633558718."
+  ],
+  "dependsOn": [
+    "B-007-T01"
+  ],
+  "resources": [
+    "src/index.ts",
+    "test/**",
+    "docs/PROTOCOL.md",
+    "docs/work/records/B-007.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no secrets, tokens or personal data in Git; no private reports or consumer data.",
+  "validation": [
+    "npm test",
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Fixed 2026-12-01 in src/index.ts (producer computes usage.outputTokens from results and known using validator invariant; system resumed tokens excluded) with passing specs in test/token-totals.test.ts.",
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "prs": [
+    {
+      "pr": 133,
+      "note": "plan"
+    },
+    {
+      "pr": 145,
+      "note": "implemented"
+    }
+  ],
+  "areas": [
+    "runner-and-tools"
+  ]
+}

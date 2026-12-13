@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "id": "scheduling-time",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "weekday-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "date-arithmetic",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "What day of the week is 15 March 2027? The answer is the ISO weekday number as an integer (1 = Monday, 7 = Sunday). Return only JSON of the form {\"answer\": ...}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 1
+        }
+      },
+      "area": "scheduling-time",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "weekday-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "date-arithmetic",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Che giorno della settimana cade il 9 novembre 2028? La risposta è il numero ISO del giorno come intero (1 = lunedì, 7 = domenica). Rispondi solo con JSON nella forma {\"answer\": ...}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 4
+        }
+      },
+      "area": "scheduling-time",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "midnight-duration-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "time-arithmetic",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Un turno inizia alle 22:40 e finisce alle 06:15 del mattino dopo. Quanti minuti dura? La risposta è un intero. Rispondi solo con JSON nella forma {\"answer\": ...}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 455
+        }
+      },
+      "area": "scheduling-time",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "midnight-duration-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "time-arithmetic",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "A backup starts at 23:05 and finishes at 01:50 the next morning. How many minutes does it run? The answer is an integer. Return only JSON of the form {\"answer\": ...}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 165
+        }
+      },
+      "area": "scheduling-time",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "relative-date-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "date-arithmetic",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "It is now 2027-01-28T09:00. What is the date 10 days from now? The answer is an ISO 8601 date string (YYYY-MM-DD). Return only JSON of the form {\"answer\": ...}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": "2027-02-07"
+        }
+      },
+      "area": "scheduling-time",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "relative-date-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "date-arithmetic",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Oggi è il 24 febbraio 2028. Che data sarà fra 6 giorni? La risposta è una data ISO 8601 come stringa (AAAA-MM-GG). Rispondi solo con JSON nella forma {\"answer\": ...}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": "2028-03-01"
+        }
+      },
+      "area": "scheduling-time",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "slot-overlap-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "time-arithmetic",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Nello stesso giorno la riunione A va dalle 14:15 alle 16:00 e la riunione B dalle 15:20 alle 17:30. Per quanti minuti si sovrappongono? La risposta è un intero. Rispondi solo con JSON nella forma {\"answer\": ...}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 40
+        }
+      },
+      "area": "scheduling-time",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "slot-overlap-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "time-arithmetic",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "On the same day, slot A runs from 09:50 to 11:10 and slot B from 10:35 to 12:00. For how many minutes do they overlap? The answer is an integer. Return only JSON of the form {\"answer\": ...}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 35
+        }
+      },
+      "area": "scheduling-time",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "zone-conversion-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "time-zones",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "A call is set for 16:30 on 14 July 2027, Europe/Rome local time. What is that instant in UTC? The answer is an ISO 8601 string of the form YYYY-MM-DDTHH:MM:SSZ. Return only JSON of the form {\"answer\": ...}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": "2027-07-14T14:30:00Z"
+        }
+      },
+      "area": "scheduling-time",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "zone-conversion-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "time-zones",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Una chiamata è fissata alle 08:15 del 3 dicembre 2027, ora locale di America/New_York. A che istante corrisponde in UTC? La risposta è una stringa ISO 8601 nella forma AAAA-MM-GGTHH:MM:SSZ. Rispondi solo con JSON nella forma {\"answer\": ...}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": "2027-12-03T13:15:00Z"
+        }
+      },
+      "area": "scheduling-time",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "rome-summer-time-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "time-zones",
+        "time-arithmetic",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Un lavoro notturno parte sabato 27 marzo 2027 alle 22:00 e termina domenica 28 marzo 2027 alle 06:00, entrambe ora locale di Europe/Rome. Quanti minuti sono trascorsi davvero? La risposta è un intero. Rispondi solo con JSON nella forma {\"answer\": ...}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 420
+        }
+      },
+      "area": "scheduling-time",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "rome-summer-time-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "time-zones",
+        "time-arithmetic",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "A night job starts at 22:30 on Saturday 30 October 2027 and ends at 04:00 on Sunday 31 October 2027, both Europe/Rome local time. How many minutes actually elapse? The answer is an integer. Return only JSON of the form {\"answer\": ...}."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 390
+        }
+      },
+      "area": "scheduling-time",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    }
+  ]
+}

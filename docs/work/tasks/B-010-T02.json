@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "B-010-T02",
+  "parent": "B-010",
+  "status": "planned",
+  "title": "Live scout still lists 25 of 25 candidates as size unknown: read the size from the model's files",
+  "goal": "A live scout run answers \"what stronger model fits this machine\" with sized, fitting candidates",
+  "acceptance": [
+    "Audit 2026-12-09 (docs/audits/2026-12-09-periodic-audit.md): a live `gauntlet scout --machines=<36 GB darwin arm64 unified-memory-gpu profile> --limit=25 --json` at 229073a returned 25 candidates in 21 groups, all sizeBasis unknown, none fitting the machine, all Hugging Face uploads from the last hour, two with task null; B-010-T01's fixture tests pass, so the live listing does not carry what the parser expects",
+    "Investigate first: what the Hugging Face listing returns for these models (file list and sizes absent unless requested?) and why Ollama contributed none; a committed failing test with a recorded live-shaped response, then the fix",
+    "A live rerun for the same profile lists sized text models that fit, grouped and ranked by fit and downloads; the run is recorded on B-010",
+    "Also seen in the same run: candidates with licence unknown are listed by default (allowUnknownLicence defaults to true in src/scout.ts:336); the fix decides, with a test, whether an unknown licence is listed by default, and the report says why"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/scout.ts",
+    "test/**",
+    "docs/**",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm test",
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-09 from the audit's live run. Not a measurement.",
+    "reviewed": "2026-12-09",
+    "agentHours": 2,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  },
+  "areas": [
+    "packs"
+  ],
+  "prs": [
+    {
+      "pr": 166,
+      "note": "recorded by the 2026-12-09 audit"
+    }
+  ]
+}

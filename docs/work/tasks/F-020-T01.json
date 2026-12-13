@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-020-T01",
+  "parent": "F-020",
+  "status": "closed",
+  "title": "Defect-finding grader",
+  "goal": "Defect-finding grader",
+  "acceptance": [
+    "A new expected kind lists seeded defects by file, line range and category; the answer passes when every seeded defect is found and false positives stay within the case limit",
+    "Deterministic contract tests and PROTOCOL.md description"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/**",
+    "bin/**",
+    "test/**",
+    "examples/**",
+    "docs/**",
+    "package.json",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "Failing pack test first; fixture for each acceptance item; npm test; npm run check:index; CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "0 remaining",
+    "basis": "Merged in PR #101 on green CI on 2026-11-25. No actual: elapsed time not measured across sessions.",
+    "reviewed": "2026-11-25",
+    "agentHours": 0,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  },
+  "prs": [
+    {
+      "pr": 101
+    }
+  ]
+}

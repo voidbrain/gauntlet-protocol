@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-038",
+  "kind": "feature",
+  "title": "mesh-generation-v1: image and text to 3D mesh pack",
+  "priority": "P3",
+  "opened": "2026-11-28",
+  "reviewed": "2026-11-28"
+}

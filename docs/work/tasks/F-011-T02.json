@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "F-011-T02",
+  "parent": "F-011",
+  "status": "closed",
+  "title": "Resume an interrupted campaign",
+  "goal": "Resume an interrupted campaign",
+  "acceptance": [
+    "Each finished case is checkpointed in the private report",
+    "`--resume <report>` skips finished cases when the source, pack and identity still match, and refuses otherwise",
+    "A fixture kills a run midway and resumes it to the same result as an uninterrupted run"
+  ],
+  "dependsOn": [
+    "F-011-T01"
+  ],
+  "resources": [
+    "src/**",
+    "bin/**",
+    "test/**",
+    "examples/**",
+    "docs/**",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "Fixture or regression for each acceptance item; npm test; CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Implemented in PR #58; CI run 43621909103 passed before merge on 2026-11-14. Work-usage elapsed time rounds to the recorded quarter-hour actual.",
+    "reviewed": "2026-11-14",
+    "agentHours": 0,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5,
+    "actualAgentHours": 0.25,
+    "actualSource": "measured"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-021-T02",
+  "parent": "F-021",
+  "status": "closed",
+  "title": "Decide the image-generation design",
+  "goal": "Decide the image-generation design",
+  "acceptance": [
+    "The owner picks runtime and grader; the choice and date are recorded"
+  ],
+  "dependsOn": [
+    "F-021-T01"
+  ],
+  "resources": [
+    "docs/**",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "owner-decision"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "ownerLink": "docs/decisions/image-generation.md#to-answer",
+  "validation": [
+    "Owner answer recorded in the record"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Owner accepted the recommendations on 2026-11-26 (\"Do you accept these as recommended? ok\"): runtime A (Ollama image generation) if a host check confirms it, else B (ComfyUI on loopback); grader S+V. No actual: owner time not measured.",
+    "reviewed": "2026-11-26",
+    "agentHours": 0,
+    "ownerHours": 0,
+    "ownerKind": "decision"
+  },
+  "prs": [
+    {
+      "pr": 114,
+      "note": "decision"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-013-T01",
+  "parent": "F-013",
+  "status": "closed",
+  "title": "Host fit in model profiles",
+  "goal": "Host fit in model profiles",
+  "acceptance": [
+    "A profile declares weights size, quantization, context and minimum memory",
+    "An environment declares the host's memory and accelerator",
+    "`plan` refuses or warns when a profile does not fit the host, before any model call"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/**",
+    "bin/**",
+    "test/**",
+    "examples/**",
+    "docs/**",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "Fixture or regression for each acceptance item; npm test; CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Implemented in PR #73; CI run 43650034832 passed before merge on 2026-11-14. Work-usage elapsed time rounds to the recorded quarter-hour actual.",
+    "reviewed": "2026-11-14",
+    "agentHours": 0,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5,
+    "actualAgentHours": 0.25,
+    "actualSource": "measured"
+  }
+}

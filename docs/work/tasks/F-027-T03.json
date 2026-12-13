@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "F-027-T03",
+  "parent": "F-027",
+  "title": "Turn coverage.enforce on with a baseline CI can reproduce",
+  "goal": "coverage.enforce true against a baseline measured in CI's environment",
+  "status": "closed",
+  "acceptance": [
+    "The committed baseline matches what CI measures (written from a CI run, or the local-only tests named and excluded)",
+    "`coverage.enforce` is true and CI's coverage table passes"
+  ],
+  "dependsOn": [
+    "F-027-T01"
+  ],
+  "resources": [
+    ".harness.json",
+    "docs/work/records/F-027.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral invented fixtures only; no personal data, credentials or private reports in Git.",
+  "validation": [
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Done 2026-11-26 in #122 (CI 45805709997, baseline from CI artifact) and #124 (CI 45806559251, coverage.enforce true). No actual: reconciled in a later session without job timing.",
+    "reviewed": "2026-11-27",
+    "agentHours": 0,
+    "ownerHours": 0,
+    "baselineAgentHours": 0.25,
+    "estimateAgentHours": 1,
+    "days": 0,
+    "baselineDays": 0
+  },
+  "prs": [
+    {
+      "pr": 122,
+      "note": "CI coverage baseline"
+    },
+    {
+      "pr": 124,
+      "note": "coverage.enforce on"
+    }
+  ]
+}

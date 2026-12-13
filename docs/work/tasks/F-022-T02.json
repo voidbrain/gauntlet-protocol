@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-022-T02",
+  "parent": "F-022",
+  "status": "closed",
+  "title": "Decide packs or skips for the remaining areas",
+  "goal": "Decide packs or skips for the remaining areas",
+  "acceptance": [
+    "The owner chooses pack or skip per area; the choice and date are recorded"
+  ],
+  "dependsOn": [
+    "F-022-T01"
+  ],
+  "resources": [
+    "docs/**",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "owner-decision"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "ownerLink": "docs/decisions/remaining-areas.md#to-answer",
+  "validation": [
+    "Owner answer recorded in the record"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Owner accepted the recommendations on 2026-11-26 (\"Do you accept these as recommended? ok\"): scheduling-time pack, estimation small pack, research closed-corpus pack, backlog-management skip. No actual: owner time not measured.",
+    "reviewed": "2026-11-26",
+    "agentHours": 0,
+    "ownerHours": 0,
+    "ownerKind": "decision"
+  },
+  "prs": [
+    {
+      "pr": 114,
+      "note": "decision"
+    }
+  ]
+}

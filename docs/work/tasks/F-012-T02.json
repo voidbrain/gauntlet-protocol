@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-012-T02",
+  "parent": "F-012",
+  "status": "closed",
+  "title": "Tool use pack",
+  "goal": "Tool use pack",
+  "acceptance": [
+    "Choose the right tool, refuse an unknown one, fill arguments that match a schema",
+    "Regression and holdout splits, expected results and an index entry",
+    "Deterministic fixtures prove the grader; no model is needed to test the pack"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/**",
+    "bin/**",
+    "test/**",
+    "examples/**",
+    "docs/**",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "Fixture or regression for each acceptance item; npm test; CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Implemented in PR #65; CI run 43624148618 passed before merge on 2026-11-14. Work-usage elapsed time rounds to the recorded quarter-hour actual.",
+    "reviewed": "2026-11-14",
+    "agentHours": 0,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5,
+    "actualAgentHours": 0.25,
+    "actualSource": "measured"
+  }
+}

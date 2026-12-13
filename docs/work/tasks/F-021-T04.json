@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "F-021-T04",
+  "parent": "F-021",
+  "status": "closed",
+  "title": "Image grader and pack",
+  "goal": "Image grader and pack",
+  "acceptance": [
+    "Grader S+V: structural checks first (decode, size, format, not blank, simple pixel facts), then a checklist of fixed yes/no or count questions answered as JSON at temperature 0 by a pinned local vision model; the verdict is a pure function of the image and the pinned judge",
+    "Proven by committed pass and fail fixture images (a few kilobytes each, invented), with a fixture judge standing in for the model in CI, written failing first",
+    "examples/image-generation-v1.json, area audio-video, six to eight cases split regression and holdout, with checklist questions a correct image answers unambiguously; index entry regenerated"
+  ],
+  "dependsOn": [
+    "F-021-T03"
+  ],
+  "resources": [
+    "src/**",
+    "bin/**",
+    "test/**",
+    "examples/**",
+    "docs/**",
+    "package.json",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "Failing pack test first; fixture for each acceptance item; npm test; npm run check:index; CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "0 remaining",
+    "basis": "Done 2026-11-26 in #121 (CI 45804656435 green); the real judge proof ran 38 s. No actual: elapsed time not tracked in this session.",
+    "reviewed": "2026-11-27",
+    "agentHours": 0,
+    "ownerHours": 0,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  },
+  "prs": [
+    {
+      "pr": 121,
+      "note": "grader and pack; judge proven on fixtures"
+    }
+  ]
+}

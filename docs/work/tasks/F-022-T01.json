@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-022-T01",
+  "parent": "F-022",
+  "status": "closed",
+  "title": "Propose packs or skips for the remaining areas",
+  "goal": "Propose packs or skips for the remaining areas",
+  "acceptance": [
+    "A decision page covers estimation, research, scheduling-time and backlog-management: a deterministic pack sketch or a skip reason for each",
+    "It is the ownerLink of the decision step"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/**",
+    "bin/**",
+    "test/**",
+    "examples/**",
+    "docs/**",
+    "package.json",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "Page reviewed by the owner"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Done 2026-11-26 in #112 (CI 45783698012 green) and reviewed by the owner in F-022-T02 (#114). No actual: reconciled in a later session without job timing.",
+    "reviewed": "2026-11-27",
+    "agentHours": 0,
+    "ownerHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "prs": [
+    {
+      "pr": 112
+    }
+  ]
+}

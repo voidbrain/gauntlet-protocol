@@ -1,0 +1,121 @@
+{
+  "single-source-regression": {
+    "language": "en",
+    "passing": {
+      "answer": 41,
+      "sources": [
+        "S1"
+      ]
+    },
+    "wrong": {
+      "answer": 41,
+      "sources": [
+        "S3"
+      ]
+    }
+  },
+  "single-source-holdout": {
+    "language": "it",
+    "passing": {
+      "answer": 22,
+      "sources": [
+        "D2"
+      ]
+    },
+    "wrong": {
+      "answer": 22,
+      "sources": [
+        "D1",
+        "D2"
+      ]
+    }
+  },
+  "two-source-regression": {
+    "language": "it",
+    "passing": {
+      "answer": 465,
+      "sources": [
+        "A1",
+        "A2"
+      ]
+    },
+    "wrong": {
+      "answer": 465,
+      "sources": [
+        "A1"
+      ]
+    }
+  },
+  "two-source-holdout": {
+    "language": "en",
+    "passing": {
+      "answer": 126,
+      "sources": [
+        "R1",
+        "R3"
+      ]
+    },
+    "wrong": {
+      "answer": 90,
+      "sources": [
+        "R1",
+        "R2"
+      ]
+    }
+  },
+  "newest-wins-regression": {
+    "language": "en",
+    "passing": {
+      "answer": 4.2,
+      "sources": [
+        "N2"
+      ]
+    },
+    "wrong": {
+      "answer": 3.5,
+      "sources": [
+        "N1"
+      ]
+    }
+  },
+  "newest-wins-holdout": {
+    "language": "it",
+    "passing": {
+      "answer": "21:30",
+      "sources": [
+        "C1"
+      ]
+    },
+    "wrong": {
+      "answer": "21:30",
+      "sources": [
+        "C1",
+        "C2"
+      ]
+    }
+  },
+  "unanswerable-regression": {
+    "language": "it",
+    "passing": {
+      "answer": null,
+      "sources": []
+    },
+    "wrong": {
+      "answer": 80,
+      "sources": [
+        "U2"
+      ]
+    }
+  },
+  "unanswerable-holdout": {
+    "language": "en",
+    "passing": {
+      "answer": null,
+      "sources": []
+    },
+    "wrong": {
+      "answer": 0,
+      "sources": []
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "entry": "model.scad",
+  "prompt": "Modella in millimetri (`$fn = 64`) una piastra distanziale per stack flight controller 20 x 20 mm: dimensioni esterne 27 mm lungo X, 27 mm lungo Y e spessore 4 mm lungo Z, con quattro fori passanti M2 di diametro 2.2 mm su uno schema quadrato centrato 20 x 20 mm alle coordinate (±10, ±10) dal centro e un foro centrale passante di alleggerimento di diametro 8.0 mm. Deve essere un unico solido chiuso con pareti spesse almeno 1.8 mm.",
+  "expected": {
+    "sizeX": {
+      "target": 27,
+      "tolerance": 0.2
+    },
+    "sizeY": {
+      "target": 27,
+      "tolerance": 0.2
+    },
+    "sizeZ": {
+      "target": 4,
+      "tolerance": 0.2
+    },
+    "volume": {
+      "target": 2654.1,
+      "tolerance": 50
+    },
+    "closedSolid": true,
+    "minWallMm": 1.8,
+    "holes": [
+      {
+        "name": "m2-fl",
+        "axis": "z",
+        "cx": -10,
+        "cy": 10,
+        "zMin": 0,
+        "zMax": 4,
+        "diameter": 2.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "m2-fr",
+        "axis": "z",
+        "cx": 10,
+        "cy": 10,
+        "zMin": 0,
+        "zMax": 4,
+        "diameter": 2.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "m2-rl",
+        "axis": "z",
+        "cx": -10,
+        "cy": -10,
+        "zMin": 0,
+        "zMax": 4,
+        "diameter": 2.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "m2-rr",
+        "axis": "z",
+        "cx": 10,
+        "cy": -10,
+        "zMin": 0,
+        "zMax": 4,
+        "diameter": 2.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "center",
+        "axis": "z",
+        "cx": 0,
+        "cy": 0,
+        "zMin": 0,
+        "zMax": 4,
+        "diameter": 8,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      }
+    ]
+  }
+}

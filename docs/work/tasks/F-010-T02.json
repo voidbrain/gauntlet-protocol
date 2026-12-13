@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "status": "closed",
+  "id": "F-010-T02",
+  "title": "`gauntlet pending` command",
+  "goal": "List new, changed and stale cases of the given packs against a ledger, for any consumer",
+  "dependsOn": [
+    "F-010-T01"
+  ],
+  "acceptance": [
+    "Classifies each case: new (no entry), changed (hash differs), stale (older than --max-age), identity mismatch (requested profile differs), current",
+    "Human and --json output; exit 1 when anything is pending, 0 otherwise",
+    "No knowledge of any consumer; packs and ledger paths are arguments"
+  ],
+  "validation": [
+    "Fixtures: new pack, changed case, unchanged case, stale entry, other profile; npm test; release 0.6.0 after green CI"
+  ],
+  "escalation": [
+    "Default max age is the consumer’s setting, not Gauntlet’s"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Released in v0.6.0 after PR #34 green CI 43020317739 and independent review; initial estimate retained in Git.",
+    "reviewed": "2026-11-11"
+  },
+  "parent": "F-010",
+  "resources": [
+    "src/**",
+    "bin/**",
+    "test/**",
+    "docs/**",
+    "examples/**",
+    "CHANGELOG.md",
+    "package.json",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit",
+    "typescript",
+    "structured-tools",
+    "regression-design"
+  ],
+  "privacy": "Metadata only: identities, hashes, dates; no outputs, prompts or credentials."
+}

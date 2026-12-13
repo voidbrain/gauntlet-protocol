@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-01T07:25:00.000Z",
+  "baseline": "5834c6986ebd6d607cfd22c40b6cfc2a199ef78a",
+  "report": "docs/audits/2026-12-01-periodic-audit.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "Reviewed src/ (11 modules including rubric.ts and defects.ts) and bin/gauntlet.mjs; format:check, lint, typecheck, build and check:tooling pass with zero errors and no TODO/FIXME stubs.",
+      "limits": "No live model or live Docker execution run."
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "Reviewed deterministic graders (rubric, json-rubric, defects), repeatSeed and CLI validate/plan smoke checks; open logic items B-007 and B-008 remain tracked.",
+      "limits": "Deterministic fixtures only; real-model runs excluded."
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "Ran test:coverage on Node 24 (144/145 passed; 1 parallel load timeout flake in test/cad-3d.test.ts:121 passing standalone); src/ coverage 95.7% lines, 85.3% branches; coverage-table --check passes.",
+      "limits": "Fake providers/ComfyUI/Ollama/Docker fixtures; no real-model or real-hardware acceptance."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "Checked README, PROTOCOL, test-index (check:index passes for all 15 packs), impact-map (check:impact passes) and audits register.",
+      "limits": "Operational NIGHTS.md updates tracked separately (PR #141)."
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "check:rules, check:rule-load, check:maintenance (2026-11-26) and check:integrations pass; reconcile-preview against project-harness v10.26.0 identifies 4 copied files and 1 adapted file (docs/backlog/steps.md) for the next PR.",
+      "limits": "Behaviour model runner not invoked."
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "Reviewed path traversal guards in src/defects.ts, non-leaking failure reasons in src/rubric.ts, and literal loopback/no-redirect/outsideRepository checks in examples/image-generation-v1/comfy.mjs; no secrets committed.",
+      "limits": "Static inspection and fixtures only; process-group supervision is not an OS security sandbox."
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "PRs #132-#140 verified merged on green CI via ci:status; v0.11.1 builds cleanly and passes CLI validate/plan smoke checks.",
+      "limits": "No new release tag cut; PR #141 awaits fresh CI after this audit lands."
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "Reviewed all 19 active records and 117 tasks (check:work and check:backlog pass); reconciled PRs #132-#140 and verified B-006-T01/T02 and F-021-T08/T09.",
+      "limits": "Owner steps (F-021-T05, F-038-T01) and real-model reruns (B-006-T03) remain open."
+    }
+  }
+}

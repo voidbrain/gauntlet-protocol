@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-006",
+  "kind": "bug",
+  "title": "The bilingual pack grades free-text replies by exact wording",
+  "priority": "P2",
+  "opened": "2026-11-27",
+  "reviewed": "2026-12-01"
+}

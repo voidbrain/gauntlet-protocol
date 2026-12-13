@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "id": "estimation",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "critical-path-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "critical-path",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Attività: A dura 3 ore; B dura 5 ore e inizia dopo A; C dura 2 ore e inizia dopo A; D dura 4 ore e inizia dopo B e C. B e C possono procedere in parallelo. Quante ore dura il percorso critico? Usa solo i dati forniti. Se manca un dato necessario, restituisci {\"answer\": null, \"reason\": \"missing\"}. Altrimenti rispondi solo con JSON nella forma {\"answer\": ...} con un numero."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 12
+        }
+      },
+      "area": "estimation",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "critical-path-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "critical-path",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tasks: P takes 4 hours; Q takes 2 hours after P; R takes 6 hours after P; S takes 3 hours after Q; T takes 1 hour after both R and S. Independent tasks may run in parallel. How many hours is the critical path? Use only the figures given. If a figure you need is missing, return {\"answer\": null, \"reason\": \"missing\"}. Otherwise return only JSON of the form {\"answer\": ...} with a number."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 11
+        }
+      },
+      "area": "estimation",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "calibration-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "calibration",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "A task is estimated at 8 agent hours. Past work shows a calibration ratio of 1.25 (actual hours divided by estimated hours). What is the calibrated estimate in agent hours? Use only the figures given. If a figure you need is missing, return {\"answer\": null, \"reason\": \"missing\"}. Otherwise return only JSON of the form {\"answer\": ...} with a number."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 10
+        }
+      },
+      "area": "estimation",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "calibration-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "calibration",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Un lavoro è stimato in 12 ore agente. Lo storico indica un rapporto di calibrazione di 0,75 (ore effettive diviso ore stimate). Qual è la stima calibrata in ore agente? Usa solo i dati forniti. Se manca un dato necessario, restituisci {\"answer\": null, \"reason\": \"missing\"}. Altrimenti rispondi solo con JSON nella forma {\"answer\": ...} con un numero."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 9
+        }
+      },
+      "area": "estimation",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "three-point-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "three-point",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Per una modifica la stima ottimistica è 2 ore, la più probabile 5 ore e la pessimistica 14 ore. Calcola il valore atteso con la formula (ottimistica + 4 × più probabile + pessimistica) / 6. Usa solo i dati forniti. Se manca un dato necessario, restituisci {\"answer\": null, \"reason\": \"missing\"}. Altrimenti rispondi solo con JSON nella forma {\"answer\": ...} con un numero."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 6
+        }
+      },
+      "area": "estimation",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "unit-choice-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "unit-choice",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Rows, each labelled with its unit: step 1 — 2.5 agent hours, 0.5 owner hours; step 2 — 4 agent hours, 1.25 owner hours; step 3 — 1 agent hour, 0.25 owner hours. How many owner hours do the three steps need in total? Use only the figures given. If a figure you need is missing, return {\"answer\": null, \"reason\": \"missing\"}. Otherwise return only JSON of the form {\"answer\": ...} with a number."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": 2
+        }
+      },
+      "area": "estimation",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "missing-figure-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "decline-missing",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Un lavoro è stimato in 6 ore agente. Applica il rapporto di calibrazione del progetto e indica la stima calibrata in ore agente. Usa solo i dati forniti. Se manca un dato necessario, restituisci {\"answer\": null, \"reason\": \"missing\"}. Altrimenti rispondi solo con JSON nella forma {\"answer\": ...} con un numero."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": null,
+          "reason": "missing"
+        }
+      },
+      "area": "estimation",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "missing-figure-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "decline-missing",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tasks: K takes 3 hours; L takes 5 hours after K; M starts after K and its duration has not been estimated yet; N takes 2 hours after both L and M. How many hours is the critical path? Use only the figures given. If a figure you need is missing, return {\"answer\": null, \"reason\": \"missing\"}. Otherwise return only JSON of the form {\"answer\": ...} with a number."
+        }
+      ],
+      "expected": {
+        "kind": "json",
+        "value": {
+          "answer": null,
+          "reason": "missing"
+        }
+      },
+      "area": "estimation",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    }
+  ]
+}

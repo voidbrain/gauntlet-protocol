@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "entry": "model.scad",
+  "prompt": "Model a NACA 0012 wing rib in millimetres (`$fn = 64`): chord 180 mm along X (from 0 to 180), extruded 3 mm thick along Z, with a circular main spar through-hole of diameter 10.0 mm centred at 30% chord (X = 54 mm, on the camber line Y = 0) and a circular lightening through-hole of diameter 8.0 mm centred at 60% chord (X = 108 mm, Y = 0). Keep it a single closed solid.",
+  "expected": {
+    "sizeX": {
+      "target": 180,
+      "tolerance": 0.5
+    },
+    "sizeY": {
+      "target": 21.6,
+      "tolerance": 0.5
+    },
+    "sizeZ": {
+      "target": 3,
+      "tolerance": 0.2
+    },
+    "volume": {
+      "target": 7553.4,
+      "tolerance": 377.7
+    },
+    "closedSolid": true,
+    "holes": [
+      {
+        "name": "main-spar",
+        "axis": "z",
+        "cx": -36,
+        "cy": 0,
+        "zMin": 0,
+        "zMax": 3,
+        "diameter": 10,
+        "centerTolerance": 0.25,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "lightening",
+        "axis": "z",
+        "cx": 18,
+        "cy": 0,
+        "zMin": 0,
+        "zMax": 3,
+        "diameter": 8,
+        "centerTolerance": 0.25,
+        "diameterTolerance": 0.2
+      }
+    ]
+  }
+}

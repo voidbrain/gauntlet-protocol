@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-040",
+  "kind": "feature",
+  "title": "Model-candidate scout command (`gauntlet scout`)",
+  "priority": "P3",
+  "opened": "2026-12-02",
+  "reviewed": "2026-12-02"
+}

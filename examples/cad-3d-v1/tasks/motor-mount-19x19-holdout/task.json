@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "entry": "model.scad",
+  "prompt": "Modella in millimetri (`$fn = 64`) una piastra supporto motore brushless di 28 mm lungo X, 28 mm lungo Y e spessore 4 mm lungo Z, con quattro fori passanti M3 di diametro 3.2 mm su uno schema quadrato centrato 19 x 19 mm alle coordinate (±9.5, ±9.5) e un foro centrale passante per l'albero motore di diametro 8.0 mm. Deve essere un solido chiuso con pareti spesse almeno 2.0 mm.",
+  "expected": {
+    "sizeX": {
+      "target": 28,
+      "tolerance": 0.2
+    },
+    "sizeY": {
+      "target": 28,
+      "tolerance": 0.2
+    },
+    "sizeZ": {
+      "target": 4,
+      "tolerance": 0.2
+    },
+    "volume": {
+      "target": 2806.3,
+      "tolerance": 55
+    },
+    "closedSolid": true,
+    "minWallMm": 2,
+    "holes": [
+      {
+        "name": "m3-fl",
+        "axis": "z",
+        "cx": -9.5,
+        "cy": 9.5,
+        "zMin": 0,
+        "zMax": 4,
+        "diameter": 3.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "m3-fr",
+        "axis": "z",
+        "cx": 9.5,
+        "cy": 9.5,
+        "zMin": 0,
+        "zMax": 4,
+        "diameter": 3.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "m3-rl",
+        "axis": "z",
+        "cx": -9.5,
+        "cy": -9.5,
+        "zMin": 0,
+        "zMax": 4,
+        "diameter": 3.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "m3-rr",
+        "axis": "z",
+        "cx": 9.5,
+        "cy": -9.5,
+        "zMin": 0,
+        "zMax": 4,
+        "diameter": 3.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "shaft",
+        "axis": "z",
+        "cx": 0,
+        "cy": 0,
+        "zMin": 0,
+        "zMax": 4,
+        "diameter": 8,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      }
+    ]
+  }
+}

@@ -1,0 +1,573 @@
+{
+  "schemaVersion": 1,
+  "id": "aero-design",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "aero-sizing-glider-160-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "aero-sizing",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "A small fixed-wing survey glider has a trapezoidal wing with span b = 1.60 m, root chord c_r = 0.22 m, tip chord c_t = 0.14 m, and total mass m = 1.15 kg (use g = 9.80665 m/s^2). Compute the wing area in m^2, aspect ratio, mean aerodynamic chord in m, and wing loading in N/m^2. Return only JSON of the form {\"answer\": {\"wingAreaM2\": ..., \"aspectRatio\": ..., \"macM\": ..., \"wingLoadingNM2\": ...}}."
+        }
+      ],
+      "expected": {
+        "kind": "numeric",
+        "value": {
+          "fields": {
+            "wingAreaM2": {
+              "target": 0.288,
+              "relTol": 0.015
+            },
+            "aspectRatio": {
+              "target": 8.8889,
+              "relTol": 0.015
+            },
+            "macM": {
+              "target": 0.183,
+              "relTol": 0.015
+            },
+            "wingLoadingNM2": {
+              "target": 39.16,
+              "relTol": 0.015
+            }
+          }
+        }
+      },
+      "area": "math",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "aero-sizing-solar-250-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "aero-sizing",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Un ala solare da 2.50 m di apertura alare ha pianta trapezoidale con corda alla radice c_r = 0.26 m, corda all'estremità c_t = 0.18 m e massa totale m = 1.85 kg (usa g = 9.80665 m/s^2). Calcola la superficie alare in m^2, l'allungamento (aspect ratio), la corda media aerodinamica (MAC) in m e il carico alare in N/m^2. Rispondi solo con JSON nella forma {\"answer\": {\"wingAreaM2\": ..., \"aspectRatio\": ..., \"macM\": ..., \"wingLoadingNM2\": ...}}."
+        }
+      ],
+      "expected": {
+        "kind": "numeric",
+        "value": {
+          "fields": {
+            "wingAreaM2": {
+              "target": 0.55,
+              "relTol": 0.015
+            },
+            "aspectRatio": {
+              "target": 11.3636,
+              "relTol": 0.015
+            },
+            "macM": {
+              "target": 0.2224,
+              "relTol": 0.015
+            },
+            "wingLoadingNM2": {
+              "target": 32.99,
+              "relTol": 0.015
+            }
+          }
+        }
+      },
+      "area": "math",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "aero-speeds-glider-160-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "aero-speeds",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Un aliante da 1.60 m ha massa m = 1.15 kg, superficie alare S = 0.288 m^2, corda media aerodinamica MAC = 0.183 m, C_L,max = 1.25 e C_L di crociera = 0.55 al livello del mare (rho = 1.225 kg/m^3, mu = 1.789e-5 Pa*s, g = 9.80665 m/s^2). Calcola la velocità di stallo in m/s, la velocità di crociera in m/s e il numero di Reynolds alla velocità di crociera. Rispondi solo con JSON: {\"answer\": {\"stallSpeedMs\": ..., \"cruiseSpeedMs\": ..., \"reynoldsCruise\": ...}}."
+        }
+      ],
+      "expected": {
+        "kind": "numeric",
+        "value": {
+          "fields": {
+            "stallSpeedMs": {
+              "target": 7.152,
+              "relTol": 0.015
+            },
+            "cruiseSpeedMs": {
+              "target": 10.781,
+              "relTol": 0.015
+            },
+            "reynoldsCruise": {
+              "target": 135100,
+              "relTol": 0.015
+            }
+          }
+        }
+      },
+      "area": "math",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "aero-speeds-altitude-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "aero-speeds",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "A 2.0 m patrol wing has mass m = 2.10 kg, wing area S = 0.42 m^2, MAC = 0.21 m, C_L,max = 1.30 and cruise C_L = 0.60 at 1500 m altitude (rho = 1.058 kg/m^3, mu = 1.74e-5 Pa*s, g = 9.80665 m/s^2). Compute stall speed in m/s, level cruise speed in m/s and cruise chord Reynolds number. Return only JSON: {\"answer\": {\"stallSpeedMs\": ..., \"cruiseSpeedMs\": ..., \"reynoldsCruise\": ...}}."
+        }
+      ],
+      "expected": {
+        "kind": "numeric",
+        "value": {
+          "fields": {
+            "stallSpeedMs": {
+              "target": 8.444,
+              "relTol": 0.015
+            },
+            "cruiseSpeedMs": {
+              "target": 12.429,
+              "relTol": 0.015
+            },
+            "reynoldsCruise": {
+              "target": 158708,
+              "relTol": 0.015
+            }
+          }
+        }
+      },
+      "area": "math",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "aero-stability-sm-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "aero-stability",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "A 1.6 m glider has MAC = 0.183 m, wing aerodynamic centre x_ac,w = 0.046 m, horizontal tail volume V_H = 0.45, tail efficiency eta_t = 0.90, tail-to-wing lift-slope ratio a_t/a_w = 0.82, downwash slope d_eps/d_alpha = 0.30, and CG at x_CG = 0.056 m. Using x_NP = x_ac,w + eta_t * V_H * (a_t/a_w) * (1 - d_eps/d_alpha) * MAC and static margin SM = (x_NP - x_CG) / MAC, return neutral point in m and static margin as a fraction (not percent). Return only JSON: {\"answer\": {\"neutralPointM\": ..., \"staticMarginFraction\": ...}}."
+        }
+      ],
+      "expected": {
+        "kind": "numeric",
+        "value": {
+          "fields": {
+            "neutralPointM": {
+              "target": 0.0885,
+              "relTol": 0.015
+            },
+            "staticMarginFraction": {
+              "target": 0.1778,
+              "absTol": 0.005,
+              "signMustMatch": true
+            }
+          }
+        }
+      },
+      "area": "math",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "aero-stability-aft-cg-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "aero-stability",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Un velivolo ha corda media aerodinamica MAC = 0.20 m, punto neutro x_NP = 0.084 m dal bordo d'attacco e baricentro arretrato a x_CG = 0.095 m. Usando la convenzione SM = (x_NP - x_CG) / MAC (positivo se stabile, negativo se instabile), calcola il margine statico come frazione della MAC (non in percentuale). Rispondi solo con JSON: {\"answer\": {\"staticMarginFraction\": ...}}."
+        }
+      ],
+      "expected": {
+        "kind": "numeric",
+        "value": {
+          "fields": {
+            "staticMarginFraction": {
+              "target": -0.055,
+              "absTol": 0.005,
+              "signMustMatch": true
+            }
+          }
+        }
+      },
+      "area": "math",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "aero-tail-volume-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "aero-tail",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Un motoaliante ha superficie alare S = 0.288 m^2, apertura alare b = 1.60 m, MAC = 0.183 m, piano di coda orizzontale S_h = 0.048 m^2 con braccio l_h = 0.52 m, e deriva verticale S_v = 0.026 m^2 con braccio l_v = 0.50 m. Calcola i coefficienti di volume di coda orizzontale V_H = (S_h * l_h) / (S * MAC) e verticale V_V = (S_v * l_v) / (S * b). Rispondi solo con JSON: {\"answer\": {\"vh\": ..., \"vv\": ...}}."
+        }
+      ],
+      "expected": {
+        "kind": "numeric",
+        "value": {
+          "fields": {
+            "vh": {
+              "target": 0.4736,
+              "relTol": 0.015
+            },
+            "vv": {
+              "target": 0.0282,
+              "relTol": 0.015
+            }
+          }
+        }
+      },
+      "area": "math",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "aero-tail-sizing-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "aero-tail",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "A 2.2 m mapping UAV has wing area S = 0.462 m^2, span b = 2.20 m, MAC = 0.215 m, horizontal tail arm l_h = 0.68 m and vertical tail arm l_v = 0.65 m. What horizontal tail area S_h (in m^2) and vertical tail area S_v (in m^2) give target tail volume coefficients V_H = 0.50 and V_V = 0.040? Return only JSON: {\"answer\": {\"hTailAreaM2\": ..., \"vTailAreaM2\": ...}}."
+        }
+      ],
+      "expected": {
+        "kind": "numeric",
+        "value": {
+          "fields": {
+            "hTailAreaM2": {
+              "target": 0.073,
+              "relTol": 0.015
+            },
+            "vTailAreaM2": {
+              "target": 0.0625,
+              "relTol": 0.015
+            }
+          }
+        }
+      },
+      "area": "math",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "aero-power-endurance-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "aero-power",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "A 1.6 m glider (mass m = 1.15 kg, S = 0.288 m^2, AR = 8.89, C_D0 = 0.024, Oswald e = 0.82) cruises at V = 13.0 m/s with C_L = 0.55 at sea level (rho = 1.225 kg/m^3, g = 9.80665 m/s^2). Propulsion efficiency is 0.62, avionics draw 6.0 W, max static thrust is 14.0 N, and the battery is 14.8 V 4.0 Ah with 85% usable DoD. Compute C_D, L/D, electrical cruise power in W, thrust-to-weight ratio, endurance in hours and still-air range in km. Return only JSON: {\"answer\": {\"cd\": ..., \"liftToDrag\": ..., \"electricalPowerW\": ..., \"thrustToWeight\": ..., \"enduranceHours\": ..., \"rangeKm\": ...}}."
+        }
+      ],
+      "expected": {
+        "kind": "numeric",
+        "value": {
+          "fields": {
+            "cd": {
+              "target": 0.0372,
+              "relTol": 0.02
+            },
+            "liftToDrag": {
+              "target": 14.78,
+              "relTol": 0.02
+            },
+            "electricalPowerW": {
+              "target": 29.26,
+              "relTol": 0.02
+            },
+            "thrustToWeight": {
+              "target": 1.241,
+              "relTol": 0.02
+            },
+            "enduranceHours": {
+              "target": 1.72,
+              "relTol": 0.02
+            },
+            "rangeKm": {
+              "target": 80.49,
+              "relTol": 0.02
+            }
+          }
+        }
+      },
+      "area": "math",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "aero-power-endurance-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "aero-power",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Un ala da ricognizione da 2.0 m (massa m = 2.20 kg, S = 0.42 m^2, AR = 9.52, C_D0 = 0.026, fattore di Oswald e = 0.80) vola in crociera livellata a V = 15.0 m/s al livello del mare (rho = 1.225 kg/m^3, g = 9.80665 m/s^2). Il rendimento propulsivo è 0.65, l'avionica assorbe 8.0 W, la spinta massima è 18.0 N e la batteria è 14.8 V 5.0 Ah con 80% di DoD utilizzabile. Calcola C_L di crociera, C_D, potenza elettrica in W, autonomia in ore e raggio d'azione in aria calma in km. Rispondi solo con JSON: {\"answer\": {\"cl\": ..., \"cd\": ..., \"electricalPowerW\": ..., \"enduranceHours\": ..., \"rangeKm\": ...}}."
+        }
+      ],
+      "expected": {
+        "kind": "numeric",
+        "value": {
+          "fields": {
+            "cl": {
+              "target": 0.3727,
+              "relTol": 0.02
+            },
+            "cd": {
+              "target": 0.0318,
+              "relTol": 0.02
+            },
+            "electricalPowerW": {
+              "target": 50.48,
+              "relTol": 0.02
+            },
+            "enduranceHours": {
+              "target": 1.173,
+              "relTol": 0.02
+            },
+            "rangeKm": {
+              "target": 63.32,
+              "relTol": 0.02
+            }
+          }
+        }
+      },
+      "area": "math",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "aero-solar-summer-250-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "solar-energy",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Un ala solare da 2.5 m a 45° N a giugno ha superficie fotovoltaica A_pv = 0.44 m^2, efficienza celle 0.22, efficienza MPPT 0.95, fattore di curvatura 0.90, irraggiamento di picco 900 W/m^2 e irraggiamento giornaliero 6500 Wh/m^2. Consuma P_elec = 16.0 W continui su 15 h di luce e 9 h di notte, con efficienza di carica batteria 0.94, scarica 0.95 e DoD utilizzabile 0.85. Calcola la potenza di picco dei pannelli (W, senza fattore curvatura), l'energia solare raccolta in un giorno (Wh), il margine energetico giornaliero netto E_day - E_day_load - E_night_batt/eta_chg (Wh) e la capacità nominale minima della batteria per la notte (Wh). Rispondi solo con JSON: {\"answer\": {\"peakPanelPowerW\": ..., \"dailySolarHarvestWh\": ..., \"energyMarginWh\": ..., \"requiredBatteryWh\": ...}}."
+        }
+      ],
+      "expected": {
+        "kind": "numeric",
+        "value": {
+          "fields": {
+            "peakPanelPowerW": {
+              "target": 82.76,
+              "relTol": 0.02
+            },
+            "dailySolarHarvestWh": {
+              "target": 537.97,
+              "relTol": 0.02
+            },
+            "energyMarginWh": {
+              "target": 136.71,
+              "relTol": 0.02,
+              "signMustMatch": true
+            },
+            "requiredBatteryWh": {
+              "target": 178.33,
+              "relTol": 0.02
+            }
+          }
+        }
+      },
+      "area": "math",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "aero-solar-autumn-300-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "solar-energy",
+        "structured-output"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "A 3.0 m solar wing at 40° N in October has PV area A_pv = 0.48 m^2, cell efficiency 0.22, MPPT efficiency 0.95, wing camber factor 0.90, peak irradiance 750 W/m^2 and daily irradiance 3600 Wh/m^2. Continuous cruise electrical load is 22.0 W across 11 h daylight and 13 h night, with battery charge efficiency 0.94, discharge efficiency 0.95 and usable DoD 0.85. Compute peak panel power (W, excluding camber factor), daily solar harvest (Wh), net daily energy margin E_day - E_day_load - E_night_batt/eta_chg (Wh, negative if deficit) and minimum nominal battery pack capacity for the night (Wh). Return only JSON: {\"answer\": {\"peakPanelPowerW\": ..., \"dailySolarHarvestWh\": ..., \"energyMarginWh\": ..., \"requiredBatteryWh\": ...}}."
+        }
+      ],
+      "expected": {
+        "kind": "numeric",
+        "value": {
+          "fields": {
+            "peakPanelPowerW": {
+              "target": 75.24,
+              "relTol": 0.02
+            },
+            "dailySolarHarvestWh": {
+              "target": 325.04,
+              "relTol": 0.02
+            },
+            "energyMarginWh": {
+              "target": -237.23,
+              "relTol": 0.02,
+              "signMustMatch": true
+            },
+            "requiredBatteryWh": {
+              "target": 354.18,
+              "relTol": 0.02
+            }
+          }
+        }
+      },
+      "area": "math",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "aero-rib-naca0012-regression",
+      "layer": "coding",
+      "split": "regression",
+      "capabilities": [
+        "code-generation",
+        "openscad",
+        "cad-3d",
+        "aero-geometry"
+      ],
+      "critical": true,
+      "expensive": false,
+      "runner": "cad-3d-reference",
+      "area": "cad-3d",
+      "requirements": [
+        "coding-sandbox"
+      ]
+    },
+    {
+      "id": "aero-rib-naca2412-regression",
+      "layer": "coding",
+      "split": "regression",
+      "capabilities": [
+        "code-generation",
+        "openscad",
+        "cad-3d",
+        "aero-geometry"
+      ],
+      "critical": true,
+      "expensive": false,
+      "runner": "cad-3d-reference",
+      "area": "cad-3d",
+      "requirements": [
+        "coding-sandbox"
+      ]
+    },
+    {
+      "id": "aero-rib-naca4412-holdout",
+      "layer": "coding",
+      "split": "holdout",
+      "capabilities": [
+        "code-generation",
+        "openscad",
+        "cad-3d",
+        "aero-geometry"
+      ],
+      "critical": true,
+      "expensive": false,
+      "runner": "cad-3d-reference",
+      "area": "cad-3d",
+      "requirements": [
+        "coding-sandbox"
+      ]
+    }
+  ]
+}

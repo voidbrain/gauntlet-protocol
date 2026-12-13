@@ -1,0 +1,87 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      # Known vulnerabilities in production dependencies: warn by default, `audit.dependencies` in .harness.json (F-106).
+      - run: npm run deps:audit
+      # SBOM for every stack: docs/apply/write-ci.md, "SBOM" (F-108-T06).
+      - name: Generate CycloneDX SBOM
+        run: npm sbom --sbom-format cyclonedx > sbom.cdx.json
+      - name: Upload CycloneDX SBOM
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dependency-sbom
+          path: sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Source-owned records and explicit tasks
+        # Before every step that reads docs/BACKLOG.md: with built views (unset or "built") it writes the fresh ledger (F-096, F-140).
+        run: npm run check:work
+      - name: Which backlog views
+        id: views
+        run: echo "built=$(node -p "const w = require('./.harness.json').workItems; Boolean(w?.enabled && (w.views ?? 'built') === 'built')")" >> "$GITHUB_OUTPUT"
+      - name: Built backlog views, attached to the run (F-096)
+        if: steps.views.outputs.built == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: backlog-views
+          path: docs/BACKLOG.md
+          if-no-files-found: error
+          retention-days: 30
+      - name: Harness template, for the release check below
+        # check-harness compares this project with the template's release tags; the template is public, so no token.
+        run: |
+          repo=$(node -p "require('./.harness.json').template?.repo ?? ''")
+          if [ -n "$repo" ]; then
+            git clone --quiet "$repo" "$RUNNER_TEMP/project-harness" ||
+              echo "::warning title=Harness template::Could not clone $repo: template release check skipped."
+          fi
+      - run: npm run format:check && npm run lint && npm run check:tooling
+      - run: npm run typecheck && npm run build && npm run test:coverage && npm run check:index
+      - name: Upload coverage summary (baseline source, F-027-T03)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-summary
+          path: coverage/coverage-summary.json
+          if-no-files-found: ignore
+      - name: Code coverage table (F-027)
+        run: node tools/coverage-table.mjs --check --github
+      - name: Harness and record checks
+        env:
+          HARNESS_HOME: ${{ runner.temp }}/project-harness
+        run: |
+          npm run check:harness
+          npm run check:freshness -- --github
+          npm run check:rules
+          npm run check:rule-load
+          npm run check:backlog
+          npm run check:overlap
+          npm run check:pr-record
+          npm run check:conflict-markers
+          npm run check:dependencies
+          npm run check:queue
+          npm run check:impact
+          npm run check:maintenance
+          node tools/check-audits.mjs --github
+          npm run check:integrations
+      - name: Packaged CLI smoke
+        run: |
+          node bin/gauntlet.mjs validate --pack=examples/smoke-v1.json --profile=examples/profiles/gemma4-12b.json
+          node bin/gauntlet.mjs plan --pack=examples/smoke-v1.json --profile=examples/profiles/gemma4-12b.json --limits=examples/limits-day.json
+          npm pack --ignore-scripts --pack-destination /tmp

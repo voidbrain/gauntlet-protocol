@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-037",
+  "kind": "feature",
+  "title": "cad-3d: small-drone component cases with exact dimensions",
+  "priority": "P3",
+  "opened": "2026-11-28",
+  "reviewed": "2026-11-28"
+}

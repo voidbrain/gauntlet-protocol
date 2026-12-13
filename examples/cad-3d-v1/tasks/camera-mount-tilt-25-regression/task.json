@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "entry": "model.scad",
+  "prompt": "Modella in millimetri (`$fn = 64`) un supporto a cuneo per telecamera FPV con base rettangolare di 28 mm lungo X (da -14 a +14) e 24 mm lungo Y (da -12 a +12), base inferiore piatta a Z = 0, spessore anteriore di 3 mm a Y = -12 e piano superiore inclinato esattamente di 25 gradi rispetto al piano XY salendo verso +Y (altezza posteriore 14.19 mm a Y = +12). Pratica due fori passanti verticali M2 (diametro 2.2 mm) per il fissaggio a X = ±10 mm e Y = -6 mm dal centro. Deve essere un solido chiuso con pareti spesse almeno 2.0 mm.",
+  "expected": {
+    "sizeX": {
+      "target": 28,
+      "tolerance": 0.2
+    },
+    "sizeY": {
+      "target": 24,
+      "tolerance": 0.2
+    },
+    "sizeZ": {
+      "target": 14.19,
+      "tolerance": 0.25
+    },
+    "volume": {
+      "target": 5732.2,
+      "tolerance": 90
+    },
+    "closedSolid": true,
+    "minWallMm": 2,
+    "holes": [
+      {
+        "name": "m2-left",
+        "axis": "z",
+        "cx": -10,
+        "cy": -6,
+        "zMin": 0,
+        "zMax": 4.5,
+        "diameter": 2.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "m2-right",
+        "axis": "z",
+        "cx": 10,
+        "cy": -6,
+        "zMin": 0,
+        "zMax": 4.5,
+        "diameter": 2.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      }
+    ],
+    "angles": [
+      {
+        "name": "camera-tilt",
+        "targetDeg": 25,
+        "toleranceDeg": 1,
+        "minArea": 400
+      }
+    ]
+  }
+}

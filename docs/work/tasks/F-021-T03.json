@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "F-021-T03",
+  "parent": "F-021",
+  "status": "closed",
+  "title": "Image-generation runner",
+  "goal": "Image-generation runner",
+  "acceptance": [
+    "Registered runner drives the runtime recorded in F-021-T06 (A: Ollama image generation, else B: ComfyUI with one committed pinned workflow) on loopback with no redirect, proxy or credentials, fixed seed and size, loading the generator and unloading it before the judge",
+    "The runner records model digest, seed, size, steps and image SHA-256 per result",
+    "Contract tests with a fixture generator, written failing first; no real model and no download in CI; real runs only on an explicit request, marked costly"
+  ],
+  "dependsOn": [
+    "F-021-T06",
+    "F-015-T03"
+  ],
+  "resources": [
+    "src/**",
+    "bin/**",
+    "test/**",
+    "examples/**",
+    "docs/**",
+    "package.json",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "Failing pack test first; fixture for each acceptance item; npm test; npm run check:index; CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "0 remaining",
+    "basis": "Done 2026-11-26 in #119 (CI 45801135303 green) after F-021-T06 recorded runtime B (ComfyUI workflow, /free between phases, int8-on-MPS check). No actual: elapsed time not tracked in this session.",
+    "reviewed": "2026-11-27",
+    "agentHours": 0,
+    "ownerHours": 0,
+    "baselineAgentHours": 3,
+    "estimateAgentHours": 4
+  },
+  "prs": [
+    {
+      "pr": 115,
+      "note": "re-estimate"
+    },
+    {
+      "pr": 119,
+      "note": "runner; int8 runs on MPS"
+    }
+  ]
+}

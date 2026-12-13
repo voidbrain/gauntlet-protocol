@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "entry": "model.scad",
+  "prompt": "Model a brushless motor mounting plate in millimetres (`$fn = 64`): 24 mm along X, 24 mm along Y, and 3.5 mm thick along Z, with four M2 through-holes (diameter 2.2 mm) on a centred 16 x 16 mm pattern at (±8, ±8) and a centred motor shaft clearance through-hole of diameter 6.0 mm. Keep it a single closed solid with walls at least 2.0 mm thick.",
+  "expected": {
+    "sizeX": {
+      "target": 24,
+      "tolerance": 0.2
+    },
+    "sizeY": {
+      "target": 24,
+      "tolerance": 0.2
+    },
+    "sizeZ": {
+      "target": 3.5,
+      "tolerance": 0.2
+    },
+    "volume": {
+      "target": 1863.8,
+      "tolerance": 40
+    },
+    "closedSolid": true,
+    "minWallMm": 2,
+    "holes": [
+      {
+        "name": "m2-fl",
+        "axis": "z",
+        "cx": -8,
+        "cy": 8,
+        "zMin": 0,
+        "zMax": 3.5,
+        "diameter": 2.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "m2-fr",
+        "axis": "z",
+        "cx": 8,
+        "cy": 8,
+        "zMin": 0,
+        "zMax": 3.5,
+        "diameter": 2.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "m2-rl",
+        "axis": "z",
+        "cx": -8,
+        "cy": -8,
+        "zMin": 0,
+        "zMax": 3.5,
+        "diameter": 2.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "m2-rr",
+        "axis": "z",
+        "cx": 8,
+        "cy": -8,
+        "zMin": 0,
+        "zMax": 3.5,
+        "diameter": 2.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "shaft",
+        "axis": "z",
+        "cx": 0,
+        "cy": 0,
+        "zMin": 0,
+        "zMax": 3.5,
+        "diameter": 6,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      }
+    ]
+  }
+}

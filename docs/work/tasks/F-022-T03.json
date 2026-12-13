@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "F-022-T03",
+  "parent": "F-022",
+  "status": "closed",
+  "title": "Record the outcome",
+  "goal": "Record the outcome",
+  "acceptance": [
+    "Each chosen pack gets its own planned record (F-023, F-024, F-025); the backlog-management skip and the live-web-research skip are recorded with their reasons in the roadmap"
+  ],
+  "dependsOn": [
+    "F-022-T02"
+  ],
+  "resources": [
+    "src/**",
+    "bin/**",
+    "test/**",
+    "examples/**",
+    "docs/**",
+    "package.json",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm run check:backlog; CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Done 2026-11-26 in #114 (CI 45786153649 green): three planned records and the roadmap skips. No actual: reconciled in a later session without job timing.",
+    "reviewed": "2026-11-27",
+    "agentHours": 0,
+    "ownerHours": 0,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
+  },
+  "prs": [
+    {
+      "pr": 114,
+      "note": "records and roadmap skips"
+    }
+  ]
+}

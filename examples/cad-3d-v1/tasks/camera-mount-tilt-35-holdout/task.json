@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "entry": "model.scad",
+  "prompt": "Model a tilted FPV micro-camera wedge mount in millimetres (`$fn = 64`): rectangular base 26 mm along X (from -13 to +13) and 22 mm along Y (from -11 to +11), flat bottom on Z = 0, front height 3 mm at Y = -11, and a top mounting plane tilted at exactly 35 degrees from the XY plane rising toward +Y (rear height 18.40 mm at Y = +11). Add two vertical M2 mounting through-holes (diameter 2.2 mm) at X = ±9 mm, Y = -5.5 mm relative to the base centre. Keep it a single closed solid with walls at least 2.0 mm thick.",
+  "expected": {
+    "sizeX": {
+      "target": 26,
+      "tolerance": 0.2
+    },
+    "sizeY": {
+      "target": 22,
+      "tolerance": 0.2
+    },
+    "sizeZ": {
+      "target": 18.4,
+      "tolerance": 0.25
+    },
+    "volume": {
+      "target": 6069.6,
+      "tolerance": 95
+    },
+    "closedSolid": true,
+    "minWallMm": 2,
+    "holes": [
+      {
+        "name": "m2-left",
+        "axis": "z",
+        "cx": -9,
+        "cy": -5.5,
+        "zMin": 0,
+        "zMax": 5.5,
+        "diameter": 2.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      },
+      {
+        "name": "m2-right",
+        "axis": "z",
+        "cx": 9,
+        "cy": -5.5,
+        "zMin": 0,
+        "zMax": 5.5,
+        "diameter": 2.2,
+        "centerTolerance": 0.2,
+        "diameterTolerance": 0.2
+      }
+    ],
+    "angles": [
+      {
+        "name": "camera-tilt",
+        "targetDeg": 35,
+        "toleranceDeg": 1,
+        "minArea": 400
+      }
+    ]
+  }
+}
