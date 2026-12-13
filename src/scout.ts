@@ -118,7 +118,7 @@ function parseParamTagToBytes(tag: string): number | null {
 function parseRelativeDate(text: string, nowMs: number): string | null {
   const iso = Date.parse(text);
   if (!Number.isNaN(iso) && /^\d{4}-\d{2}-\d{2}/.test(text.trim())) return new Date(iso).toISOString();
-  const rel = /(\d+)\s+(minute|hour|day|week|month|year)s?\s+ago/i.exec(text);
+  const rel = /(\d{1,9})\s{1,9}(minute|hour|day|week|month|year)s?\s{1,9}ago/i.exec(text);
   if (!rel) return null;
   const n = Number(rel[1]);
   const unit = rel[2].toLowerCase();
@@ -219,22 +219,26 @@ export function parseHuggingFaceModels(payload: unknown): RawScoutEntry[] {
 export function parseOllamaLibraryHtml(html: string, nowMs = Date.now()): RawScoutEntry[] {
   if (typeof html !== 'string') throw Error('Invalid Ollama library response');
   const out: RawScoutEntry[] = [];
-  const blockPattern = /<a\b[^>]*href="\/library\/([a-zA-Z0-9._-]+)"[^>]*>([\s\S]*?)<\/a>/g;
+  // Bounded repetition keeps each match linear on hostile HTML (code-scanning ReDoS alerts, B-011).
+  const blockPattern = /<a\b([^<>]{0,2000})>([\s\S]{0,20000}?)<\/a>/g;
   const seen = new Set<string>();
   let match: RegExpExecArray | null;
   while ((match = blockPattern.exec(html)) !== null) {
-    const slug = match[1].trim();
+    const slug = /\bhref="\/library\/([a-zA-Z0-9._-]+)"/.exec(match[1])?.[1] ?? '';
     const inner = match[2];
     if (!slug || seen.has(slug)) continue;
     seen.add(slug);
-    const sizeMatches = [...inner.matchAll(/<span[^>]*x-test-size[^>]*>([^<]+)<\/span>/gi)].map((m) => m[1].trim());
+    const sizeMatches = [...inner.matchAll(/<span\b[^<>]{0,500}x-test-size[^<>]{0,500}>([^<]{1,200})<\/span>/gi)].map(
+      (m) => m[1].trim(),
+    );
     const sizes = sizeMatches.length ? sizeMatches : [''];
-    const updatedMatch = /<span[^>]*x-test-updated[^>]*>([^<]+)<\/span>/i.exec(inner);
+    const updatedMatch = /<span\b[^<>]{0,500}x-test-updated[^<>]{0,500}>([^<]{1,200})<\/span>/i.exec(inner);
     const releasedAt = updatedMatch ? parseRelativeDate(updatedMatch[1], nowMs) : null;
-    const descMatch = /<p[^>]*>([\s\S]*?)<\/p>/i.exec(inner);
+    const descMatch = /<p\b[^<>]{0,500}>([\s\S]{0,5000}?)<\/p>/i.exec(inner);
     const notes = descMatch
       ? descMatch[1]
-          .replace(/<[^>]+>/g, '')
+          .replace(/<[^<>]{0,500}>/g, '')
+          .replace(/[<>]/g, '')
           .replace(/\s+/g, ' ')
           .trim()
       : undefined;

@@ -4,7 +4,7 @@ Current work ledger, reviewed 13 December 2026 against main `454b422`. Health sw
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 35.5 h agent + 2.5 h owner across 43 open steps of 17 features and 3 other records. Generated from the task files.
+**Remaining effort:** 36 h agent + 2.5 h owner across 44 open steps of 17 features and 4 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -99,6 +99,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-11-27 |
 | Verification | Pending |
 | Reviewed | 2026-12-01 |
+
+</details>
+
+---
+
+### <a id="b-011"></a>[🐞 B-011](#top)
+
+**Open code-scanning and Dependabot alerts of 2026-12-13**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-011-T01 — Bound the scout parser patterns, strip angle brackets from notes, bump cross-spawn and minimatch (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | The coordinator's security-alerts entry on 2026-12-13 reads 8 code-scanning alerts and 4 Dependabot alerts. Code scanning: #1-#6 js/polynomial-redos and #8 js/incomplete-multi-character-sanitization in src/scout.ts (the Ollama library page parser and the relative-date parser read HTML from the network), #7 js/regex-injection in the copied tools/work-usage.mjs:975 (project-harness:B-142). Dependabot: #2-#4 cross-spawn < 7.1.1, #5 minimatch < 11.0.10 (dev, transitive); Dependabot PRs #149 and #163 open. |
+| **Reproduce** | gh api repos/voidbrain/gauntlet-protocol/code-scanning/alerts?state=open and gh api repos/voidbrain/gauntlet-protocol/dependabot/alerts?state=open |
+| **Check** | After the fix PR merges and CodeQL runs on main, #1-#6 and #8 read fixed, the four Dependabot alerts read fixed and #149, #163 close; #7 closes when the harness release with project-harness:B-142 is reconciled. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
+|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-011-t01"></a>B-011-T01 — Bound the scout parser patterns, strip angle brackets from notes, bump cross-spawn and minimatch | — | 0 h | 0.5 h | Implemented; verification pending | runner-and-tools |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-011.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-13 |
+| Verification | Pending |
+| Reviewed | 2026-12-13 |
 
 </details>
 

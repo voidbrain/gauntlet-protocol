@@ -152,6 +152,24 @@ test('F-040-T01: parsers extract size, licence, release date and source URLs fro
   assert.equal(ollama[0].releasedAt, '2026-11-30T00:00:00.000Z');
 });
 
+test('B-011-T01: the Ollama library parser stays fast on hostile HTML and leaves no angle bracket in notes', () => {
+  const hostile = [
+    '<a ' + 'href="/library/-"'.repeat(20000),
+    '<span'.repeat(20000),
+    '<p'.repeat(20000),
+    '9'.repeat(40000),
+  ];
+  for (const html of hostile) {
+    const started = Date.now();
+    assert.deepEqual(parseOllamaLibraryHtml(html), []);
+    assert.ok(Date.now() - started < 1000, 'parse took ' + (Date.now() - started) + ' ms');
+  }
+  const [entry] = parseOllamaLibraryHtml(
+    '<a href="/library/tiny"><p>Small <<script>script> model</p><span x-test-size>1b</span></a>',
+  );
+  assert.equal(entry.notes, 'Small script model');
+});
+
 test('F-040-T01: scoutCandidates filters by machine memory, licence, recency and ledger coverage without downloading', async () => {
   const seenUrls: string[] = [];
   const fakeFetch = (async (input: unknown) => {
