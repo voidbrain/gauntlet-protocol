@@ -171,3 +171,11 @@ PR [#155](https://github.com/voidbrain/gauntlet-protocol/pull/155) adds `docs/ar
 ## 2026-12-09 — areas pass
 
 [#167](https://github.com/voidbrain/gauntlet-protocol/pull/167): each open step without an area takes the area of its record (owner 2026-12-09, NERV chat); the lasting fix is project-harness:B-150.
+
+## 2026-12-13 — main `454b422`
+
+Health sweep #172: PRs #143–#171 (27) merged with no failing check. Harness reconcile not done here.
+
+[#172](https://github.com/voidbrain/gauntlet-protocol/pull/172), records only, solution health sweep of 2026-12-13 on main `454b422`: the CI of every PR merged since the previous entry was read (none failed); PRs named by no record until this entry, all records-only sweeps, reconciles, releases or dependency bumps: #143 (harness 10.26.0 reconcile), #144 (night plan), #164 (verify sweep), #168 (built views at the reconcile).
+
+Conversion check: the backlog built at 0ca9474 and at 454b422 (after #171) compared per record: no step row lost its status, PRs or dependencies (rows gained the agent column only); every record PR reference is still in the JSON and prose sources; B-007, B-008 and F-034 were already closed and #171 archived them.
