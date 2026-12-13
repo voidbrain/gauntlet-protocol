@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "B-011-T01",
+  "parent": "B-011",
+  "title": "Bound the scout parser patterns, strip angle brackets from notes, bump cross-spawn and minimatch",
+  "goal": "Bound the scout parser patterns, strip angle brackets from notes, bump cross-spawn and minimatch",
+  "status": "planned",
+  "acceptance": [
+    "After the fix PR merges and CodeQL runs on main, #1-#6 and #8 read fixed, the four Dependabot alerts read fixed and #149, #163 close; #7 closes when the harness release with project-harness:B-142 is reconciled."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-13 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-13",
+    "agentHours": 0.5
+  },
+  "prs": [],
+  "areas": [
+    "runner-and-tools"
+  ]
+}

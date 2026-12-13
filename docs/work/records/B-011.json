@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-011",
+  "kind": "bug",
+  "title": "Open code-scanning and Dependabot alerts of 2026-12-13",
+  "priority": "P2",
+  "opened": "2026-12-13",
+  "reviewed": "2026-12-13"
+}
