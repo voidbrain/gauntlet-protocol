@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-025",
+  "kind": "feature",
+  "title": "research-v1: answers from supplied sources with cited ids",
+  "priority": "P3",
+  "opened": "2026-11-26",
+  "reviewed": "2026-11-26"
+}

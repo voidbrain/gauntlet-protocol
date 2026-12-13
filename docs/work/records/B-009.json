@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-009",
+  "kind": "bug",
+  "title": "The tool-use pack cannot be passed: the expected JSON shape is never stated, and no case uses a real tool call",
+  "priority": "P2",
+  "opened": "2026-12-03",
+  "reviewed": "2026-12-03"
+}

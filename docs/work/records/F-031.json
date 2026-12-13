@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-031",
+  "kind": "feature",
+  "title": "SBOM as a CI artifact",
+  "priority": "P3",
+  "opened": "2026-11-26",
+  "reviewed": "2026-11-26"
+}

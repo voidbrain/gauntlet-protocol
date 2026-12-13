@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "10.27.0",
+  "version": "13.1.1",
   "stacks": [
     "core"
   ],
@@ -67,7 +67,16 @@
     "docs/agents/parallel-work-plans.md": "core/docs/agents/parallel-work-plans.md",
     "docs/agents/prompt-caching.md": "core/docs/agents/prompt-caching.md",
     "docs/agents/skills-discovery.md": "core/docs/agents/skills-discovery.md",
-    "docs/agents/work-usage-launch.md": "core/docs/agents/work-usage-launch.md"
+    "docs/agents/work-usage-launch.md": "core/docs/agents/work-usage-launch.md",
+    "tools/check-conflict-markers.mjs": "core/tools/check-conflict-markers.mjs",
+    "tools/check-pr-record.mjs": "core/tools/check-pr-record.mjs",
+    "tools/install-deps.mjs": "core/tools/install-deps.mjs",
+    "tools/check-source-sizes.mjs": "core/tools/check-source-sizes.mjs",
+    "tools/test-timing-reporter.mjs": "core/tools/test-timing-reporter.mjs",
+    "tools/dependency-audit.mjs": "core/tools/dependency-audit.mjs",
+    "tools/new.mjs": "core/tools/new.mjs",
+    "tools/overlap.mjs": "core/tools/overlap.mjs",
+    ".github/workflows/backlog-views.yml": "core/.github/workflows/backlog-views.yml"
   },
   "forked": {},
   "freshness": {

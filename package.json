@@ -78,7 +78,15 @@
     "check:queue": "node tools/backlog-queue.mjs --check",
     "verification:plan": "node tools/verification.mjs",
     "work:claims": "node tools/task-claims.mjs",
-    "rule-load": "node tools/rule-load.mjs"
+    "rule-load": "node tools/rule-load.mjs",
+    "deps:install": "node tools/install-deps.mjs",
+    "deps:audit": "node tools/dependency-audit.mjs",
+    "check:source-sizes": "node tools/check-source-sizes.mjs",
+    "check:pr-record": "node tools/check-pr-record.mjs",
+    "check:conflict-markers": "node tools/check-conflict-markers.mjs",
+    "check:fast": "npm run format:check && npm run lint && npm run check:backlog && npm run check:rules && npm run check:tooling && npm run check:maintenance && npm run check:conflict-markers",
+    "check:overlap": "node tools/overlap.mjs",
+    "new": "node tools/new.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

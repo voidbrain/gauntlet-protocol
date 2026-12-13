@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-023",
+  "kind": "feature",
+  "title": "scheduling-time-v1: date and time arithmetic",
+  "priority": "P3",
+  "opened": "2026-11-26",
+  "reviewed": "2026-11-26"
+}
