@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "F-038-T07",
+  "parent": "F-038",
+  "title": "Owner approves the mesh-generation option and the D+V grader",
+  "goal": "The owner decision the record waits on before F-038-T02 and F-038-T03, as its own step",
+  "status": "ready",
+  "acceptance": [
+    "The owner picks Option A, B or C in docs/decisions/mesh-generation.md and approves or changes the D+V grader",
+    "The choice and date are recorded in the record"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/**",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "owner-decision"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "Owner answer recorded in the record"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "ownerLink": "docs/decisions/mesh-generation.md",
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "Added 2026-12-13 at the harness 13.1.1 reconcile: the record's pending owner decision (its Human action cue) as a step, so the JSON record keeps it. Not a measurement.",
+    "reviewed": "2026-12-13",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "decision"
+  },
+  "areas": [
+    "packs"
+  ],
+  "prs": [
+    {
+      "pr": 171,
+      "note": "added at the 13.1.1 reconcile from the record's Decision cue"
+    }
+  ]
+}

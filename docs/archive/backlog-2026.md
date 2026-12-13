@@ -1,5 +1,19 @@
 # Closed records, 2026
 
+<!-- archive-recap:start -->
+## Weekly closure recaps
+
+Closed records in this archive, grouped by closing date (Monday–Sunday). Links open the first section for that week; current status stays in the active backlog.
+
+| Closing week | Features closed | Bugs closed |
+|---|---:|---:|
+| [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 2 | 2 |
+| [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 11 | 4 |
+| [2026-11-09 – 2026-11-15](#archive-week-2026-11-09) | 12 | 1 |
+| [2026-11-02 – 2026-11-08](#archive-week-2026-11-02) | 1 | 1 |
+<!-- archive-recap:end -->
+
+<a id="archive-week-2026-11-02"></a>
 ### F-001
 
 **Independent evaluation protocol and bounded CLI**
@@ -20,6 +34,8 @@
 <summary>Next action, estimates and PR history</summary>
 
 **Next action / closure evidence:** Source/CLI and sixteen deterministic tests pass locally. Core harness 4.2.1 adopted with project settings only. First independent report-only review identified four issues; committed regressions 34371e7 failed before fixes and pass after. Follow-up review found cross-capability holdout reuse; committed reproduction precedes its global fixture-exclusion fix. Review: fresh-context report-only review completed, all five findings resolved; [review](../reviews/2026-11-09-protocol-v1.md). CI 42533767427 passed Node24 validate at exact head 824a5d9, merged in PR #1. No remaining protocol-release action; no real-model qualification claimed. NERV integration is consumer-owned and never a release gate. No live campaign is required for protocol acceptance.
+
+Closed 2026-11-08: [PR #2](https://github.com/voidbrain/gauntlet-protocol/pull/2) merged (closing date added 2026-12-13 from its own archived evidence at the harness 13.1.1 reconcile, F-042-T01).
 
 **Estimates:** Small remaining effort at closure: no work remains. Initial 2–3 day estimate was not a measured duration.
 
@@ -60,6 +76,8 @@ F-001 was archived by [PR #2](https://github.com/voidbrain/gauntlet-protocol/pul
 
 **Next action / closure evidence:** Catch suite SIGINT/SIGTERM with an abort controller, combine HTTP cancellation signals, kill/reap owned external groups, stop subsequent work and remove listeners in finally. Upstream 0.1.1; no consumer adoption gate. SIGKILL/machine-loss and independently detached descendants remain explicit platform limits. Review: fresh-context report-only review found no remaining issues; both signal regressions and independent fake-provider abort/listener probe pass. [Review](../reviews/2026-11-09-cancellation.md). CI 42534614317 validate passed Node24 at exact head 7c8d87e, merged in PR #3; v0.1.1 published. No remaining upstream action.
 
+Closed 2026-11-08: [PR #3](https://github.com/voidbrain/gauntlet-protocol/pull/3) merged (closing date added 2026-12-13 from its own archived evidence at the harness 13.1.1 reconcile, F-042-T01).
+
 **Estimates:** Small remaining effort at closure: no work remains; initial under-one-day estimate was not a measured campaign duration.
 
 | Field | Value |
@@ -76,6 +94,7 @@ F-001 was archived by [PR #2](https://github.com/voidbrain/gauntlet-protocol/pul
 B-001 reconciliation: [PR #4](https://github.com/voidbrain/gauntlet-protocol/pull/4), documentation only; implementation acceptance remains PR #3 / CI 42534614317.
 
 
+<a id="archive-week-2026-11-09"></a>
 ### F-002
 
 **Generated capability index and conservative evidence reuse**
@@ -550,6 +569,7 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 
 ---
 
+<a id="archive-week-2026-11-23"></a>
 ## Closed 2026-11-24
 
 ### F-014
@@ -1070,6 +1090,7 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 
 ---
 
+<a id="archive-week-2026-11-30"></a>
 ## Closed 2026-12-03
 
 ### F-030
@@ -1101,6 +1122,118 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-26 |
+
+</details>
+
+---
+
+## Closed 2026-12-06
+
+### B-007
+
+**A report with unknown usage is refused as "Inconsistent token totals", and the not-run cascade is undocumented**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-06: archived at the harness 13.1.1 reconcile; already closed 2026-12-06 by the Batch #4 verify sweep, all steps closed on green main CI run 47633558718.
+
+| | |
+|---|---|
+| **Issue** | On the 2026-11-27 night a follow-up cad-3d report (`cad-3d-rest-1`, four passed model cases, `usage.outputTokens` 2013) was refused by `gauntlet ledger` with `Inconsistent token totals` (src/index.ts:1666: a non-null total with an unknown or errored result, or a total that differs from the sum). The first cad-3d report of that night had one `error` result (a 52 s case with `tokens` 2048, `Adapter failed or violated identity/budget contract`) and nine `not-run` cases with `Prior model execution has unverified consumption`, usage null, `complete` false. The saved `cad-3d-rest-1.json` validates on current main (2013 = 474+321+404+814), so the cause is not yet known. Candidate: on a resumed run the producer sets `known` from `tokens !== null` only (src/index.ts:849) while the validator also treats `status: 'error'` as unknown (:1653), so an errored result with non-null tokens gives a non-null total the validator refuses. Second question: a per-case timeout sets `known = false` (:1250) and every later non-system case becomes `not-run` (:1001); this looks intended (the budget cannot be proved) but is written nowhere. Found by the coordinator in the night run; reported to the owner 2026-11-27. |
+| **Reproduce** | `node` import of `validateReport` on the saved report passes today; the refusal is not reproduced. Candidate: a resumed run whose earlier result is `error` with non-null `tokens` yields a report `validateReport` refuses (to be shown by the failing test in B-007-T01). |
+| **Check** | The cause is named; a report the engine writes is a report it accepts (or the report is never written with a total), proven by a failing test first; docs/PROTOCOL.md states the not-run cascade after an error or timeout and the record says whether it stays. |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+**Next action / closure evidence:** Closed 2026-12-06: archived at the harness 13.1.1 reconcile; already closed 2026-12-06 by the Batch #4 verify sweep, all steps closed on green main CI run 47633558718. Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47633558718. 2026-12-01 (T01–T03 implemented):
+- **T01 investigation findings:**
+  1. The candidate path (`status: 'error'` inside `resumeResults`) cannot occur on current `main` because `run()` (`src/index.ts:799`) and `executeWithEvidence()` (`src/evidence.ts:388`) admit only `passed` and `failed` results into `resumeResults`; the 2026-11-27 follow-up report's saved final JSON therefore validates cleanly on current `main`, meaning the original refusal came from a checkpoint or intermediate state rather than the final saved file.
+  2. Two concrete producer/validator mismatches were reproduced on current `main` (`test/token-totals.test.ts`, committed failing first): (a) on a resumed run, `run()` pre-seeded `tokens` with the sum of all `resumed` results before the case loop while `results` started empty, so any mid-run `checkpoint(report())` emitted before a later resumed case was pushed to `results` wrote a `usage.outputTokens` greater than the sum of `results[].tokens` and failed `validateReport` / `mergeRun` with `Inconsistent token totals`; (b) a resumed `system`-layer result carrying non-null `tokens` was summed into `usage.outputTokens` by the producer (`src/index.ts:856`) while `validateReport` (`src/index.ts:1665`) sums only non-system, non-`not-run` results.
+- **T02 fix (producer side only; validator unchanged):** `run()` now excludes `system`-layer entries from the running `tokens` budget counter and computes `usage.outputTokens` inside `report()` directly from `results` and `known` using the exact same predicate as `validateReport` (`null` whenever `!known` or any non-system, non-`not-run` result has `tokens === null` or `status === 'error'`, otherwise the exact sum over non-system, non-`not-run` entries present in `results`). Every checkpoint and final report emitted by `run()` now validates and merges cleanly.
+- **T03 not-run cascade decision:** Documented in `docs/PROTOCOL.md` ("Inputs and execution"). **Decision: keep the cascade as intended** — once a model/coding/end-to-end case errors or times out, actual token consumption cannot be verified against the suite budget, so later non-system cases stop as `not-run` (`Prior model execution has unverified consumption`), `usage.outputTokens` is `null`, and `complete` is `false`. Alternative for a future owner-approved step (not changed here): charge `profile.maxOutputTokens` for the failed case and continue running the remaining cases.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | Plan: [#133](https://github.com/voidbrain/gauntlet-protocol/pull/133); fix: [#145](https://github.com/voidbrain/gauntlet-protocol/pull/145) |
+| Opened | 2026-11-27 |
+| Verification | Automated CI · 2026-12-06 · Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47633558718. |
+| Reviewed | 2026-12-06 |
+
+</details>
+
+---
+
+### B-008
+
+**cad-3d build case ends as an adapter error with no cause, and the rest of the pack is not run**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-06: archived at the harness 13.1.1 reconcile; already closed 2026-12-06 by the Batch #4 verify sweep, all steps closed on green main CI run 47633558718.
+
+| | |
+|---|---|
+| **Issue** | In the consumer's 2026-11-29 night (nerv, quiet Mac, Docker running), the first OpenSCAD build case `spacer-cylinder-regression` ended as `error` "Adapter failed or violated identity/budget contract" for gemma4:12b (28 s, 959 tokens) and gemma4:26b without thinking (4 s, 134 tokens), and `l-bracket`, `open-tray` and `flanged-bushing` were not run ("Prior model execution has unverified consumption"). The six question cases passed. In the morning the image `openscad/openscad:2021.01` was not on the Mac, although `container-executor.mjs` inspects and pulls it before the case; the report and log name no cause. |
+| **Reproduce** | Not reproduced yet. Candidate: remove the image (`docker image rm openscad/openscad:2021.01`) or block the pull, then run `cad-3d` with the reference runner and a stand-in model. |
+| **Check** | A committed failing test first (fake engine whose pull fails or times out): the runner reports the engine or image problem as a named setup error before the model is asked, and the report carries the reason; the cause of the 2026-11-29 error is recorded. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-06: archived at the harness 13.1.1 reconcile; already closed 2026-12-06 by the Batch #4 verify sweep, all steps closed on green main CI run 47633558718. Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47633558718. 2026-12-01 (B-008-T01 implemented):
+- **2026-12-01 recurrence & exact root cause:** The error recurred on 2026-12-01 with the `openscad/openscad:2021.01` image already present on the Mac, proving the missing image was **not** the cause of the 2026-11-29 or 2026-12-01 night failures. The actual cause was a mixed-layer runtime identity conflict in `src/index.ts`: `examples/cad-3d-v1.json` runs six direct `layer: 'model'` cases first (setting `providerIdentity = 'ollama:<version>'` from `src/runtimes.ts:140`), followed by four `layer: 'coding'` cases on `cad-3d-reference` (emitting `runtimeIdentity = 'ollama-<version>+cad-3d-reference-v1'`). Right after `spacer-cylinder-regression` finished generating (959 / 134 tokens) and grading, `src/index.ts` compared `providerIdentity !== e.runtimeIdentity` across the two formats, threw `Adapter runtime changed`, caught it as `Adapter failed or violated identity/budget contract` with `known = false`, and cascaded `not-run` (`Prior model execution has unverified consumption`) to `l-bracket`, `open-tray` and `flanged-bushing`. The existing contract test missed it because it filtered `cad-3d-v1.json` to `layer === 'coding'` only.
+- **Secondary issue & setup-error fix:** When `cad-3d-reference` failed in `prepare` (missing Docker engine or unpullable OpenSCAD image), it wrote a report without `runtimeIdentity`/`modelDigest` and printed the reason only to stderr, so `external()` threw `Evidence lacks case and fixture identity` and `run()` hid the cause behind `Adapter failed or violated identity/budget contract`.
+- **Fixes (after committed failing tests first in `test/cad-3d.test.ts`):** (1) `src/index.ts` now tracks per-runner `runtimeIdentity` separately from direct `providerIdentity`, while still verifying that a runner never changes its `runtimeIdentity` mid-suite and that an `ollama-<ver>+...` runner matches the direct `ollama:<ver>` version; (2) `ExternalEvidence` now accepts a bounded single-line `error` field when `complete === false` and every result is `error`, and `examples/cad-3d-v1/runner.mjs` sets it on engine/image setup or grading-executor errors so the report carries the exact cause before any model call. Earlier 2026-11-29: opened from the consumer's night review (nerv PR #893).
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#140](https://github.com/voidbrain/gauntlet-protocol/pull/140); consumer nerv [#893](https://github.com/voidbrain/nerv/pull/893); fix: [#146](https://github.com/voidbrain/gauntlet-protocol/pull/146) |
+| Opened | 2026-11-29 |
+| Verification | Automated CI · 2026-12-06 · Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47633558718. |
+| Reviewed | 2026-12-06 |
+
+</details>
+
+---
+
+### F-034
+
+**Guide: a project's own domain pack, in English and Italian**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-06: archived at the harness 13.1.1 reconcile; already closed 2026-12-06 by the Batch #4 verify sweep, all steps closed on green main CI run 47633558718.
+
+| | |
+|---|---|
+| **Issue** | Four projects start their first domain pack (grover, fpvbuddy, hobo, openbando), and a fifth, nerv, runs them. There is no guide. The owner uses NERV and all modules in Italian, so project packs must include Italian phrasings alongside English. Owner decision 2026-11-26 in chat: "ok to all" (accepts proposals 1 to 3 of the shared-asset review, coordinator:F-016-T09); same message: "nerv and all modules will need to work with Italian". |
+| **Reproduce** | `ls docs/guides` has no project-pack guide. |
+| **Check** | `docs/guides/project-packs.md` says how a project pins the package as a devDependency, keeps `evals/gauntlet/<project>-v1.json` with regression and holdout splits and invented data, runs `gauntlet validate` in CI (with `--tools` once F-033 lands), records skips, and how a consumer (NERV) runs the pack from the project's tag; and says that a project pack includes the owner's language (Italian) alongside English: every capability has Italian and English requests, with examples ("accendi la luce", "aggiungi Rocca Calascio al trip di agosto", "carica le batterie 7 e 8 blu") and a note that tool names and arguments stay the same in both. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-06: archived at the harness 13.1.1 reconcile; already closed 2026-12-06 by the Batch #4 verify sweep, all steps closed on green main CI run 47633558718. Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47633558718. 2026-12-06: F-034-T01 implemented in #162 (Antigravity queue): `docs/guides/project-packs.md` written and linked from `README.md`. 2026-11-26: opened from the shared-asset review of coordinator:F-016 ([page](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-shared-assets/gauntlet-protocol.md)), accepted by the owner in chat. Planning only: no code changed. Next: F-034-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#126](https://github.com/voidbrain/gauntlet-protocol/pull/126) (plan); [#130](https://github.com/voidbrain/gauntlet-protocol/pull/130) (coordinator prefix); [review page](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-shared-assets/gauntlet-protocol.md); owner decision 2026-11-26 |
+| Opened | 2026-11-26 |
+| Verification | Automated CI · 2026-12-06 · Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47633558718. |
+| Reviewed | 2026-12-06 |
 
 </details>
 
