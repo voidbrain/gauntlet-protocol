@@ -7,7 +7,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 6 | 3 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 10 | 3 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 2 | 2 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 11 | 4 |
 | [2026-11-09 – 2026-11-15](#archive-week-2026-11-09) | 12 | 1 |
@@ -1562,6 +1562,152 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+## Closed 2026-12-15
+
+### F-021
+
+**image-generation-v1: runner and grader after a design decision**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-15: released in v0.12.0.
+
+| | |
+|---|---|
+| **Issue** | The index maps 0 cases to audio-video. Image generation needs a new runner and a grader (VLM judge or similarity) whose design is not yet chosen. |
+| **Reproduce** | `npm run index:build` reports `audio-video: 0 mapped cases`. |
+| **Check** | A recorded design decision, then a runner and grader as decided, and examples/image-generation-v1.json, area audio-video; regression and holdout splits, a deterministic grader proven by fixtures, an area from the index taxonomy, an index entry and a tagged release; consumers adopt through their pin. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-15: released in gauntlet-protocol 0.12.0 (#206, tag v0.12.0, 2026-12-15); released in v0.12.0. 2026-12-14 (F-021-T05, branch `queue/g-f035-f041`, [#205](https://github.com/voidbrain/gauntlet-protocol/pull/205)): CHANGELOG "Unreleased (0.12.0)" now names `image-generation@1.0.0` and its cases. The tag and GitHub release are not done: a release publish is outside the queue's remit (docs/guides/release.md, step 2); the step stays planned until the owner calls the release (version bump to 0.12.0 in that release PR, then the tag). Design, owner decision, host check and model pull (F-021-T01, F-021-T02, F-021-T06, F-021-T07, 2026-11-24 to 2026-11-26): runtime B (ComfyUI on loopback), generator Qwen Image 2.1 Turbo int8, judge `gemma4:12b`, grader S+V; evidence moved verbatim to the [evidence archive](evidence-2026.md#f-021). **2026-11-26: F-021-T03 implemented (owner request, "ok")**: the ComfyUI runner (`examples/image-generation-v1/`: committed API-format workflow, loopback-only client, Ollama check and `/free` around generation, images and records outside Git, `runner.mjs` registered per case and `generate.mjs` phased batch behind `--confirm-costly`), contract tests with a fake ComfyUI and Ollama committed failing first. First real check on this host: **the int8 files run on Apple Silicon (MPS)**, one 512 px image in 147 s cold (8 steps, 62 s sampling), ComfyUI footprint peak about 10 GB, with two virtual machines holding about 22 GB meanwhile; details in the [decision page](../decisions/image-generation.md#first-real-check-2026-11-26). The bf16 fallback is not needed. Next: F-021-T04. **2026-11-26: F-021-T04 implemented (owner approval, "ok")**: the S+V grader (`examples/image-generation-v1/grade.mjs`: structural gate, then `gemma4:12b` pinned by digest answers a fixed yes/no checklist at temperature 0, parsed deterministically, the last request unloading the judge), `judge.mjs` for the phased campaign, the runner grading after `/free`, and `examples/image-generation-v1.json` (six cases, three regression and three holdout, area `audio-video`, index regenerated); fixture images drawn by code, contract tests with a fake Ollama committed failing first. **One real judge run** (Ollama empty and ComfyUI stopped before it, Ollama empty after): the T03 probe image passed, 6 of 6 pass fixtures passed, 6 of 6 fail fixtures failed on the intended questions, the blank failed structurally; 36 of 36 fixture answers as expected; 38 s wall, 10.9 s for the cold first request, about 2 s per image after. Details in the [decision page](../decisions/image-generation.md#judge-proof-2026-11-26). Next: F-021-T08 on the owner's request. **2026-11-27: F-021-T08 first full campaign (night, owner request "all the tests you want tonite")**: 6 cases x 3 = 18 images, judge `gemma4:12b`, **18 of 18 passed**, generation 8 min, judge 35 s; two images checked by eye (OPEN sign, green triangle above red square) match. **The repeats were cache hits** (0.5 s, 6 distinct SHA-256 among 18), so generator variance is not measured: F-021-T09. No ledger write (the judge writes verdicts, not a gauntlet report). Details in the [decision page](../decisions/image-generation.md#first-full-campaign-2026-11-27). Next: F-021-T09, then F-021-T05. Planned 2026-11-24 as part of the [roadmap](../ROADMAP.md) milestone "Domain packs"; every step is in its task file. Verification: Unit/integration · 2026-12-01 · F-021-T01–T04, T06–T09 verified on merged PRs #113–#121, #133, #136, #138 green CI (real-repeat night 17/18, 3 distinct images per case); F-021-T05 owner release ready PR / evidence: [#133](https://github.com/voidbrain/gauntlet-protocol/pull/133) (2026-11-27 night); [#136](https://github.com/voidbrain/gauntlet-protocol/pull/136) (F-021-T09 repeat seeds); [#138](https://github.com/voidbrain/gauntlet-protocol/pull/138) (F-021-T09 real-repeat night 17/18); Owner request 2026-11-24 (approved in the consumer session): fill the roadmap with a Domain packs milestone.; [#85](https://github.com/voidbrain/gauntlet-protocol/pull/85); [#113](https://github.com/voidbrain/gauntlet-protocol/pull/113); owner decision 2026-11-26, F-021-T02 ("Do you accept these as recommended? ok"); owner approval 2026-11-26 of the widened F-021-T06 check ("Qwen Image 2.1 and Ollama check ok"); [#115](https://github.com/voidbrain/gauntlet-protocol/pull/115); [#117](https://github.com/voidbrain/gauntlet-protocol/pull/117); [#119](https://github.com/voidbrain/gauntlet-protocol/pull/119); owner approval 2026-11-26 of F-021-T04 ("ok"); [#121](https://github.com/voidbrain/gauntlet-protocol/pull/121); [evidence archive](evidence-2026.md#f-021)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-24 |
+| Verification | Pending |
+| Reviewed | 2026-12-01 |
+
+</details>
+
+---
+
+### F-023
+
+**scheduling-time-v1: date and time arithmetic**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-15: released in v0.12.0.
+
+| | |
+|---|---|
+| **Issue** | The index maps 0 cases to scheduling-time. |
+| **Reproduce** | `npm run index:build` reports `scheduling-time: 0 mapped cases`. |
+| **Check** | examples/scheduling-time-v1.json with exact-answer date and time questions on the existing exact-json grader. Regression and holdout splits, a deterministic grader proven by fixtures, an area from the index taxonomy, an index entry and a tagged release; consumers adopt through their pin. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-15: released in gauntlet-protocol 0.12.0 (#206, tag v0.12.0, 2026-12-15); released in v0.12.0. 2026-12-14 (F-023-T02, branch `queue/g-f035-f041`, [#205](https://github.com/voidbrain/gauntlet-protocol/pull/205)): CHANGELOG "Unreleased (0.12.0)" now names `scheduling-time@1.0.0` and its cases. The tag and GitHub release are not done: a release publish is outside the queue's remit (docs/guides/release.md, step 2); the step stays planned until the owner calls the release (version bump to 0.12.0 in that release PR, then the tag). 2026-11-26: planned by F-022-T03 after the owner accepted the [proposal](../decisions/remaining-areas.md) ("Do you accept these as recommended? ok"): A general pack for date and time arithmetic on given facts; trip timings and reminder phrases stay project cases in their consumers. Every step is in its task file. 2026-12-02: F-023-T01 implemented in PR #151: `examples/scheduling-time-v1.json` (12 cases: 6 regression, 6 holdout; 6 Italian, 6 English), proven by passing and wrong fixtures in `test/packs.test.ts`; no model run yet. Night candidate for docs/NIGHTS.md "Later": run scheduling-time@1.0.0 on the local candidates (12 short exact-json cases, minutes per model). Verification: Pending. PR / evidence: Owner decision 2026-11-26, F-022-T02 ("Do you accept these as recommended? ok")
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-26 |
+
+</details>
+
+---
+
+### F-024
+
+**estimation-v1: evidence in the prompt, decline on missing figures**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-15: released in v0.12.0.
+
+| | |
+|---|---|
+| **Issue** | The index maps 0 cases to estimation. |
+| **Reproduce** | `npm run index:build` reports `estimation: 0 mapped cases`. |
+| **Check** | examples/estimation-v1.json with exact-answer estimation questions on the existing exact-json grader. Regression and holdout splits, a deterministic grader proven by fixtures, an area from the index taxonomy, an index entry and a tagged release; consumers adopt through their pin. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-15: released in gauntlet-protocol 0.12.0 (#206, tag v0.12.0, 2026-12-15); released in v0.12.0. 2026-12-14 (F-024-T02, branch `queue/g-f035-f041`, [#205](https://github.com/voidbrain/gauntlet-protocol/pull/205)): CHANGELOG "Unreleased (0.12.0)" now names `estimation@1.0.0` and its cases. The tag and GitHub release are not done: a release publish is outside the queue's remit (docs/guides/release.md, step 2); the step stays planned until the owner calls the release (version bump to 0.12.0 in that release PR, then the tag). 2026-11-26: planned by F-022-T03 after the owner accepted the [proposal](../decisions/remaining-areas.md) ("Do you accept these as recommended? ok"): A small pack that works from evidence in the prompt and declines when a figure is missing; a project's calibration data stays a project case. Every step is in its task file. 2026-12-02: F-024-T01 implemented in PR #152: `examples/estimation-v1.json` (8 cases: 5 regression, 3 holdout; 4 Italian, 4 English; two decline-on-missing cases), proven by passing and wrong fixtures (including invented missing figures) in `test/packs.test.ts`; no model run yet. Night candidate for docs/NIGHTS.md "Later": run estimation@1.0.0 on the local candidates (8 short exact-json cases). Verification: Pending. PR / evidence: Owner decision 2026-11-26, F-022-T02 ("Do you accept these as recommended? ok")
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-26 |
+
+</details>
+
+---
+
+### F-025
+
+**research-v1: answers from supplied sources with cited ids**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-15: released in v0.12.0.
+
+| | |
+|---|---|
+| **Issue** | The index maps 0 cases to research. |
+| **Reproduce** | `npm run index:build` reports `research: 0 mapped cases`. |
+| **Check** | examples/research-v1.json with closed-corpus questions graded on the answer and the cited source ids, on the existing exact-json grader. Regression and holdout splits, a deterministic grader proven by fixtures, an area from the index taxonomy, an index entry and a tagged release; consumers adopt through their pin. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-15: released in gauntlet-protocol 0.12.0 (#206, tag v0.12.0, 2026-12-15); released in v0.12.0. 2026-12-14 (F-025-T02, branch `queue/g-f035-f041`, [#205](https://github.com/voidbrain/gauntlet-protocol/pull/205)): CHANGELOG "Unreleased (0.12.0)" now names `research@1.0.0` and its cases. The tag and GitHub release are not done: a release publish is outside the queue's remit (docs/guides/release.md, step 2); the step stays planned until the owner calls the release (version bump to 0.12.0 in that release PR, then the tag). 2026-11-26: planned by F-022-T03 after the owner accepted the [proposal](../decisions/remaining-areas.md) ("Do you accept these as recommended? ok"): A pack over supplied sources only; live web research is skipped (see the roadmap). Every step is in its task file. 2026-12-02: F-025-T01 implemented in PR #153: `examples/research-v1.json` (8 cases: 4 regression, 4 holdout; 4 Italian, 4 English), proven by passing and wrong fixtures (including right answers with wrong source ids) in `test/packs.test.ts`; live web research stays out. No model run yet. Night candidate for docs/NIGHTS.md "Later": run research@1.0.0 on the local candidates (8 short exact-json cases). Verification: Pending. PR / evidence: Owner decision 2026-11-26, F-022-T02 ("Do you accept these as recommended? ok")
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-26 |
 
 </details>
 

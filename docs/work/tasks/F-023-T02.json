@@ -2,7 +2,7 @@
   "version": 1,
   "id": "F-023-T02",
   "parent": "F-023",
-  "status": "implemented",
+  "status": "closed",
   "title": "Agent: release scheduling-time-v1",
   "goal": "Release scheduling-time-v1",
   "acceptance": [
@@ -30,10 +30,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "Re-estimated 2026-12-04 at agent speed: owner check became agent work. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Re-estimated 2026-12-04 at agent speed: owner check became agent work. Not a measurement. Closed 2026-12-15.",
     "reviewed": "2026-12-04",
-    "agentHours": 0.5,
+    "agentHours": 0,
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5
   },
