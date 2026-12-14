@@ -19,7 +19,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟡 Medium | 2.5 h | — | [F-035-T04](#f-035-t04) | 🤖 | — | — |
 
-💻 **→** Next: F-032-T01 — json-match grader with fixtures and PROTOCOL text (Planned).
+💻 **→** Next: F-032-T01 — json-match grader with fixtures and PROTOCOL text (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -31,7 +31,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-032-t01"></a>F-032-T01 — json-match grader with fixtures and PROTOCOL text | 2 h | 0 h | 2 h | Planned | — | [F-032-T02](#f-032-t02), [F-035-T04](#f-035-t04) | runner-and-tools | PR #126 plan |
+| 🟡 Medium | <a id="f-032-t01"></a>F-032-T01 — json-match grader with fixtures and PROTOCOL text | 2 h | 0 h | 2 h | Implemented; verification pending | — | [F-032-T02](#f-032-t02), [F-035-T04](#f-035-t04) | runner-and-tools | PR #126 plan; PR #181 implemented; awaiting CI |
 | 🟢 Small | <a id="f-032-t02"></a>F-032-T02 — Agent tags the release carrying json-match | 0.5 h | 0 h | 0.5 h | Planned | [F-032-T01](#f-032-t01) | — | runner-and-tools | PR #126 plan; PR #159 owner check became agent work |
 | 🟡 Medium | **Total** | 2.5 h | 0 h (0 of 2 steps recorded) | 2.5 h | 0 of 2 completed | | | | |
 
@@ -42,7 +42,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-032-T01: PR #126 plan · F-032-T02: PR #126 plan; PR #159 owner check became agent work. — |
+| PR / evidence | Steps: F-032-T01: PR #126 plan; PR #181 implemented; awaiting CI · F-032-T02: PR #126 plan; PR #159 owner check became agent work. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |

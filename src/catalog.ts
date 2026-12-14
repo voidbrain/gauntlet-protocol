@@ -65,15 +65,17 @@ export function catalog(packs: Pack[], reports: Report[] = []): CatalogEntry[] {
         expensive: c.expensive,
         grader: c.runner
           ? 'registered:' + c.runner
-          : c.expected!.kind === 'rubric'
-            ? 'rubric-v1'
-            : c.expected!.kind === 'json-rubric'
-              ? 'json-rubric-v1'
-              : c.expected!.kind === 'defects'
-                ? 'defects-v1'
-                : c.expected!.kind === 'numeric'
-                  ? 'numeric-v1'
-                  : 'exact-' + c.expected!.kind + '-v1',
+          : c.expected!.kind === 'json-match'
+            ? 'json-match-v1'
+            : c.expected!.kind === 'rubric'
+              ? 'rubric-v1'
+              : c.expected!.kind === 'json-rubric'
+                ? 'json-rubric-v1'
+                : c.expected!.kind === 'defects'
+                  ? 'defects-v1'
+                  : c.expected!.kind === 'numeric'
+                    ? 'numeric-v1'
+                    : 'exact-' + c.expected!.kind + '-v1',
         requirements: c.requirements ?? [],
         evidence: reports
           .filter((r) => r.packHash === packHash)
