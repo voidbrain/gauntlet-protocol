@@ -84,7 +84,8 @@
     "check:source-sizes": "node tools/check-source-sizes.mjs",
     "check:pr-record": "node tools/check-pr-record.mjs",
     "check:conflict-markers": "node tools/check-conflict-markers.mjs",
-    "check:fast": "npm run format:check && npm run lint && npm run check:backlog && npm run check:rules && npm run check:tooling && npm run check:maintenance && npm run check:conflict-markers",
+    "check:threat-map": "node tools/check-threat-map.mjs",
+    "check:fast": "npm run format:check && npm run lint && npm run check:backlog && npm run check:rules && npm run check:tooling && npm run check:maintenance && npm run check:conflict-markers && npm run check:threat-map",
     "check:overlap": "node tools/overlap.mjs",
     "new": "node tools/new.mjs"
   },
