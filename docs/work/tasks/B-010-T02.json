@@ -2,7 +2,7 @@
   "version": 1,
   "id": "B-010-T02",
   "parent": "B-010",
-  "status": "planned",
+  "status": "implemented",
   "title": "Live scout still lists 25 of 25 candidates as size unknown: read the size from the model's files",
   "goal": "A live scout run answers \"what stronger model fits this machine\" with sized, fitting candidates",
   "acceptance": [

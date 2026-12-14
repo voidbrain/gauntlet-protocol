@@ -121,6 +121,7 @@ try {
       'query',
       'since-days',
       'allow-licences',
+      'allow-unknown-licence',
       'sources',
       'limit',
       'catalog',
@@ -179,6 +180,7 @@ try {
       'confirm-scenario',
       'json',
       'pending',
+      'allow-unknown-licence',
     ].includes(m[1]);
     let value = m[2];
     if (!boolean && value === undefined && i + 1 < args.length && !args[i + 1].startsWith('--')) {
@@ -331,6 +333,7 @@ try {
       ...(limit !== undefined ? { limit: Number(limit) } : {}),
       ...(sources ? { sources } : {}),
       ...(allowedLicences ? { allowedLicences } : {}),
+      ...(options['allow-unknown-licence'] ? { allowUnknownLicence: true } : {}),
       ...(catalogEntries ? { catalog: catalogEntries } : {}),
     });
     const rendered = options.json ? JSON.stringify(report, null, 2) + '\n' : formatScoutReport(report);
