@@ -4,7 +4,7 @@
   "parent": "B-006",
   "title": "The bilingual prompts name the JSON keys (failing test first)",
   "goal": "A model that follows the prompt can produce the keys the grader checks",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A committed failing test first: each of the four bilingual-it-en prompts names the reply keys the grader checks (intent, language, reply) and their allowed intent values, or the case carries a response schema sent to the runtime; the test fails on bilingual-it-en@2.0.0 and passes after the fix",
     "The 2026-12-14 gemma4:12b replies (correct text under keys summary, riepilogo, message, risposta) are the before; examples/bilingual-it-en-v1.json gets a version bump, docs/test-index.md regenerated, PROTOCOL updated; no existing test edited to pass"
@@ -37,6 +37,10 @@
     {
       "pr": 186,
       "note": "plan"
+    },
+    {
+      "pr": 194,
+      "note": "implemented; awaiting CI"
     }
   ],
   "areas": [
