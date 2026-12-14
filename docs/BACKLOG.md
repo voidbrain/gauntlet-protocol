@@ -68,7 +68,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-006-T05 — The bilingual prompts name the JSON keys (failing test first) (Planned).
+💻 **→** Next: B-006-T05 — The bilingual prompts name the JSON keys (failing test first) (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -80,7 +80,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-006-t05"></a>B-006-T05 — The bilingual prompts name the JSON keys (failing test first) | — | 0 h | 1 h | Planned | — | [B-006-T06](#b-006-t06) | packs | PR #186 plan |
+| 🟢 Small | <a id="b-006-t05"></a>B-006-T05 — The bilingual prompts name the JSON keys (failing test first) | — | 0 h | 1 h | Implemented; verification pending | — | [B-006-T06](#b-006-t06) | packs | PR #186 plan; PR #194 implemented; awaiting CI |
 | 🟢 Small | <a id="b-006-t06"></a>B-006-T06 — Re-measure gemma4:12b on the pack with named keys | — | 0 h | 0.5 h | Planned | [B-006-T05](#b-006-t05) | [B-006-T04](#b-006-t04) | packs | PR #186 plan |
 | 🟢 Small | <a id="b-006-t04"></a>B-006-T04 — Agent tags the release carrying the fixed bilingual pack | 0.5 h | 0 h | 0.5 h | Planned | [B-006-T06](#b-006-t06) | — | packs | PR #133 plan; PR #159 owner check became agent work; PR #186 depends on T06 |
 | 🟡 Medium | **Total** | 3 h (4 of 6 steps) | 0 h (0 of 6 steps recorded) | 2 h | 3 of 6 completed | | | | |
@@ -102,7 +102,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-006-T01: PR #133 plan; PR #137 fix · B-006-T02: PR #133 plan; PR #137 fix · B-006-T03: PR #133 plan; PR #186 re-measure · B-006-T04: PR #133 plan; PR #159 owner check became agent work; PR #186 depends on T06 · B-006-T05: PR #186 plan · B-006-T06: PR #186 plan. — |
+| PR / evidence | Steps: B-006-T01: PR #133 plan; PR #137 fix · B-006-T02: PR #133 plan; PR #137 fix · B-006-T03: PR #133 plan; PR #186 re-measure · B-006-T04: PR #133 plan; PR #159 owner check became agent work; PR #186 depends on T06 · B-006-T05: PR #186 plan; PR #194 implemented; awaiting CI · B-006-T06: PR #186 plan. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-27 |
