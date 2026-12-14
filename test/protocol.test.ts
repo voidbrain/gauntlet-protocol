@@ -9,6 +9,7 @@ import {
   validateProfile,
   validateRegistry,
   validateReport,
+  validateExternal,
   defaults,
   run,
   plan,
@@ -604,4 +605,67 @@ test('Ollama formats are explicit, identity-bound and independently graded', asy
   const p = structuredClone(pack);
   p.cases[0].responseFormat = 'json';
   await assert.rejects(run(p, { ...profile, backend: 'mlx-lm' }, defaults, { ...options, fetch: provider().fetcher }));
+});
+
+test('F-083: an adapter result may name why it failed, bounded to one line on a failed result', () => {
+  const evidence = (result: Record<string, unknown>) => ({
+    schemaVersion: 1,
+    layer: 'system',
+    sourceStable: true,
+    complete: true,
+    results: [{ id: 'policy', checks: 3, ...result }],
+  });
+  const ok = validateExternal(evidence({ status: 'failed', reason: 'dimension-mismatch: sizeX, volume' }), 'system');
+  assert.equal(ok.results[0]!.reason, 'dimension-mismatch: sizeX, volume');
+  for (const bad of [
+    { status: 'passed', reason: 'all-passed' },
+    { status: 'failed', reason: '' },
+    { status: 'failed', reason: 'two\nlines' },
+    { status: 'failed', reason: 'x'.repeat(201) },
+    { status: 'failed', reason: 7 },
+    { status: 'failed', reason: 'bidi \u202e override' },
+    { status: 'failed', reason: 'line\u2028separator' },
+    { status: 'failed', reason: 'delete\u007f' },
+  ])
+    assert.throws(() => validateExternal(evidence(bad), 'system'), /Invalid adapter result/, JSON.stringify(bad));
+});
+
+test('F-083: the named case reason is bounded and never hides changed source', async () => {
+  const p: Pack = {
+    schemaVersion: 1,
+    id: 'named',
+    version: '1.0.0',
+    cases: [
+      {
+        id: 'named',
+        runner: 'fixture',
+        layer: 'system',
+        split: 'regression',
+        capabilities: ['fixture'],
+        critical: false,
+        expensive: false,
+      },
+    ],
+  };
+  const registry = (mode: string) =>
+    validateRegistry(
+      {
+        schemaVersion: 1,
+        runners: {
+          fixture: {
+            command: 'node',
+            args: [resolve('test/fixtures/runner.mjs'), mode, '{report}'],
+            cwd: '.',
+            layers: ['system'],
+            allowModels: false,
+          },
+        },
+      },
+      process.cwd(),
+    );
+  const named = (await run(p, null, defaults, { execute: true, registry: registry('named-failures') })).results[0]!;
+  assert.match(String(named.reason), /^Adapter checks failed: dimension-mismatch: x+/);
+  assert.ok(String(named.reason).length <= 500, String(String(named.reason).length));
+  const unstable = (await run(p, null, defaults, { execute: true, registry: registry('named-unstable') })).results[0]!;
+  assert.equal(unstable.reason, 'Adapter incomplete, changed source or failing checks');
 });

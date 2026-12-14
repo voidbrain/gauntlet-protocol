@@ -584,9 +584,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-083-T01 — Failing test, then the runner reports reason and failed check names (Planned).
+💻 **→** Next: F-083-T01 — Failing test, then the runner reports reason and failed check names (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -598,7 +598,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-083-t01"></a>F-083-T01 — Failing test, then the runner reports reason and failed check names | — | 0 h | 1 h | Planned | packs | PR #197 opened by the F-037-T03 run |
+| 🟢 Small | <a id="f-083-t01"></a>F-083-T01 — Failing test, then the runner reports reason and failed check names | — | 0 h | 1 h | Implemented; verification pending | packs | PR #201 adapter result reason; cad-3d runner names grader reason and failed checks; morning summary lists failed cases |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
 
 <details>
@@ -608,7 +608,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-083-T01: PR #197 opened by the F-037-T03 run. — |
+| PR / evidence | Steps: F-083-T01: PR #201 adapter result reason; cad-3d runner names grader reason and failed checks; morning summary lists failed cases. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-14 |
