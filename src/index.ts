@@ -18,6 +18,16 @@ import {
   type JsonRubric,
   type Rubric,
 } from './rubric.ts';
+import {
+  gradeToolCall,
+  readToolCalls,
+  rejectSchemaReferences,
+  toolRequest,
+  validateToolCall,
+  validateTools,
+  type ToolCallExpectation,
+  type ToolDefinition,
+} from './tool-call.ts';
 import { areas, type Area } from './catalog.ts';
 import {
   inspectRuntime,
@@ -73,8 +83,9 @@ export interface Case {
     content: string;
   }[];
   responseFormat?: 'json' | Record<string, unknown>;
+  tools?: ToolDefinition[];
   expected?: {
-    kind: 'text' | 'json' | 'json-match' | 'json-rubric' | 'rubric' | 'defects' | 'numeric';
+    kind: 'text' | 'json' | 'json-match' | 'json-rubric' | 'rubric' | 'defects' | 'numeric' | 'tool-call';
     value: unknown;
   };
 }
@@ -364,6 +375,7 @@ export function validatePack(input: unknown): Pack {
       'area',
       'requirements',
       'responseFormat',
+      'tools',
     ]);
     if (
       typeof c.id !== 'string' ||
@@ -388,19 +400,7 @@ export function validatePack(input: unknown): Pack {
         const schema = record(c.responseFormat);
         if (schema.type !== 'object' || Buffer.byteLength(JSON.stringify(schema)) > 16384)
           throw Error('Response schema must be a bounded object schema');
-        const check = (value: unknown): void => {
-          if (!value || typeof value !== 'object') return;
-          if (Array.isArray(value)) {
-            value.forEach(check);
-            return;
-          }
-          for (const [key, child] of Object.entries(value)) {
-            if (key === '$ref' || key === '$dynamicRef' || key === '$id' || key === '$schema')
-              throw Error('Response schema references are unsupported');
-            check(child);
-          }
-        };
-        check(schema);
+        rejectSchemaReferences(schema);
       }
       if (!['json', 'json-match', 'json-rubric', 'defects', 'numeric'].includes(String(record(c.expected).kind)))
         throw Error('Response format requires JSON grading');
@@ -412,7 +412,8 @@ export function validatePack(input: unknown): Pack {
         !id.test(c.runner) ||
         c.messages !== undefined ||
         c.expected !== undefined ||
-        c.responseFormat !== undefined
+        c.responseFormat !== undefined ||
+        c.tools !== undefined
       )
         throw Error('Runner cases cannot supply commands or model prompts');
     } else {
@@ -430,11 +431,16 @@ export function validatePack(input: unknown): Pack {
       const e = record(c.expected);
       fields(e, ['kind', 'value']);
       if (
-        !['text', 'json', 'json-match', 'json-rubric', 'rubric', 'defects', 'numeric'].includes(String(e.kind)) ||
+        !['text', 'json', 'json-match', 'json-rubric', 'rubric', 'defects', 'numeric', 'tool-call'].includes(
+          String(e.kind),
+        ) ||
         !Object.hasOwn(e, 'value') ||
         (e.kind === 'text' && typeof e.value !== 'string')
       )
         throw Error('Invalid independent expectation');
+      if ((e.kind === 'tool-call') !== (c.tools !== undefined))
+        throw Error('A tool-call expectation and the tools it grades go together');
+      if (c.tools !== undefined) validateToolCall(e.value, validateTools(c.tools));
       if (e.kind === 'rubric') validateRubric(e.value);
       if (e.kind === 'json-match') validateJsonMatch(e.value);
       if (e.kind === 'json-rubric') validateJsonRubric(e.value);
@@ -1160,7 +1166,7 @@ export async function run(
               ['seed', profile.seed],
             ] as const)
               if (v !== null) optionsBody[k] = v;
-            r.fixtureHash = hash(c.messages);
+            r.fixtureHash = hash(c.tools ? { messages: c.messages, tools: c.tools } : c.messages);
             const backend = profile.backend ?? 'ollama';
             let response: Record<string, unknown>;
             let firstTokenMs: number | null = null;
@@ -1184,6 +1190,7 @@ export async function run(
                 model: profile.model,
                 messages: c.messages,
                 ...(c.responseFormat !== undefined ? { format: c.responseFormat } : {}),
+                ...(c.tools ? { tools: toolRequest(c.tools) } : {}),
                 stream: !!options.telemetry,
                 keep_alive: profile.residency === 'suite' ? '5m' : 0,
                 ...(profile.think !== null ? { think: profile.think } : {}),
@@ -1207,7 +1214,7 @@ export async function run(
               } else response = record(await request('/api/chat', body, remaining()));
             } else {
               const raw = record(
-                await request('/v1/chat/completions', compatibleBody(profile, c.messages), remaining()),
+                await request('/v1/chat/completions', compatibleBody(profile, c.messages, c.tools), remaining()),
               );
               if (
                 profile.runtimeManifest?.serverFingerprint !== null &&
@@ -1240,6 +1247,8 @@ export async function run(
             if (hash(finalIdentity) !== hash(runtimeIdentity))
               throw Error('Runtime identity changed during generation');
             const message = record(response.message);
+            if (c.tools && message.content === null) message.content = '';
+            const toolCalls = c.tools ? readToolCalls(message) : [];
             if (
               typeof message.content !== 'string' ||
               response.done !== true ||
@@ -1262,7 +1271,8 @@ export async function run(
             };
             tokens += response.eval_count;
             r.tokens = response.eval_count;
-            r.responseHash = hash(message.content);
+            r.responseHash = hash(c.tools ? { content: message.content, toolCalls } : message.content);
+            const shown = c.tools ? JSON.stringify({ content: message.content, toolCalls }) : message.content;
             if (tokens > limits.outputTokens || response.eval_count > profile.maxOutputTokens)
               throw Error('Generation exceeded output budget');
             if (response.done_reason === 'length') {
@@ -1320,6 +1330,10 @@ export async function run(
               const graded = gradeDefects(observed, c.expected!.value as DefectExpectation);
               r.status = graded.passed ? 'passed' : 'failed';
               r.reason = graded.passed ? null : 'Defect checks failed: ' + graded.failures.join(', ');
+            } else if (c.expected!.kind === 'tool-call') {
+              const graded = gradeToolCall(toolCalls, message.content, c.expected!.value as ToolCallExpectation);
+              r.status = graded.passed ? 'passed' : 'failed';
+              r.reason = graded.passed ? null : 'Tool call checks failed: ' + graded.failures.join(', ');
             } else if (c.expected!.kind === 'numeric') {
               const graded = gradeNumeric(observed, c.expected!.value as NumericExpectation);
               r.status = graded.passed ? 'passed' : 'failed';
@@ -1336,14 +1350,18 @@ export async function run(
                 fixtureHash: r.fixtureHash!,
                 responseHash: r.responseHash,
                 reason: 'acceptance-mismatch',
-                response: message.content,
+                response: shown,
                 finishReason: typeof response.done_reason === 'string' ? response.done_reason : null,
               });
           }
-        } catch {
+        } catch (error) {
           r.status = 'error';
-          r.reason = 'Adapter failed or violated identity/budget contract';
-          if (c.layer !== 'system') known = false;
+          if (c.tools && error instanceof Error && /HTTP status (400|501)$/.test(error.message))
+            r.reason = 'Runtime does not support tool calling';
+          else {
+            r.reason = 'Adapter failed or violated identity/budget contract';
+            if (c.layer !== 'system') known = false;
+          }
         } finally {
           r.durationMs = Math.round(performance.now() - begin);
           if (monitor) await monitor.sample();

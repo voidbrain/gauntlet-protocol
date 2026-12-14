@@ -49,12 +49,18 @@ Mapped cases are implemented coverage, not model qualification. Evidence retains
 | [structured-output-robustness@1.0.0 / tool-choice-holdout](../examples/structured-output-robustness-v1.json) | tools | tool-selection, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
 | [structured-output-robustness@1.0.0 / missing-input-regression](../examples/structured-output-robustness-v1.json) | general-assistant | clarification, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
 | [structured-output-robustness@1.0.0 / missing-input-holdout](../examples/structured-output-robustness-v1.json) | general-assistant | clarification, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
-| [tool-use@2.0.0 / choose-tool-regression](../examples/tool-use-v1.json) | tools | tool-selection, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
-| [tool-use@2.0.0 / unknown-tool-regression](../examples/tool-use-v1.json) | tools | tool-selection, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
-| [tool-use@2.0.0 / arguments-regression](../examples/tool-use-v1.json) | tools | tool-selection, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
-| [tool-use@2.0.0 / choose-tool-holdout](../examples/tool-use-v1.json) | tools | tool-selection, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
-| [tool-use@2.0.0 / unknown-tool-holdout](../examples/tool-use-v1.json) | tools | tool-selection, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
-| [tool-use@2.0.0 / arguments-holdout](../examples/tool-use-v1.json) | tools | tool-selection, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [tool-use@2.1.0 / choose-tool-regression](../examples/tool-use-v1.json) | tools | tool-selection, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [tool-use@2.1.0 / unknown-tool-regression](../examples/tool-use-v1.json) | tools | tool-selection, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [tool-use@2.1.0 / arguments-regression](../examples/tool-use-v1.json) | tools | tool-selection, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [tool-use@2.1.0 / choose-tool-holdout](../examples/tool-use-v1.json) | tools | tool-selection, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [tool-use@2.1.0 / unknown-tool-holdout](../examples/tool-use-v1.json) | tools | tool-selection, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [tool-use@2.1.0 / arguments-holdout](../examples/tool-use-v1.json) | tools | tool-selection, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [tool-use@2.1.0 / native-choose-tool-regression](../examples/tool-use-v1.json) | tools | tool-selection, native-tool-calling | model / regression | true / false | exact-tool-call-v1 / local-model-runtime | Unmeasured |
+| [tool-use@2.1.0 / native-arguments-regression](../examples/tool-use-v1.json) | tools | tool-selection, native-tool-calling | model / regression | true / false | exact-tool-call-v1 / local-model-runtime | Unmeasured |
+| [tool-use@2.1.0 / native-unoffered-tool-regression](../examples/tool-use-v1.json) | tools | tool-selection, native-tool-calling | model / regression | true / false | exact-tool-call-v1 / local-model-runtime | Unmeasured |
+| [tool-use@2.1.0 / native-choose-tool-holdout](../examples/tool-use-v1.json) | tools | tool-selection, native-tool-calling | model / holdout | true / false | exact-tool-call-v1 / local-model-runtime | Unmeasured |
+| [tool-use@2.1.0 / native-arguments-holdout](../examples/tool-use-v1.json) | tools | tool-selection, native-tool-calling | model / holdout | true / false | exact-tool-call-v1 / local-model-runtime | Unmeasured |
+| [tool-use@2.1.0 / native-unoffered-tool-holdout](../examples/tool-use-v1.json) | tools | tool-selection, native-tool-calling | model / holdout | true / false | exact-tool-call-v1 / local-model-runtime | Unmeasured |
 | [bilingual-it-en@2.0.0 / summarize-en-regression](../examples/bilingual-it-en-v1.json) | language-translation | language-control, structured-output | model / regression | true / false | json-rubric-v1 / local-model-runtime | Unmeasured |
 | [bilingual-it-en@2.0.0 / summarize-it-regression](../examples/bilingual-it-en-v1.json) | language-translation | language-control, structured-output | model / regression | true / false | json-rubric-v1 / local-model-runtime | Unmeasured |
 | [bilingual-it-en@2.0.0 / clarify-en-holdout](../examples/bilingual-it-en-v1.json) | language-translation | language-control, clarification, structured-output | model / holdout | true / false | json-rubric-v1 / local-model-runtime | Unmeasured |
@@ -185,7 +191,7 @@ Mapped cases are implemented coverage, not model qualification. Evidence retains
 - estimation: 8 mapped cases
 - ci-operations: 0 mapped cases
 - research: 8 mapped cases
-- tools: 12 mapped cases
+- tools: 18 mapped cases
 - conversation-memory: 0 mapped cases
 - distributed-coordination: 0 mapped cases
 - ui-visual: 0 mapped cases

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { createReadStream, lstatSync } from 'node:fs';
 import type { Profile } from './index.ts';
+import { toolRequest, type ToolDefinition } from './tool-call.ts';
 export interface Artifact {
   path: string;
   sha256: string;
@@ -177,13 +178,14 @@ export async function inspectRuntime(
     proof: 'owner-manifest-and-local-artifacts',
   };
 }
-export function compatibleBody(profile: Profile, messages: unknown): Record<string, unknown> {
+export function compatibleBody(profile: Profile, messages: unknown, tools?: ToolDefinition[]): Record<string, unknown> {
   const body: Record<string, unknown> = {
     model: profile.model,
     messages,
     stream: false,
     max_tokens: profile.maxOutputTokens,
   };
+  if (tools) body.tools = toolRequest(tools);
   for (const [key, value] of [
     ['temperature', profile.temperature],
     ['top_p', profile.topP],
@@ -206,6 +208,7 @@ export async function ollamaStream(
   const reader = response.body?.getReader();
   if (!reader) throw Error('Missing stream');
   const decoder = new TextDecoder();
+  const calls: unknown[] = [];
   let bytes = 0,
     pending = '',
     content = '',
@@ -223,6 +226,10 @@ export async function ollamaStream(
       throw Error('Invalid stream message');
     if (firstTokenMs === null && (message.content || message.thinking)) firstTokenMs = performance.now() - started;
     content += message.content;
+    if (message.tool_calls !== undefined) {
+      if (!Array.isArray(message.tool_calls)) throw Error('Invalid stream message');
+      calls.push(...message.tool_calls);
+    }
     if (part.done === true) final = part;
   };
   try {
@@ -244,5 +251,5 @@ export async function ollamaStream(
   }
   if (!final) throw Error('Stream ended without terminal response');
   const value = final as Record<string, unknown>;
-  return { value: { ...value, message: { content } }, firstTokenMs };
+  return { value: { ...value, message: calls.length ? { content, tool_calls: calls } : { content } }, firstTokenMs };
 }

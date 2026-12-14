@@ -274,9 +274,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-009-T02 — Native tool calling: cases offer tools through the runtime and grade the tool call (Planned).
+💻 **→** Next: B-009-T02 — Native tool calling: cases offer tools through the runtime and grade the tool call (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -288,7 +288,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-009-t02"></a>B-009-T02 — Native tool calling: cases offer tools through the runtime and grade the tool call | 3 h | 0 h | 3 h | Planned | packs | PR #158 planned |
+| 🟡 Medium | <a id="b-009-t02"></a>B-009-T02 — Native tool calling: cases offer tools through the runtime and grade the tool call | 3 h | 0 h | 3 h | Implemented; verification pending | packs | PR #158 planned; PR #185 implemented; started by a NERV API job |
 | 🟡 Medium | **Total** | 4 h | 0 h (0 of 2 steps recorded) | 3 h | 1 of 2 completed | | |
 
 <details><summary>Done steps (1)</summary>
@@ -306,7 +306,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-009-T01: PR #157 record; PR #158 implemented · B-009-T02: PR #158 planned. — |
+| PR / evidence | Steps: B-009-T01: PR #157 record; PR #158 implemented · B-009-T02: PR #158 planned; PR #185 implemented; started by a NERV API job. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-03 |

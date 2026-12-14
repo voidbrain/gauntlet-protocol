@@ -9,7 +9,7 @@ The [expanded general-assistant pack](docs/EXPANDED-PACK.md) defines 28 stable c
 The generated [pack catalog](docs/test-index.md) also lists six focused 1.0.0 packs with regression and holdout coverage:
 
 - `structured-output-robustness` — six constrained JSON and schema cases;
-- `tool-use` — six tool-selection and argument cases;
+- `tool-use` — six tool-selection and argument cases as JSON text, and six through the runtime's native tool calling;
 - `bilingual-it-en` — four Italian/English language-control cases (the reply text is graded by meaning, `json-rubric-v1`);
 - `multi-step-agent` — four deterministic scripted-runner cases;
 - `refusal-permission` — four refusal and permission-boundary cases;
