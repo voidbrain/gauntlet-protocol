@@ -4,7 +4,7 @@
   "parent": "F-035",
   "title": "Design: image-case format, fixtures and graders",
   "goal": "One page fixes how a case carries an image and how each kind is graded",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner decision 2026-11-26 in chat (relayed by the coordinator): \"undo the F-143 dependency, park F-142 with its possible uses, and open the Gauntlet pack record\"; Italian is required (the owner uses NERV in Italian).",
     "docs/decisions/vision-pack.md covers: the case's image field (a path under examples/vision-v1/images/ plus its sha256, sent to a local model that accepts images), the answer kinds (exact, json-match from F-032, OCR text with tolerance, yes/no checklist), the Italian and English question forms and the fixture-hash identity (image bytes plus prompt)",
