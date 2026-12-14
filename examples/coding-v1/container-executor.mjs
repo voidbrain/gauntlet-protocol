@@ -54,11 +54,17 @@ export async function sweepStale(docker = 'docker', now = Date.now()) {
   if (stale.length) await exec(docker, ['rm', '-f', ...stale], { timeout: 30000 }).catch(() => {});
 }
 
-// spawnProcess is a test seam for the engine client; it defaults to node's spawn.
+// spawnProcess and setTimer are test seams: the engine client (node's spawn) and the case timer (setTimeout). A test
+// that is not about the timeout passes a timer that never fires, so the client's start time cannot decide its result.
 /**
- * @param {{ docker?: string, limits?: { memory: string, pids: number, cpus: string, tmpfs: string, cpuSeconds?: number }, spawnProcess?: (command: string, args: string[], options: object) => import('node:child_process').ChildProcess }} [options]
+ * @param {{ docker?: string, limits?: { memory: string, pids: number, cpus: string, tmpfs: string, cpuSeconds?: number }, spawnProcess?: (command: string, args: string[], options: object) => import('node:child_process').ChildProcess, setTimer?: (callback: () => void, ms: number) => unknown }} [options]
  */
-export function containerExecutor({ docker = 'docker', limits = defaultLimits, spawnProcess = spawn } = {}) {
+export function containerExecutor({
+  docker = 'docker',
+  limits = defaultLimits,
+  spawnProcess = spawn,
+  setTimer = setTimeout,
+} = {}) {
   const ready = new Map();
   const imageFor = (argv) => {
     if (!Object.hasOwn(images, argv[0])) throw Error('No pinned image for ' + argv[0]);
@@ -158,7 +164,7 @@ export function containerExecutor({ docker = 'docker', limits = defaultLimits, s
       if (bytes <= maxStdoutBytes) stdout += chunk;
     });
     let timedOut = false;
-    const timer = setTimeout(() => {
+    const timer = setTimer(() => {
       timedOut = true;
       void remove(docker, name);
     }, timeoutMs);
