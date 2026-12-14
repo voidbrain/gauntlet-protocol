@@ -180,6 +180,10 @@ Health sweep #172: PRs #143–#171 (27) merged with no failing check. Harness re
 
 Conversion check: the backlog built at 0ca9474 and at 454b422 (after #171) compared per record: no step row lost its status, PRs or dependencies (rows gained the agent column only); every record PR reference is still in the JSON and prose sources; B-007, B-008 and F-034 were already closed and #171 archived them.
 
+## 2026-12-15 — main `757b91a`
+
+Closing sweep for 0.12.0, records only ([#207](https://github.com/voidbrain/gauntlet-protocol/pull/207)): PRs #190, #192, #196, #189, #197, #193, #194, #195, #199, #201, #200, #198, #202, #203, #204, #205, #206 merged on green CI. #190: F-082; #192: closing sweep (records only); #196: B-013; #189: B-010; #197: F-037; #193: B-012, F-028; #194: B-006; #195: F-029; #199: B-012; #201: F-083; #200: B-010; #198: F-037; #202: F-037; #203: B-013; #204: F-042, F-084; #205: F-021, F-023, F-024, F-025, F-035, F-041, F-042, F-079; #206: F-021, F-023, F-024, F-025. Released gauntlet-protocol 0.12.0 (tag v0.12.0, owner OK in chat 2026-12-15) and closed F-021, F-023, F-024, F-025. F-038-T01: owner decision recorded (TRELLIS.2, D+V).
+
 ## 2026-12-14 — step categories (🦺 Harness:F-127-T03)
 
 [#179](https://github.com/voidbrain/gauntlet-protocol/pull/179), records only: every step names its category, from `work-items.mjs categories` and the owner's answer of 2026-12-14 (only the rows without a proposal named); `workItems.categoryRequired: true` records the project as migrated. 40 open steps: 35 code, 4 owner-check, 1 evaluation. 88 verified and closed steps: 75 code, 12 owner-check, 1 evaluation.
