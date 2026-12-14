@@ -44,6 +44,10 @@
   ],
   "prs": [
     {
+      "pr": 206,
+      "note": "release 0.12.0 prepared; closes after the v0.12.0 tag"
+    },
+    {
       "pr": 159,
       "note": "owner check became agent work"
     },
