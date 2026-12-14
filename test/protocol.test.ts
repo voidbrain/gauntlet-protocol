@@ -383,6 +383,14 @@ test('trusted subprocess adapter runs across process/evidence boundary; errors a
         .eligible,
       false,
     );
+    // A key in the host environment never reaches the runner: it gets PATH, HOME and TMPDIR only.
+    process.env.GAUNTLET_INVENTED_KEY = 'invented-not-a-secret';
+    try {
+      const env = await run(p, null, defaults, { execute: true, registry: registry('env') });
+      assert.equal(env.results[0].status, 'passed', 'the runner saw only PATH, HOME and TMPDIR');
+    } finally {
+      delete process.env.GAUNTLET_INVENTED_KEY;
+    }
     for (const mode of ['nonzero', 'malformed', 'hang', 'overflow']) {
       const r = await run(
         p,

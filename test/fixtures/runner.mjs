@@ -13,7 +13,22 @@ else if (mode === 'large-evidence')
       results: Array.from({ length: 50 }, (_, i) => ({ id: 'check' + i, status: 'passed', checks: 1 })),
     }),
   );
-else if (mode === 'malformed') writeFileSync(out, '{}');
+else if (mode === 'env') {
+  // Passes only when the runner received nothing beyond PATH, HOME and TMPDIR from the host (threat map, credentials).
+  // macOS adds __CF_USER_TEXT_ENCODING to every process itself.
+  const allowed = ['PATH', 'HOME', 'TMPDIR', '__CF_USER_TEXT_ENCODING'];
+  const extra = Object.keys(process.env).filter((k) => !allowed.includes(k));
+  writeFileSync(
+    out,
+    JSON.stringify({
+      schemaVersion: 1,
+      layer: 'system',
+      sourceStable: true,
+      complete: true,
+      results: [{ id: 'env', status: extra.length ? 'failed' : 'passed', checks: 1 }],
+    }),
+  );
+} else if (mode === 'malformed') writeFileSync(out, '{}');
 else {
   writeFileSync(
     out,
