@@ -28,6 +28,9 @@ import {
   runtimeHash,
   scenarioHash,
   validateReport,
+  checkToolReferences,
+  countToolReferences,
+  parseToolsSnapshot,
   preflightNightInputs,
   buildNightPlan,
   formatNightPlan,
@@ -58,7 +61,7 @@ try {
   const allowed = {
     'inspect-failures': ['directory', 'report'],
     machine: ['id', 'version'],
-    validate: ['pack', 'profile', 'registry', 'machine-profile', 'scenario'],
+    validate: ['pack', 'profile', 'registry', 'machine-profile', 'scenario', 'tools'],
     index: ['packs', 'reports', 'out', 'check'],
     plan: [
       'pack',
@@ -461,6 +464,16 @@ try {
       registry = options.registry ? validateRegistry(load('registry'), dirname(resolve(options.registry))) : undefined,
       limits = options.limits ? validateLimits(load('limits')) : defaults,
       flags = { allowModels: !!options['allow-models'], allowExpensive: !!options['allow-expensive'], environment };
+    let toolsChecked;
+    if (command === 'validate' && options.tools) {
+      const failures = checkToolReferences(pack, parseToolsSnapshot(load('tools')));
+      if (failures.length) {
+        console.error(failures.join('\n'));
+        throw Error('Stale tool references: ' + failures.length);
+      }
+      toolsChecked = countToolReferences(pack);
+      if (!toolsChecked) throw Error('No case names a tool: --tools checked nothing');
+    }
     if (command === 'validate')
       console.log(
         JSON.stringify({
@@ -470,6 +483,7 @@ try {
           profile: profile?.id ?? null,
           environment: environment ?? null,
           environmentVerified: false,
+          ...(toolsChecked === undefined ? {} : { toolsChecked }),
         }),
       );
     else if (command === 'plan') console.log(JSON.stringify(plan(pack, profile, limits, flags), null, 2));

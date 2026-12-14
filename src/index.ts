@@ -1795,6 +1795,7 @@ export function validateReport(input: unknown): Report {
 }
 export { catalog, catalogMarkdown, areas } from './catalog.ts';
 export { gradeDefects, validateDefects } from './defects.ts';
+export { checkToolReferences, countToolReferences, parseToolsSnapshot } from './tools.ts';
 export type { DefectExpectation, DefectGradeResult, SeededDefect } from './defects.ts';
 export { gradeJsonRubric, gradeRubric, validateJsonRubric, validateRubric } from './rubric.ts';
 export type { JsonRubric, Rubric } from './rubric.ts';

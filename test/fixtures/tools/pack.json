@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "tools-reference",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "weather-en",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": ["tool-selection"],
+      "critical": true,
+      "expensive": false,
+      "messages": [{ "role": "user", "content": "Find the weather for Rome." }],
+      "expected": {
+        "kind": "json",
+        "value": { "action": "use-tool", "tool": "lookup_weather", "arguments": { "city": "Rome" } }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"]
+    },
+    {
+      "id": "nota-it",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": ["tool-selection"],
+      "critical": false,
+      "expensive": false,
+      "messages": [{ "role": "user", "content": "Salva una nota: comprare il caffè domani." }],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": { "action": "use-tool", "tool": "save_note", "arguments": { "text": "comprare il caffè domani" } },
+          "ignore": ["arguments.text"]
+        }
+      },
+      "area": "tools",
+      "requirements": ["local-model-runtime"]
+    }
+  ]
+}

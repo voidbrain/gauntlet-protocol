@@ -1,0 +1,12 @@
+{
+  "tools": [
+    {
+      "name": "lookup_weather",
+      "inputSchema": { "type": "object", "properties": { "city": { "type": "string" } }, "required": ["city"] }
+    },
+    {
+      "name": "save_note",
+      "inputSchema": { "type": "object", "properties": { "text": { "type": "string" } }, "required": ["text"] }
+    }
+  ]
+}
