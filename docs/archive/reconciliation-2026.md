@@ -183,3 +183,7 @@ Conversion check: the backlog built at 0ca9474 and at 454b422 (after #171) compa
 ## 2026-12-14 — step categories (🦺 Harness:F-127-T03)
 
 [#179](https://github.com/voidbrain/gauntlet-protocol/pull/179), records only: every step names its category, from `work-items.mjs categories` and the owner's answer of 2026-12-14 (only the rows without a proposal named); `workItems.categoryRequired: true` records the project as migrated. 40 open steps: 35 code, 4 owner-check, 1 evaluation. 88 verified and closed steps: 75 code, 12 owner-check, 1 evaluation.
+
+## 2026-12-14 — merge train #191
+
+Merge train #191: #187, #188, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
