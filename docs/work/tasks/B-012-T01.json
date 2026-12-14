@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "B-012-T01",
+  "parent": "B-012",
+  "status": "planned",
+  "title": "Owner decides whether trusted subprocess runners need isolation",
+  "goal": "B-012 records the owner's choice: accepted risk, or isolation built",
+  "acceptance": [
+    "The owner picks, recorded in B-012: (A) subprocess runners stay trusted-only and unisolated, an accepted risk stated in PROTOCOL; or (B) they get isolation (the container path or an OS sandbox), built in a follow-up step with a failing test first",
+    "Recommendation: A for now. Runners are registered by the consumer, never by a pack, and model-written code already goes through the isolated container runner",
+    "The threat map row then cites the decision (A) or the new step (B)"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/work/records/B-012.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm run check:work"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "15 min owner",
+    "basis": "A choice between two options. Estimated 2026-12-14.",
+    "reviewed": "2026-12-14",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "baselineAgentHours": 0,
+    "estimateAgentHours": 0,
+    "ownerKind": "decision"
+  },
+  "category": "owner-check",
+  "areas": [
+    "packs"
+  ],
+  "prs": [
+    {
+      "pr": 193,
+      "note": "record"
+    }
+  ],
+  "ownerLink": "docs/work/records/B-012.md"
+}
