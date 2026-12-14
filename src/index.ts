@@ -9,6 +9,7 @@ import {
   type NumericFieldSpec,
   type NumericGradeResult,
 } from './numeric.ts';
+import { gradeJsonMatch, validateJsonMatch, type JsonMatchExpectation } from './json-match.ts';
 import {
   gradeJsonRubric,
   gradeRubric,
@@ -73,7 +74,7 @@ export interface Case {
   }[];
   responseFormat?: 'json' | Record<string, unknown>;
   expected?: {
-    kind: 'text' | 'json' | 'json-rubric' | 'rubric' | 'defects' | 'numeric';
+    kind: 'text' | 'json' | 'json-match' | 'json-rubric' | 'rubric' | 'defects' | 'numeric';
     value: unknown;
   };
 }
@@ -429,12 +430,13 @@ export function validatePack(input: unknown): Pack {
       const e = record(c.expected);
       fields(e, ['kind', 'value']);
       if (
-        !['text', 'json', 'json-rubric', 'rubric', 'defects', 'numeric'].includes(String(e.kind)) ||
+        !['text', 'json', 'json-match', 'json-rubric', 'rubric', 'defects', 'numeric'].includes(String(e.kind)) ||
         !Object.hasOwn(e, 'value') ||
         (e.kind === 'text' && typeof e.value !== 'string')
       )
         throw Error('Invalid independent expectation');
       if (e.kind === 'rubric') validateRubric(e.value);
+      if (e.kind === 'json-match') validateJsonMatch(e.value);
       if (e.kind === 'json-rubric') validateJsonRubric(e.value);
       if (e.kind === 'defects') validateDefects(e.value);
       if (e.kind === 'numeric') validateNumeric(e.value);
@@ -1279,6 +1281,7 @@ export async function run(
             let observed: unknown = message.content.trim();
             if (
               c.expected!.kind === 'json' ||
+              c.expected!.kind === 'json-match' ||
               c.expected!.kind === 'json-rubric' ||
               c.expected!.kind === 'defects' ||
               c.expected!.kind === 'numeric'
@@ -1305,6 +1308,10 @@ export async function run(
               const graded = gradeRubric(message.content, c.expected!.value as Rubric);
               r.status = graded.passed ? 'passed' : 'failed';
               r.reason = graded.passed ? null : 'Rubric checks failed: ' + graded.failures.join(', ');
+            } else if (c.expected!.kind === 'json-match') {
+              const graded = gradeJsonMatch(observed, c.expected!.value as JsonMatchExpectation);
+              r.status = graded.passed ? 'passed' : 'failed';
+              r.reason = graded.passed ? null : 'JSON match checks failed: ' + graded.failures.join(', ');
             } else if (c.expected!.kind === 'json-rubric') {
               const graded = gradeJsonRubric(observed, c.expected!.value as JsonRubric);
               r.status = graded.passed ? 'passed' : 'failed';
