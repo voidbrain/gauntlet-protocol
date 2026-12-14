@@ -21,6 +21,23 @@ How many of the eight cad-3d@1.1.0 drone-part cases does each local model pass, 
 
 No model passed a camera wedge, the antenna holder or the strap plate. Flat plates with a hole pattern are within reach of qwen3-coder:30b and gemma4:12b. Every inspected failure was a real model fault, not a grader one. A first qwen3-coder:30b run with the shipped runner gave the same 3 of 8. Timings come from a busy Mac. Reports and passing part sources are kept outside Git.
 
+## gemma4:12b with a 4,096-token reply cap (F-037-T05)
+
+Same day, by day on the owner's go-ahead, same Mac (M3 Pro 36 GB, load average 12 at the start, 143 at the end: not quiet), Ollama 0.40.19, Docker Desktop 29.8.0, Node 26.13.1, cad-3d@1.1.0. Runner: the F-083 branch (PR 201, commit 0caf3bf), which reports the failed checks. Profile gemma4-12b-q4-8192-out4096: the repo's gemma4-12b profile with 4,096 output tokens, thinking on, context 8,192. Limits 300 s a case, 40,960 output tokens, repeat 1, one model, eight cases.
+
+| Case | 2,048 cap (T03) | 4,096 cap (T05) | Tokens | Time | Failed checks |
+|---|---|---|---|---|---|
+| fc-stack-plate-305-regression | passed | passed | 1,084 | 42 s | |
+| fc-stack-spacer-20-regression | passed | passed | 1,689 | 59 s | |
+| motor-mount-16x16-regression | passed | passed | 1,565 | 57 s | |
+| motor-mount-19x19-holdout | truncated | passed | 2,200 | 75 s | |
+| battery-strap-plate-holdout | truncated | passed | 2,076 | 74 s | |
+| camera-mount-tilt-25-regression | truncated | failed | 4,096 | 148 s | truncated-reply |
+| camera-mount-tilt-35-holdout | truncated | failed | 3,554 | 138 s | dimension-mismatch: sizeY, volume, hole:m2-left:center, hole:m2-right:center |
+| antenna-tube-holder-holdout | truncated | failed | 4,096 | 154 s | truncated-reply |
+
+Result: 5 of 8 (before: 3 of 8). The two cases that gained (19x19 mount, strap plate) needed about 2,100 tokens, just over the old cap. Two cases still hit 4,096 tokens with thinking on, so the cap still hides their geometry. The 35 degree wedge finished and failed on size, volume and the M2 holes, a real geometry fault. Total 20,360 output tokens, 12 min 28 s wall. Reports stay outside Git.
+
 ## Sources
 
 - F-037-T03 run, 2026-12-14, reports in the owner's local evidence folder

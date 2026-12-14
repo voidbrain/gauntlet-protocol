@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "F-037-T06",
+  "parent": "F-037",
+  "title": "Evaluate whether the owner's printed AOS 5 STLs are useful as references for the drone-part cases",
+  "goal": "A decision, with its reason, on using the real printed parts to grade model output",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-14 in chat: \"i'll give you the stl i print for aos drones\"",
+    "Owner 2026-12-14 in chat, asked whether the STLs are used in Gauntlet as the reference the models' parts are compared against, or as the parts for the print check: \"e STLs used in Gauntlet, as the reference the models' parts are compared against, or as the parts for your print check ... if useful\"",
+    "Starts when the STLs are stored in 🏗️ Blueprints (blueprints:F-001-T10; the owner hands over the folder in blueprints:F-001-T09); until then this step is blocked on that, not on the owner",
+    "The agent compares the real parts with what the grader can use: geometric comparison of a model's output to the real part (bounding box, hole positions and diameters) and new realistic cases from the real parts; the verdict (useful or not, for which of the two uses) is recorded in F-037 with the reason and the evidence (which checks the real parts would add that the 8 invented cases lack)",
+    "Only if the verdict is useful: the build is recorded as new steps with their own tests (the STLs themselves stay in Blueprints' files folder, never in this public repository; fixtures stay invented, per this step's privacy line). If not useful, nothing is built"
+  ],
+  "dependsOn": [
+    "F-037-T03"
+  ],
+  "resources": [
+    "examples/**",
+    "test/**",
+    "docs/**",
+    "docs/work/records/F-037.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "evidence-review"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; the owner's STL files and any consumer data stay outside this public repository.",
+  "validation": [
+    "Verdict and reason recorded in docs/work/records/F-037.md",
+    "npm run check:fast"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 0.5
+  },
+  "category": "evaluation",
+  "prs": [
+    {
+      "pr": 198,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "packs"
+  ]
+}

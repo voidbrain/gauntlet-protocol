@@ -29,7 +29,24 @@ else if (mode === 'env') {
       results: [{ id: 'env', status: extra.length ? 'failed' : 'passed', checks: 1 }],
     }),
   );
-} else if (mode === 'malformed') writeFileSync(out, '{}');
+} else if (mode === 'named-failures' || mode === 'named-unstable')
+  // F-083: many failed results that each name a long reason; named-unstable also reports changed source.
+  writeFileSync(
+    out,
+    JSON.stringify({
+      schemaVersion: 1,
+      layer: 'system',
+      sourceStable: mode === 'named-failures',
+      complete: true,
+      results: Array.from({ length: 20 }, (_, i) => ({
+        id: 'check' + i,
+        status: 'failed',
+        checks: 1,
+        reason: 'dimension-mismatch: ' + 'x'.repeat(150),
+      })),
+    }),
+  );
+else if (mode === 'malformed') writeFileSync(out, '{}');
 else {
   writeFileSync(
     out,
