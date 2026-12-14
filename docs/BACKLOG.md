@@ -833,7 +833,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟡 Medium | 2.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-028-T01 — Threat-map checker with the closed-gap rule (Planned).
+💻 **→** Next: F-028-T01 — Threat-map checker with the closed-gap rule (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -845,7 +845,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-028-t01"></a>F-028-T01 — Threat-map checker with the closed-gap rule | 1 h | 0 h | 1 h | Planned | — | [F-028-T02](#f-028-t02) | maintenance | PR #125 plan |
+| 🟢 Small | <a id="f-028-t01"></a>F-028-T01 — Threat-map checker with the closed-gap rule | 1 h | 0 h | 1 h | Implemented; verification pending | — | [F-028-T02](#f-028-t02) | maintenance | PR #125 plan; PR #183 implemented; started by a NERV API job |
 | 🟡 Medium | <a id="f-028-t02"></a>F-028-T02 — Write the threat map | 1.5 h | 0 h | 1.5 h | Planned | [F-028-T01](#f-028-t01) | — | maintenance | PR #125 plan |
 | 🟡 Medium | **Total** | 2.5 h | 0 h (0 of 2 steps recorded) | 2.5 h | 0 of 2 completed | | | | |
 
@@ -856,7 +856,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-028-T01: PR #125 plan · F-028-T02: PR #125 plan. — |
+| PR / evidence | Steps: F-028-T01: PR #125 plan; PR #183 implemented; started by a NERV API job · F-028-T02: PR #125 plan. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
