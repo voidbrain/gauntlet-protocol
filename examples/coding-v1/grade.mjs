@@ -136,10 +136,10 @@ const executorError = (error, tests) => ({
 
 // The candidate is written to an empty workspace first; the driver and the inputs are copied in afterwards.
 /**
- * @param {{ taskDir: string, candidate: string, execute: Function, timeoutMs?: number }} options
+ * @param {{ taskDir: string, candidate: string, execute: Function, timeoutMs?: number, setTimer?: typeof setTimeout }} options
  * @returns {Promise<{ status: string, reason: string, tests: number, passed: number, message?: string }>}
  */
-export async function gradeCandidate({ taskDir, candidate, execute, timeoutMs = 10000 }) {
+export async function gradeCandidate({ taskDir, candidate, execute, timeoutMs = 10000, setTimer = setTimeout }) {
   if (typeof candidate !== 'string' || typeof execute !== 'function')
     throw Error('Candidate source and executor required');
   const task = readTask(taskDir);
@@ -162,7 +162,7 @@ export async function gradeCandidate({ taskDir, candidate, execute, timeoutMs = 
       return executorError(error, tests);
     }
     const deadline = new Promise((resolve) => {
-      timer = setTimeout(() => resolve({ timedOut: true }), timeoutMs);
+      timer = setTimer(() => resolve({ timedOut: true }), timeoutMs);
     });
     const executing = Promise.resolve().then(() =>
       execute({ argv: language.argv, cwd: workspace, env: {}, timeoutMs }),

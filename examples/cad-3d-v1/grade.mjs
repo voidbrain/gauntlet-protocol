@@ -526,10 +526,10 @@ const executorError = (error, checks) => ({
 });
 
 /**
- * @param {{ taskDir: string, candidate: string, execute: Function, timeoutMs?: number }} options
+ * @param {{ taskDir: string, candidate: string, execute: Function, timeoutMs?: number, setTimer?: typeof setTimeout }} options
  * @returns {Promise<{ status: string, reason: string, checks: number, passed: number, failedChecks: string[], message?: string, measured: Record<'sizeX' | 'sizeY' | 'sizeZ' | 'volume', number> | null }>}
  */
-export async function gradeOpenScad({ taskDir, candidate, execute, timeoutMs = 30000 }) {
+export async function gradeOpenScad({ taskDir, candidate, execute, timeoutMs = 30000, setTimer = setTimeout }) {
   if (typeof candidate !== 'string' || typeof execute !== 'function')
     throw Error('Candidate OpenSCAD source and executor required');
   const task = readOpenScadTask(taskDir);
@@ -555,7 +555,7 @@ export async function gradeOpenScad({ taskDir, candidate, execute, timeoutMs = 3
       return executorError(error, checks);
     }
     const deadline = new Promise((resolve) => {
-      timer = setTimeout(() => resolve({ timedOut: true }), timeoutMs);
+      timer = setTimer(() => resolve({ timedOut: true }), timeoutMs);
     });
     const executing = Promise.resolve().then(() => execute({ argv: openscadArgv, cwd: workspace, env: {}, timeoutMs }));
     let outcome;
