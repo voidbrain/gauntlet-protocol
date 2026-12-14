@@ -87,7 +87,7 @@
       "kind": "tool",
       "disposition": "implemented",
       "target": "tools/work-items.mjs",
-      "evidence": "2026-12-14 (F-078-T01): Harness reconcile v14.0.0 -> v14.1.0: copied files byte-identical to the v14.1.0 tag (check-harness), the split procedure pages (parallel-work-landing, parallel-work-queues, audit-outputs) added to copied, step-fields.md adapted, template diffs carried into BACKLOG-RULES.md and steps.md."
+      "evidence": "2026-12-14 (F-079-T01): Harness reconcile v14.0.0 -> v14.1.0: copied files byte-identical to the v14.1.0 tag (check-harness), the split procedure pages (parallel-work-landing, parallel-work-queues, audit-outputs) added to copied, step-fields.md adapted, template diffs carried into BACKLOG-RULES.md and steps.md."
     },
     {
       "kind": "none",
