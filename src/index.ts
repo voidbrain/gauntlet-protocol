@@ -658,7 +658,7 @@ export function validateExternal(input: unknown, layer: Layer): ExternalEvidence
           typeof r.reason !== 'string' ||
           !r.reason.trim() ||
           r.reason.length > 200 ||
-          /[\x00-\x1f]/.test(r.reason)))
+          /[\x00-\x1f\x7f-\x9f\u2028\u2029\u202a-\u202e\u2066-\u2069]/.test(r.reason)))
     )
       throw Error('Invalid adapter result');
     seen.add(r.id);
@@ -1117,8 +1117,8 @@ export async function run(
             r.reason =
               r.status === 'passed'
                 ? null
-                : named.length
-                  ? 'Adapter checks failed: ' + named.join('; ')
+                : named.length && e.sourceStable && e.complete
+                  ? ('Adapter checks failed: ' + named.join('; ')).slice(0, 500)
                   : 'Adapter incomplete, changed source or failing checks';
             if (c.layer !== 'system') {
               if (e.outputTokens === undefined) {
