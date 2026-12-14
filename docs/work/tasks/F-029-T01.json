@@ -4,7 +4,7 @@
   "parent": "F-029",
   "title": "Licence allow-list tool",
   "goal": "A check that fails on a production dependency with a licence outside the allow-list",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "`tools/check-licences.mjs` and `npm run check:licences` read the production dependencies (`--omit=dev` equivalent) with their SPDX licence, fail on one outside `docs/licences.json` or unknown, and understand `OR` expressions",
     "Fixtures (invented lock data): all allowed, one disallowed, unknown, dual-licensed `MIT OR GPL-3.0-only`, dev-only dependency ignored",
@@ -31,10 +31,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "1.5 h agent",
-    "basis": "The report's 1 h plus failing-first fixtures and the first pass over the tree. Estimated 2026-11-26 at agent speed from the report's effort column. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "The report's 1 h plus failing-first fixtures and the first pass over the tree. Estimated 2026-11-26 at agent speed from the report's effort column. Not a measurement. Closed 2026-12-14.",
     "reviewed": "2026-11-26",
-    "agentHours": 1.5,
+    "agentHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5
   },
