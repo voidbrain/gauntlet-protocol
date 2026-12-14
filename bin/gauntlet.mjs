@@ -28,6 +28,8 @@ import {
   runtimeHash,
   scenarioHash,
   validateReport,
+  checkToolReferences,
+  parseToolsSnapshot,
   preflightNightInputs,
   buildNightPlan,
   formatNightPlan,
@@ -58,7 +60,7 @@ try {
   const allowed = {
     'inspect-failures': ['directory', 'report'],
     machine: ['id', 'version'],
-    validate: ['pack', 'profile', 'registry', 'machine-profile', 'scenario'],
+    validate: ['pack', 'profile', 'registry', 'machine-profile', 'scenario', 'tools'],
     index: ['packs', 'reports', 'out', 'check'],
     plan: [
       'pack',
@@ -461,6 +463,13 @@ try {
       registry = options.registry ? validateRegistry(load('registry'), dirname(resolve(options.registry))) : undefined,
       limits = options.limits ? validateLimits(load('limits')) : defaults,
       flags = { allowModels: !!options['allow-models'], allowExpensive: !!options['allow-expensive'], environment };
+    if (command === 'validate' && options.tools) {
+      const failures = checkToolReferences(pack, parseToolsSnapshot(load('tools')));
+      if (failures.length) {
+        console.error(failures.join('\n'));
+        throw Error('Stale tool references: ' + failures.length);
+      }
+    }
     if (command === 'validate')
       console.log(
         JSON.stringify({
