@@ -109,9 +109,12 @@ const asked = await askCandidate({
 
 let status;
 let checks;
+// A failed case names its grader reason and failed check names (never candidate source), so a run says why.
+let reason;
 if (asked.truncated) {
   status = 'failed';
   checks = 4;
+  reason = 'truncated-reply: truncated';
 } else {
   const timeoutMs = Math.max(1000, Math.min(30000, budget.timeoutMs - (Date.now() - started) - 10000));
   const graded = await gradeOpenScad({ taskDir, candidate: asked.candidate, execute, timeoutMs });
@@ -123,6 +126,7 @@ if (asked.truncated) {
   }
   status = graded.status;
   checks = graded.checks;
+  if (status === 'failed') reason = sanitizeError(graded.reason + ': ' + graded.failedChecks.join(', ')).slice(0, 200);
 }
 
 report({
@@ -130,5 +134,5 @@ report({
   runtimeIdentity: 'ollama-' + asked.ollamaVersion + '+cad-3d-reference-v1',
   complete: true,
   outputTokens: asked.outputTokens,
-  results: [{ id: current.id, status, checks }],
+  results: [{ id: current.id, status, checks, ...(reason ? { reason } : {}) }],
 });

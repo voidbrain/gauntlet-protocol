@@ -452,6 +452,10 @@ export function formatNightSummary(summary: NightRunSummary): string {
     const tail = s.reason ? ` — ${s.reason}` : '';
     lines.push(`  - [${s.status}] ${s.id}: ${timing}${tail}`);
   }
+  const failed = summary.reports.flatMap((r) =>
+    r.results.filter((x) => x.status === 'failed').map((x) => `  - ${r.pack} ${x.id}: ${x.reason ?? 'no reason'}`),
+  );
+  if (failed.length) lines.push('', 'Failed cases:', ...failed);
   if (summary.ledgerCommands.length) {
     lines.push('');
     lines.push('Merge reviewed reports into the ledger:');
