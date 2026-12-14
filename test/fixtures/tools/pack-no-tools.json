@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "tools-none",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "text-only",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Find the weather for Rome."
+        }
+      ],
+      "expected": {
+        "kind": "text",
+        "value": "ok"
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ]
+    }
+  ]
+}
