@@ -78,12 +78,14 @@ test('structured-output robustness pack has both splits and deterministic semant
   assert.equal(failing.results[0].status, 'failed');
 });
 
+// B-009-T02: the pack also holds native tool-calling cases (test/tool-call.test.ts); these tests cover the text cases.
+const textCases = (pack: Pack): Pack => validatePack({ ...pack, cases: pack.cases.filter((entry) => !entry.tools) });
+
 // B-009: a model can only pass what it is told. Every key a tool-use case grades, and every fixed value it expects
 // (an action or a reason, not the tool or its arguments, which the case's own task names), is stated in the case's
 // messages or its response schema.
 test('tool-use cases state the decision shape they grade (B-009)', () => {
-  const pack = load('examples/tool-use-v1.json');
-  assert.equal(pack.version, '2.0.0');
+  const pack = textCases(load('examples/tool-use-v1.json'));
   for (const entry of pack.cases) {
     const told = (entry.messages ?? []).map((m) => m.content).join('\n') + JSON.stringify(entry.responseFormat ?? '');
     const value = entry.expected!.value as Record<string, unknown>;
@@ -96,7 +98,7 @@ test('tool-use cases state the decision shape they grade (B-009)', () => {
 });
 
 test('tool-use pack covers selection, refusal and schema-shaped arguments', async () => {
-  const pack = load('examples/tool-use-v1.json');
+  const pack = textCases(load('examples/tool-use-v1.json'));
   assert.deepEqual(new Set(pack.cases.map((entry) => entry.split)), new Set(['regression', 'holdout']));
   assert.equal(
     pack.cases.every((entry) => entry.capabilities.includes('tool-selection')),
