@@ -57,3 +57,33 @@ test('a gap record that does not exist fails', () => {
   assert.equal(run.status, 1);
   assert.match(run.stderr, /F-777/);
 });
+
+test('a missing map passes and says there is nothing to check', () => {
+  const run = fixture({});
+  assert.equal(run.status, 0, run.stderr);
+  assert.match(run.stdout, /nothing to check/);
+});
+
+test('a valid cited test does not hide a closed gap in the same row', () => {
+  const run = fixture({
+    [map]: `${header}| Key misuse | \`test/a.test.ts\`, gap F-901 |\n`,
+    'test/a.test.ts': '',
+    ...archive,
+  });
+  assert.equal(run.status, 1);
+  assert.match(run.stderr, /F-901/);
+});
+
+test('every table header is skipped, not only the first', () => {
+  const run = fixture({
+    [map]: `${header}| Prompt injection | gap F-900 |\n\n${header}| Tool misuse | gap F-900 |\n`,
+    ...openRecord,
+  });
+  assert.equal(run.status, 0, run.stderr);
+});
+
+test('--root with no folder fails with a usage message', () => {
+  const run = spawnSync(process.execPath, [tool, '--root'], { encoding: 'utf8' });
+  assert.equal(run.status, 1);
+  assert.match(run.stderr, /Usage/);
+});
