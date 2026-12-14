@@ -4,7 +4,7 @@ Current work ledger, reviewed 14 December 2026 against main `bf54dab`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 32 h agent + 2.5 h owner across 43 open steps of 18 features and 3 other records. Generated from the task files.
+**Remaining effort:** 32.5 h agent + 2.5 h owner across 44 open steps of 18 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -681,7 +681,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.25 h agent + 0.5 h owner | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.75 h agent + 0.5 h owner | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-037-T03 — Night run of the drone-part cases on local models (Implemented; verification pending).
 
@@ -695,10 +695,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-037-t03"></a>F-037-T03 — Night run of the drone-part cases on local models | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | — | [F-037-T04](#f-037-t04), [F-037-T05](#f-037-t05) | packs | PR #139 plan; PR #197 drone-part run on four local models |
-| 🟢 Small | <a id="f-037-t04"></a>F-037-T04 — Owner print check of the two best generated parts | — | 0 h | 0.5 h owner | Planned | [F-037-T03](#f-037-t03) | — | packs | PR #139 plan |
+| 🟢 Small | <a id="f-037-t03"></a>F-037-T03 — Night run of the drone-part cases on local models | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | — | [F-037-T04](#f-037-t04), [F-037-T05](#f-037-t05), [F-037-T06](#f-037-t06) | packs | PR #139 plan; PR #197 drone-part run on four local models |
+| 🟢 Small | <a id="f-037-t04"></a>F-037-T04 — Owner print check of the two best generated parts | — | 0 h | 0.5 h owner | Planned | [F-037-T03](#f-037-t03) | — | packs | PR #139 plan; PR #198 swap assumption |
 | 🟢 Small | <a id="f-037-t05"></a>F-037-T05 — Rerun gemma4:12b on the drone-part cases without the 2,048-token truncation | — | 0 h | 0.5 h | Planned | [F-037-T03](#f-037-t03) | — | packs | PR #197 opened by the F-037-T03 run |
-| 🟡 Medium | **Total** | 3.25 h (3 of 5 steps) | 0 h (0 of 5 steps recorded) | 1.25 h agent + 0.5 h owner | 2 of 5 completed | | | | |
+| 🟢 Small | <a id="f-037-t06"></a>F-037-T06 — Evaluate whether the owner's printed AOS 5 STLs are useful as references for the drone-part cases | — | 0 h | 0.5 h | Planned | [F-037-T03](#f-037-t03) | — | packs | PR #198 recorded |
+| 🟡 Medium | **Total** | 3.25 h (3 of 6 steps) | 0 h (0 of 6 steps recorded) | 1.75 h agent + 0.5 h owner | 2 of 6 completed | | | | |
 
 <details><summary>Done steps (2)</summary>
 
@@ -716,7 +717,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-037-T01: PR #139 plan; PR #148 cad-3d drone-part design · F-037-T02: PR #139 plan; PR #148 cad-3d v1.1 drone cases and geometric grader · F-037-T03: PR #139 plan; PR #197 drone-part run on four local models · F-037-T04: PR #139 plan · F-037-T05: PR #197 opened by the F-037-T03 run. — |
+| PR / evidence | Steps: F-037-T01: PR #139 plan; PR #148 cad-3d drone-part design · F-037-T02: PR #139 plan; PR #148 cad-3d v1.1 drone cases and geometric grader · F-037-T03: PR #139 plan; PR #197 drone-part run on four local models · F-037-T04: PR #139 plan; PR #198 swap assumption · F-037-T05: PR #197 opened by the F-037-T03 run · F-037-T06: PR #198 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-28 |
