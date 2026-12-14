@@ -4,7 +4,7 @@
   "parent": "F-037",
   "title": "Rerun gemma4:12b on the drone-part cases without the 2,048-token truncation",
   "goal": "gemma4:12b's drone-part result measures geometry, not the reply cap",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "On a quiet Mac (or the owner's go-ahead by day), gemma4:12b runs the eight drone cases with thinking off or a 4,096 output cap (a separate profile with its own hash); the 2026-12-14 run (3 of 8, five cases truncated at 2,048 tokens) is the before; result recorded in F-037 with date, machine and versions"
   ],
