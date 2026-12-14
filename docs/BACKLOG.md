@@ -4,7 +4,7 @@ Current work ledger, reviewed 13 December 2026 against main `454b422`. Health sw
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 37 h agent + 2.5 h owner across 46 open steps of 19 features and 4 other records. Generated from the task files.
+**Remaining effort:** 40 h agent + 2.5 h owner across 47 open steps of 20 features and 4 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -822,6 +822,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-09 |
 | Verification | Pending |
 | Reviewed | 2026-12-09 |
+
+</details>
+
+---
+
+### <a id="f-078"></a>[✨ F-078](#top)
+
+**Pack template and a new pack command, with Italian and English cases**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-078-T01 — Pack template and new pack command (Italian and English cases), failing test first (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-14 in chat: "F-142 all", accepting the five proposed steps of project-harness:F-142 (evaluation docs/evaluations/2026-12-14-new-project-wiring.md in voidbrain/project-harness, step 5). A new project's first model-facing step has no evaluation to fill: its Gauntlet pack is written by hand from an existing one. A pack template and a new pack command give it one to fill. |
+| **Reproduce** | Try to start a Gauntlet pack for a new project's model-facing feature: there is no template or command, only copying an existing pack |
+| **Check** | A pack template and a new pack command that writes a pack skeleton (pack file, index entry, Italian and English example cases) which the runner loads and the checks accept; tests for the command, including a refused invalid name |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-078-t01"></a>F-078-T01 — Pack template and new pack command (Italian and English cases), failing test first | — | 0 h | 3 h | Planned | runner-and-tools | PR #176 recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-078.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-078-T01: PR #176 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
 
 </details>
 
