@@ -425,3 +425,90 @@ test('B-010-T01: unknown size never fits, non-text models are skipped, rows are 
   assert.match(md, /`lab\/alpha-14b`[^\n]*alpha-14b-GGUF[^\n]*alpha-14b-4bit/);
   assert.match(md, /`newest\/mystery-model`[^\n]*\| size unknown \|/);
 });
+
+// B-010-T02: the Hugging Face list endpoint answers `full=true` with file names only (no sizes) and the parameter counts
+// only when asked for with `expand[]`. This fake answers the way the live endpoint does.
+function liveShapedHuggingFace(url: string): unknown[] {
+  const params = new URL(url).searchParams;
+  const expand = params.getAll('expand[]');
+  const rows = [
+    {
+      id: 'lab/alpha-14b-instruct',
+      base: { pipeline_tag: 'text-generation', tags: ['license:apache-2.0', 'safetensors'], downloads: 9000 },
+      safetensors: { parameters: { BF16: 14_000_000_000 }, total: 14_000_000_000 },
+    },
+    {
+      id: 'quant/alpha-14b-GGUF',
+      base: { pipeline_tag: 'text-generation', tags: ['license:apache-2.0', 'gguf'], downloads: 500 },
+      gguf: { total: 14_000_000_000, architecture: 'llama', context_length: 32768 },
+    },
+    {
+      id: 'lab/no-licence-3b',
+      base: { pipeline_tag: 'text-generation', tags: ['safetensors'], downloads: 99999 },
+      safetensors: { parameters: { BF16: 3_000_000_000 }, total: 3_000_000_000 },
+    },
+  ];
+  return rows.map((r) => ({
+    id: r.id,
+    lastModified: '2026-12-09T10:00:00.000Z',
+    ...r.base,
+    ...(params.get('full') === 'true' ? { siblings: [{ rfilename: 'model.safetensors' }] } : {}),
+    ...(expand.includes('safetensors') && 'safetensors' in r ? { safetensors: r.safetensors } : {}),
+    ...(expand.includes('gguf') && 'gguf' in r ? { gguf: r.gguf } : {}),
+  }));
+}
+
+test('B-010-T02: a live-shaped listing is asked for parameter counts and yields sized, fitting, downloads-ranked candidates', async () => {
+  const urls: string[] = [];
+  const fakeFetch = (async (input: unknown) => {
+    const url = String(input);
+    urls.push(url);
+    return new Response(JSON.stringify(liveShapedHuggingFace(url)), { status: 200 });
+  }) as typeof fetch;
+  const report = await scoutCandidates({
+    machines: [mac36],
+    sources: ['huggingface'],
+    nowMs: Date.parse('2026-12-10T00:00:00.000Z'),
+    fetch: fakeFetch,
+  });
+  const params = new URL(urls[0]).searchParams;
+  assert.equal(params.get('full'), null);
+  assert.equal(params.get('pipeline_tag'), 'text-generation');
+  assert.equal(params.get('sort'), 'downloads');
+  assert.ok(params.getAll('expand[]').includes('safetensors'));
+  assert.ok(params.getAll('expand[]').includes('gguf'));
+  assert.deepEqual(
+    report.candidates.map((c) => [c.name, c.sizeBasis, c.fitsMachines]),
+    [
+      ['lab/alpha-14b-instruct', 'estimated-q4', ['mac-m3-36g']],
+      ['quant/alpha-14b-GGUF', 'estimated-q4', ['mac-m3-36g']],
+    ],
+  );
+});
+
+// Decision (B-010-T02): a Hugging Face model with no licence tag is not listed unless asked for; the Ollama library page
+// carries no licence at all, so its entries stay listed and are marked to check.
+test('B-010-T02: an unknown Hugging Face licence is not listed by default, and is when asked for', async () => {
+  const fakeFetch = (async (input: unknown) =>
+    new Response(JSON.stringify(liveShapedHuggingFace(String(input))), { status: 200 })) as typeof fetch;
+  const base = {
+    machines: [mac36],
+    sources: ['huggingface' as const],
+    nowMs: Date.parse('2026-12-10T00:00:00.000Z'),
+    fetch: fakeFetch,
+  };
+  const byDefault = await scoutCandidates(base);
+  assert.ok(!byDefault.candidates.some((c) => c.name === 'lab/no-licence-3b'));
+  assert.equal(byDefault.skipped.licenceExcluded, 1);
+  const asked = await scoutCandidates({ ...base, allowUnknownLicence: true });
+  const row = asked.candidates.find((c) => c.name === 'lab/no-licence-3b')!;
+  assert.equal(row.licenceStatus, 'unverified');
+  const ollama = await scoutCandidates({
+    machines: [mac36],
+    sources: ['ollama'],
+    nowMs: Date.parse('2026-12-02T00:00:00.000Z'),
+    fetch: (async () => new Response(sampleOllamaHtml, { status: 200 })) as typeof fetch,
+  });
+  assert.ok(ollama.candidates.length > 0);
+  assert.ok(ollama.candidates.every((c) => c.licenceStatus === 'unverified'));
+});

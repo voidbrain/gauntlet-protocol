@@ -4,7 +4,7 @@
   "parent": "F-033",
   "title": "gauntlet validate --tools with fixtures",
   "goal": "A stale tool name or argument in a case fails validation",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner decision 2026-11-26 in chat: \"ok to all\" (accepts proposals 1 to 3 of the shared-asset review, coordinator:F-016-T09); same message: \"nerv and all modules will need to work with Italian\".",
     "`--tools <file>` takes a tools/list snapshot; fails with the case id and the missing tool or argument; fixtures for a renamed tool and a removed argument (failing tests first)",
@@ -34,9 +34,9 @@
   "effort": {
     "size": "medium",
     "estimate": "0 remaining",
-    "basis": "A flag, a schema lookup and two fixtures. Estimated 2026-11-26 at agent speed from the coordinator:F-016 shared-asset review. Not a measurement.",
+    "basis": "A flag, a schema lookup and two fixtures. Estimated 2026-11-26 at agent speed from the coordinator:F-016 shared-asset review. Not a measurement. Closed 2026-12-14.",
     "reviewed": "2026-11-26",
-    "agentHours": 1.5,
+    "agentHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5
   },

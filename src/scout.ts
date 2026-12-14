@@ -179,16 +179,16 @@ export function parseHuggingFaceModels(payload: unknown): RawScoutEntry[] {
     } else if (isMlx && weights.length) {
       sizeBytes = weights.reduce((sum, s) => sum + Number(s.size), 0);
       sizeBasis = 'exact';
-    } else if (
-      item.safetensors &&
-      typeof item.safetensors === 'object' &&
-      typeof (item.safetensors as Record<string, unknown>).total === 'number' &&
-      Number.isFinite((item.safetensors as Record<string, unknown>).total) &&
-      ((item.safetensors as Record<string, unknown>).total as number) > 0
-    ) {
-      const params = (item.safetensors as Record<string, unknown>).total as number;
-      sizeBytes = Math.round((params / 1e9) * BYTES_PER_B_PARAM_Q4);
-      sizeBasis = 'estimated-q4';
+    } else {
+      // B-010-T02: the listing's parameter count (safetensors, else gguf) gives a Q4 estimate
+      const counts = [item.safetensors, item.gguf].map((o) =>
+        o && typeof o === 'object' ? (o as Record<string, unknown>).total : undefined,
+      );
+      const params = counts.find((n): n is number => typeof n === 'number' && Number.isFinite(n) && n > 0);
+      if (params !== undefined) {
+        sizeBytes = Math.round((params / 1e9) * BYTES_PER_B_PARAM_Q4);
+        sizeBasis = 'estimated-q4';
+      }
     }
 
     const baseTag = tags.find((t) => /^base_model:(?:[a-z]+:)?[^:/]+\/[^:/]+$/i.test(t));
@@ -337,7 +337,7 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
   const timeoutMs = options.timeoutMs ?? 15_000;
   const query = options.query?.trim() ? options.query.trim() : null;
   const allowedLicences = new Set((options.allowedLicences ?? DEFAULT_ALLOWED_LICENCES).map(normalizeLicence));
-  const allowUnknownLicence = options.allowUnknownLicence ?? true;
+  const allowUnknownLicence = options.allowUnknownLicence;
   const fetcher = options.fetch ?? fetch;
 
   const rawEntries: RawScoutEntry[] = [];
@@ -356,14 +356,17 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
     for (const source of sources) {
       try {
         if (source === 'huggingface') {
+          // B-010-T02: `full=true` lists file names without sizes and omits parameter counts; those come only with
+          // `expand[]`. Popular text-generation models first: the newest uploads are mostly empty or unsized.
           const params = new URLSearchParams({
-            sort: 'lastModified',
+            sort: 'downloads',
             direction: '-1',
-            limit: String(Math.min(100, limit * 2)),
-            full: 'true',
+            limit: String(Math.min(100, limit * 4)),
+            pipeline_tag: 'text-generation',
           });
+          for (const field of ['safetensors', 'gguf', 'pipeline_tag', 'tags', 'downloads', 'likes', 'lastModified'])
+            params.append('expand[]', field);
           if (query) params.set('search', query);
-          else params.set('filter', 'gguf');
           const text = await boundedTextFetch(
             `https://huggingface.co/api/models?${params.toString()}`,
             fetcher,
@@ -414,7 +417,9 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
     // Licence check
     const licence = normalizeLicence(entry.licence);
     const isUnknown = licence === 'unknown';
-    if (isUnknown && !allowUnknownLicence) {
+    // B-010-T02: a Hugging Face model with no licence tag is not offered unless asked for; the Ollama page carries
+    // no licence at all, so its entries stay listed, marked "check card"
+    if (isUnknown && !(allowUnknownLicence ?? entry.source === 'ollama')) {
       skipped.licenceExcluded++;
       continue;
     }
