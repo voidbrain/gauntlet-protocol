@@ -372,9 +372,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-033-T01 — gauntlet validate --tools with fixtures (Planned).
+💻 **→** Next: F-033-T01 — gauntlet validate --tools with fixtures (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -386,7 +386,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-033-t01"></a>F-033-T01 — gauntlet validate --tools with fixtures | 1.5 h | 0 h | 1.5 h | Planned | runner-and-tools | PR #126 plan |
+| 🟡 Medium | <a id="f-033-t01"></a>F-033-T01 — gauntlet validate --tools with fixtures | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | runner-and-tools | PR #126 plan; PR #182 implemented; awaiting CI |
 | 🟡 Medium | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
 
 <details>
@@ -396,7 +396,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-033-T01: PR #126 plan. — |
+| PR / evidence | Steps: F-033-T01: PR #126 plan; PR #182 implemented; awaiting CI. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
