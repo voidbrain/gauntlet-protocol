@@ -21,7 +21,7 @@ Later, when built or approved (no date):
 - 𖣂 nerv:F-153-T06 Grover dose skill 1.2.0 rerun on the chosen main model.
 - gauntlet:F-037 drone-part cad-3d cases, F-039 aero design pack, F-038 mesh pack, once built.
 
-- gauntlet:B-006-T03 bilingual re-measure (owner OK needed).
+- gauntlet:B-006-T06 bilingual re-measure after B-006-T05 names the JSON keys (B-006-T03 ran 2026-12-14: 0 of 4 on unstated keys).
 - gauntlet:F-035 vision pack, once built.
 - Project packs for grover, fpvbuddy and hobo, with Italian cases, once built.
 - nerv:F-120-T08 expensive system cases (owner OK needed).
