@@ -26,6 +26,7 @@
     "basis": "Released in v0.7.0 after PR #37 (CI 43061373995) and review-fix PR #38 (main CI 43062377867) passed, with independent review; initial estimate 0.5 focused day retained in Git.",
     "reviewed": "2026-11-11"
   },
+  "category": "code",
   "resources": [
     "src/**",
     "bin/**",

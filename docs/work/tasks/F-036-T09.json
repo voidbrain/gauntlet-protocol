@@ -38,6 +38,7 @@
     "ownerHours": 0.5,
     "ownerKind": "procedure"
   },
+  "category": "owner-check",
   "prs": [],
   "ownerLink": "docs/MAC-PROFILES.md",
   "areas": [
