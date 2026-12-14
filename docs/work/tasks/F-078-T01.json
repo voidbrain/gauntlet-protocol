@@ -31,7 +31,9 @@
   },
   "category": "code",
   "prs": [
-    188
+    {
+      "pr": 188
+    }
   ],
   "areas": [
     "runner-and-tools"
