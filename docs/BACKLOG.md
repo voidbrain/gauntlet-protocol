@@ -875,7 +875,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-029-T01 — Licence allow-list tool (Planned).
+💻 **→** Next: F-029-T01 — Licence allow-list tool (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -887,7 +887,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-029-t01"></a>F-029-T01 — Licence allow-list tool | 1.5 h | 0 h | 1.5 h | Planned | — | [F-029-T02](#f-029-t02) | maintenance | PR #125 plan |
+| 🟡 Medium | <a id="f-029-t01"></a>F-029-T01 — Licence allow-list tool | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | — | [F-029-T02](#f-029-t02) | maintenance | PR #125 plan; PR #184 implemented; started by a NERV API job |
 | 🟢 Small | <a id="f-029-t02"></a>F-029-T02 — Run the licence check in CI | 0.5 h | 0 h | 0.5 h | Planned | [F-029-T01](#f-029-t01) | — | maintenance | PR #125 plan |
 | 🟡 Medium | **Total** | 2 h | 0 h (0 of 2 steps recorded) | 2 h | 0 of 2 completed | | | | |
 
@@ -898,7 +898,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-029-T01: PR #125 plan · F-029-T02: PR #125 plan. — |
+| PR / evidence | Steps: F-029-T01: PR #125 plan; PR #184 implemented; started by a NERV API job · F-029-T02: PR #125 plan. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
