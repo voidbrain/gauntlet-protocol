@@ -4,7 +4,7 @@ Current work ledger, reviewed 14 December 2026 against main `bf54dab`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 32.25 h agent + 2.75 h owner across 45 open steps of 19 features and 4 other records. Generated from the task files.
+**Remaining effort:** 32.25 h agent + 2.5 h owner across 44 open steps of 19 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -891,47 +891,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-11-28 |
 | Verification | Pending |
 | Reviewed | 2026-11-28 |
-
-</details>
-
----
-
-### <a id="b-012"></a>[🐞 B-012](#top)
-
-**A trusted subprocess runner runs with no isolation**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | — | 🤔 |
-
-🧑 **→** Next: [🤔](work/records/B-012.md) B-012-T01 — Owner decides whether trusted subprocess runners need isolation (Planned).
-
-| | |
-|---|---|
-| **Issue** | Found while writing the threat map (F-028-T02, row "Unexpected code execution"): a trusted subprocess runner (`runners` in a registry) runs on the host as the calling user. It gets only PATH, HOME and TMPDIR from the environment and is killed on timeout or cancellation, but it can read and write anything that user can. Only the container runner is isolated. |
-| **Reproduce** | Read `src/index.ts` (the subprocess adapter: `spawn` with `detached: true`, no sandbox) and PROTOCOL's trusted-runner section. |
-| **Check** | The owner decides (B-012-T01): subprocess runners stay trusted-only, documented as unisolated, as an accepted risk; or they run in the container path (or an OS sandbox) too, with a failing test first that a runner cannot write outside its workspace. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
-|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="b-012-t01"></a>B-012-T01 — Owner decides whether trusted subprocess runners need isolation | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | packs | [🤔](work/records/B-012.md) | PR #193 record |
-| 🟢 Small | **Total** | 0 h | 0 h (0 of 1 steps recorded) | 0.25 h owner | 0 of 1 completed | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-012.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-012-T01: PR #193 record. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-14 |
-| Verification | Pending |
-| Reviewed | 2026-12-14 |
 
 </details>
 
