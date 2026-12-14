@@ -193,7 +193,7 @@ const profile = (endpoint: string): Profile => ({
   cache: 'neutral',
 });
 
-async function fakeModel(variant: 'reference' | 'wrong', requests: string[]) {
+async function fakeModel(variant: 'reference' | 'wrong' | 'truncated', requests: string[]) {
   const server = createServer((request, response) => {
     let body = '';
     request.on('data', (chunk) => (body += chunk));
@@ -211,12 +211,12 @@ async function fakeModel(variant: 'reference' | 'wrong', requests: string[]) {
       const prompt = (JSON.parse(body).messages as { content: string }[]).map((m) => m.content).join('\n');
       const id = ids.find((caseId) => prompt.includes(readOpenScadTask(task(caseId)).prompt));
       if (id) {
-        const code = fixture(`${String(id)}/${variant}.scad`);
+        const code = fixture(`${String(id)}/${variant === 'truncated' ? 'reference' : variant}.scad`);
         return send({
           model: 'fixture:1b',
           message: { role: 'assistant', content: 'Here is the OpenSCAD model.\n\n```openscad\n' + code + '```\n' },
           done: true,
-          done_reason: 'stop',
+          done_reason: variant === 'truncated' ? 'length' : 'stop',
           eval_count: 35,
         });
       }
@@ -285,6 +285,29 @@ test('cad-3d reference runner asks the model, renders and grades each OpenSCAD t
       );
       assert.equal(requests.length, codingOnly.cases.length);
       for (const body of requests) assert.doesNotMatch(body, /"tolerance"|"volume"/);
+    } finally {
+      server.close();
+    }
+  }
+});
+
+// F-083: a failed case says why (grader reason and failed check names), never the candidate source.
+test('F-083: a failed cad-3d case names its grader reason and failed checks in the report', async () => {
+  const full = validatePack(JSON.parse(readFileSync('examples/cad-3d-v1.json', 'utf8')));
+  const codingOnly = validatePack({ ...full, cases: full.cases.filter((c) => c.layer === 'coding') });
+  const limits = { ...defaults, caseMs: 120000, suiteMs: 600000 };
+  for (const [variant, pattern] of [
+    ['wrong', /^Adapter checks failed: (dimension-mismatch|build-error): [a-zA-Z-]+(, [a-zA-Z-]+)*$/],
+    ['truncated', /^Adapter checks failed: truncated-reply: truncated$/],
+  ] as const) {
+    const { server, endpoint } = await fakeModel(variant, []);
+    try {
+      const report = await run(codingOnly, profile(endpoint), limits, { execute: true, allowModels: true, registry });
+      for (const r of report.results) {
+        assert.equal(r.status, 'failed', r.id);
+        assert.match(String(r.reason), pattern, r.id);
+        assert.doesNotMatch(String(r.reason), /cube|cylinder|difference|\(/, r.id);
+      }
     } finally {
       server.close();
     }

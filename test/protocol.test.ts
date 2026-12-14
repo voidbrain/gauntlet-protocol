@@ -9,6 +9,7 @@ import {
   validateProfile,
   validateRegistry,
   validateReport,
+  validateExternal,
   defaults,
   run,
   plan,
@@ -604,4 +605,24 @@ test('Ollama formats are explicit, identity-bound and independently graded', asy
   const p = structuredClone(pack);
   p.cases[0].responseFormat = 'json';
   await assert.rejects(run(p, { ...profile, backend: 'mlx-lm' }, defaults, { ...options, fetch: provider().fetcher }));
+});
+
+test('F-083: an adapter result may name why it failed, bounded to one line on a failed result', () => {
+  const evidence = (result: Record<string, unknown>) => ({
+    schemaVersion: 1,
+    layer: 'system',
+    sourceStable: true,
+    complete: true,
+    results: [{ id: 'policy', checks: 3, ...result }],
+  });
+  const ok = validateExternal(evidence({ status: 'failed', reason: 'dimension-mismatch: sizeX, volume' }), 'system');
+  assert.equal(ok.results[0]!.reason, 'dimension-mismatch: sizeX, volume');
+  for (const bad of [
+    { status: 'passed', reason: 'all-passed' },
+    { status: 'failed', reason: '' },
+    { status: 'failed', reason: 'two\nlines' },
+    { status: 'failed', reason: 'x'.repeat(201) },
+    { status: 'failed', reason: 7 },
+  ])
+    assert.throws(() => validateExternal(evidence(bad), 'system'), /Invalid adapter result/, JSON.stringify(bad));
 });
