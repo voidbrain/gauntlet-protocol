@@ -453,6 +453,9 @@ test('F-036-T07: morning summary reports passed/failed/skipped stages, exact gau
     assert.match(text, /italian-quality-v1__gemma-12b/);
     assert.match(text, /Stopped after failed stage/);
     assert.match(text, /gauntlet ledger/);
+    // F-083: the morning summary names why each failed case failed.
+    assert.match(text, /Failed cases:\n {2}- coding-v1 c1: mismatch/);
+    assert.doesNotMatch(text, /italian-quality-v1 it1/);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
