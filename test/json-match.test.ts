@@ -11,7 +11,7 @@ test('exact structure with no rules behaves as strict equality', () => {
   assert.deepEqual(failures({ a: 2, b: [1, 2] }, spec), ['value:a']);
   assert.deepEqual(failures({ a: 1, b: [2, 1] }, spec), ['value:b.0', 'value:b.1']);
   assert.deepEqual(failures({ a: 1 }, spec), ['missing:b']);
-  assert.deepEqual(failures({ a: 1, b: [1, 2], c: 3 }, spec), ['extra:c']);
+  assert.deepEqual(failures({ a: 1, b: [1, 2], c: 3 }, spec), ['extra:$']);
 });
 
 test('ignored path: Italian free text with accents passes, a wrong value outside it fails', () => {
@@ -215,4 +215,48 @@ test('run: the pack validates and grades a model reply end to end', async () => 
 
 test('validatePack rejects an invalid json-match expectation', () => {
   assert.throws(() => pack({ expected: 1, ignore: 'a' }), /json-match/);
+});
+
+test('order-free matching stays fast when one element is wrong', () => {
+  const n = 200;
+  const spec: JsonMatchExpectation = { expected: [...Array(n).fill(1), 2], unordered: ['$'] };
+  const started = performance.now();
+  assert.deepEqual(failures([...Array(n).fill(1), 3], spec), ['unordered:$']);
+  assert.deepEqual(failures([2, ...Array(n).fill(1)], spec), []);
+  assert.ok(performance.now() - started < 2000);
+});
+
+test('order-free matching finds an assignment a greedy pass misses', () => {
+  const spec: JsonMatchExpectation = {
+    expected: [
+      { k: 'a', n: 0 },
+      { k: 'a', n: 5 },
+    ],
+    numbers: { '*.n': { min: 0, max: 10 } },
+    unordered: ['$'],
+  };
+  assert.deepEqual(
+    failures(
+      [
+        { k: 'a', n: 7 },
+        { k: 'a', n: 1 },
+      ],
+      spec,
+    ),
+    [],
+  );
+});
+
+test('an extra key is reported by its parent path, never by the reply key', () => {
+  assert.deepEqual(failures({ a: { b: 1, 'secret text': 2 } }, { expected: { a: { b: 1 } } }), ['extra:a']);
+});
+
+test('a path cannot start with $ except the root itself', () => {
+  assert.throws(() => validateJsonMatch({ expected: { a: 1 }, ignore: ['$.a'] }), /Invalid json-match/);
+});
+
+test('json-match accepts a JSON responseFormat', () => {
+  const base = pack({ expected: { a: 1 } });
+  const withFormat = validatePack({ ...base, cases: [{ ...base.cases[0]!, responseFormat: 'json' }] });
+  assert.equal(withFormat.cases[0]!.expected!.kind, 'json-match');
 });

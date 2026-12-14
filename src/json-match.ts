@@ -23,7 +23,7 @@ export interface JsonMatchGradeResult {
   failures: string[];
 }
 
-const pathPattern = /^(\$|[^.\s]+(\.[^.\s]+)*)$/;
+const pathPattern = /^(\$|[^.\s$]+(\.[^.\s$]+)*)$/;
 const finite = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
 const isRecord = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x);
 
@@ -93,21 +93,35 @@ export function gradeJsonMatch(observed: unknown, expectation: JsonMatchExpectat
       if (!Array.isArray(got)) failures.push('type:' + name);
       else if (got.length !== want.length) failures.push('length:' + name);
       else if (matching(spec.unordered, path)) {
-        const used = new Set<number>();
-        const place = (i: number): boolean => {
-          if (i === want.length) return true;
-          for (let j = 0; j < got.length; j++) {
-            if (used.has(j)) continue;
+        // Bipartite matching (augmenting paths): polynomial, so a hostile reply cannot stall the run.
+        const fits = want.map((w, i) =>
+          got.map((g) => {
             const trial: string[] = [];
-            compare(want[i], got[j], [...path, String(i)], trial);
-            if (trial.length) continue;
-            used.add(j);
-            if (place(i + 1)) return true;
-            used.delete(j);
+            compare(w, g, [...path, String(i)], trial);
+            return trial.length === 0;
+          }),
+        );
+        const owner: number[] = got.map(() => -1);
+        const assign = (i: number, seen: boolean[]): boolean => {
+          for (let j = 0; j < got.length; j++) {
+            if (!fits[i]![j] || seen[j]) continue;
+            seen[j] = true;
+            if (owner[j] === -1 || assign(owner[j]!, seen)) {
+              owner[j] = i;
+              return true;
+            }
           }
           return false;
         };
-        if (!place(0)) failures.push('unordered:' + name);
+        if (
+          !want.every((_, i) =>
+            assign(
+              i,
+              got.map(() => false),
+            ),
+          )
+        )
+          failures.push('unordered:' + name);
       } else want.forEach((w, i) => compare(w, got[i], [...path, String(i)], failures));
     } else if (isRecord(want)) {
       if (!isRecord(got)) {
@@ -120,8 +134,7 @@ export function gradeJsonMatch(observed: unknown, expectation: JsonMatchExpectat
         } else compare(want[key], got[key], [...path, key], failures);
       }
       for (const key of Object.keys(got))
-        if (!Object.hasOwn(want, key) && !matching(spec.ignore, [...path, key]))
-          failures.push('extra:' + [...path, key].join('.'));
+        if (!Object.hasOwn(want, key) && !matching(spec.ignore, [...path, key])) failures.push('extra:' + name);
     } else if (want !== got) failures.push('value:' + name);
   };
 

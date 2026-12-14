@@ -39,7 +39,7 @@ Project packs include **Italian phrasings alongside English** (owner decision 20
   - `"aggiungi Rocca Calascio al trip di agosto"`
   - `"carica le batterie 7 e 8 blu"`
 - **Language-independent tool calls:** expected tool names and structured argument keys/values stay identical in Italian and English cases. Only the user phrasing (and any free-text reply) varies by language.
-- **Free text and grading:** `exact-json-v1` checks strict deep equality and will fail acceptable free-text replies (including Italian phrasing and accents) or order-insensitive arrays. Where a case allows free-text fields, numeric tolerance or unordered arrays, use the `json-match` grader rather than pinning one rigid wording ([PROTOCOL](../PROTOCOL.md), "JSON match grading"). Example: the `azione` value and the order of `tags` are graded, `risposta` (free Italian text) is not, and `ore` may be 1.5 to 2.5:
+- **Free text and grading:** `exact-json-v1` checks strict deep equality and will fail acceptable free-text replies (including Italian phrasing and accents) or order-insensitive arrays. Where a case allows free-text fields, numeric tolerance or unordered arrays, use the `json-match` grader rather than pinning one rigid wording ([PROTOCOL](../PROTOCOL.md), "JSON match grading"). Example: `azione` must match, `tags` may come in any order, `risposta` (free Italian text) is not graded, and `ore` may be 1.5 to 2.5:
 
   ```json
   "expected": {

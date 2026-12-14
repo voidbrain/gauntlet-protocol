@@ -402,7 +402,7 @@ export function validatePack(input: unknown): Pack {
         };
         check(schema);
       }
-      if (!['json', 'json-rubric', 'defects', 'numeric'].includes(String(record(c.expected).kind)))
+      if (!['json', 'json-match', 'json-rubric', 'defects', 'numeric'].includes(String(record(c.expected).kind)))
         throw Error('Response format requires JSON grading');
     }
     seen.add(c.id);
