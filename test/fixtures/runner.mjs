@@ -15,8 +15,9 @@ else if (mode === 'large-evidence')
   );
 else if (mode === 'env') {
   // Passes only when the runner received nothing beyond PATH, HOME and TMPDIR from the host (threat map, credentials).
-  // macOS adds __CF_USER_TEXT_ENCODING to every process itself.
-  const allowed = ['PATH', 'HOME', 'TMPDIR', '__CF_USER_TEXT_ENCODING'];
+  // macOS adds __CF_USER_TEXT_ENCODING to every process itself, and Node passes NODE_V8_COVERAGE to every child
+  // while coverage runs (npm run test:coverage in CI).
+  const allowed = ['PATH', 'HOME', 'TMPDIR', '__CF_USER_TEXT_ENCODING', 'NODE_V8_COVERAGE'];
   const extra = Object.keys(process.env).filter((k) => !allowed.includes(k));
   writeFileSync(
     out,
