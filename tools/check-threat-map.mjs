@@ -1,12 +1,12 @@
-// F-028-T01: validates the threat map (docs/security/agentic-threats.md). Each table row needs evidence: a cited test file
+// F-028-T01: validates the threat map (docs/security/threats.md). Each table row needs evidence: a cited test file
 // that exists (a backticked path ending in .ts, .mjs or .js) or a gap record (an ID such as F-028) that is still open.
 // Any [BF]-NNN in the evidence cell counts as a gap (a task ID such as F-028-T02 reads as F-028).
-// A gap citing a closed (archived) or unknown record fails. Until the map exists (F-028-T02) the check passes and says so.
+// A gap citing a closed (archived) or unknown record fails, and so does a missing map.
 import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const MAP = 'docs/security/agentic-threats.md';
+const MAP = 'docs/security/threats.md';
 
 function archived(root, id) {
   const dir = join(root, 'docs/archive');
@@ -20,7 +20,7 @@ function archived(root, id) {
 /** Problems found in the map under `root`; an empty list means the map is valid. */
 export function checkThreatMap(root) {
   const file = join(root, MAP);
-  if (!existsSync(file)) return null;
+  if (!existsSync(file)) return [`${MAP} is missing`];
   const problems = [];
   const separator = (l) => /^\|[\s:|-]+\|?$/.test(l ?? '');
   const lines = readFileSync(file, 'utf8').split(/\r?\n/);
@@ -53,10 +53,6 @@ function main() {
     return 1;
   }
   const problems = checkThreatMap(at > 0 ? process.argv[at + 1] : process.cwd());
-  if (problems === null) {
-    console.log(`No ${MAP} yet (F-028-T02): nothing to check.`);
-    return 0;
-  }
   if (problems.length) {
     console.error(`Threat map problems in ${MAP}:\n${problems.map((p) => `- ${p}`).join('\n')}`);
     return 1;

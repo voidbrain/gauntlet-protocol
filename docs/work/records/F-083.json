@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "id": "F-078",
+  "id": "F-083",
   "kind": "feature",
-  "title": "Pack template and a new pack command, with Italian and English cases",
+  "title": "cad-3d runner reports which checks failed",
   "priority": "P3",
   "opened": "2026-12-14",
   "reviewed": "2026-12-14"
