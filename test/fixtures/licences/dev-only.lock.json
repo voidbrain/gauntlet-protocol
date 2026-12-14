@@ -1,0 +1,9 @@
+{
+  "lockfileVersion": 3,
+  "packages": {
+    "": { "name": "demo" },
+    "node_modules/alpha": { "version": "1.0.0", "license": "MIT" },
+    "node_modules/tooling": { "version": "9.0.0", "license": "GPL-3.0-only", "dev": true },
+    "node_modules/mystery-dev": { "version": "0.1.0", "dev": true }
+  }
+}
