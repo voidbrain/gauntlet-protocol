@@ -4,7 +4,7 @@
   "parent": "F-079",
   "title": "search-memory-v1 pack: invented corpus and Italian and English cases, from the F-078 template",
   "goal": "Write the search-memory-v1 pack with the F-078 pack template: an invented, neutral NERV-shaped corpus (saved documents, facts, episodes) and question cases in Italian and English that NERV:F-219-T02 runs against XERJ and SQLite FTS5.",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "examples/search-memory-v1.json with its corpus is written from the F-078 pack template; all content is invented and neutral, no personal data",
     "Cases in Italian and English cover answerable questions, unanswerable ones (expected result: a decline, UNKNOWN) and contradictory facts (expected result: a conflict, CONFLICT); each case scores correct, wrong, declined or conflict",
