@@ -43,7 +43,12 @@
     "estimateAgentHours": 0.75
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 205,
+      "note": "queue G: design"
+    }
+  ],
   "areas": [
     "packs"
   ]

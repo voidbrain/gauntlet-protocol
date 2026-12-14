@@ -65,6 +65,10 @@
     {
       "pr": 171,
       "note": "reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001"
+    },
+    {
+      "pr": 205,
+      "note": "queue G: UI baseline n/a; review of #171 owed"
     }
   ]
 }
