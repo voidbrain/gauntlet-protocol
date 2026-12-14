@@ -21,7 +21,7 @@ function fixture(files: Record<string, string>) {
   return run;
 }
 
-const map = 'docs/security/agentic-threats.md';
+const map = 'docs/security/threats.md';
 const openRecord = { 'docs/work/records/F-900.md': '# F-900\n' };
 const archive = { 'docs/archive/backlog-2026.md': '# Archive\n\n### F-901\n\nClosed 2026-01-01.\n' };
 
@@ -58,10 +58,10 @@ test('a gap record that does not exist fails', () => {
   assert.match(run.stderr, /F-777/);
 });
 
-test('a missing map passes and says there is nothing to check', () => {
+test('a missing map fails and names the file', () => {
   const run = fixture({});
-  assert.equal(run.status, 0, run.stderr);
-  assert.match(run.stdout, /nothing to check/);
+  assert.equal(run.status, 1);
+  assert.match(run.stderr, /docs\/security\/threats\.md is missing/);
 });
 
 test('a valid cited test does not hide a closed gap in the same row', () => {
