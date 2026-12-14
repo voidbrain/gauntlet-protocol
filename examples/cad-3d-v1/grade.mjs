@@ -526,7 +526,7 @@ const executorError = (error, checks) => ({
 });
 
 /**
- * @param {{ taskDir: string, candidate: string, execute: Function, timeoutMs?: number, setTimer?: typeof setTimeout }} options
+ * @param {{ taskDir: string, candidate: string, execute: Function, timeoutMs?: number, setTimer?: (callback: () => void, ms: number) => unknown }} options
  * @returns {Promise<{ status: string, reason: string, checks: number, passed: number, failedChecks: string[], message?: string, measured: Record<'sizeX' | 'sizeY' | 'sizeZ' | 'volume', number> | null }>}
  */
 export async function gradeOpenScad({ taskDir, candidate, execute, timeoutMs = 30000, setTimer = setTimeout }) {

@@ -136,7 +136,7 @@ const executorError = (error, tests) => ({
 
 // The candidate is written to an empty workspace first; the driver and the inputs are copied in afterwards.
 /**
- * @param {{ taskDir: string, candidate: string, execute: Function, timeoutMs?: number, setTimer?: typeof setTimeout }} options
+ * @param {{ taskDir: string, candidate: string, execute: Function, timeoutMs?: number, setTimer?: (callback: () => void, ms: number) => unknown }} options
  * @returns {Promise<{ status: string, reason: string, tests: number, passed: number, message?: string }>}
  */
 export async function gradeCandidate({ taskDir, candidate, execute, timeoutMs = 10000, setTimer = setTimeout }) {

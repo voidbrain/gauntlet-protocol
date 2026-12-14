@@ -57,7 +57,7 @@ export async function sweepStale(docker = 'docker', now = Date.now()) {
 // spawnProcess and setTimer are test seams: the engine client (node's spawn) and the case timer (setTimeout). A test
 // that is not about the timeout passes a timer that never fires, so the client's start time cannot decide its result.
 /**
- * @param {{ docker?: string, limits?: { memory: string, pids: number, cpus: string, tmpfs: string, cpuSeconds?: number }, spawnProcess?: (command: string, args: string[], options: object) => import('node:child_process').ChildProcess, setTimer?: (callback: () => void, ms: number) => ReturnType<typeof setTimeout> | undefined }} [options]
+ * @param {{ docker?: string, limits?: { memory: string, pids: number, cpus: string, tmpfs: string, cpuSeconds?: number }, spawnProcess?: (command: string, args: string[], options: object) => import('node:child_process').ChildProcess, setTimer?: (callback: () => void, ms: number) => unknown }} [options]
  */
 export function containerExecutor({
   docker = 'docker',
