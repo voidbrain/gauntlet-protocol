@@ -7,7 +7,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 6 | 2 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 6 | 3 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 2 | 2 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 11 | 4 |
 | [2026-11-09 – 2026-11-15](#archive-week-2026-11-09) | 12 | 1 |
@@ -1515,6 +1515,42 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 <summary>Next action, estimates and evidence</summary>
 
 **Next action / closure evidence:** Closed 2026-12-14: PR #180 merged, green CI; check-harness matches v14.2.0. 2026-12-14: opened; first step F-081-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### B-012
+
+**A trusted subprocess runner runs with no isolation**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: Owner decision 2026-12-14 in chat, "Gauntlet:B-012 yes": trusted subprocess runners stay unisolated, an accepted risk stated in docs/PROTOCOL.md and the threat map.
+
+| | |
+|---|---|
+| **Issue** | Found while writing the threat map (F-028-T02, row "Unexpected code execution"): a trusted subprocess runner (`runners` in a registry) runs on the host as the calling user. It gets only PATH, HOME and TMPDIR from the environment and is killed on timeout or cancellation, but it can read and write anything that user can. Only the container runner is isolated. |
+| **Reproduce** | Read `src/index.ts` (the subprocess adapter: `spawn` with `detached: true`, no sandbox) and PROTOCOL's trusted-runner section. |
+| **Check** | The owner decides (B-012-T01): subprocess runners stay trusted-only, documented as unisolated, as an accepted risk; or they run in the container path (or an OS sandbox) too, with a failing test first that a runner cannot write outside its workspace. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: Owner decision 2026-12-14 in chat, "Gauntlet:B-012 yes": trusted subprocess runners stay unisolated, an accepted risk stated in docs/PROTOCOL.md and the threat map. 2026-12-14: decided, owner in chat: "Gauntlet:B-012 yes" (option A). Trusted subprocess runners stay trusted-only and unisolated, an accepted risk, stated in docs/PROTOCOL.md (trusted runners) and in the threat map row "Unexpected code execution", which now cites the decision and `test/protocol.test.ts` (the runner gets only PATH, HOME and TMPDIR) instead of the gap. B-012-T01 closed; no build step. 2026-12-14: opened by F-028-T02 stewarding (the job cited F-028 itself as the gap, which would fail once F-028 closes).
 
 **Estimates:** No remaining effort.
 
