@@ -4,7 +4,7 @@
   "parent": "F-029",
   "title": "Run the licence check in CI",
   "goal": "The licence check runs on every PR",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "The check is in `check:fast` and in `ci.yml`; the run is green on `main`"
   ],
