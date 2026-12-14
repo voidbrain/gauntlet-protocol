@@ -152,7 +152,7 @@ A model case may carry `tools`: 1 to 16 definitions `{name, description, paramet
 
 The value is `{name, arguments}`, where `name` is one of the offered tools: the reply must hold exactly one tool call, with that name and arguments equal to `arguments` (deep equality; extra or missing arguments fail). Or the value is `{refuse: true}`, for a request for a tool that is not offered: the reply must hold no tool call and some text. A failed case's reason names only the checks (`tool-name`, `arguments`, `no-call`, `several-calls`, `called-a-tool`, `no-refusal`). The hash of the reply's content and its tool calls is the result's `responseHash`.
 
-A runtime that rejects the request (HTTP 400 or 501, which Ollama answers for a model without tool support) makes the case an `error` with the reason `Runtime does not support tool calling`: a setup problem, not a failed case, and it does not make later cases unverified. `src/tool-call.ts` is part of the engine identity.
+A runtime that rejects the request of a case with tools (any HTTP 400 or 501, which Ollama answers for a model without tool support; the engine cannot tell another 400 apart) makes the case an `error` with the reason `Runtime does not support tool calling`: a setup problem, not a failed case, and it does not make later cases unverified. `src/tool-call.ts` is part of the engine identity.
 
 ## Stale tool references (`gauntlet validate --tools`)
 

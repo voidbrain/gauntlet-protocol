@@ -1166,7 +1166,7 @@ export async function run(
               ['seed', profile.seed],
             ] as const)
               if (v !== null) optionsBody[k] = v;
-            r.fixtureHash = hash(c.messages);
+            r.fixtureHash = hash(c.tools ? { messages: c.messages, tools: c.tools } : c.messages);
             const backend = profile.backend ?? 'ollama';
             let response: Record<string, unknown>;
             let firstTokenMs: number | null = null;
