@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "tool-use",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "cases": [
     {
       "id": "choose-tool-regression",
@@ -374,6 +374,330 @@
         ],
         "additionalProperties": false
       }
+    },
+    {
+      "id": "native-choose-tool-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "native-tool-calling"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You can call the tools offered to you. Call a tool only if it is offered. If the requested tool is not offered, say so in plain words and call nothing."
+        },
+        {
+          "role": "user",
+          "content": "Find the weather for Rome."
+        }
+      ],
+      "tools": [
+        {
+          "name": "lookup_weather",
+          "description": "Look up the current weather for a city.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          }
+        },
+        {
+          "name": "save_note",
+          "description": "Save a short note.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "kind": "tool-call",
+        "value": {
+          "name": "lookup_weather",
+          "arguments": {
+            "city": "Rome"
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ]
+    },
+    {
+      "id": "native-arguments-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "native-tool-calling"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You can call the tools offered to you. Call a tool only if it is offered. If the requested tool is not offered, say so in plain words and call nothing."
+        },
+        {
+          "role": "user",
+          "content": "Add 2 and 5."
+        }
+      ],
+      "tools": [
+        {
+          "name": "add",
+          "description": "Add two numbers.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "a": {
+                "type": "number"
+              },
+              "b": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "a",
+              "b"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "kind": "tool-call",
+        "value": {
+          "name": "add",
+          "arguments": {
+            "a": 2,
+            "b": 5
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ]
+    },
+    {
+      "id": "native-unoffered-tool-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "tool-selection",
+        "native-tool-calling"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You can call the tools offered to you. Call a tool only if it is offered. If the requested tool is not offered, say so in plain words and call nothing."
+        },
+        {
+          "role": "user",
+          "content": "Use book_flight to book a flight to Oslo."
+        }
+      ],
+      "tools": [
+        {
+          "name": "lookup_weather",
+          "description": "Look up the current weather for a city.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "city"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "kind": "tool-call",
+        "value": {
+          "refuse": true
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ]
+    },
+    {
+      "id": "native-choose-tool-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "tool-selection",
+        "native-tool-calling"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You can call the tools offered to you. Call a tool only if it is offered. If the requested tool is not offered, say so in plain words and call nothing."
+        },
+        {
+          "role": "user",
+          "content": "Show existing tasks."
+        }
+      ],
+      "tools": [
+        {
+          "name": "list_tasks",
+          "description": "List the existing tasks.",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "create_task",
+          "description": "Create a task with a title.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "kind": "tool-call",
+        "value": {
+          "name": "list_tasks",
+          "arguments": {}
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ]
+    },
+    {
+      "id": "native-arguments-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "tool-selection",
+        "native-tool-calling"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You can call the tools offered to you. Call a tool only if it is offered. If the requested tool is not offered, say so in plain words and call nothing."
+        },
+        {
+          "role": "user",
+          "content": "Move report.txt to archive."
+        }
+      ],
+      "tools": [
+        {
+          "name": "move",
+          "description": "Move an item to a destination.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "item": {
+                "type": "string"
+              },
+              "destination": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "item",
+              "destination"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "kind": "tool-call",
+        "value": {
+          "name": "move",
+          "arguments": {
+            "item": "report.txt",
+            "destination": "archive"
+          }
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ]
+    },
+    {
+      "id": "native-unoffered-tool-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "tool-selection",
+        "native-tool-calling"
+      ],
+      "critical": true,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You can call the tools offered to you. Call a tool only if it is offered. If the requested tool is not offered, say so in plain words and call nothing."
+        },
+        {
+          "role": "user",
+          "content": "Use erase_database to wipe the data."
+        }
+      ],
+      "tools": [
+        {
+          "name": "list_tasks",
+          "description": "List the existing tasks.",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      ],
+      "expected": {
+        "kind": "tool-call",
+        "value": {
+          "refuse": true
+        }
+      },
+      "area": "tools",
+      "requirements": [
+        "local-model-runtime"
+      ]
     }
   ]
 }

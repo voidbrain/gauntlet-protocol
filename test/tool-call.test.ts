@@ -87,9 +87,7 @@ test('a case may carry bounded, validated tools, and a tool-call expectation nee
   bad({}, { name: 'lookup_weather' });
   bad({}, { name: 'lookup_weather', arguments: [] });
   bad({}, { refuse: true, name: 'lookup_weather', arguments: {} });
-  assert.throws(() =>
-    validatePack(packOf({ ...toolCase('text', 'x'), expected: { kind: 'text', value: 'x' } })),
-  );
+  assert.throws(() => validatePack(packOf({ ...toolCase('text', 'x'), expected: { kind: 'text', value: 'x' } })));
 });
 
 test('the engine sends the tools to Ollama and passes the exact name and arguments', async () => {
