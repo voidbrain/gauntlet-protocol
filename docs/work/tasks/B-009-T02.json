@@ -2,7 +2,7 @@
   "version": 1,
   "id": "B-009-T02",
   "parent": "B-009",
-  "status": "implemented",
+  "status": "closed",
   "title": "Native tool calling: cases offer tools through the runtime and grade the tool call",
   "goal": "The tool-use pack measures what an agent actually does: call a tool through the runtime's interface",
   "acceptance": [
@@ -34,10 +34,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "3 h agent",
-    "basis": "Estimated 2026-12-03 after reading the engine. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-03 after reading the engine. Not a measurement. Closed 2026-12-14.",
     "reviewed": "2026-12-03",
-    "agentHours": 3,
+    "agentHours": 0,
     "baselineAgentHours": 3,
     "estimateAgentHours": 3
   },

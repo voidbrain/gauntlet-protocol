@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-14T16:40:00.000Z",
+  "baseline": "814b0aa1766a0419786e07b037c949af5d18100f",
+  "report": "docs/audits/2026-12-14-periodic-audit.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "format:check, lint, typecheck, build, check:tooling, check:source-sizes, check:conflict-markers pass; no TODO or FIXME in src/ or bin/. Read the code changed since the 2026-12-09 baseline (35 merges, #165 to #192): new src/json-match.ts, src/tool-call.ts, src/new-pack.ts, src/tools.ts, and the changes to src/index.ts, catalog.ts, runtimes.ts, scout.ts, bin/gauntlet.mjs. Inputs are validated with size bounds; the unordered matcher is polynomial (augmenting paths); schema references are refused.",
+      "limits": "Read by risk, not line by line; no live model or Docker run."
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "Traced the json-match grader (ignore, numbers, unordered paths) and the tool-call grader (one call with exact arguments, or a refusal) from expectation validation to the failure list: failures name paths and check kinds only, never candidate values. B-010 (live scout sizes) is in work on open PR #189 (B-010-T02).",
+      "limits": "No live scout rerun (B-010-T02 owns it); night runner through fixtures only."
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "npm run test:coverage on the owner's Mac at load average 35: 235 tests, 225 pass, 3 fail, 7 skipped. The 3 failures (cad-3d.test.ts:132, coding-runner.test.ts:185 and :348) all grade through the fake container engine with a 1000 ms case timeout and got timeout; both files pass when run alone (14 pass, 7 skipped). CI on main is green on every run of 2026-12-14. Finding 1, B-013.",
+      "limits": "Coverage figures not taken locally (the run failed before the summary); CI runs `test:coverage`. Fakes and fixtures only."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "check:index and check:impact pass; docs/PROTOCOL.md describes json-match and tool-call; README documents gauntlet new-pack, which matches bin/gauntlet.mjs --help.",
+      "limits": "No media or recorded guides in scope."
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "check:harness: on template v14.2.1 (latest tag), copied files match, push guard installed; check:rules, check:rule-load, check:maintenance, check:integrations, check:archive-recap pass. The 2026-12-09 harness gap (10.27.0) is closed by the reconciles in #171 to #190.",
+      "limits": "Behaviour runner not invoked; template content not reviewed here."
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "npm audit --omit=dev: 0; no open code-scanning or Dependabot alert; check:licences and check:threat-map pass. Open PR #193 records B-012 (subprocess runners run unisolated as the calling user, an owner decision); not duplicated here.",
+      "limits": "Static inspection only; no penetration test."
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "Main CI, Push on main and Backlog views green on every 2026-12-14 commit. PR CI failures of the day are in-flight work (a PR-record check before the PR number was named, a type error on a PR branch), not main. Package and newest tag are both 0.11.1; five release steps are unblocked and open (finding 3).",
+      "limits": "No release cut in this audit."
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "After the 2026-12-14 closing sweep (#192): 20 records and 137 steps read (37 open); check:work, check:backlog, check:overlap, check:dependencies, check:queue pass. Findings 2, 4 and 5; B-013 opened (no earlier record for this flake: records, tasks and archive searched for flake and timeout). Five step categories corrected here.",
+      "limits": "Owner steps (F-036-T09, F-038-T07, F-039-T04, F-040-T03) not re-checked with the owner."
+    }
+  },
+  "findings": [
+    {
+      "id": "audit-2026-12-14-1",
+      "text": "Confirmed defect (tests): three container-path tests fail on a loaded machine because their 1 s case timeout includes the fake engine's start; pass alone and in CI. B-013.",
+      "evidence": "test/coding-runner.test.ts"
+    },
+    {
+      "id": "audit-2026-12-14-2",
+      "text": "Annotation (stale state): F-042-T01 is titled \"Reconcile to 12.5.0\" while .harness.json names 14.2.1, the archive check runs in CI and passes, and its blocker project-harness:F-139-T04 is closed; close it at the next sweep once its review evidence is confirmed. F-042.",
+      "evidence": "docs/work/records/F-042.md"
+    },
+    {
+      "id": "audit-2026-12-14-3",
+      "text": "Annotation (delivery): five release steps are unblocked and open (F-021-T05, F-023-T02, F-024-T02, F-025-T02, F-032-T02); packs and json-match merged without a tag since v0.11.1.",
+      "evidence": "package.json"
+    },
+    {
+      "id": "audit-2026-12-14-4",
+      "text": "Annotation (stale state): F-082-T01 is implemented and its PR #190 merged on green CI; close at the next sweep.",
+      "evidence": "docs/work/tasks/F-082-T01.json"
+    },
+    {
+      "id": "audit-2026-12-14-5",
+      "text": "Confirmed defect, fixed here (backlog): five steps carried category code while they are night runs (F-037-T03, F-038-T05, F-039-T05) or owner checks (F-037-T04, F-038-T06), so an agent queue could pick them; corrected.",
+      "evidence": "docs/work/tasks/F-037-T04.json"
+    }
+  ]
+}
