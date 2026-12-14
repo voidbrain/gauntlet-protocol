@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "F-079-T01",
+  "parent": "F-079",
+  "title": "search-memory-v1 pack: invented corpus and Italian and English cases, from the F-078 template",
+  "goal": "Write the search-memory-v1 pack with the F-078 pack template: an invented, neutral NERV-shaped corpus (saved documents, facts, episodes) and question cases in Italian and English that NERV:F-219-T02 runs against XERJ and SQLite FTS5.",
+  "status": "planned",
+  "acceptance": [
+    "examples/search-memory-v1.json with its corpus is written from the F-078 pack template; all content is invented and neutral, no personal data",
+    "Cases in Italian and English cover answerable questions, unanswerable ones (expected result: a decline, UNKNOWN) and contradictory facts (expected result: a conflict, CONFLICT); each case scores correct, wrong, declined or conflict",
+    "The runner loads the pack and the checks accept it; the pack takes a search engine’s answers as input, so NERV:F-219-T02 can score XERJ and FTS5 on the same cases"
+  ],
+  "dependsOn": [
+    "F-078-T01"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 178,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "packs"
+  ]
+}
