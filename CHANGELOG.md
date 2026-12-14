@@ -9,11 +9,13 @@ B-006: `bilingual-it-en` expected the whole reply as exact JSON, including the f
 - The engine hash changes, so automatic cache reuse requires 0.12.0 evidence. Grading rules: PROTOCOL, "JSON reply with a free-text field". No real-model run; the re-measure is B-006-T03.
 
 - B-009: `tool-use@2.0.0`: every model measured scored 0 of 6 because no case said which JSON keys and values it grades (`{"action": "use-tool", ...}`, `{"action": "refuse", "reason": "unknown-tool"}`). Each case now has a system message stating both shapes and a response schema (`action`, `tool`, `arguments`, `reason`); the six tasks and their expected answers are unchanged. 1.0.0 results are not comparable. Native tool calling (tools offered through the runtime) is B-009-T02.
+- B-009-T02: native tool calling. A case may carry `tools` (name, description, JSON-schema parameters; bounded and validated like response schemas); the engine sends them to Ollama and to OpenAI-compatible runtimes and reads the reply's tool calls. New expected kind `tool-call` (catalog grader `exact-tool-call-v1`): exactly one call with the expected name and arguments, or no call and some text when the requested tool is not offered. The reply's tool calls are hashed into `responseHash`. A runtime that rejects tools (HTTP 400 or 501) gives an `error` named `Runtime does not support tool calling`, not a failure. Rules: PROTOCOL, "Native tool calling".
+- `tool-use@2.1.0`: six native cases (three regression, three holdout; call, arguments, a tool that is not offered) beside the six text cases, which are unchanged. The engine hash changes again (`src/tool-call.ts` joins it), so automatic cache reuse requires 0.12.0 evidence. No real-model run.
 
 Pack case changes since 0.11.1:
 
 - `bilingual-it-en`: added none; changed the expectation of all four cases; removed none.
-- `tool-use`: added none; changed the prompts and response schema of all six cases (expectations unchanged); removed none. Every other pack: unchanged.
+- `tool-use`: added six native tool-calling cases (`native-choose-tool-*`, `native-arguments-*`, `native-unoffered-tool-*`); changed the prompts and response schema of the six text cases (expectations unchanged); removed none. Every other pack: unchanged.
 
 ## 0.11.1 — coding runner and executor errors
 

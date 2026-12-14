@@ -2,7 +2,7 @@
   "version": 1,
   "id": "B-009-T02",
   "parent": "B-009",
-  "status": "planned",
+  "status": "implemented",
   "title": "Native tool calling: cases offer tools through the runtime and grade the tool call",
   "goal": "The tool-use pack measures what an agent actually does: call a tool through the runtime's interface",
   "acceptance": [
@@ -49,6 +49,10 @@
     {
       "pr": 158,
       "note": "planned"
+    },
+    {
+      "pr": 185,
+      "note": "implemented; started by a NERV API job"
     }
   ]
 }
