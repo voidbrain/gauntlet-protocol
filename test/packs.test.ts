@@ -4,7 +4,16 @@ import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { catalog, defaults, run, validatePack, validateRegistry, type Pack, type Profile } from '../src/index.ts';
+import {
+  catalog,
+  defaults,
+  run,
+  scoreSearchMemory,
+  validatePack,
+  validateRegistry,
+  type Pack,
+  type Profile,
+} from '../src/index.ts';
 import { newPack } from '../src/new-pack.ts';
 import { gradeCandidate, readTask, removeLeftoverWorkspaces } from '../examples/coding-v1/grade.mjs';
 import { trustedExecutor } from './fixtures/coding-trusted-executor.mjs';
@@ -976,4 +985,44 @@ test('research pack grades the value and the cited source ids exactly, with pass
     );
   for (const entry of pack.cases.filter((item) => item.id.startsWith('unanswerable')))
     assert.deepEqual((entry.expected as { value: unknown }).value, { answer: null, sources: [] });
+});
+
+test('search-memory pack asks over one invented corpus and scores answers, declines and conflicts in both languages', async () => {
+  const pack = await exactFixturePack(
+    'examples/search-memory-v1.json',
+    'test/fixtures/search-memory-v1.json',
+    'conversation-memory',
+  );
+  const corpus = JSON.parse(readFileSync('examples/search-memory-v1/corpus.json', 'utf8')) as {
+    id: string;
+    kind: string;
+    date: string;
+    text: string;
+  }[];
+  assert.deepEqual(new Set(corpus.map((item) => item.kind)), new Set(['document', 'fact', 'episode']));
+  for (const entry of pack.cases)
+    for (const item of corpus)
+      assert.ok(
+        entry.messages!.at(-1)!.content.includes(`[${item.id}] (${item.kind}, ${item.date}) ${item.text}`),
+        `${entry.id} carries ${item.id}`,
+      );
+  const answer = (entry: Pack['cases'][number]) => (entry.expected!.value as { answer: unknown }).answer;
+  for (const kind of ['UNKNOWN', 'CONFLICT'])
+    assert.deepEqual(
+      new Set(pack.cases.filter((entry) => answer(entry) === kind).map((entry) => entry.split)),
+      new Set(['regression', 'holdout']),
+      kind,
+    );
+  const fixtures = JSON.parse(readFileSync('test/fixtures/search-memory-v1.json', 'utf8')) as Record<
+    string,
+    { passing: unknown; wrong: unknown }
+  >;
+  const scores = new Set<string>();
+  for (const entry of pack.cases) {
+    assert.equal(scoreSearchMemory(entry.expected!.value, fixtures[entry.id]!.passing), 'correct', entry.id);
+    const score = scoreSearchMemory(entry.expected!.value, fixtures[entry.id]!.wrong);
+    assert.notEqual(score, 'correct', entry.id);
+    scores.add(score);
+  }
+  assert.deepEqual(scores, new Set(['wrong', 'declined', 'conflict']));
 });
