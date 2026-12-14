@@ -40,6 +40,11 @@
   "areas": [
     "packs"
   ],
-  "prs": [],
+  "prs": [
+    {
+      "pr": 193,
+      "note": "record"
+    }
+  ],
   "ownerLink": "docs/work/records/B-012.md"
 }
