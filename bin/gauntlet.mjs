@@ -39,6 +39,7 @@ import {
   formatNightSummary,
   scoutCandidates,
   formatScoutReport,
+  newPack,
 } from '../dist/index.js';
 const [command, ...args] = process.argv.slice(2),
   options = {};
@@ -50,6 +51,7 @@ try {
         '',
         'Commands:',
         '  machine, validate, index, plan, run, inspect-failures, compare, qualify, ledger, identity, pending',
+        '  new-pack       Write a pack skeleton (--name=<name> [--dir=examples]) with an Italian and an English case',
         '  night-plan     Propose a sequential overnight queue fitting a time window (runs nothing)',
         '  night-run      Execute an approved night plan sequentially with end-time guard and unload steps',
         '  night-summary  Print the morning summary and exact gauntlet ledger merge commands',
@@ -63,6 +65,7 @@ try {
     machine: ['id', 'version'],
     validate: ['pack', 'profile', 'registry', 'machine-profile', 'scenario', 'tools'],
     index: ['packs', 'reports', 'out', 'check'],
+    'new-pack': ['name', 'dir'],
     plan: [
       'pack',
       'profile',
@@ -163,7 +166,7 @@ try {
   };
   if (!allowed[command])
     throw Error(
-      'Use machine, validate, index, plan, run, inspect-failures, compare, qualify, ledger, identity, pending, night-plan, night-run or night-summary',
+      'Use machine, validate, index, new-pack, plan, run, inspect-failures, compare, qualify, ledger, identity, pending, night-plan, night-run or night-summary',
     );
   for (let i = 0; i < args.length; i += 1) {
     const arg = args[i];
@@ -292,6 +295,9 @@ try {
         console.log(JSON.stringify({ index: out, cases: entries.length }));
       }
     }
+  } else if (command === 'new-pack') {
+    console.log(JSON.stringify(newPack({ name: required('name'), ...(options.dir ? { dir: options.dir } : {}) })));
+    console.log('Next: replace the example cases, then run npm run index:build and commit docs/test-index.md.');
   } else if (command === 'compare')
     console.log(
       JSON.stringify(

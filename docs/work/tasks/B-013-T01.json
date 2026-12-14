@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "B-013-T01",
+  "parent": "B-013",
+  "title": "Make the fake-engine tests independent of process start time (failing test first)",
+  "goal": "Make the fake-engine tests independent of process start time (failing test first)",
+  "status": "planned",
+  "acceptance": [
+    "B-013-T01: the three tests give the same result on a loaded machine (their timeout no longer races the fake engine's start), a test shows the case timer still ends a hung run, and the full suite passes locally under the usual agent load."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 196,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "runner-and-tools"
+  ]
+}
