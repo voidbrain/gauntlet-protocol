@@ -4,7 +4,7 @@ Current work ledger, reviewed 14 December 2026 against main `bf54dab`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 29.75 h agent + 2.5 h owner across 41 open steps of 18 features and 2 other records. Generated from the task files.
+**Remaining effort:** 30.75 h agent + 2.5 h owner across 42 open steps of 18 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -198,6 +198,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-09 |
 | Verification | Pending |
 | Reviewed | 2026-12-09 |
+
+</details>
+
+---
+
+### <a id="b-013"></a>[🐞 B-013](#top)
+
+**Container-path tests fail on a loaded machine: 1 s case timeout includes the fake engine's start**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-013-T01 — Make the fake-engine tests independent of process start time (failing test first) (Planned).
+
+| | |
+|---|---|
+| **Issue** | Periodic audit 2026-12-14: on the owner's Mac at load average 35, npm run test:coverage failed 3 tests: test/cad-3d.test.ts:132 (got timeout, wants build-error), test/coding-runner.test.ts:185 (got timeout, wants malformed-results) and :348 (got failed/timeout, wants error/executor-error). Each grades with timeoutMs: 1000 through test/fixtures/fake-docker.mjs, a Node process whose start counts against the case timer. Both files pass when run alone, and CI on main is green, so the result depends on host load, not on the code under test. |
+| **Reproduce** | With the machine busy (several agents running tests), run npm run test:coverage; or run the two files under load: node --test test/cad-3d.test.ts test/coding-runner.test.ts. |
+| **Check** | B-013-T01: the three tests give the same result on a loaded machine (their timeout no longer races the fake engine's start), a test shows the case timer still ends a hung run, and the full suite passes locally under the usual agent load. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-013-t01"></a>B-013-T01 — Make the fake-engine tests independent of process start time (failing test first) | — | 0 h | 1 h | Planned | runner-and-tools | PR #196 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-013.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-013-T01: PR #196 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
 
 </details>
 

@@ -11,3 +11,5 @@ Current per-area freshness: `npm run check:audits`. Procedures: [discovery index
 [Periodic full audit](2026-12-01-periodic-audit.md), 2026-12-01T07:25:00.000Z: full eight-area inspection at `5834c69`; next after seven days or material contract/security/runtime changes. No live-model acceptance inferred.
 
 [Periodic full audit](2026-12-09-periodic-audit.md), 2026-12-09T10:36:00.000Z: full eight-area inspection at `229073a`; one live read-only scout run; next after seven days or material contract/security/runtime changes. No live-model acceptance inferred.
+
+[Periodic full audit](2026-12-14-periodic-audit.md), 2026-12-14T16:40:00.000Z: full eight-area inspection at `814b0aa`; findings B-013 (load-sensitive tests), release lag and stale steps; next after seven days or material contract/security/runtime changes. No live-model acceptance inferred.
