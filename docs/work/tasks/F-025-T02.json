@@ -45,6 +45,10 @@
     {
       "pr": 159,
       "note": "owner check became agent work"
+    },
+    {
+      "pr": 205,
+      "note": "queue G: CHANGELOG names the pack; tag pending"
     }
   ]
 }

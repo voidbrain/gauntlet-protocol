@@ -2,7 +2,7 @@
   "version": 1,
   "id": "F-042-T01",
   "parent": "F-042",
-  "status": "planned",
+  "status": "implemented",
   "title": "Reconcile to 🦺 Harness 12.5.0 (from 10.27.0)",
   "goal": "Gauntlet runs the same rules and tools as the other projects",
   "acceptance": [
@@ -65,6 +65,10 @@
     {
       "pr": 171,
       "note": "reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001"
+    },
+    {
+      "pr": 205,
+      "note": "queue G: UI baseline n/a; review of #171 owed"
     }
   ]
 }

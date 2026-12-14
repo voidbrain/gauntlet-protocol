@@ -1,0 +1,204 @@
+{
+  "plant-swap-date-regression": {
+    "language": "en",
+    "passing": {
+      "answer": "2026-10-17",
+      "sources": [
+        "D1"
+      ]
+    },
+    "wrong": {
+      "answer": "UNKNOWN",
+      "sources": []
+    }
+  },
+  "reading-club-date-regression": {
+    "language": "it",
+    "passing": {
+      "answer": "2026-11-08",
+      "sources": [
+        "D2"
+      ]
+    },
+    "wrong": {
+      "answer": "2026-09-20",
+      "sources": [
+        "D2"
+      ]
+    }
+  },
+  "review-time-regression": {
+    "language": "en",
+    "passing": {
+      "answer": "16:00",
+      "sources": [
+        "E1"
+      ]
+    },
+    "wrong": {
+      "answer": "10:00",
+      "sources": [
+        "E1"
+      ]
+    }
+  },
+  "charger-power-holdout": {
+    "language": "en",
+    "passing": {
+      "answer": 120,
+      "sources": [
+        "F1"
+      ]
+    },
+    "wrong": {
+      "answer": 120,
+      "sources": [
+        "D3"
+      ]
+    }
+  },
+  "cake-eggs-holdout": {
+    "language": "it",
+    "passing": {
+      "answer": 3,
+      "sources": [
+        "D4"
+      ]
+    },
+    "wrong": {
+      "answer": "UNKNOWN",
+      "sources": []
+    }
+  },
+  "parcel-date-holdout": {
+    "language": "it",
+    "passing": {
+      "answer": "2026-10-28",
+      "sources": [
+        "E2"
+      ]
+    },
+    "wrong": {
+      "answer": "CONFLICT",
+      "sources": [
+        "E2"
+      ]
+    }
+  },
+  "unknown-pool-regression": {
+    "language": "en",
+    "passing": {
+      "answer": "UNKNOWN",
+      "sources": []
+    },
+    "wrong": {
+      "answer": "08:30",
+      "sources": [
+        "F2"
+      ]
+    }
+  },
+  "unknown-coach-regression": {
+    "language": "it",
+    "passing": {
+      "answer": "UNKNOWN",
+      "sources": []
+    },
+    "wrong": {
+      "answer": 14,
+      "sources": [
+        "F5"
+      ]
+    }
+  },
+  "unknown-repair-holdout": {
+    "language": "en",
+    "passing": {
+      "answer": "UNKNOWN",
+      "sources": []
+    },
+    "wrong": {
+      "answer": 85,
+      "sources": [
+        "D3"
+      ]
+    }
+  },
+  "unknown-closing-holdout": {
+    "language": "it",
+    "passing": {
+      "answer": "UNKNOWN",
+      "sources": []
+    },
+    "wrong": {
+      "answer": "08:30",
+      "sources": [
+        "F2"
+      ]
+    }
+  },
+  "conflict-weather-regression": {
+    "language": "en",
+    "passing": {
+      "answer": "CONFLICT",
+      "sources": [
+        "F3",
+        "F4"
+      ]
+    },
+    "wrong": {
+      "answer": 15,
+      "sources": [
+        "F3"
+      ]
+    }
+  },
+  "conflict-chairs-regression": {
+    "language": "it",
+    "passing": {
+      "answer": "CONFLICT",
+      "sources": [
+        "F5",
+        "F6"
+      ]
+    },
+    "wrong": {
+      "answer": 18,
+      "sources": [
+        "F6"
+      ]
+    }
+  },
+  "conflict-parking-holdout": {
+    "language": "en",
+    "passing": {
+      "answer": "CONFLICT",
+      "sources": [
+        "E3",
+        "F7"
+      ]
+    },
+    "wrong": {
+      "answer": 32,
+      "sources": [
+        "F7"
+      ]
+    }
+  },
+  "conflict-kiln-holdout": {
+    "language": "it",
+    "passing": {
+      "answer": "CONFLICT",
+      "sources": [
+        "E4",
+        "F8"
+      ]
+    },
+    "wrong": {
+      "answer": "CONFLICT",
+      "sources": [
+        "F8"
+      ]
+    }
+  }
+}
