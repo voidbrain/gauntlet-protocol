@@ -39,7 +39,7 @@
     "baselineAgentHours": 0.75,
     "estimateAgentHours": 0.75
   },
-  "category": "code",
+  "category": "night-run",
   "prs": [
     {
       "pr": 139,
