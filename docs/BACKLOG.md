@@ -4,7 +4,7 @@ Current work ledger, reviewed 14 December 2026 against main `bf54dab`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 32.25 h agent + 2.5 h owner across 44 open steps of 19 features and 3 other records. Generated from the task files.
+**Remaining effort:** 32 h agent + 2.5 h owner across 43 open steps of 18 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -133,7 +133,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-010-t02"></a>B-010-T02 — Live scout still lists 25 of 25 candidates as size unknown: read the size from the model's files | 2 h | 0 h | 2 h | Implemented; verification pending | packs | PR #166 recorded by the 2026-12-09 audit; PR #189 implemented; started by a NERV API job, reworked by a steward |
+| 🟡 Medium | <a id="b-010-t02"></a>B-010-T02 — Live scout still lists 25 of 25 candidates as size unknown: read the size from the model's files | 2 h | 0 h | 2 h | Implemented; verification pending | packs | PR #166 recorded by the 2026-12-09 audit; PR #189 implemented; started by a NERV API job, reworked by a steward; PR #200 closing sweep 2026-12-14 |
 | 🟡 Medium | **Total** | 4 h | 0 h (0 of 2 steps recorded) | 2 h | 1 of 2 completed | | |
 
 <details><summary>Done steps (1)</summary>
@@ -151,7 +151,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-010-T01: PR #160 recorded; PR #161 implemented · B-010-T02: PR #166 recorded by the 2026-12-09 audit; PR #189 implemented; started by a NERV API job, reworked by a steward. — |
+| PR / evidence | Steps: B-010-T01: PR #160 recorded; PR #161 implemented · B-010-T02: PR #166 recorded by the 2026-12-09 audit; PR #189 implemented; started by a NERV API job, reworked by a steward; PR #200 closing sweep 2026-12-14. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-04 |
@@ -543,9 +543,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: F-082-T01 — Copy the changed files from v14.2.1 and move the stamp (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -555,10 +555,17 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-082-t01"></a>F-082-T01 — Copy the changed files from v14.2.1 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #190 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-082-t01"></a>F-082-T01 — Copy the changed files from v14.2.1 and move the stamp | — | 0 h | Completed | PR #190 recorded |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
