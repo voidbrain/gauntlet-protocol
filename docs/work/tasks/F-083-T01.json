@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "F-083-T01",
+  "parent": "F-083",
+  "title": "Failing test, then the runner reports reason and failed check names",
+  "goal": "Failing test, then the runner reports reason and failed check names",
+  "status": "planned",
+  "acceptance": [
+    "A failed case's runner result names its grader reason and failed checks (bounded, no candidate source), proven by a failing-first fixture test; the morning summary or inspect-failures shows them."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "packs"
+  ]
+}

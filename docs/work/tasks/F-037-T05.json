@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "F-037-T05",
+  "parent": "F-037",
+  "title": "Rerun gemma4:12b on the drone-part cases without the 2,048-token truncation",
+  "goal": "gemma4:12b's drone-part result measures geometry, not the reply cap",
+  "status": "planned",
+  "acceptance": [
+    "On a quiet Mac (or the owner's go-ahead by day), gemma4:12b runs the eight drone cases with thinking off or a 4,096 output cap (a separate profile with its own hash); the 2026-12-14 run (3 of 8, five cases truncated at 2,048 tokens) is the before; result recorded in F-037 with date, machine and versions"
+  ],
+  "dependsOn": [
+    "F-037-T03"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 0.5
+  },
+  "category": "night-run",
+  "prs": [],
+  "areas": [
+    "packs"
+  ]
+}
