@@ -6,7 +6,8 @@
   "goal": "A generated part is known to print and fit, not only to pass the grader",
   "status": "planned",
   "acceptance": [
-    "The owner prints the two best-scoring parts (for example the 30.5 mm stack plate and the camera mount) and fits real M3/M2 screws or the camera; the result (fits, too tight, too loose, by how much) is recorded and any tolerance change goes back to the grader"
+    "The owner prints the two best-scoring parts (for example the 30.5 mm stack plate and the camera mount) and fits real M3/M2 screws or the camera; the result (fits, too tight, too loose, by how much) is recorded and any tolerance change goes back to the grader",
+    "Assumption 2026-12-14 (agent; the owner's \"if useful\" reply did not reject it; cheap to undo): the two parts printed are the 30.5 mm stack plate and the 16x16 motor mount, the only parts that passed the grader on a model (F-037-T03), instead of the stack plate and the camera mount named above. If the owner wants the camera mount, it needs a passing model output first. The owner's own STLs (blueprints:F-001-T09) are a separate hand-over and do not replace this check"
   ],
   "dependsOn": [
     "F-037-T03"
