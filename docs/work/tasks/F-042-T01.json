@@ -2,7 +2,7 @@
   "version": 1,
   "id": "F-042-T01",
   "parent": "F-042",
-  "status": "planned",
+  "status": "implemented",
   "title": "Reconcile to 🦺 Harness 12.5.0 (from 10.27.0)",
   "goal": "Gauntlet runs the same rules and tools as the other projects",
   "acceptance": [
