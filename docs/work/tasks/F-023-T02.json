@@ -2,7 +2,7 @@
   "version": 1,
   "id": "F-023-T02",
   "parent": "F-023",
-  "status": "planned",
+  "status": "implemented",
   "title": "Agent: release scheduling-time-v1",
   "goal": "Release scheduling-time-v1",
   "acceptance": [
@@ -42,6 +42,10 @@
     "packs"
   ],
   "prs": [
+    {
+      "pr": 206,
+      "note": "release 0.12.0 prepared; closes after the v0.12.0 tag"
+    },
     {
       "pr": 159,
       "note": "owner check became agent work"

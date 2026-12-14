@@ -250,9 +250,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-021-T05 — Agent: release image-generation-v1 (Planned).
+💻 **→** Next: F-021-T05 — Agent: release image-generation-v1 (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -264,7 +264,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
 |---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-021-t05"></a>F-021-T05 — Agent: release image-generation-v1 | 0.5 h | 0 h | 0.5 h | Planned | packs | 🤖 | PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending |
+| 🟢 Small | <a id="f-021-t05"></a>F-021-T05 — Agent: release image-generation-v1 | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | packs | 🤖 | PR #206 release 0.12.0 prepared; closes after the v0.12.0 tag; PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending |
 | 🟢 Small | **Total** | 10 h (7 of 9 steps) | 0 h (0 of 9 steps recorded) | 0.5 h | 8 of 9 completed | | | |
 
 <details><summary>Done steps (8)</summary>
@@ -289,7 +289,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-021-T01: PR #113 · F-021-T02: PR #114 decision · F-021-T03: PR #115 re-estimate; PR #119 runner; int8 runs on MPS · F-021-T04: PR #121 grader and pack; judge proven on fixtures · F-021-T05: PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending · F-021-T06: PR #114 planned; PR #115 host check · F-021-T07: PR #114 planned; PR #115 pull commands; PR #117 models pulled; Comfy Desktop · F-021-T08: PR #114 planned; PR #133 night run recorded · F-021-T09: PR #133 plan; PR #136 repeat seeds; PR #138 real-repeat night measured. — |
+| PR / evidence | Steps: F-021-T01: PR #113 · F-021-T02: PR #114 decision · F-021-T03: PR #115 re-estimate; PR #119 runner; int8 runs on MPS · F-021-T04: PR #121 grader and pack; judge proven on fixtures · F-021-T05: PR #206 release 0.12.0 prepared; closes after the v0.12.0 tag; PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending · F-021-T06: PR #114 planned; PR #115 host check · F-021-T07: PR #114 planned; PR #115 pull commands; PR #117 models pulled; Comfy Desktop · F-021-T08: PR #114 planned; PR #133 night run recorded · F-021-T09: PR #133 plan; PR #136 repeat seeds; PR #138 real-repeat night measured. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-24 |
@@ -306,9 +306,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-023-T02 — Agent: release scheduling-time-v1 (Planned).
+💻 **→** Next: F-023-T02 — Agent: release scheduling-time-v1 (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -320,7 +320,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-023-t02"></a>F-023-T02 — Agent: release scheduling-time-v1 | 0.5 h | 0 h | 0.5 h | Planned | packs | PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending |
+| 🟢 Small | <a id="f-023-t02"></a>F-023-T02 — Agent: release scheduling-time-v1 | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | packs | PR #206 release 0.12.0 prepared; closes after the v0.12.0 tag; PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending |
 | 🟢 Small | **Total** | 1.5 h | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
 
 <details><summary>Done steps (1)</summary>
@@ -338,7 +338,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-023-T01: PR #151 · F-023-T02: PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending. — |
+| PR / evidence | Steps: F-023-T01: PR #151 · F-023-T02: PR #206 release 0.12.0 prepared; closes after the v0.12.0 tag; PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -355,9 +355,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-024-T02 — Agent: release estimation-v1 (Planned).
+💻 **→** Next: F-024-T02 — Agent: release estimation-v1 (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -369,7 +369,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-024-t02"></a>F-024-T02 — Agent: release estimation-v1 | 0.5 h | 0 h | 0.5 h | Planned | packs | PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending |
+| 🟢 Small | <a id="f-024-t02"></a>F-024-T02 — Agent: release estimation-v1 | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | packs | PR #206 release 0.12.0 prepared; closes after the v0.12.0 tag; PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending |
 | 🟢 Small | **Total** | 1.25 h | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
 
 <details><summary>Done steps (1)</summary>
@@ -387,7 +387,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-024-T01: PR #152 · F-024-T02: PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending. — |
+| PR / evidence | Steps: F-024-T01: PR #152 · F-024-T02: PR #206 release 0.12.0 prepared; closes after the v0.12.0 tag; PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -404,9 +404,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-025-T02 — Agent: release research-v1 (Planned).
+💻 **→** Next: F-025-T02 — Agent: release research-v1 (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -418,7 +418,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-025-t02"></a>F-025-T02 — Agent: release research-v1 | 0.5 h | 0 h | 0.5 h | Planned | packs | PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending |
+| 🟢 Small | <a id="f-025-t02"></a>F-025-T02 — Agent: release research-v1 | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | packs | PR #206 release 0.12.0 prepared; closes after the v0.12.0 tag; PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending |
 | 🟢 Small | **Total** | 1.75 h | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
 
 <details><summary>Done steps (1)</summary>
@@ -436,7 +436,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-025-T01: PR #153 · F-025-T02: PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending. — |
+| PR / evidence | Steps: F-025-T01: PR #153 · F-025-T02: PR #206 release 0.12.0 prepared; closes after the v0.12.0 tag; PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
