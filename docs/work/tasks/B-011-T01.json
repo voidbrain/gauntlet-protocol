@@ -31,7 +31,12 @@
     "agentHours": 0
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 187,
+      "note": "closed"
+    }
+  ],
   "areas": [
     "runner-and-tools"
   ]
