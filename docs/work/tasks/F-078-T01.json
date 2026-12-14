@@ -4,7 +4,7 @@
   "parent": "F-078",
   "title": "Pack template and new pack command (Italian and English cases), failing test first",
   "goal": "Pack template and new pack command (Italian and English cases), failing test first",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A pack template and a new pack command that writes a pack skeleton (pack file, index entry, Italian and English example cases) which the runner loads and the checks accept; tests for the command, including a refused invalid name"
   ],
@@ -32,8 +32,7 @@
   "category": "code",
   "prs": [
     {
-      "pr": 176,
-      "note": "recorded"
+      "pr": 188
     }
   ],
   "areas": [
