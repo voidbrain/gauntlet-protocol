@@ -47,6 +47,10 @@
     {
       "pr": 166,
       "note": "recorded by the 2026-12-09 audit"
+    },
+    {
+      "pr": 189,
+      "note": "implemented; started by a NERV API job, reworked by a steward"
     }
   ]
 }
