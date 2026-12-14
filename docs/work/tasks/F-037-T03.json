@@ -45,6 +45,10 @@
     {
       "pr": 139,
       "note": "plan"
+    },
+    {
+      "pr": 197,
+      "note": "drone-part run on four local models"
     }
   ],
   "areas": [
