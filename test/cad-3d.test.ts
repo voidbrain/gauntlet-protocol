@@ -136,8 +136,9 @@ test('OpenSCAD container sandbox launches the pinned openscad image with read-on
     const graded = await gradeOpenScad({
       taskDir: task('spacer-cylinder-regression'),
       candidate: fixture('spacer-cylinder-regression/reference.scad'),
-      execute: containerExecutor({ docker: resolve('test/fixtures/fake-docker.mjs') }),
+      execute: containerExecutor({ docker: resolve('test/fixtures/fake-docker.mjs'), setTimer: () => undefined }),
       timeoutMs: 1000,
+      setTimer: () => undefined,
     });
     assert.equal(graded.reason, 'build-error');
     const calls = readFileSync(log, 'utf8')
@@ -395,6 +396,7 @@ test('OpenSCAD grader reports an engine client that fails to start as an error, 
     candidate: fixture('spacer-cylinder-regression/reference.scad'),
     execute,
     timeoutMs: 1000,
+    setTimer: () => undefined,
   });
   assert.deepEqual([graded.status, graded.reason, graded.passed], ['error', 'executor-error', 0]);
   assert.match(String(graded.message), /container engine failed/);

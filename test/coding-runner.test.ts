@@ -189,8 +189,9 @@ test('image pulls happen before the case timer and runs keep no logs', async () 
     const graded = await gradeCandidate({
       taskDir: 'examples/coding-v1/tasks/parse-duration-regression',
       candidate: '',
-      execute: containerExecutor({ docker: resolve('test/fixtures/fake-docker.mjs') }),
+      execute: containerExecutor({ docker: resolve('test/fixtures/fake-docker.mjs'), setTimer: () => undefined }),
       timeoutMs: 1000,
+      setTimer: () => undefined,
     });
     assert.equal(graded.reason, 'malformed-results');
     const calls = readFileSync(log, 'utf8')
@@ -348,6 +349,7 @@ test('the reference runner reports a missing container engine as an error before
 test('a container engine client that fails to start is graded as an error, not a failure', async () => {
   const execute = containerExecutor({
     docker: resolve('test/fixtures/fake-docker.mjs'),
+    setTimer: () => undefined,
     spawnProcess: (_command: string, args: string[], options: object) =>
       spawn(resolve('test/fixtures/missing-engine-client'), args, options),
   });
@@ -356,7 +358,41 @@ test('a container engine client that fails to start is graded as an error, not a
     candidate: '',
     execute,
     timeoutMs: 1000,
+    setTimer: () => undefined,
   });
   assert.deepEqual([graded.status, graded.reason, graded.passed], ['error', 'executor-error', 0]);
   assert.match(String(graded.message), /container engine failed/);
+});
+
+// B-013: the fake engine's start counts against the case timer, so a loaded machine times the case out. A test that is
+// not about the timeout hands the executor an inert timer and no longer depends on how fast the client starts.
+test('a slow client start does not time a case out when the test supplies its own timer', async () => {
+  process.env.FAKE_DOCKER_RUN_DELAY_MS = '1500';
+  try {
+    const graded = await gradeCandidate({
+      taskDir: 'examples/coding-v1/tasks/parse-duration-regression',
+      candidate: '',
+      execute: containerExecutor({ docker: resolve('test/fixtures/fake-docker.mjs'), setTimer: () => undefined }),
+      timeoutMs: 1000,
+      setTimer: () => undefined,
+    });
+    assert.equal(graded.reason, 'malformed-results');
+  } finally {
+    delete process.env.FAKE_DOCKER_RUN_DELAY_MS;
+  }
+});
+
+test('the case timer still ends a run that outlasts its time', async () => {
+  process.env.FAKE_DOCKER_RUN_DELAY_MS = '1500';
+  try {
+    const graded = await gradeCandidate({
+      taskDir: 'examples/coding-v1/tasks/parse-duration-regression',
+      candidate: '',
+      execute: containerExecutor({ docker: resolve('test/fixtures/fake-docker.mjs') }),
+      timeoutMs: 300,
+    });
+    assert.equal(graded.reason, 'timeout');
+  } finally {
+    delete process.env.FAKE_DOCKER_RUN_DELAY_MS;
+  }
 });

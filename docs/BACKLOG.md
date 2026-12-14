@@ -209,9 +209,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-013-T01 — Make the fake-engine tests independent of process start time (failing test first) (Planned).
+💻 **→** Next: B-013-T01 — Make the fake-engine tests independent of process start time (failing test first) (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -223,7 +223,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-013-t01"></a>B-013-T01 — Make the fake-engine tests independent of process start time (failing test first) | — | 0 h | 1 h | Planned | runner-and-tools | PR #196 recorded |
+| 🟢 Small | <a id="b-013-t01"></a>B-013-T01 — Make the fake-engine tests independent of process start time (failing test first) | — | 0 h | 1 h | Implemented; verification pending | runner-and-tools | PR #196 recorded; PR #203 implemented; awaiting CI |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
 
 <details>
@@ -233,7 +233,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-013-T01: PR #196 recorded. — |
+| PR / evidence | Steps: B-013-T01: PR #196 recorded; PR #203 implemented; awaiting CI. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-14 |
