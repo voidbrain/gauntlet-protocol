@@ -155,6 +155,19 @@ test('bilingual pack keeps paired intents and follows the request language', asy
   assert.equal(failing.results[1].status, 'failed');
 });
 
+test('bilingual prompts name the reply keys the grader checks and the allowed intents (B-006-T05)', () => {
+  const pack = load('examples/bilingual-it-en-v1.json');
+  for (const entry of pack.cases) {
+    const prompt = entry.messages.map((message) => message.content).join('\n');
+    for (const key of ['intent', 'language', 'reply']) {
+      assert.match(prompt, new RegExp(`\\b${key}\\b`), `${entry.id} names ${key}`);
+    }
+    for (const value of ['summarize', 'clarify']) {
+      assert.match(prompt, new RegExp(`\\b${value}\\b`), `${entry.id} names intent ${value}`);
+    }
+  }
+});
+
 test('multi-step agent pack uses a bounded scripted plan-act-observe runner', async () => {
   const pack = load('examples/multi-step-agent-v1.json');
   assert.deepEqual(new Set(pack.cases.map((entry) => entry.split)), new Set(['regression', 'holdout']));
