@@ -79,6 +79,7 @@ jobs:
           npm run check:pr-record
           npm run check:conflict-markers
           npm run check:threat-map
+          npm run check:licences
           npm run check:archive-recap
           npm run check:dependencies
           npm run check:queue
