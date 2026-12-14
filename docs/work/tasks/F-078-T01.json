@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "F-078-T01",
+  "parent": "F-078",
+  "title": "Pack template and new pack command (Italian and English cases), failing test first",
+  "goal": "Pack template and new pack command (Italian and English cases), failing test first",
+  "status": "planned",
+  "acceptance": [
+    "A pack template and a new pack command that writes a pack skeleton (pack file, index entry, Italian and English example cases) which the runner loads and the checks accept; tests for the command, including a refused invalid name"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "3 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 3
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "runner-and-tools"
+  ]
+}
