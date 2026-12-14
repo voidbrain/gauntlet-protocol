@@ -1,6 +1,6 @@
 # Releases
 
-## Unreleased (0.12.0) — the bilingual pack grades meaning; the tool-use pack states its shape
+## 0.12.0 — 2026-12-15 — the bilingual pack grades meaning; the tool-use pack states its shape
 
 B-006: `bilingual-it-en` expected the whole reply as exact JSON, including the free `reply` text, so almost any correct phrasing failed (gemma4:12b scored 0 of 4 on 2026-11-27 for that reason, not for language control).
 

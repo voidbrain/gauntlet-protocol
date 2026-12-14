@@ -2,7 +2,7 @@
   "version": 1,
   "id": "F-024-T02",
   "parent": "F-024",
-  "status": "planned",
+  "status": "implemented",
   "title": "Agent: release estimation-v1",
   "goal": "Release estimation-v1",
   "acceptance": [

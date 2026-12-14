@@ -2,7 +2,7 @@
   "version": 1,
   "id": "F-025-T02",
   "parent": "F-025",
-  "status": "planned",
+  "status": "implemented",
   "title": "Agent: release research-v1",
   "goal": "Release research-v1",
   "acceptance": [

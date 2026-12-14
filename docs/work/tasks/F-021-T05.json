@@ -2,7 +2,7 @@
   "version": 1,
   "id": "F-021-T05",
   "parent": "F-021",
-  "status": "planned",
+  "status": "implemented",
   "title": "Agent: release image-generation-v1",
   "goal": "Release image-generation-v1",
   "acceptance": [
