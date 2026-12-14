@@ -7,6 +7,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 0 | 1 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 2 | 2 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 11 | 4 |
 | [2026-11-09 – 2026-11-15](#archive-week-2026-11-09) | 12 | 1 |
@@ -1234,6 +1235,45 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 | Opened | 2026-11-26 |
 | Verification | Automated CI · 2026-12-06 · Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47633558718. |
 | Reviewed | 2026-12-06 |
+
+</details>
+
+---
+
+<a id="archive-week-2026-12-14"></a>
+## Closed 2026-12-14
+
+### B-011
+
+**Open code-scanning and Dependabot alerts of 2026-12-13**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: #173 merged 2026-12-13; main CI run 49310943173 green at 0b6024f; code scanning #1-#8 and Dependabot #1-#5 read fixed; #149 and #163 closed.
+
+| | |
+|---|---|
+| **Issue** | The coordinator's security-alerts entry on 2026-12-13 reads 8 code-scanning alerts and 4 Dependabot alerts. Code scanning: #1-#6 js/polynomial-redos and #8 js/incomplete-multi-character-sanitization in src/scout.ts (the Ollama library page parser and the relative-date parser read HTML from the network), #7 js/regex-injection in the copied tools/work-usage.mjs:975 (project-harness:B-142). Dependabot: #2-#4 cross-spawn < 7.1.1, #5 minimatch < 11.0.10 (dev, transitive); Dependabot PRs #149 and #163 open. |
+| **Reproduce** | gh api repos/voidbrain/gauntlet-protocol/code-scanning/alerts?state=open and gh api repos/voidbrain/gauntlet-protocol/dependabot/alerts?state=open |
+| **Check** | After the fix PR merges and CodeQL runs on main, #1-#6 and #8 read fixed, the four Dependabot alerts read fixed and #149, #163 close; #7 closes when the harness release with project-harness:B-142 is reconciled. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: #173 merged 2026-12-13; main CI run 49310943173 green at 0b6024f; code scanning #1-#8 and Dependabot #1-#5 read fixed; #149 and #163 closed. 2026-12-13: opened; B-011-T01 implemented in [#173](https://github.com/voidbrain/gauntlet-protocol/pull/173): bounded scout parser patterns (#1-#6), no angle bracket left in notes (#8), with a hostile-input test; lockfile on cross-spawn 7.1.2 and minimatch 11.0.13 (supersedes #149, #163). #7 waits for the harness release with project-harness:B-142. No alert dismissed.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-13 |
+| Verification | Pending |
+| Reviewed | 2026-12-13 |
 
 </details>
 

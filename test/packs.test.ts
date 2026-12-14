@@ -1,9 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { defaults, run, validatePack, validateRegistry, type Pack, type Profile } from '../src/index.ts';
+import { catalog, defaults, run, validatePack, validateRegistry, type Pack, type Profile } from '../src/index.ts';
+import { newPack } from '../src/new-pack.ts';
 import { gradeCandidate, readTask, removeLeftoverWorkspaces } from '../examples/coding-v1/grade.mjs';
 import { trustedExecutor } from './fixtures/coding-trusted-executor.mjs';
 import { gradeDefects, type DefectExpectation } from '../src/defects.ts';
@@ -118,6 +120,68 @@ test('tool-use pack covers selection, refusal and schema-shaped arguments', asyn
     fetch: provider(wrong),
   });
   assert.equal(failing.results[1].status, 'failed');
+});
+
+test('new pack writes a skeleton the runner loads and the index accepts', async () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'new-pack-'));
+  try {
+    const scripts = {
+      'index:build': 'node bin/gauntlet.mjs index --packs=examples/a-v1.json --out=docs/test-index.md',
+      'check:index': 'node bin/gauntlet.mjs index --packs=examples/a-v1.json --out=docs/test-index.md --check',
+    };
+    writeFileSync(join(cwd, 'package.json'), JSON.stringify({ scripts }));
+    const made = newPack({ name: 'my-feature', cwd });
+    assert.equal(made.pack, 'examples/my-feature-v1.json');
+    const pack = load(join(cwd, made.pack));
+    assert.equal(pack.id, 'my-feature');
+    assert.deepEqual(
+      new Set(pack.cases.map((entry) => (entry.messages?.[0].content.startsWith('In English') ? 'en' : 'it'))),
+      new Set(['en', 'it']),
+    );
+    assert.equal(catalog([pack]).length, pack.cases.length);
+    const replies = ['Hello there.', 'Ciao a tutti.'];
+    const values = (expected(pack) as { exact: object }[]).map((value, index) => ({
+      ...value.exact,
+      reply: replies[index],
+    }));
+    const passing = await run(pack, profile, defaults, {
+      execute: true,
+      allowModels: true,
+      fetch: provider(values),
+    });
+    assert.equal(passing.passed, true);
+    const updated = JSON.parse(readFileSync(join(cwd, 'package.json'), 'utf8')).scripts;
+    for (const script of Object.values(updated) as string[]) {
+      assert.match(script, /--packs=examples\/a-v1\.json,examples\/my-feature-v1\.json --out=/);
+    }
+    assert.throws(() => newPack({ name: 'my-feature', cwd }), /already exists/);
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+test('new pack refuses an invalid name and a directory outside the project', () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'new-pack-'));
+  try {
+    for (const name of ['', 'Upper', '../escape', 'a/b', '-x', 'x'.repeat(60)])
+      assert.throws(() => newPack({ name, cwd }), /Invalid pack name/);
+    assert.throws(() => newPack({ name: 'ok', dir: '../outside', cwd }), /inside the project/);
+    assert.throws(() => newPack({ name: 'ok', dir: '/abs', cwd }), /inside the project/);
+    const away = mkdtempSync(join(tmpdir(), 'new-pack-away-'));
+    symlinkSync(away, join(cwd, 'link'));
+    assert.throws(() => newPack({ name: 'ok', dir: 'link', cwd }), /inside the project/);
+    assert.throws(() => newPack({ name: 'ok', dir: 'link/deeper', cwd }), /inside the project/);
+    rmSync(away, { recursive: true, force: true });
+    assert.equal(existsSync(join(cwd, 'examples')), false);
+    assert.equal(newPack({ name: 'ok', dir: '..dots', cwd }).pack, '..dots/ok-v1.json');
+    const cli = spawnSync(process.execPath, ['bin/gauntlet.mjs', 'new-pack', '--name=Bad Name'], {
+      encoding: 'utf8',
+    });
+    assert.notEqual(cli.status, 0);
+    assert.match(cli.stderr, /Invalid pack name/);
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
 });
 
 test('bilingual pack keeps paired intents and follows the request language', async () => {
