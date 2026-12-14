@@ -19,7 +19,7 @@ Approved by the owner on 2026-11-27 ("ok") and updated on 2026-11-30 ("ok update
 Later, when built or approved (no date):
 
 - 𖣂 nerv:F-153-T06 Grover dose skill 1.2.0 rerun on the chosen main model.
-- gauntlet:F-037 drone-part cad-3d cases, F-039 aero design pack, F-038 mesh pack, once built.
+- gauntlet:F-037-T05 gemma4:12b rerun on the drone-part cases without the 2,048-token truncation (F-037-T03 ran by day 2026-12-14); F-039 aero design pack, F-038 mesh pack, once built.
 
 - gauntlet:B-006-T06 bilingual re-measure after B-006-T05 names the JSON keys (B-006-T03 ran 2026-12-14: 0 of 4 on unstated keys).
 - gauntlet:F-035 vision pack, once built.

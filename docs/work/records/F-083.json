@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-083",
+  "kind": "feature",
+  "title": "cad-3d runner reports which checks failed",
+  "priority": "P3",
+  "opened": "2026-12-14",
+  "reviewed": "2026-12-14"
+}
