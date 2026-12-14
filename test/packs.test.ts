@@ -222,6 +222,7 @@ test('bilingual pack keeps paired intents and follows the request language', asy
 test('bilingual prompts name the reply keys the grader checks and the allowed intents (B-006-T05)', () => {
   const pack = load('examples/bilingual-it-en-v1.json');
   for (const entry of pack.cases) {
+    assert.ok(entry.messages, `${entry.id} has messages`);
     const prompt = entry.messages.map((message) => message.content).join('\n');
     for (const key of ['intent', 'language', 'reply']) {
       assert.match(prompt, new RegExp(`\\b${key}\\b`), `${entry.id} names ${key}`);
