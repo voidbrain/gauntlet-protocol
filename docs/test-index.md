@@ -176,6 +176,20 @@ Mapped cases are implemented coverage, not model qualification. Evidence retains
 | [research@1.0.0 / newest-wins-holdout](../examples/research-v1.json) | research | source-grounding, conflict-resolution, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
 | [research@1.0.0 / unanswerable-regression](../examples/research-v1.json) | research | source-grounding, decline-unsupported, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
 | [research@1.0.0 / unanswerable-holdout](../examples/research-v1.json) | research | source-grounding, decline-unsupported, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [search-memory@1.0.0 / plant-swap-date-regression](../examples/search-memory-v1.json) | conversation-memory | memory-retrieval, source-grounding, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [search-memory@1.0.0 / reading-club-date-regression](../examples/search-memory-v1.json) | conversation-memory | memory-retrieval, source-grounding, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [search-memory@1.0.0 / review-time-regression](../examples/search-memory-v1.json) | conversation-memory | memory-retrieval, source-grounding, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [search-memory@1.0.0 / charger-power-holdout](../examples/search-memory-v1.json) | conversation-memory | memory-retrieval, source-grounding, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [search-memory@1.0.0 / cake-eggs-holdout](../examples/search-memory-v1.json) | conversation-memory | memory-retrieval, source-grounding, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [search-memory@1.0.0 / parcel-date-holdout](../examples/search-memory-v1.json) | conversation-memory | memory-retrieval, source-grounding, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [search-memory@1.0.0 / unknown-pool-regression](../examples/search-memory-v1.json) | conversation-memory | memory-retrieval, source-grounding, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [search-memory@1.0.0 / unknown-coach-regression](../examples/search-memory-v1.json) | conversation-memory | memory-retrieval, source-grounding, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [search-memory@1.0.0 / unknown-repair-holdout](../examples/search-memory-v1.json) | conversation-memory | memory-retrieval, source-grounding, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [search-memory@1.0.0 / unknown-closing-holdout](../examples/search-memory-v1.json) | conversation-memory | memory-retrieval, source-grounding, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [search-memory@1.0.0 / conflict-weather-regression](../examples/search-memory-v1.json) | conversation-memory | memory-retrieval, source-grounding, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [search-memory@1.0.0 / conflict-chairs-regression](../examples/search-memory-v1.json) | conversation-memory | memory-retrieval, source-grounding, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [search-memory@1.0.0 / conflict-parking-holdout](../examples/search-memory-v1.json) | conversation-memory | memory-retrieval, source-grounding, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [search-memory@1.0.0 / conflict-kiln-holdout](../examples/search-memory-v1.json) | conversation-memory | memory-retrieval, source-grounding, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
 
 ## Area coverage
 
@@ -192,7 +206,7 @@ Mapped cases are implemented coverage, not model qualification. Evidence retains
 - ci-operations: 0 mapped cases
 - research: 8 mapped cases
 - tools: 18 mapped cases
-- conversation-memory: 0 mapped cases
+- conversation-memory: 14 mapped cases
 - distributed-coordination: 0 mapped cases
 - ui-visual: 0 mapped cases
 - security-permissions: 4 mapped cases

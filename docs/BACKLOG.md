@@ -168,9 +168,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h | `project-harness:F-139-T04` | — | ⏳ | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 3 h | `project-harness:F-139-T04` | — | 🤖 | — | — |
 
-💻 **→** Next: F-042-T01 — Reconcile to 🦺 Harness 12.5.0 (from 10.27.0) (Planned).
+💻 **→** Next: F-042-T01 — Reconcile to 🦺 Harness 12.5.0 (from 10.27.0) (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -182,7 +182,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-042-t01"></a>F-042-T01 — Reconcile to 🦺 Harness 12.5.0 (from 10.27.0) | 3 h | 0 h | 3 h | Planned | `project-harness:F-139-T04` | — | packs | PR #166 recorded by the 2026-12-09 audit; PR #169 recorded; PR #170 recorded; PR #171 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001 |
+| 🟡 Medium | <a id="f-042-t01"></a>F-042-T01 — Reconcile to 🦺 Harness 12.5.0 (from 10.27.0) | 3 h | 0 h | 3 h | Implemented; verification pending | `project-harness:F-139-T04` | — | packs | PR #166 recorded by the 2026-12-09 audit; PR #169 recorded; PR #170 recorded; PR #171 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001; PR #205 queue G: UI baseline n/a; review of #171 owed |
 | 🟡 Medium | **Total** | 3 h | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | | | |
 
 <details>
@@ -192,7 +192,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-042-T01: PR #166 recorded by the 2026-12-09 audit; PR #169 recorded; PR #170 recorded; PR #171 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001. — |
+| PR / evidence | Steps: F-042-T01: PR #166 recorded by the 2026-12-09 audit; PR #169 recorded; PR #170 recorded; PR #171 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001; PR #205 queue G: UI baseline n/a; review of #171 owed. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-09 |
@@ -264,7 +264,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
 |---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-021-t05"></a>F-021-T05 — Agent: release image-generation-v1 | 0.5 h | 0 h | 0.5 h | Planned | packs | 🤖 | PR #159 owner check became agent work |
+| 🟢 Small | <a id="f-021-t05"></a>F-021-T05 — Agent: release image-generation-v1 | 0.5 h | 0 h | 0.5 h | Planned | packs | 🤖 | PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending |
 | 🟢 Small | **Total** | 10 h (7 of 9 steps) | 0 h (0 of 9 steps recorded) | 0.5 h | 8 of 9 completed | | | |
 
 <details><summary>Done steps (8)</summary>
@@ -289,7 +289,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-021-T01: PR #113 · F-021-T02: PR #114 decision · F-021-T03: PR #115 re-estimate; PR #119 runner; int8 runs on MPS · F-021-T04: PR #121 grader and pack; judge proven on fixtures · F-021-T05: PR #159 owner check became agent work · F-021-T06: PR #114 planned; PR #115 host check · F-021-T07: PR #114 planned; PR #115 pull commands; PR #117 models pulled; Comfy Desktop · F-021-T08: PR #114 planned; PR #133 night run recorded · F-021-T09: PR #133 plan; PR #136 repeat seeds; PR #138 real-repeat night measured. — |
+| PR / evidence | Steps: F-021-T01: PR #113 · F-021-T02: PR #114 decision · F-021-T03: PR #115 re-estimate; PR #119 runner; int8 runs on MPS · F-021-T04: PR #121 grader and pack; judge proven on fixtures · F-021-T05: PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending · F-021-T06: PR #114 planned; PR #115 host check · F-021-T07: PR #114 planned; PR #115 pull commands; PR #117 models pulled; Comfy Desktop · F-021-T08: PR #114 planned; PR #133 night run recorded · F-021-T09: PR #133 plan; PR #136 repeat seeds; PR #138 real-repeat night measured. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-24 |
@@ -320,7 +320,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-023-t02"></a>F-023-T02 — Agent: release scheduling-time-v1 | 0.5 h | 0 h | 0.5 h | Planned | packs | PR #159 owner check became agent work |
+| 🟢 Small | <a id="f-023-t02"></a>F-023-T02 — Agent: release scheduling-time-v1 | 0.5 h | 0 h | 0.5 h | Planned | packs | PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending |
 | 🟢 Small | **Total** | 1.5 h | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
 
 <details><summary>Done steps (1)</summary>
@@ -338,7 +338,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-023-T01: PR #151 · F-023-T02: PR #159 owner check became agent work. — |
+| PR / evidence | Steps: F-023-T01: PR #151 · F-023-T02: PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -369,7 +369,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-024-t02"></a>F-024-T02 — Agent: release estimation-v1 | 0.5 h | 0 h | 0.5 h | Planned | packs | PR #159 owner check became agent work |
+| 🟢 Small | <a id="f-024-t02"></a>F-024-T02 — Agent: release estimation-v1 | 0.5 h | 0 h | 0.5 h | Planned | packs | PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending |
 | 🟢 Small | **Total** | 1.25 h | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
 
 <details><summary>Done steps (1)</summary>
@@ -387,7 +387,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-024-T01: PR #152 · F-024-T02: PR #159 owner check became agent work. — |
+| PR / evidence | Steps: F-024-T01: PR #152 · F-024-T02: PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -418,7 +418,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-025-t02"></a>F-025-T02 — Agent: release research-v1 | 0.5 h | 0 h | 0.5 h | Planned | packs | PR #159 owner check became agent work |
+| 🟢 Small | <a id="f-025-t02"></a>F-025-T02 — Agent: release research-v1 | 0.5 h | 0 h | 0.5 h | Planned | packs | PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending |
 | 🟢 Small | **Total** | 1.75 h | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
 
 <details><summary>Done steps (1)</summary>
@@ -436,7 +436,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-025-T01: PR #153 · F-025-T02: PR #159 owner check became agent work. — |
+| PR / evidence | Steps: F-025-T01: PR #153 · F-025-T02: PR #159 owner check became agent work; PR #205 queue G: CHANGELOG names the pack; tag pending. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -789,7 +789,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-041-t01"></a>F-041-T01 — Evaluate FreeHand against Claude Code on Gauntlet cases, and read EvalOpt and SkillOpt | 2 h | 0 h | 2 h | Planned | runner-and-tools | PR #165 recorded |
+| 🟡 Medium | <a id="f-041-t01"></a>F-041-T01 — Evaluate FreeHand against Claude Code on Gauntlet cases, and read EvalOpt and SkillOpt | 2 h | 0 h | 2 h | Planned | runner-and-tools | PR #165 recorded; PR #205 queue G: reading part; runs pending |
 | 🟡 Medium | **Total** | 2 h | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
 
 <details>
@@ -799,7 +799,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-041-T01: PR #165 recorded. — |
+| PR / evidence | Steps: F-041-T01: PR #165 recorded; PR #205 queue G: reading part; runs pending. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-09 |
@@ -816,9 +816,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-079-T01 — search-memory-v1 pack: invented corpus and Italian and English cases, from the F-078 template (Planned).
+💻 **→** Next: F-079-T01 — search-memory-v1 pack: invented corpus and Italian and English cases, from the F-078 template (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -830,7 +830,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-079-t01"></a>F-079-T01 — search-memory-v1 pack: invented corpus and Italian and English cases, from the F-078 template | — | 0 h | 2 h | Planned | packs | PR #178 recorded |
+| 🟡 Medium | <a id="f-079-t01"></a>F-079-T01 — search-memory-v1 pack: invented corpus and Italian and English cases, from the F-078 template | — | 0 h | 2 h | Implemented; verification pending | packs | PR #178 recorded; PR #205 queue G: pack, corpus, scorer |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
 
 <details>
@@ -840,7 +840,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-079-T01: PR #178 recorded. — |
+| PR / evidence | Steps: F-079-T01: PR #178 recorded; PR #205 queue G: pack, corpus, scorer. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-14 |
@@ -859,7 +859,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🔴 Large | 5.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-035-T01 — Design: image-case format, fixtures and graders (Planned).
+💻 **→** Next: F-035-T01 — Design: image-case format, fixtures and graders (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -871,7 +871,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-035-t01"></a>F-035-T01 — Design: image-case format, fixtures and graders | 0.75 h | 0 h | 0.75 h | Planned | — | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03) | packs | — |
+| 🟢 Small | <a id="f-035-t01"></a>F-035-T01 — Design: image-case format, fixtures and graders | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | — | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03) | packs | PR #205 queue G: design |
 | 🟢 Small | <a id="f-035-t02"></a>F-035-T02 — OCR-with-tolerance and checklist graders (failing test first) | 1 h | 0 h | 1 h | Planned | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs | — |
 | 🟢 Small | <a id="f-035-t03"></a>F-035-T03 — Fixture images drawn by code | 1 h | 0 h | 1 h | Planned | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs | — |
 | 🟢 Small | <a id="f-035-t04"></a>F-035-T04 — Cases: image plus question, Italian and English | 1 h | 0 h | 1 h | Planned | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03) | [F-035-T05](#f-035-t05) | packs | — |
@@ -887,7 +887,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-035-T07: PR #159 owner check became agent work. — |
+| PR / evidence | Steps: F-035-T01: PR #205 queue G: design · F-035-T07: PR #159 owner check became agent work. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |

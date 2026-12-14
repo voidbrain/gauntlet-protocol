@@ -1,0 +1,98 @@
+[
+  {
+    "id": "D1",
+    "kind": "document",
+    "date": "2026-09-03",
+    "text": "Garden club minutes: the autumn plant swap is held at the Brookfield community hall on 2026-10-17."
+  },
+  {
+    "id": "D2",
+    "kind": "document",
+    "date": "2026-09-20",
+    "text": "Verbale del circolo di lettura: il prossimo incontro si tiene nella biblioteca di Valmora il 2026-11-08."
+  },
+  {
+    "id": "D3",
+    "kind": "document",
+    "date": "2026-08-11",
+    "text": "Workshop note: the repair of the blue touring bike cost 85 euros."
+  },
+  {
+    "id": "D4",
+    "kind": "document",
+    "date": "2026-10-02",
+    "text": "Nota di cucina: la ricetta della torta di mele richiede 3 uova e 180 grammi di zucchero."
+  },
+  {
+    "id": "E1",
+    "kind": "episode",
+    "date": "2026-10-05",
+    "text": "Chat episode: the user asked to move the weekly review from Thursday 10:00 to Friday 16:00."
+  },
+  {
+    "id": "E2",
+    "kind": "episode",
+    "date": "2026-10-21",
+    "text": "Episodio di chat: l'utente ha chiesto di ricordare che il pacco per la sede di Lornago arriva il 2026-10-28."
+  },
+  {
+    "id": "E3",
+    "kind": "episode",
+    "date": "2026-08-01",
+    "text": "Chat episode: the user said the community hall car park has 40 spaces."
+  },
+  {
+    "id": "E4",
+    "kind": "episode",
+    "date": "2026-05-18",
+    "text": "Episodio di chat: l'utente ha detto che il forno del laboratorio di ceramica raggiunge 1180 gradi."
+  },
+  {
+    "id": "F1",
+    "kind": "fact",
+    "date": "2026-07-14",
+    "text": "The shared drone battery charger draws at most 120 watts."
+  },
+  {
+    "id": "F2",
+    "kind": "fact",
+    "date": "2026-07-30",
+    "text": "Il magazzino del laboratorio apre alle 08:30."
+  },
+  {
+    "id": "F3",
+    "kind": "fact",
+    "date": "2026-06-05",
+    "text": "The rooftop weather station reports every 15 minutes."
+  },
+  {
+    "id": "F4",
+    "kind": "fact",
+    "date": "2026-06-05",
+    "text": "The rooftop weather station reports every 10 minutes."
+  },
+  {
+    "id": "F5",
+    "kind": "fact",
+    "date": "2026-09-12",
+    "text": "La sala prove del gruppo musicale ha 14 sedie."
+  },
+  {
+    "id": "F6",
+    "kind": "fact",
+    "date": "2026-09-12",
+    "text": "La sala prove del gruppo musicale ha 18 sedie."
+  },
+  {
+    "id": "F7",
+    "kind": "fact",
+    "date": "2026-08-01",
+    "text": "The community hall car park has 32 spaces."
+  },
+  {
+    "id": "F8",
+    "kind": "fact",
+    "date": "2026-05-18",
+    "text": "Il forno del laboratorio di ceramica raggiunge 1240 gradi."
+  }
+]
