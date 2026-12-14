@@ -360,3 +360,20 @@ test('a container engine client that fails to start is graded as an error, not a
   assert.deepEqual([graded.status, graded.reason, graded.passed], ['error', 'executor-error', 0]);
   assert.match(String(graded.message), /container engine failed/);
 });
+
+// B-013: the fake engine's start counts against the case timer, so a loaded machine times the case out. A test that is
+// not about the timeout hands the executor an inert timer and no longer depends on how fast the client starts.
+test('a slow client start does not time a case out when the test supplies its own timer', async () => {
+  process.env.FAKE_DOCKER_RUN_DELAY_MS = '1500';
+  try {
+    const graded = await gradeCandidate({
+      taskDir: 'examples/coding-v1/tasks/parse-duration-regression',
+      candidate: '',
+      execute: containerExecutor({ docker: resolve('test/fixtures/fake-docker.mjs'), setTimer: () => undefined }),
+      timeoutMs: 1000,
+    });
+    assert.equal(graded.reason, 'malformed-results');
+  } finally {
+    delete process.env.FAKE_DOCKER_RUN_DELAY_MS;
+  }
+});
