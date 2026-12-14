@@ -36,6 +36,8 @@ The adapter writes a new report at `{report}`:
 {"schemaVersion":1,"layer":"system","sourceStable":true,"complete":true,"results":[{"id":"policy","status":"passed","checks":3}]}
 ```
 
+A `failed` result may name why in an optional `reason` (one line, at most 200 characters; never candidate source or a raw log): `{"id":"plate","status":"failed","checks":10,"reason":"dimension-mismatch: hole:m3-fl:center"}`. The report's case reason is then `Adapter checks failed: <reason>`, and the night-run morning summary lists it. A reason on any other status is invalid evidence.
+
 Statuses: passed, failed, error, not-run. Empty/zero-check/incomplete evidence cannot pass. Non-system reports also need `configurationHash` (SHA256 of `JSON.stringify(profile)`), `modelDigest` measured `outputTokens`, `runtimeIdentity`, `caseHash` (hash of the current case), and `fixtureHash` (the independently evaluated input/fixture identity). Distinct case IDs or regression/holdout labels do not create independent coverage when fixture hashes repeat. A holdout fingerprint also used for regression does not count as heldout. A nonzero runner exit is an error even if its output claims success. Evidence hashes identify bytes/configuration; they are not cryptographic attestations of truthful measurement or authenticated authorship. The registered runner/grader remains part of the trusted computing base.
 
 ## Evidence and qualification

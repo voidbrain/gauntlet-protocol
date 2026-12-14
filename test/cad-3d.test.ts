@@ -297,7 +297,7 @@ test('F-083: a failed cad-3d case names its grader reason and failed checks in t
   const codingOnly = validatePack({ ...full, cases: full.cases.filter((c) => c.layer === 'coding') });
   const limits = { ...defaults, caseMs: 120000, suiteMs: 600000 };
   for (const [variant, pattern] of [
-    ['wrong', /^Adapter checks failed: (dimension-mismatch|build-error): [a-zA-Z-]+(, [a-zA-Z-]+)*$/],
+    ['wrong', /^Adapter checks failed: (dimension-mismatch|build-error): [a-zA-Z0-9:-]+(, [a-zA-Z0-9:-]+)*$/],
     ['truncated', /^Adapter checks failed: truncated-reply: truncated$/],
   ] as const) {
     const { server, endpoint } = await fakeModel(variant, []);

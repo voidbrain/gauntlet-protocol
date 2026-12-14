@@ -605,6 +605,7 @@ export interface ExternalEvidence {
     id: string;
     status: Status;
     checks: number;
+    reason?: string;
   }[];
   configurationHash?: string;
   modelDigest?: string;
@@ -645,13 +646,19 @@ export function validateExternal(input: unknown, layer: Layer): ExternalEvidence
   const seen = new Set();
   for (const y of x.results) {
     const r = record(y);
-    fields(r, ['id', 'status', 'checks']);
+    fields(r, ['id', 'status', 'checks', 'reason']);
     if (
       typeof r.id !== 'string' ||
       !id.test(r.id) ||
       seen.has(r.id) ||
       !['passed', 'failed', 'error', 'not-run'].includes(String(r.status)) ||
-      !integer(r.checks, 0, 1000000)
+      !integer(r.checks, 0, 1000000) ||
+      (r.reason !== undefined &&
+        (r.status !== 'failed' ||
+          typeof r.reason !== 'string' ||
+          !r.reason.trim() ||
+          r.reason.length > 200 ||
+          /[\x00-\x1f]/.test(r.reason)))
     )
       throw Error('Invalid adapter result');
     seen.add(r.id);
@@ -1106,7 +1113,13 @@ export async function run(
               e.sourceStable && e.complete && r.checks > 0 && e.results.every((x) => x.status === 'passed')
                 ? 'passed'
                 : 'failed';
-            r.reason = r.status === 'passed' ? null : 'Adapter incomplete, changed source or failing checks';
+            const named = e.results.flatMap((x) => (x.reason ? [x.reason] : []));
+            r.reason =
+              r.status === 'passed'
+                ? null
+                : named.length
+                  ? 'Adapter checks failed: ' + named.join('; ')
+                  : 'Adapter incomplete, changed source or failing checks';
             if (c.layer !== 'system') {
               if (e.outputTokens === undefined) {
                 known = false;
