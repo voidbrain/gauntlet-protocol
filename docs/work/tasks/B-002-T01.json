@@ -40,5 +40,6 @@
     "structured-tools",
     "regression-design"
   ],
-  "privacy": "Metadata only: identities, hashes, dates; no outputs, prompts, paths or credentials."
+  "privacy": "Metadata only: identities, hashes, dates; no outputs, prompts, paths or credentials.",
+  "category": "code"
 }

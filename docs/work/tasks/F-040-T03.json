@@ -34,6 +34,7 @@
     "ownerHours": 0.25,
     "ownerKind": "procedure"
   },
+  "category": "owner-check",
   "prs": [],
   "areas": [
     "runner-and-tools"

@@ -24,6 +24,7 @@
     "basis": "Released in v0.6.0 after PR #34 green CI 43020317739 and independent review; initial estimate retained in Git.",
     "reviewed": "2026-11-11"
   },
+  "category": "code",
   "parent": "F-010",
   "resources": [
     "src/**",
