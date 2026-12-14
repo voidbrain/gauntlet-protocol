@@ -4,7 +4,7 @@ Current work ledger, reviewed 13 December 2026 against main `454b422`. Health sw
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 40.5 h agent + 2.5 h owner across 48 open steps of 21 features and 4 other records. Generated from the task files.
+**Remaining effort:** 42.5 h agent + 2.5 h owner across 49 open steps of 22 features and 4 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -448,6 +448,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
+### <a id="f-078"></a>[✨ F-078](#top)
+
+**Pack template and a new pack command, with Italian and English cases**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 3 h | — | [F-079-T01](#f-079-t01) | 🤖 | — | — |
+
+💻 **→** Next: F-078-T01 — Pack template and new pack command (Italian and English cases), failing test first (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-14 in chat: "F-142 all", accepting the five proposed steps of project-harness:F-142 (evaluation docs/evaluations/2026-12-14-new-project-wiring.md in voidbrain/project-harness, step 5). A new project's first model-facing step has no evaluation to fill: its Gauntlet pack is written by hand from an existing one. A pack template and a new pack command give it one to fill. |
+| **Reproduce** | Try to start a Gauntlet pack for a new project's model-facing feature: there is no template or command, only copying an existing pack |
+| **Check** | A pack template and a new pack command that writes a pack skeleton (pack file, index entry, Italian and English example cases) which the runner loads and the checks accept; tests for the command, including a refused invalid name |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-078-t01"></a>F-078-T01 — Pack template and new pack command (Italian and English cases), failing test first | — | 0 h | 3 h | Planned | — | [F-079-T01](#f-079-t01) | runner-and-tools | PR #176 recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-078.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-078-T01: PR #176 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
 ### <a id="f-021"></a>[✨ F-021](#top)
 
 **image-generation-v1: runner and grader after a design decision**
@@ -868,37 +909,37 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
-### <a id="f-078"></a>[✨ F-078](#top)
+### <a id="f-079"></a>[✨ F-079](#top)
 
-**Pack template and a new pack command, with Italian and English cases**
+**search-memory-v1: search and memory retrieval pack, Italian and English**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | [F-078-T01](#f-078-t01) | — | ⏳ | — | — |
 
-💻 **→** Next: F-078-T01 — Pack template and new pack command (Italian and English cases), failing test first (Planned).
+💻 **→** Next: F-079-T01 — search-memory-v1 pack: invented corpus and Italian and English cases, from the F-078 template (Planned).
 
 | | |
 |---|---|
-| **Issue** | Owner 2026-12-14 in chat: "F-142 all", accepting the five proposed steps of project-harness:F-142 (evaluation docs/evaluations/2026-12-14-new-project-wiring.md in voidbrain/project-harness, step 5). A new project's first model-facing step has no evaluation to fill: its Gauntlet pack is written by hand from an existing one. A pack template and a new pack command give it one to fill. |
-| **Reproduce** | Try to start a Gauntlet pack for a new project's model-facing feature: there is no template or command, only copying an existing pack |
-| **Check** | A pack template and a new pack command that writes a pack skeleton (pack file, index entry, Italian and English example cases) which the runner loads and the checks accept; tests for the command, including a refused invalid name |
+| **Issue** | Owner 2026-12-14 in chat: "trial xerj". 𖣂 NERV:F-219 trials XERJ (a local BM25, vector, hybrid and facts search engine) against SQLite FTS5; its step NERV:F-219-T02 needs a side-by-side quality run on the same questions in Italian and English. No pack measures search or memory retrieval over a stored corpus: long-context-v1 tests retrieval from one long prompt, not from an indexed store. The owner uses NERV in Italian. |
+| **Reproduce** | Not a defect. No pack in examples/ asks questions over an indexed corpus or scores declines (UNKNOWN) and conflicts (CONFLICT). |
+| **Check** | A search-memory-v1 pack with invented, neutral NERV-shaped documents and facts, and question cases in Italian and English: answerable, unanswerable (the right result is a decline) and contradictory (the right result is a conflict); each case scores correct, wrong, declined and conflict; the runner loads it, the checks accept it, and NERV:F-219-T02 can run it against XERJ and FTS5 results. |
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-078-t01"></a>F-078-T01 — Pack template and new pack command (Italian and English cases), failing test first | — | 0 h | 3 h | Planned | runner-and-tools | PR #176 recorded |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-079-t01"></a>F-079-T01 — search-memory-v1 pack: invented corpus and Italian and English cases, from the F-078 template | — | 0 h | 2 h | Planned | [F-078-T01](#f-078-t01) | — | packs | PR #178 recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-078.md)
+[Full notes & evidence](work/records/F-079.md)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-078-T01: PR #176 recorded. — |
+| PR / evidence | Steps: F-079-T01: PR #178 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-14 |
