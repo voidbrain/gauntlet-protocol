@@ -14,6 +14,7 @@ export function engineIdentity(): string {
     'rubric',
     'defects',
     'numeric',
+    'json-match',
     'engine',
   ])
     digest.update(name).update(readFileSync(new URL('./' + name + '.' + extension, import.meta.url)));
