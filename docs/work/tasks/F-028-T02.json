@@ -4,7 +4,7 @@
   "parent": "F-028",
   "title": "Write the threat map",
   "goal": "The risks of gauntlet-protocol are listed with their evidence",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "`docs/security/threats.md` has one row per applicable Agentic and LLM top 10 risk: what reaches the model, a tool or a key, the control, the test that proves it or the gap record (a real record id) that owns the fix",
     "Every gap opens or cites a record with an owner; the checker passes in CI",

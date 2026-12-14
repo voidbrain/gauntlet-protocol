@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-012",
+  "kind": "bug",
+  "title": "A trusted subprocess runner runs with no isolation",
+  "priority": "P3",
+  "opened": "2026-12-14",
+  "reviewed": "2026-12-14"
+}
