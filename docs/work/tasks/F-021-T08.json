@@ -2,7 +2,7 @@
   "version": 1,
   "id": "F-021-T08",
   "parent": "F-021",
-  "status": "verified",
+  "status": "closed",
   "title": "First real run: prove the judge, measure generator variance",
   "goal": "First real run: prove the judge, measure generator variance",
   "acceptance": [
@@ -36,7 +36,7 @@
   "effort": {
     "size": "small",
     "estimate": "0 remaining",
-    "basis": "Run 2026-11-27 01:35 to 01:44 on the owner's Mac (generation 8 min, judge 35 s); recording in this change. Not a measurement of the remaining work; the repeat finding is F-021-T09.",
+    "basis": "Run 2026-11-27 01:35 to 01:44 on the owner's Mac (generation 8 min, judge 35 s); recording in this change. Not a measurement of the remaining work; the repeat finding is F-021-T09. Closed 2026-12-15.",
     "reviewed": "2026-11-27",
     "agentHours": 0,
     "baselineAgentHours": 1,

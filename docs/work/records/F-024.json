@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "id": "F-024",
-  "kind": "feature",
-  "title": "estimation-v1: evidence in the prompt, decline on missing figures",
-  "priority": "P3",
-  "opened": "2026-11-26",
-  "reviewed": "2026-11-26"
-}
