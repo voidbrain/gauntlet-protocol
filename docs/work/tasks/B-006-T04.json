@@ -10,7 +10,7 @@
     "Owner 2026-12-04 in a 𖣂 nerv session (\"revaluate human steps, convert to agent where possible\"): the agent runs this check itself (browser automation with screenshots, the CLI, logs or CI on this Mac, the dev stack or the base) and records the evidence; a part only a person or a physical device can show goes back to the owner as a new step"
   ],
   "dependsOn": [
-    "B-006-T03"
+    "B-006-T06"
   ],
   "resources": [
     "docs/guides/release.md",
@@ -45,6 +45,10 @@
     {
       "pr": 159,
       "note": "owner check became agent work"
+    },
+    {
+      "pr": 186,
+      "note": "depends on T06"
     }
   ],
   "areas": [
