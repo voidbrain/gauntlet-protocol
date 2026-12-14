@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { catalog, defaults, run, validatePack, validateRegistry, type Pack, type Profile } from '../src/index.ts';
@@ -167,11 +167,18 @@ test('new pack refuses an invalid name and a directory outside the project', () 
       assert.throws(() => newPack({ name, cwd }), /Invalid pack name/);
     assert.throws(() => newPack({ name: 'ok', dir: '../outside', cwd }), /inside the project/);
     assert.throws(() => newPack({ name: 'ok', dir: '/abs', cwd }), /inside the project/);
+    const away = mkdtempSync(join(tmpdir(), 'new-pack-away-'));
+    symlinkSync(away, join(cwd, 'link'));
+    assert.throws(() => newPack({ name: 'ok', dir: 'link', cwd }), /inside the project/);
+    assert.throws(() => newPack({ name: 'ok', dir: 'link/deeper', cwd }), /inside the project/);
+    rmSync(away, { recursive: true, force: true });
     assert.equal(existsSync(join(cwd, 'examples')), false);
+    assert.equal(newPack({ name: 'ok', dir: '..dots', cwd }).pack, '..dots/ok-v1.json');
     const cli = spawnSync(process.execPath, ['bin/gauntlet.mjs', 'new-pack', '--name=Bad Name'], {
       encoding: 'utf8',
     });
     assert.notEqual(cli.status, 0);
+    assert.match(cli.stderr, /Invalid pack name/);
   } finally {
     rmSync(cwd, { recursive: true, force: true });
   }

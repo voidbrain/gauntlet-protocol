@@ -293,9 +293,10 @@ try {
         console.log(JSON.stringify({ index: out, cases: entries.length }));
       }
     }
-  } else if (command === 'new-pack')
+  } else if (command === 'new-pack') {
     console.log(JSON.stringify(newPack({ name: required('name'), ...(options.dir ? { dir: options.dir } : {}) })));
-  else if (command === 'compare')
+    console.log('Next: replace the example cases, then run npm run index:build and commit docs/test-index.md.');
+  } else if (command === 'compare')
     console.log(
       JSON.stringify(
         compare(

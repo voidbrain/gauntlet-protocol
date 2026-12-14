@@ -1,5 +1,5 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { validatePack } from './index.ts';
 
 const namePattern = /^[a-z][a-z0-9-]{0,40}$/;
@@ -62,8 +62,14 @@ export function newPack(options: { name: string; dir?: string; cwd?: string }): 
     throw Error('Invalid pack name: use lowercase letters, digits and hyphens, starting with a letter (40 at most)');
   const cwd = resolve(options.cwd ?? '.');
   const dir = resolve(cwd, options.dir ?? 'examples');
-  const inside = relative(cwd, dir);
-  if (isAbsolute(options.dir ?? '') || inside.startsWith('..') || isAbsolute(inside))
+  // The nearest existing folder, with links followed, must be inside the project too.
+  let existing = dir;
+  while (!existsSync(existing)) existing = dirname(existing);
+  const outside = (path: string, root: string) => {
+    const inside = relative(root, path);
+    return inside === '..' || inside.startsWith('..' + sep) || isAbsolute(inside);
+  };
+  if (isAbsolute(options.dir ?? '') || outside(dir, cwd) || outside(realpathSync(existing), realpathSync(cwd)))
     throw Error('Pack directory must be inside the project');
   const file = join(dir, `${name}-v1.json`);
   if (existsSync(file)) throw Error('Pack already exists: ' + relative(cwd, file));
@@ -77,7 +83,7 @@ export function newPack(options: { name: string; dir?: string; cwd?: string }): 
     const json = JSON.parse(readFileSync(manifest, 'utf8')) as { scripts?: Record<string, string> };
     for (const script of indexScripts) {
       const text = json.scripts?.[script];
-      if (text === undefined || !/--packs=\S+/.test(text)) continue;
+      if (text === undefined || !/--packs=\S+/.test(text) || text.includes(path)) continue;
       json.scripts![script] = text.replace(/--packs=\S+/, (list) => `${list},${path}`);
       indexed.push(script);
     }
