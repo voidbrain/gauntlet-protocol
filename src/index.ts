@@ -1812,6 +1812,7 @@ export function validateReport(input: unknown): Report {
   return v as unknown as Report;
 }
 export { catalog, catalogMarkdown, areas } from './catalog.ts';
+export { newPack } from './new-pack.ts';
 export { gradeDefects, validateDefects } from './defects.ts';
 export { checkToolReferences, countToolReferences, parseToolsSnapshot } from './tools.ts';
 export type { DefectExpectation, DefectGradeResult, SeededDefect } from './defects.ts';
