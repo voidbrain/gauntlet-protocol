@@ -36,5 +36,6 @@
     "ownerHours": 0,
     "ownerKind": "procedure"
   },
+  "category": "owner-check",
   "ownerLink": "docs/guides/release.md"
 }

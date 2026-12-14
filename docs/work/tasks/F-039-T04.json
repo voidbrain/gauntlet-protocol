@@ -38,6 +38,7 @@
     "ownerHours": 0.5,
     "ownerKind": "decision"
   },
+  "category": "owner-check",
   "prs": [
     {
       "pr": 139,
