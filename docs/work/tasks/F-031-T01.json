@@ -4,7 +4,7 @@
   "parent": "F-031",
   "title": "SBOM step in CI",
   "goal": "CI attaches a CycloneDX SBOM from the lock file",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "`ci.yml` generates the SBOM and uploads it as an artifact, action pinned by SHA",
     "The run shows the artifact"
