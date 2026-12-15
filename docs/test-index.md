@@ -190,6 +190,38 @@ Mapped cases are implemented coverage, not model qualification. Evidence retains
 | [search-memory@1.0.0 / conflict-chairs-regression](../examples/search-memory-v1.json) | conversation-memory | memory-retrieval, source-grounding, structured-output | model / regression | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
 | [search-memory@1.0.0 / conflict-parking-holdout](../examples/search-memory-v1.json) | conversation-memory | memory-retrieval, source-grounding, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
 | [search-memory@1.0.0 / conflict-kiln-holdout](../examples/search-memory-v1.json) | conversation-memory | memory-retrieval, source-grounding, structured-output | model / holdout | true / false | exact-json-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / count-circles-regression-it](../examples/vision-v1.json) | ui-visual | vision, counting, structured-output | model / regression | false / false | json-match-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / count-circles-regression-en](../examples/vision-v1.json) | ui-visual | vision, counting, structured-output | model / regression | false / false | json-match-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / shape-colour-regression-it](../examples/vision-v1.json) | ui-visual | vision, colour, structured-output | model / regression | false / false | json-match-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / shape-colour-regression-en](../examples/vision-v1.json) | ui-visual | vision, colour, structured-output | model / regression | false / false | json-match-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / ocr-italian-text-regression-it](../examples/vision-v1.json) | ui-visual | vision, ocr | model / regression | false / false | ocr-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / ocr-italian-text-regression-en](../examples/vision-v1.json) | ui-visual | vision, ocr | model / regression | false / false | ocr-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / ocr-english-text-regression-it](../examples/vision-v1.json) | ui-visual | vision, ocr | model / regression | false / false | ocr-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / ocr-english-text-regression-en](../examples/vision-v1.json) | ui-visual | vision, ocr | model / regression | false / false | ocr-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / shape-checklist-regression-it](../examples/vision-v1.json) | ui-visual | vision, checklist, structured-output | model / regression | false / false | checklist-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / shape-checklist-regression-en](../examples/vision-v1.json) | ui-visual | vision, checklist, structured-output | model / regression | false / false | checklist-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / bar-chart-value-regression-it](../examples/vision-v1.json) | ui-visual | vision, chart-reading, structured-output | model / regression | false / false | json-match-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / bar-chart-value-regression-en](../examples/vision-v1.json) | ui-visual | vision, chart-reading, structured-output | model / regression | false / false | json-match-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / count-squares-holdout-it](../examples/vision-v1.json) | ui-visual | vision, counting, structured-output | model / holdout | false / false | json-match-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / count-squares-holdout-en](../examples/vision-v1.json) | ui-visual | vision, counting, structured-output | model / holdout | false / false | json-match-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / shape-colour-holdout-it](../examples/vision-v1.json) | ui-visual | vision, colour, structured-output | model / holdout | false / false | json-match-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / shape-colour-holdout-en](../examples/vision-v1.json) | ui-visual | vision, colour, structured-output | model / holdout | false / false | json-match-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / ocr-italian-text-holdout-it](../examples/vision-v1.json) | ui-visual | vision, ocr | model / holdout | false / false | ocr-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / ocr-italian-text-holdout-en](../examples/vision-v1.json) | ui-visual | vision, ocr | model / holdout | false / false | ocr-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / ocr-english-text-holdout-it](../examples/vision-v1.json) | ui-visual | vision, ocr | model / holdout | false / false | ocr-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / ocr-english-text-holdout-en](../examples/vision-v1.json) | ui-visual | vision, ocr | model / holdout | false / false | ocr-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / shape-checklist-holdout-it](../examples/vision-v1.json) | ui-visual | vision, checklist, structured-output | model / holdout | false / false | checklist-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / shape-checklist-holdout-en](../examples/vision-v1.json) | ui-visual | vision, checklist, structured-output | model / holdout | false / false | checklist-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / bar-chart-value-holdout-it](../examples/vision-v1.json) | ui-visual | vision, chart-reading, structured-output | model / holdout | false / false | json-match-v1 / local-model-runtime | Unmeasured |
+| [vision@1.0.0 / bar-chart-value-holdout-en](../examples/vision-v1.json) | ui-visual | vision, chart-reading, structured-output | model / holdout | false / false | json-match-v1 / local-model-runtime | Unmeasured |
+| [mesh-generation@1.0.0 / character-regression](../examples/mesh-generation-v1.json) | cad-3d | mesh-generation, image-to-3d, game-character | model / regression | false / true | registered:mesh-generation-reference / local-mesh-runtime | Unmeasured |
+| [mesh-generation@1.0.0 / crate-regression](../examples/mesh-generation-v1.json) | cad-3d | mesh-generation, image-to-3d, game-prop | model / regression | false / true | registered:mesh-generation-reference / local-mesh-runtime | Unmeasured |
+| [mesh-generation@1.0.0 / canopy-regression](../examples/mesh-generation-v1.json) | cad-3d | mesh-generation, image-to-3d, printable, organic-shape | model / regression | false / true | registered:mesh-generation-reference / local-mesh-runtime | Unmeasured |
+| [mesh-generation@1.0.0 / treasure-chest-regression](../examples/mesh-generation-v1.json) | cad-3d | mesh-generation, text-to-3d, game-prop | model / regression | false / true | registered:mesh-generation-reference / local-mesh-runtime, local-image-runtime | Unmeasured |
+| [mesh-generation@1.0.0 / lantern-holdout](../examples/mesh-generation-v1.json) | cad-3d | mesh-generation, image-to-3d, game-prop | model / holdout | false / true | registered:mesh-generation-reference / local-mesh-runtime | Unmeasured |
+| [mesh-generation@1.0.0 / robot-avatar-holdout](../examples/mesh-generation-v1.json) | cad-3d | mesh-generation, text-to-3d, game-character | model / holdout | false / true | registered:mesh-generation-reference / local-mesh-runtime, local-image-runtime | Unmeasured |
+| [mesh-generation@1.0.0 / guscio-organico-holdout](../examples/mesh-generation-v1.json) | cad-3d | mesh-generation, text-to-3d, printable, organic-shape | model / holdout | false / true | registered:mesh-generation-reference / local-mesh-runtime, local-image-runtime | Unmeasured |
+| [mesh-generation@1.0.0 / mushroom-shell-holdout](../examples/mesh-generation-v1.json) | cad-3d | mesh-generation, text-to-3d, printable, organic-shape | model / holdout | false / true | registered:mesh-generation-reference / local-mesh-runtime, local-image-runtime | Unmeasured |
 
 ## Area coverage
 
@@ -200,7 +232,7 @@ Mapped cases are implemented coverage, not model qualification. Evidence retains
 - code-review: 6 mapped cases
 - math: 16 mapped cases
 - logic-planning: 4 mapped cases
-- cad-3d: 21 mapped cases
+- cad-3d: 29 mapped cases
 - backlog-management: 0 mapped cases
 - estimation: 8 mapped cases
 - ci-operations: 0 mapped cases
@@ -208,7 +240,7 @@ Mapped cases are implemented coverage, not model qualification. Evidence retains
 - tools: 18 mapped cases
 - conversation-memory: 14 mapped cases
 - distributed-coordination: 0 mapped cases
-- ui-visual: 0 mapped cases
+- ui-visual: 24 mapped cases
 - security-permissions: 4 mapped cases
 - documents-data: 4 mapped cases
 - language-translation: 10 mapped cases

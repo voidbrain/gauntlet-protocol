@@ -4,7 +4,7 @@
   "parent": "F-038",
   "title": "Cases: avatars, props and printable organic shapes",
   "goal": "examples/mesh-generation-v1.json has regression and holdout cases",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "About eight neutral invented cases: a stylised character for a web game (budget for example 20k triangles, one texture), props, and printable organic shapes (for example a canopy shell) with a closed-mesh requirement; text-to-3D cases chain the F-021 image generator; about half the prompts in Italian"
   ],
@@ -44,6 +44,10 @@
     {
       "pr": 139,
       "note": "plan"
+    },
+    {
+      "pr": 211,
+      "note": "queue GA2: cases"
     }
   ],
   "areas": [

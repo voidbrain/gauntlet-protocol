@@ -4,7 +4,7 @@
   "parent": "F-035",
   "title": "Pack file, runner and index entry",
   "goal": "examples/vision-v1.json validates and is indexed",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner decision 2026-11-26 in chat (relayed by the coordinator): \"undo the F-143 dependency, park F-142 with its possible uses, and open the Gauntlet pack record\"; Italian is required (the owner uses NERV in Italian).",
     "A failing acceptance test in test/packs.test.ts first; the pack in examples/vision-v1.json; its path in both index:build and check:index (package.json) and in the catalog test in test/evidence-tools.test.ts; npm run index:build (commit docs/test-index.md) and npm run check:index",
@@ -43,7 +43,12 @@
     "estimateAgentHours": 0.75
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 211,
+      "note": "queue GA2: pack, runner and index"
+    }
+  ],
   "areas": [
     "packs"
   ]

@@ -4,7 +4,7 @@ Proposal for the owner, drafted 2026-12-02 (`F-038-T01`). The `mesh-generation-v
 
 Owner request 2026-11-28 in the consumer session (`𖣂 nerv` chat): *"image to 3d, text to 3d … 3d avatar for web / gaming"*. `𖣂 nerv` is the first consumer; Gauntlet holds no consumer-specific state. Cloud services (such as Hunyuan3D 3.0 API or Meshy) are out of scope for a local pack.
 
-**Status: Waiting for owner approval (`F-038-T01`).** No runner, pack or model download starts until one runtime/generator option and grader choice are approved.
+**Status: decided 2026-12-15 (`F-038-T01`, closed).** The owner chose generator **TRELLIS.2**, runtime **A** (TRELLIS.2 through the local ComfyUI on loopback) and grader **D+V** as proposed (𖣂 NERV chat answering the #148 draft; then "a" = runtime A (ComfyUI) is final, PR #209). Options B and C are not taken. `F-038-T02` installs TRELLIS.2 in the existing ComfyUI and records its workflow, time per mesh and peak memory; `F-038-T03` builds the runner and grader.
 
 ## 1. Local runtimes and generators on Apple M3 Pro (36 GiB unified memory)
 
@@ -38,11 +38,9 @@ Deterministic gates run first; only meshes that pass all structural gates are se
 
 All CI tests use hand-built committed GLB fixtures (pass, open mesh, over-budget mesh, wrong-silhouette mesh) and a fake loopback runtime/judge; no real generator or weights run in CI.
 
-## 4. Decision needed from the owner
+## 4. Decision (owner, 2026-12-15)
 
-Please reply with:
+1. **Runtime / generator:** **A**, TRELLIS.2 (4B) through the local ComfyUI (`127.0.0.1:8188`). Owner words: "a" = runtime A (ComfyUI) is final; the open choice B is closed.
+2. **Grader:** **D+V** as proposed above, with the budgets and the silhouette threshold set per case and calibrated on the committed fixtures.
 
-1. **Runtime / generator:** **A** (TRELLIS.2 via ComfyUI MPS, recommended), **B** (TRELLIS.2 standalone `trellis-mac`), or **C** (Hunyuan3D 2.1).
-2. **Grader:** **D+V** as proposed above (or note any change to triangle/file-size budgets or silhouette IoU threshold).
-
-Once approved, `F-038-T02` installs the chosen generator on the Mac and measures real time-per-mesh and peak memory on one neutral image before `F-038-T03` builds the runner and grader.
+`F-038-T02` installs the generator on the Mac and measures real time per mesh and peak memory on one neutral image, and commits the ComfyUI workflow the runner submits; `F-038-T03` builds the runner and the deterministic grader.

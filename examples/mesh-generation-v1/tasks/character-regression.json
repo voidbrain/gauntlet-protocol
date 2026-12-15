@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "input": {
+    "image": "character-regression.png",
+    "sha256": "479032361591fa7aeee122d24d2500a9e4f3a296b4a04e51d3c10bced4fa612e"
+  },
+  "seed": 101,
+  "budget": {
+    "maxTriangles": 20000,
+    "maxBytes": 5242880
+  },
+  "texture": true,
+  "closed": false,
+  "silhouette": {
+    "minIoU": 0.7
+  }
+}

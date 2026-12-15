@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
-import { createReadStream, lstatSync } from 'node:fs';
-import type { Profile } from './index.ts';
+import { createReadStream, lstatSync, readFileSync } from 'node:fs';
+import type { Case, Profile } from './index.ts';
 import { toolRequest, type ToolDefinition } from './tool-call.ts';
 export interface Artifact {
   path: string;
@@ -195,6 +195,43 @@ export function compatibleBody(profile: Profile, messages: unknown, tools?: Tool
     if (value !== null) body[key] = value;
   if (profile.think !== null) body.chat_template_kwargs = { enable_thinking: profile.think };
   return body;
+}
+// F-035: a message's images are read from examples/ by path, checked against their sha256 (missing or changed is
+// "Image hash mismatch") and bounded (PNG, at most 1024 x 1024 and 512 KiB) before any model call. Ollama receives
+// base64 in the message's images list; an OpenAI-compatible runtime a content array with data URLs.
+export function imageMessages(messages: NonNullable<Case['messages']>, shape: 'ollama' | 'openai'): unknown[] {
+  return messages.map(({ images, ...message }) => {
+    if (!images) return message;
+    const encoded = images.map((image) => {
+      let bytes: Buffer;
+      try {
+        const url = new URL('../examples/' + image.path, import.meta.url);
+        if (!lstatSync(url).isFile()) throw Error('not a file');
+        bytes = readFileSync(url);
+      } catch {
+        throw Error('Image hash mismatch');
+      }
+      if (createHash('sha256').update(bytes).digest('hex') !== image.sha256) throw Error('Image hash mismatch');
+      if (
+        bytes.length > 524288 ||
+        bytes.length < 24 ||
+        !bytes.subarray(0, 16).equals(Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex')) ||
+        bytes.readUInt32BE(16) > 1024 ||
+        bytes.readUInt32BE(20) > 1024
+      )
+        throw Error('Image is not a bounded PNG');
+      return bytes.toString('base64');
+    });
+    return shape === 'ollama'
+      ? { ...message, images: encoded }
+      : {
+          ...message,
+          content: [
+            { type: 'text', text: message.content },
+            ...encoded.map((data) => ({ type: 'image_url', image_url: { url: 'data:image/png;base64,' + data } })),
+          ],
+        };
+  });
 }
 export async function ollamaStream(
   response: Response,

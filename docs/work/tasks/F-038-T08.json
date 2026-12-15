@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "F-038-T08",
+  "parent": "F-038",
+  "title": "Appearance judge (V): render views and reuse the F-021 judge",
+  "goal": "Meshes that pass the deterministic checks are judged for appearance by the pinned gemma4:12b judge",
+  "status": "planned",
+  "acceptance": [
+    "Follow-up found in F-038-T03 (2026-12-15): the D+V grader decided in docs/decisions/mesh-generation.md has its deterministic half; this step adds V. A failing test first: front, three-quarter and back views of a mesh software-rendered to PNG, deterministic bytes",
+    "Only meshes that pass every deterministic check go to the judge pinned in examples/image-generation-v1/judge.json (temperature 0, seed 0, thinking off) with the case's fixed yes/no checklist; a fake Ollama in CI; the judge is unloaded after its last request"
+  ],
+  "dependsOn": [
+    "F-038-T03"
+  ],
+  "resources": [
+    "examples/**",
+    "test/**",
+    "docs/**",
+    "docs/work/records/F-038.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm test",
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-15",
+    "agentHours": 2,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 211,
+      "note": "follow-up recorded"
+    }
+  ],
+  "areas": [
+    "packs"
+  ]
+}
