@@ -1,10 +1,10 @@
 # Gauntlet Protocol backlog
 
-Current work ledger, reviewed 15 December 2026 against main `e8f9d74`. Closed F-084 (F-084-T01) on its merged PR #204 and green CI: the 14.2.2 reconcile is on main. Closed in #214, the 14.4.0 reconcile, because `check:overlap` read the two reconcile steps as alike.
+Current work ledger, reviewed 15 December 2026 against main `196db95`. Closed F-085 (F-085-T01) on its merged PR #214 and green CI: the 14.4.0 reconcile is on main. Closed in the 14.5.0 reconcile (F-086), because `check:overlap` reads the two reconcile steps as alike.
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 30.5 h agent + 2.25 h owner across 35 open steps of 14 features and 3 other records. Generated from the task files.
+**Remaining effort:** 30.25 h agent + 2.25 h owner across 35 open steps of 14 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -374,37 +374,37 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
-### <a id="f-085"></a>[✨ F-085](#top)
+### <a id="f-086"></a>[✨ F-086](#top)
 
-**Reconcile Harness 14.2.2 -> 14.4.0**
+**Reconcile Harness 14.4.0 -> 14.5.0**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-085-T01 — Copy the changed files from v14.4.0, reconcile AGENTS and move the stamp (Implemented; verification pending).
+💻 **→** Next: F-086-T01 — Copy the changed files from v14.5.0 and move the stamp (Implemented; verification pending).
 
 | | |
 |---|---|
-| **Issue** | Harness v14.3.0 and v14.4.0 (2026-12-15) are agent-speed releases: the Claude Code guard refuses an unbriefed agent, a PR update and a manual merge (B-178, B-179); ci-status and check-freshness read optional mainWorkflows (F-146); merge-when-green reads a conflict again before the PR goes back (B-180); new.mjs skips IDs on unmerged pushed branches, about 5x faster (B-181); check-conventions treats a declared public API as used (B-182). This repository is on 14.2.2 |
+| **Issue** | Harness v14.5.0 (2026-12-15) is a minor released at agent speed: agent lanes free their installs (parallel-work.md "Free the lane's disk", the brief rule in tools/new.mjs), a new tools/worktree-sweep.mjs (npm run worktree:sweep; --check-disk is the free-disk guard), tools/install-deps.mjs refuses below disk.minFreeGB of free disk, and tools/check-freshness.mjs lists other worktrees holding installs (F-147). This repository is on 14.4.0 |
 | **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
-| **Check** | check-harness --strict matches v14.4.0; checks and CI green |
+| **Check** | check-harness --strict matches v14.5.0; checks and CI green |
 
 **Feature steps**
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-085-t01"></a>F-085-T01 — Copy the changed files from v14.4.0, reconcile AGENTS and move the stamp | — | 0 h | 0.5 h | Implemented; verification pending | maintenance | PR #214 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="f-086-t01"></a>F-086-T01 — Copy the changed files from v14.5.0 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #215 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-085.md)
+[Full notes & evidence](work/records/F-086.md)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-085-T01: PR #214 recorded. — |
+| PR / evidence | Steps: F-086-T01: PR #215 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-15 |
