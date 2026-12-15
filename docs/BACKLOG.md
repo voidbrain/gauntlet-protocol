@@ -17,9 +17,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-032-T02 — Agent tags the release carrying json-match (Planned).
+💻 **→** Next: F-032-T02 — Agent tags the release carrying json-match (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -31,7 +31,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-032-t02"></a>F-032-T02 — Agent tags the release carrying json-match | 0.5 h | 0 h | 0.5 h | Planned | runner-and-tools | PR #126 plan; PR #159 owner check became agent work |
+| 🟢 Small | <a id="f-032-t02"></a>F-032-T02 — Agent tags the release carrying json-match | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | runner-and-tools | PR #126 plan; PR #159 owner check became agent work; PR #210 queue GA: release evidence |
 | 🟢 Small | **Total** | 2.5 h | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
 
 <details><summary>Done steps (1)</summary>
@@ -49,7 +49,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-032-T01: PR #126 plan; PR #181 implemented; awaiting CI · F-032-T02: PR #126 plan; PR #159 owner check became agent work. — |
+| PR / evidence | Steps: F-032-T01: PR #126 plan; PR #181 implemented; awaiting CI · F-032-T02: PR #126 plan; PR #159 owner check became agent work; PR #210 queue GA: release evidence. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -671,7 +671,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | 🟢 Small | <a id="f-035-t01"></a>F-035-T01 — Design: image-case format, fixtures and graders | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | — | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03) | packs | PR #205 queue G: design |
 | 🟢 Small | <a id="f-035-t02"></a>F-035-T02 — OCR-with-tolerance and checklist graders (failing test first) | 1 h | 0 h | 1 h | Implemented; verification pending | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs | PR #208 queue GBP: graders |
 | 🟢 Small | <a id="f-035-t03"></a>F-035-T03 — Fixture images drawn by code | 1 h | 0 h | 1 h | Implemented; verification pending | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs | PR #208 queue GBP: fixtures |
-| 🟢 Small | <a id="f-035-t04"></a>F-035-T04 — Cases: image plus question, Italian and English | 1 h | 0 h | 1 h | Planned | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03) | [F-035-T05](#f-035-t05) | packs | — |
+| 🟢 Small | <a id="f-035-t04"></a>F-035-T04 — Cases: image plus question, Italian and English | 1 h | 0 h | 1 h | Implemented; verification pending | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03) | [F-035-T05](#f-035-t05) | packs | PR #210 queue GA: cases |
 | 🟢 Small | <a id="f-035-t05"></a>F-035-T05 — Pack file, runner and index entry | 0.75 h | 0 h | 0.75 h | Planned | [F-035-T04](#f-035-t04) | [F-035-T06](#f-035-t06) | packs | — |
 | 🟢 Small | <a id="f-035-t06"></a>F-035-T06 — Run the pack against gemma4:12b | 0.5 h | 0 h | 0.5 h | Planned | [F-035-T05](#f-035-t05) | [F-035-T07](#f-035-t07) | packs | — |
 | 🟢 Small | <a id="f-035-t07"></a>F-035-T07 — Agent tags the release carrying vision-v1 | 0.5 h | 0 h | 0.5 h | Planned | [F-035-T06](#f-035-t06) | — | packs | PR #159 owner check became agent work |
@@ -684,7 +684,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-035-T01: PR #205 queue G: design · F-035-T02: PR #208 queue GBP: graders · F-035-T03: PR #208 queue GBP: fixtures · F-035-T07: PR #159 owner check became agent work. — |
+| PR / evidence | Steps: F-035-T01: PR #205 queue G: design · F-035-T02: PR #208 queue GBP: graders · F-035-T03: PR #208 queue GBP: fixtures · F-035-T04: PR #210 queue GA: cases · F-035-T07: PR #159 owner check became agent work. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
