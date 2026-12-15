@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "mesh-generation",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "character-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "mesh-generation",
+        "image-to-3d",
+        "game-character"
+      ],
+      "critical": false,
+      "expensive": true,
+      "runner": "mesh-generation-reference",
+      "area": "cad-3d",
+      "requirements": [
+        "local-mesh-runtime"
+      ]
+    },
+    {
+      "id": "crate-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "mesh-generation",
+        "image-to-3d",
+        "game-prop"
+      ],
+      "critical": false,
+      "expensive": true,
+      "runner": "mesh-generation-reference",
+      "area": "cad-3d",
+      "requirements": [
+        "local-mesh-runtime"
+      ]
+    },
+    {
+      "id": "canopy-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "mesh-generation",
+        "image-to-3d",
+        "printable",
+        "organic-shape"
+      ],
+      "critical": false,
+      "expensive": true,
+      "runner": "mesh-generation-reference",
+      "area": "cad-3d",
+      "requirements": [
+        "local-mesh-runtime"
+      ]
+    },
+    {
+      "id": "treasure-chest-regression",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "mesh-generation",
+        "text-to-3d",
+        "game-prop"
+      ],
+      "critical": false,
+      "expensive": true,
+      "runner": "mesh-generation-reference",
+      "area": "cad-3d",
+      "requirements": [
+        "local-mesh-runtime",
+        "local-image-runtime"
+      ]
+    },
+    {
+      "id": "lantern-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "mesh-generation",
+        "image-to-3d",
+        "game-prop"
+      ],
+      "critical": false,
+      "expensive": true,
+      "runner": "mesh-generation-reference",
+      "area": "cad-3d",
+      "requirements": [
+        "local-mesh-runtime"
+      ]
+    },
+    {
+      "id": "robot-avatar-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "mesh-generation",
+        "text-to-3d",
+        "game-character"
+      ],
+      "critical": false,
+      "expensive": true,
+      "runner": "mesh-generation-reference",
+      "area": "cad-3d",
+      "requirements": [
+        "local-mesh-runtime",
+        "local-image-runtime"
+      ]
+    },
+    {
+      "id": "guscio-organico-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "mesh-generation",
+        "text-to-3d",
+        "printable",
+        "organic-shape"
+      ],
+      "critical": false,
+      "expensive": true,
+      "runner": "mesh-generation-reference",
+      "area": "cad-3d",
+      "requirements": [
+        "local-mesh-runtime",
+        "local-image-runtime"
+      ]
+    },
+    {
+      "id": "mushroom-shell-holdout",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "mesh-generation",
+        "text-to-3d",
+        "printable",
+        "organic-shape"
+      ],
+      "critical": false,
+      "expensive": true,
+      "runner": "mesh-generation-reference",
+      "area": "cad-3d",
+      "requirements": [
+        "local-mesh-runtime",
+        "local-image-runtime"
+      ]
+    }
+  ]
+}

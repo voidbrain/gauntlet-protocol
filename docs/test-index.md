@@ -214,6 +214,14 @@ Mapped cases are implemented coverage, not model qualification. Evidence retains
 | [vision@1.0.0 / shape-checklist-holdout-en](../examples/vision-v1.json) | ui-visual | vision, checklist, structured-output | model / holdout | false / false | checklist-v1 / local-model-runtime | Unmeasured |
 | [vision@1.0.0 / bar-chart-value-holdout-it](../examples/vision-v1.json) | ui-visual | vision, chart-reading, structured-output | model / holdout | false / false | json-match-v1 / local-model-runtime | Unmeasured |
 | [vision@1.0.0 / bar-chart-value-holdout-en](../examples/vision-v1.json) | ui-visual | vision, chart-reading, structured-output | model / holdout | false / false | json-match-v1 / local-model-runtime | Unmeasured |
+| [mesh-generation@1.0.0 / character-regression](../examples/mesh-generation-v1.json) | cad-3d | mesh-generation, image-to-3d, game-character | model / regression | false / true | registered:mesh-generation-reference / local-mesh-runtime | Unmeasured |
+| [mesh-generation@1.0.0 / crate-regression](../examples/mesh-generation-v1.json) | cad-3d | mesh-generation, image-to-3d, game-prop | model / regression | false / true | registered:mesh-generation-reference / local-mesh-runtime | Unmeasured |
+| [mesh-generation@1.0.0 / canopy-regression](../examples/mesh-generation-v1.json) | cad-3d | mesh-generation, image-to-3d, printable, organic-shape | model / regression | false / true | registered:mesh-generation-reference / local-mesh-runtime | Unmeasured |
+| [mesh-generation@1.0.0 / treasure-chest-regression](../examples/mesh-generation-v1.json) | cad-3d | mesh-generation, text-to-3d, game-prop | model / regression | false / true | registered:mesh-generation-reference / local-mesh-runtime, local-image-runtime | Unmeasured |
+| [mesh-generation@1.0.0 / lantern-holdout](../examples/mesh-generation-v1.json) | cad-3d | mesh-generation, image-to-3d, game-prop | model / holdout | false / true | registered:mesh-generation-reference / local-mesh-runtime | Unmeasured |
+| [mesh-generation@1.0.0 / robot-avatar-holdout](../examples/mesh-generation-v1.json) | cad-3d | mesh-generation, text-to-3d, game-character | model / holdout | false / true | registered:mesh-generation-reference / local-mesh-runtime, local-image-runtime | Unmeasured |
+| [mesh-generation@1.0.0 / guscio-organico-holdout](../examples/mesh-generation-v1.json) | cad-3d | mesh-generation, text-to-3d, printable, organic-shape | model / holdout | false / true | registered:mesh-generation-reference / local-mesh-runtime, local-image-runtime | Unmeasured |
+| [mesh-generation@1.0.0 / mushroom-shell-holdout](../examples/mesh-generation-v1.json) | cad-3d | mesh-generation, text-to-3d, printable, organic-shape | model / holdout | false / true | registered:mesh-generation-reference / local-mesh-runtime, local-image-runtime | Unmeasured |
 
 ## Area coverage
 
@@ -224,7 +232,7 @@ Mapped cases are implemented coverage, not model qualification. Evidence retains
 - code-review: 6 mapped cases
 - math: 16 mapped cases
 - logic-planning: 4 mapped cases
-- cad-3d: 21 mapped cases
+- cad-3d: 29 mapped cases
 - backlog-management: 0 mapped cases
 - estimation: 8 mapped cases
 - ci-operations: 0 mapped cases

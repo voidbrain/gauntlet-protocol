@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "input": {
+    "prompt": "Un piccolo robot stilizzato per un videogioco web, in piedi con le braccia lungo i fianchi, vista frontale, centrato, intero, su sfondo bianco uniforme.",
+    "seed": 202
+  },
+  "seed": 106,
+  "budget": {
+    "maxTriangles": 20000,
+    "maxBytes": 5242880
+  },
+  "texture": true,
+  "closed": false,
+  "silhouette": {
+    "minIoU": 0.7
+  }
+}

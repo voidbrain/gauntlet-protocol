@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "input": {
+    "prompt": "A stylised wooden treasure chest for a web game, closed lid, front view, centred, whole object visible, on a plain white background.",
+    "seed": 201
+  },
+  "seed": 104,
+  "budget": {
+    "maxTriangles": 10000,
+    "maxBytes": 3145728
+  },
+  "texture": true,
+  "closed": false,
+  "silhouette": {
+    "minIoU": 0.7
+  }
+}

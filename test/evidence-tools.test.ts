@@ -149,7 +149,8 @@ test('generated catalog maps cases and evidence without claiming unmeasured area
     estimation = validatePack(JSON.parse(readFileSync('examples/estimation-v1.json', 'utf8'))),
     research = validatePack(JSON.parse(readFileSync('examples/research-v1.json', 'utf8'))),
     searchMemory = validatePack(JSON.parse(readFileSync('examples/search-memory-v1.json', 'utf8'))),
-    vision = validatePack(JSON.parse(readFileSync('examples/vision-v1.json', 'utf8')));
+    vision = validatePack(JSON.parse(readFileSync('examples/vision-v1.json', 'utf8'))),
+    meshGeneration = validatePack(JSON.parse(readFileSync('examples/mesh-generation-v1.json', 'utf8')));
   assert.equal(
     generated,
     catalogMarkdown(
@@ -175,6 +176,7 @@ test('generated catalog maps cases and evidence without claiming unmeasured area
         research,
         searchMemory,
         vision,
+        meshGeneration,
       ]),
       {
         'neutral-smoke': '../examples/smoke-v1.json',
@@ -198,6 +200,7 @@ test('generated catalog maps cases and evidence without claiming unmeasured area
         'research': '../examples/research-v1.json',
         'search-memory': '../examples/search-memory-v1.json',
         vision: '../examples/vision-v1.json',
+        'mesh-generation': '../examples/mesh-generation-v1.json',
       },
     ),
   );

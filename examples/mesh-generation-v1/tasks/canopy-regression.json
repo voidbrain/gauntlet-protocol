@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "input": {
+    "image": "canopy-regression.png",
+    "sha256": "2a05ad60006b112d7c525044dfad13b34949b8ec832c6c1e2faca9fb6c9496b4"
+  },
+  "seed": 103,
+  "budget": {
+    "maxTriangles": 100000,
+    "maxBytes": 20971520
+  },
+  "texture": false,
+  "closed": true,
+  "silhouette": {
+    "minIoU": 0.7
+  }
+}

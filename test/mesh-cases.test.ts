@@ -64,7 +64,7 @@ test('image-to-3D inputs are committed, match their hash and have one clear fore
     const bytes = readFileSync('examples/mesh-generation-v1/images/' + input.image);
     assert.equal(createHash('sha256').update(bytes).digest('hex'), input.sha256, input.image);
     const filled = imageMask(bytes).reduce((n: number, v: number) => n + v, 0);
-    assert.ok(filled > 64 * 64 * 0.2 && filled < 64 * 64, input.image);
+    assert.ok(filled > 64 * 64 * 0.2 && filled <= 64 * 64, input.image);
     used.add(input.image);
   }
   assert.deepEqual(

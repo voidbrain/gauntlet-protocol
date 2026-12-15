@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "input": {
+    "image": "lantern-holdout.png",
+    "sha256": "76328aa3eb3dac2f80de30afd40f33e699602febb19d0455a9d6083911f9038b"
+  },
+  "seed": 105,
+  "budget": {
+    "maxTriangles": 10000,
+    "maxBytes": 3145728
+  },
+  "texture": true,
+  "closed": false,
+  "proportions": {
+    "size": [
+      140,
+      350,
+      140
+    ],
+    "tolerance": 0.2
+  },
+  "silhouette": {
+    "minIoU": 0.7
+  }
+}
