@@ -207,3 +207,7 @@ Closing sweep, records only ([#192](https://github.com/voidbrain/gauntlet-protoc
 ## 2026-12-15 — main `e8f9d74`
 
 Closed F-084 (F-084-T01) on its merged PR #204 and green CI: the 14.2.2 reconcile is on main. Closed in #214, the 14.4.0 reconcile, because `check:overlap` read the two reconcile steps as alike.
+
+## 2026-12-15 — main `196db95`
+
+Closed F-085 (F-085-T01) on its merged PR #214 and green CI: the 14.4.0 reconcile is on main. Closed in the 14.5.0 reconcile (F-086), because `check:overlap` reads the two reconcile steps as alike.
