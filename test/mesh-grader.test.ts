@@ -26,7 +26,7 @@ test('the reference mesh passes every check', () => {
   assert.deepEqual(result.failures, []);
   assert.equal(result.checks, 7);
   assert.equal(result.measures.triangles, 12);
-  assert.ok(result.measures.iou >= 0.95, String(result.measures.iou));
+  assert.ok(result.measures.iou! >= 0.95, String(result.measures.iou));
 });
 
 test('an open mesh, an over-budget mesh and a wrong silhouette fail, each naming its check', () => {
@@ -35,7 +35,7 @@ test('an open mesh, an over-budget mesh and a wrong silhouette fail, each naming
   const wide = grade(glb(boxTriangles([2, 1, 1])));
   assert.equal(wide.status, 'failed');
   assert.ok(wide.failures.includes('silhouette'), JSON.stringify(wide));
-  assert.ok(wide.measures.iou < 0.5, String(wide.measures.iou));
+  assert.ok(wide.measures.iou! < 0.5, String(wide.measures.iou));
 });
 
 test('a mesh without a texture, an oversize file and bytes that are not a GLB fail', () => {
