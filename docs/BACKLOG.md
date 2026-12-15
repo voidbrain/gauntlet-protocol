@@ -1,64 +1,15 @@
 # Gauntlet Protocol backlog
 
-Current work ledger, reviewed 15 December 2026 against main `757b91a`. Closing sweep for 0.12.0, records only ([#207](https://github.com/voidbrain/gauntlet-protocol/pull/207)): PRs #189–#206 merged on green CI; released 0.12.0 (tag v0.12.0, owner OK 2026-12-15); closed F-021, F-023, F-024, F-025; F-038-T01 owner decision recorded.
+Current work ledger, reviewed 15 December 2026 against main `36c3f86`. Closing sweep for 0.13.0, records only ([#213](https://github.com/voidbrain/gauntlet-protocol/pull/213)): PRs #207–#212 merged on green CI; released 0.13.0 (tag v0.13.0, owner standing OK 2026-12-15); closed B-006-T04, F-035-T07, F-032-T02 and F-032.
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 31.75 h agent + 2.25 h owner across 38 open steps of 15 features and 3 other records. Generated from the task files.
+**Remaining effort:** 30.25 h agent + 2.25 h owner across 35 open steps of 14 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
 
 Bugs (B-) and features (F-) in one list, most urgent first.
-
-### <a id="f-032"></a>[✨ F-032](#top)
-
-**json-match grader: ignored paths, numeric tolerance, order-free arrays**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-032-T02 — Agent tags the release carrying json-match (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | `exact-json-v1` is a deep, order-sensitive equality (`src/index.ts:1234`, `isDeepStrictEqual`), so a correct answer whose free text or free numbers differ fails: openbando's command batches (free `reply` and positions), fpvbuddy's several batteries in one phrase, nerv's planner actions with free-text arguments such as a reminder title, and research-v1's cited source ids (a set) cannot be graded fairly. The consumers' cases are in Italian and English, so the free text is often Italian. Owner decision 2026-11-26 in chat: "ok to all" (accepts proposals 1 to 3 of the shared-asset review, coordinator:F-016-T09); same message: "nerv and all modules will need to work with Italian". |
-| **Reproduce** | A fixture whose answer differs from the expected only in `reply` text, or in array order, fails `exact-json-v1`. |
-| **Check** | A new expected kind (`json-match`) with declared ignored paths, per-path numeric ranges and order-free arrays; deterministic, proven by fixtures (pass and fail per rule, including Italian free text with accents under an ignored path); validated by `gauntlet validate`; documented in PROTOCOL; a tagged release. Consumers (openbando:F-057, fpvbuddy:F-022, nerv:F-120-T09) adopt through their pin. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-032-t02"></a>F-032-T02 — Agent tags the release carrying json-match | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | runner-and-tools | PR #126 plan; PR #159 owner check became agent work; PR #210 queue GA: release evidence |
-| 🟢 Small | **Total** | 2.5 h | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-032-t01"></a>F-032-T01 — json-match grader with fixtures and PROTOCOL text | 2 h | 0 h | Completed | PR #126 plan; PR #181 implemented; awaiting CI |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-032.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-032-T01: PR #126 plan; PR #181 implemented; awaiting CI · F-032-T02: PR #126 plan; PR #159 owner check became agent work; PR #210 queue GA: release evidence. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-11-27 |
-
-</details>
-
----
 
 ### <a id="b-006"></a>[🐞 B-006](#top)
 
@@ -66,7 +17,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: B-006-T05 — The bilingual prompts name the JSON keys (failing test first) (Implemented; verification pending).
 
@@ -81,17 +32,17 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="b-006-t05"></a>B-006-T05 — The bilingual prompts name the JSON keys (failing test first) | — | 0 h | 1 h | Implemented; verification pending | — | [B-006-T06](#b-006-t06) | packs | PR #186 plan; PR #194 implemented; awaiting CI |
-| 🟢 Small | <a id="b-006-t06"></a>B-006-T06 — Re-measure gemma4:12b on the pack with named keys | — | 0 h | 0.5 h | Planned | [B-006-T05](#b-006-t05) | [B-006-T04](#b-006-t04) | packs | PR #186 plan |
-| 🟢 Small | <a id="b-006-t04"></a>B-006-T04 — Agent tags the release carrying the fixed bilingual pack | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | [B-006-T06](#b-006-t06) | — | packs | PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #133 plan; PR #159 owner check became agent work; PR #186 depends on T06 |
-| 🟡 Medium | **Total** | 3 h (4 of 6 steps) | 0 h (0 of 6 steps recorded) | 2 h | 3 of 6 completed | | | | |
+| 🟢 Small | <a id="b-006-t06"></a>B-006-T06 — Re-measure gemma4:12b on the pack with named keys | — | 0 h | 0.5 h | Planned | [B-006-T05](#b-006-t05) | — | packs | PR #186 plan |
+| 🟡 Medium | **Total** | 3 h (4 of 6 steps) | 0 h (0 of 6 steps recorded) | 1.5 h | 4 of 6 completed | | | | |
 
-<details><summary>Done steps (3)</summary>
+<details><summary>Done steps (4)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | 🟢 Small | <a id="b-006-t01"></a>B-006-T01 — Design: how a free-text reply is graded by meaning, Italian and English | 0.5 h | 0 h | Verified | PR #133 plan; PR #137 fix |
 | 🟢 Small | <a id="b-006-t02"></a>B-006-T02 — Grade the reply by meaning (failing test first) | 1.5 h | 0 h | Verified | PR #133 plan; PR #137 fix |
 | — | <a id="b-006-t03"></a>B-006-T03 — Re-measure gemma4:12b on the fixed pack and record it | 0.5 h | 0 h | Completed | PR #133 plan; PR #186 re-measure |
+| — | <a id="b-006-t04"></a>B-006-T04 — Agent tags the release carrying the fixed bilingual pack | 0.5 h | 0 h | Completed | PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #133 plan; PR #159 owner check became agent work; PR #186 depends on T06 |
 
 </details>
 
@@ -654,7 +605,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🔴 Large | 5.5 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🔴 Large | 5 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-035-T01 — Design: image-case format, fixtures and graders (Implemented; verification pending).
 
@@ -673,9 +624,16 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | 🟢 Small | <a id="f-035-t03"></a>F-035-T03 — Fixture images drawn by code | 1 h | 0 h | 1 h | Implemented; verification pending | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs | PR #208 queue GBP: fixtures |
 | 🟢 Small | <a id="f-035-t04"></a>F-035-T04 — Cases: image plus question, Italian and English | 1 h | 0 h | 1 h | Implemented; verification pending | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03) | [F-035-T05](#f-035-t05) | packs | PR #210 queue GA: cases |
 | 🟢 Small | <a id="f-035-t05"></a>F-035-T05 — Pack file, runner and index entry | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | [F-035-T04](#f-035-t04) | [F-035-T06](#f-035-t06) | packs | PR #211 queue GA2: pack, runner and index |
-| 🟢 Small | <a id="f-035-t06"></a>F-035-T06 — Run the pack against gemma4:12b | 0.5 h | 0 h | 0.5 h | Planned | [F-035-T05](#f-035-t05) | [F-035-T07](#f-035-t07) | packs | — |
-| 🟢 Small | <a id="f-035-t07"></a>F-035-T07 — Agent tags the release carrying vision-v1 | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | [F-035-T06](#f-035-t06) | — | packs | PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #159 owner check became agent work |
-| 🔴 Large | **Total** | 5.5 h | 0 h (0 of 7 steps recorded) | 5.5 h | 0 of 7 completed | | | | |
+| 🟢 Small | <a id="f-035-t06"></a>F-035-T06 — Run the pack against gemma4:12b | 0.5 h | 0 h | 0.5 h | Planned | [F-035-T05](#f-035-t05) | — | packs | — |
+| 🔴 Large | **Total** | 5.5 h | 0 h (0 of 7 steps recorded) | 5 h | 1 of 7 completed | | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-035-t07"></a>F-035-T07 — Agent tags the release carrying vision-v1 | 0.5 h | 0 h | Completed | PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #159 owner check became agent work |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>

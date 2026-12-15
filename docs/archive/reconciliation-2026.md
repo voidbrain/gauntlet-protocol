@@ -180,6 +180,12 @@ Health sweep #172: PRs #143–#171 (27) merged with no failing check. Harness re
 
 Conversion check: the backlog built at 0ca9474 and at 454b422 (after #171) compared per record: no step row lost its status, PRs or dependencies (rows gained the agent column only); every record PR reference is still in the JSON and prose sources; B-007, B-008 and F-034 were already closed and #171 archived them.
 
+## 2026-12-15 — main `36c3f86`
+
+Closing sweep for 0.13.0, records only ([#213](https://github.com/voidbrain/gauntlet-protocol/pull/213)): PRs #207–#212 merged on green CI; released 0.13.0 (tag v0.13.0, owner standing OK 2026-12-15); closed B-006-T04, F-035-T07, F-032-T02 and F-032.
+
+#207: closing sweep (records only); #212: the 0.13.0 release. Other PRs as their records name them.
+
 ## 2026-12-15 — main `757b91a`
 
 Closing sweep for 0.12.0, records only ([#207](https://github.com/voidbrain/gauntlet-protocol/pull/207)): PRs #189–#206 merged on green CI; released 0.12.0 (tag v0.12.0, owner OK 2026-12-15); closed F-021, F-023, F-024, F-025; F-038-T01 owner decision recorded.
