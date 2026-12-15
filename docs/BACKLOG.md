@@ -4,7 +4,7 @@ Current work ledger, reviewed 15 December 2026 against main `757b91a`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 30.75 h agent + 2.25 h owner across 38 open steps of 15 features and 3 other records. Generated from the task files.
+**Remaining effort:** 31.75 h agent + 2.25 h owner across 38 open steps of 15 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -672,7 +672,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | 🟢 Small | <a id="f-035-t02"></a>F-035-T02 — OCR-with-tolerance and checklist graders (failing test first) | 1 h | 0 h | 1 h | Implemented; verification pending | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs | PR #208 queue GBP: graders |
 | 🟢 Small | <a id="f-035-t03"></a>F-035-T03 — Fixture images drawn by code | 1 h | 0 h | 1 h | Implemented; verification pending | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs | PR #208 queue GBP: fixtures |
 | 🟢 Small | <a id="f-035-t04"></a>F-035-T04 — Cases: image plus question, Italian and English | 1 h | 0 h | 1 h | Implemented; verification pending | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03) | [F-035-T05](#f-035-t05) | packs | PR #210 queue GA: cases |
-| 🟢 Small | <a id="f-035-t05"></a>F-035-T05 — Pack file, runner and index entry | 0.75 h | 0 h | 0.75 h | Planned | [F-035-T04](#f-035-t04) | [F-035-T06](#f-035-t06) | packs | — |
+| 🟢 Small | <a id="f-035-t05"></a>F-035-T05 — Pack file, runner and index entry | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | [F-035-T04](#f-035-t04) | [F-035-T06](#f-035-t06) | packs | PR #211 queue GA2: pack, runner and index |
 | 🟢 Small | <a id="f-035-t06"></a>F-035-T06 — Run the pack against gemma4:12b | 0.5 h | 0 h | 0.5 h | Planned | [F-035-T05](#f-035-t05) | [F-035-T07](#f-035-t07) | packs | — |
 | 🟢 Small | <a id="f-035-t07"></a>F-035-T07 — Agent tags the release carrying vision-v1 | 0.5 h | 0 h | 0.5 h | Planned | [F-035-T06](#f-035-t06) | — | packs | PR #159 owner check became agent work |
 | 🔴 Large | **Total** | 5.5 h | 0 h (0 of 7 steps recorded) | 5.5 h | 0 of 7 completed | | | | |
@@ -684,7 +684,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-035-T01: PR #205 queue G: design · F-035-T02: PR #208 queue GBP: graders · F-035-T03: PR #208 queue GBP: fixtures · F-035-T04: PR #210 queue GA: cases · F-035-T07: PR #159 owner check became agent work. — |
+| PR / evidence | Steps: F-035-T01: PR #205 queue G: design · F-035-T02: PR #208 queue GBP: graders · F-035-T03: PR #208 queue GBP: fixtures · F-035-T04: PR #210 queue GA: cases · F-035-T05: PR #211 queue GA2: pack, runner and index · F-035-T07: PR #159 owner check became agent work. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -701,9 +701,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🔴 Large | 5.75 h agent + 0.5 h owner | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🔴 Large | 6.75 h agent + 0.5 h owner | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-038-T01 — Design: runtime, generators and mesh grader (Planned).
+💻 **→** Next: F-038-T02 — Agent: install the chosen image-to-3D generator and run one example (Planned).
 
 | | |
 |---|---|
@@ -715,18 +715,19 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-038-t01"></a>F-038-T01 — Design: runtime, generators and mesh grader | 1 h | 0 h | 1 h | Planned | — | [F-038-T02](#f-038-t02), [F-038-T03](#f-038-t03) | packs | 🤖 | PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval |
-| 🟢 Small | <a id="f-038-t02"></a>F-038-T02 — Agent: install the chosen image-to-3D generator and run one example | 0.5 h | 0 h | 0.5 h | Planned | [F-038-T01](#f-038-t01) | [F-038-T05](#f-038-t05) | packs | ⏳ 🤖 | PR #139 plan; PR #159 owner check became agent work |
-| 🟡 Medium | <a id="f-038-t03"></a>F-038-T03 — Runner and deterministic mesh grader with fixtures | 2.5 h | 0 h | 2.5 h | Planned | [F-038-T01](#f-038-t01) | [F-038-T04](#f-038-t04) | packs | ⏳ 🤖 | PR #139 plan |
-| 🟢 Small | <a id="f-038-t04"></a>F-038-T04 — Cases: avatars, props and printable organic shapes | 1 h | 0 h | 1 h | Planned | [F-038-T03](#f-038-t03) | [F-038-T05](#f-038-t05) | packs | ⏳ 🤖 | PR #139 plan |
+| 🟢 Small | <a id="f-038-t02"></a>F-038-T02 — Agent: install the chosen image-to-3D generator and run one example | 0.5 h | 0 h | 0.5 h | Planned | — | [F-038-T05](#f-038-t05) | packs | 🤖 | PR #139 plan; PR #159 owner check became agent work |
+| 🟡 Medium | <a id="f-038-t03"></a>F-038-T03 — Runner and deterministic mesh grader with fixtures | 2.5 h | 0 h | 2.5 h | Implemented; verification pending | — | [F-038-T04](#f-038-t04), [F-038-T08](#f-038-t08) | packs | 🤖 | PR #139 plan; PR #211 queue GA2: runner and deterministic grader |
+| 🟢 Small | <a id="f-038-t04"></a>F-038-T04 — Cases: avatars, props and printable organic shapes | 1 h | 0 h | 1 h | Implemented; verification pending | [F-038-T03](#f-038-t03) | [F-038-T05](#f-038-t05) | packs | 🤖 | PR #139 plan; PR #211 queue GA2: cases |
 | 🟢 Small | <a id="f-038-t05"></a>F-038-T05 — Night run of the mesh pack | 0.75 h | 0 h | 0.75 h | Planned | [F-038-T04](#f-038-t04), [F-038-T02](#f-038-t02) | [F-038-T06](#f-038-t06) | packs | ⏳ 🤖 | PR #139 plan |
 | 🟢 Small | <a id="f-038-t06"></a>F-038-T06 — Owner visual review of generated meshes | — | 0 h | 0.5 h owner | Planned | [F-038-T05](#f-038-t05) | — | packs | ⏳ 🤖 | PR #139 plan |
-| 🔴 Large | **Total** | 5.75 h (5 of 7 steps) | 0 h (0 of 7 steps recorded) | 5.75 h agent + 0.5 h owner | 1 of 7 completed | | | | | |
+| 🟡 Medium | <a id="f-038-t08"></a>F-038-T08 — Appearance judge (V): render views and reuse the F-021 judge | 2 h | 0 h | 2 h | Planned | [F-038-T03](#f-038-t03) | — | packs | ⏳ 🤖 | PR #211 follow-up recorded |
+| 🔴 Large | **Total** | 7.75 h (6 of 8 steps) | 0 h (0 of 8 steps recorded) | 6.75 h agent + 0.5 h owner | 2 of 8 completed | | | | | |
 
-<details><summary>Done steps (1)</summary>
+<details><summary>Done steps (2)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
+| — | <a id="f-038-t01"></a>F-038-T01 — Design: runtime, generators and mesh grader | 1 h | 0 h | Completed | PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval; PR #211 decision recorded |
 | — | <a id="f-038-t07"></a>F-038-T07 — Owner approves the mesh-generation option and the D+V grader | — | 0 h | Completed | PR #171 added at the 13.1.1 reconcile from the record's Decision cue |
 
 </details>
@@ -738,7 +739,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-038-T01: PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval · F-038-T02: PR #139 plan; PR #159 owner check became agent work · F-038-T03: PR #139 plan · F-038-T04: PR #139 plan · F-038-T05: PR #139 plan · F-038-T06: PR #139 plan · F-038-T07: PR #171 added at the 13.1.1 reconcile from the record's Decision cue. — |
+| PR / evidence | Steps: F-038-T01: PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval; PR #211 decision recorded · F-038-T02: PR #139 plan; PR #159 owner check became agent work · F-038-T03: PR #139 plan; PR #211 queue GA2: runner and deterministic grader · F-038-T04: PR #139 plan; PR #211 queue GA2: cases · F-038-T05: PR #139 plan · F-038-T06: PR #139 plan · F-038-T07: PR #171 added at the 13.1.1 reconcile from the record's Decision cue · F-038-T08: PR #211 follow-up recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-28 |

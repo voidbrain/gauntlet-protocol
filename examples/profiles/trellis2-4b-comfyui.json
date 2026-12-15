@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "trellis2-4b-comfyui",
+  "model": "trellis.2-4b",
+  "quantization": "bf16",
+  "endpoint": "http://127.0.0.1:8188",
+  "context": 1024,
+  "maxOutputTokens": 1,
+  "temperature": null,
+  "topP": null,
+  "topK": null,
+  "seed": null,
+  "think": null,
+  "parallel": 1,
+  "hardware": "apple-m3-pro-36g-shared-ram",
+  "cache": "comfyui-unloaded-after-batch"
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "input": {
+    "prompt": "Una conchiglia stilizzata dalla forma organica e liscia, pensata per la stampa 3D, vista frontale, centrata, intera, su sfondo bianco uniforme.",
+    "seed": 203
+  },
+  "seed": 107,
+  "budget": {
+    "maxTriangles": 100000,
+    "maxBytes": 20971520
+  },
+  "texture": false,
+  "closed": true,
+  "silhouette": {
+    "minIoU": 0.7
+  }
+}

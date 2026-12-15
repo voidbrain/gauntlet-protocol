@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "input": {
+    "image": "crate-regression.png",
+    "sha256": "c65ccc9198af99aa94f5572d0110e9d7141f36873655266f377aba594b399d3a"
+  },
+  "seed": 102,
+  "budget": {
+    "maxTriangles": 10000,
+    "maxBytes": 3145728
+  },
+  "texture": true,
+  "closed": false,
+  "proportions": {
+    "size": [
+      1,
+      1,
+      1
+    ],
+    "tolerance": 0.2
+  },
+  "silhouette": {
+    "minIoU": 0.7
+  }
+}

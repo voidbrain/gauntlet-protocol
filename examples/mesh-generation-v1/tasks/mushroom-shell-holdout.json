@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "input": {
+    "prompt": "A smooth organic mushroom-shaped lamp shade meant for 3D printing, front view, centred, whole object visible, on a plain white background.",
+    "seed": 204
+  },
+  "seed": 108,
+  "budget": {
+    "maxTriangles": 100000,
+    "maxBytes": 20971520
+  },
+  "texture": false,
+  "closed": true,
+  "silhouette": {
+    "minIoU": 0.7
+  }
+}
