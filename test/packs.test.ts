@@ -1026,3 +1026,104 @@ test('search-memory pack asks over one invented corpus and scores answers, decli
   }
   assert.deepEqual(scores, new Set(['wrong', 'declined', 'conflict']));
 });
+
+// F-035-T05: the vision-v1 pack validates, its runner sends each image to a loopback Ollama model with the profile's
+// sampling settings, refuses a changed image before any call and names a runtime without images.
+const reference = (expected: { kind: string; value: Record<string, unknown> }): string =>
+  expected.kind === 'ocr'
+    ? String(expected.value.text)
+    : expected.kind === 'checklist'
+      ? JSON.stringify(
+          Object.fromEntries(
+            Object.entries(expected.value.items as Record<string, boolean>).map(([k, v]) => [k, v ? 'yes' : 'no']),
+          ),
+        )
+      : JSON.stringify(expected.value.expected);
+const visionCalls = (status = 200) => {
+  const bodies: Record<string, unknown>[] = [];
+  const pack = load('examples/vision-v1.json');
+  let answer = 0;
+  const fetch = (async (input: unknown, init?: RequestInit) => {
+    const path = new URL(String(input)).pathname;
+    if (path === '/api/chat') {
+      bodies.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
+      if (status !== 200) return new Response('{}', { status });
+      return new Response(
+        JSON.stringify({
+          model: profile.model,
+          message: { content: reference(pack.cases[answer++]!.expected as never) },
+          done: true,
+          eval_count: 4,
+          done_reason: 'stop',
+        }),
+      );
+    }
+    return provider([])(input as string);
+  }) as typeof fetch;
+  return { bodies, fetch, pack };
+};
+
+test('the vision-v1 pack validates and its runner sends each image to the model (F-035-T05)', async () => {
+  const { bodies, fetch, pack } = visionCalls();
+  assert.equal(pack.id, 'vision');
+  const report = await run(pack, profile, defaults, { execute: true, allowModels: true, fetch });
+  assert.equal(report.passed, true, JSON.stringify(report.results.filter((r) => r.status !== 'passed')));
+  assert.equal(bodies.length, pack.cases.length);
+  for (const [at, body] of bodies.entries()) {
+    const image = pack.cases[at]!.messages![0]!.images![0]!;
+    const message = (body.messages as { content: string; images: string[] }[])[0]!;
+    assert.equal(message.content, pack.cases[at]!.messages![0]!.content);
+    assert.deepEqual(message.images, [readFileSync('examples/' + image.path).toString('base64')]);
+    assert.deepEqual(body.options, { num_ctx: 32768, num_predict: 64, temperature: 0, seed: 7 });
+  }
+});
+
+test('a vision case whose image changed is refused before any call; a runtime without images is named', async () => {
+  const { bodies, fetch, pack } = visionCalls();
+  const one = pack.cases[0]!;
+  const changed = validatePack({
+    ...pack,
+    cases: [
+      {
+        ...one,
+        messages: [
+          { ...one.messages![0]!, images: [{ path: one.messages![0]!.images![0]!.path, sha256: 'f'.repeat(64) }] },
+        ],
+      },
+    ],
+  });
+  const refused = await run(changed, profile, defaults, { execute: true, allowModels: true, fetch });
+  assert.equal(refused.results[0]!.status, 'error');
+  assert.equal(refused.results[0]!.reason, 'Image hash mismatch');
+  assert.equal(bodies.length, 0);
+  const rejecting = visionCalls(400);
+  const named = await run(validatePack({ ...pack, cases: [one] }), profile, defaults, {
+    execute: true,
+    allowModels: true,
+    fetch: rejecting.fetch,
+  });
+  assert.equal(named.results[0]!.status, 'error');
+  assert.equal(named.results[0]!.reason, 'Runtime does not support images');
+});
+
+test('message images are validated: user only, at most 4, a png under vision-v1/images and a sha256', () => {
+  const pack = JSON.parse(readFileSync('examples/vision-v1.json', 'utf8')) as Pack;
+  const one = pack.cases[0]!;
+  const good = one.messages![0]!.images![0]!;
+  const withImages = (message: Record<string, unknown>) =>
+    validatePack({ ...pack, cases: [{ ...one, messages: [{ ...one.messages![0]!, ...message }] }] });
+  assert.doesNotThrow(() => withImages({}));
+  for (const images of [
+    [],
+    [good, good, good, good, good],
+    [{ ...good, path: 'vision-v1/images/../../smoke-v1.json' }],
+    [{ ...good, path: '/etc/passwd.png' }],
+    [{ ...good, path: 'cad-3d-v1/images/a.png' }],
+    [{ ...good, path: 'vision-v1/images/a.jpg' }],
+    [{ ...good, sha256: 'F'.repeat(64) }],
+    [{ ...good, extra: 1 }],
+    'vision-v1/images/a.png',
+  ])
+    assert.throws(() => withImages({ images }), /Invalid message image/, JSON.stringify(images));
+  assert.throws(() => withImages({ role: 'system' }), /Invalid message image/);
+});
