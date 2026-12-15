@@ -33,6 +33,7 @@ const task = validateMeshTask({
     { id: 'sphere', question: 'Is the object a sphere?', expect: 'no' },
   ],
 });
+const PINNED_FRONT = 'pending';
 const right = { 'one-object': 'yes', 'box-shape': 'yes', sphere: 'no' };
 const reference = glb(boxTriangles([1, 2, 1]));
 const open = glb(boxTriangles([1, 2, 1], 1, ['top']));
@@ -70,6 +71,11 @@ test('front, three-quarter and back views render to PNG with deterministic bytes
   }
   const again = renderViews(parseGlb(glb(boxTriangles([1, 2, 1]))).triangles);
   for (const name of ['front', 'threeQuarter', 'back'] as const) assert.equal(sha256(views[name]), sha256(again[name]));
+  // Stored (uncompressed) deflate blocks: the bytes do not depend on the Node or zlib build.
+  assert.equal(views.front.readUInt8(41), 0x78, 'zlib header');
+  const idat = views.front.subarray(41, 41 + views.front.readUInt32BE(33));
+  assert.equal(idat[2] & 0b110, 0, 'the first deflate block is stored');
+  assert.equal(sha256(views.front), PINNED_FRONT);
   // Scale and position do not change the views.
   const moved = boxTriangles([1, 2, 1]).map((t) => t.map(([x, y, z]) => [x * 3 + 5, y * 3 - 2, z * 3]));
   assert.equal(sha256(renderViews(moved).front), sha256(views.front));
@@ -106,7 +112,11 @@ interface Chat {
   format: { properties: Record<string, unknown> };
   messages: { content: string; images: string[] }[];
 }
-async function fakeJudge({ reply = (_chat: Chat) => JSON.stringify(right), loaded = [] as string[] } = {}) {
+async function fakeJudge({
+  reply = (_chat: Chat) => JSON.stringify(right),
+  loaded = [] as string[],
+  hang = false,
+} = {}) {
   const calls: { path: string; body: string }[] = [];
   const server = createServer((request, response) => {
     let body = '';
@@ -118,6 +128,7 @@ async function fakeJudge({ reply = (_chat: Chat) => JSON.stringify(right), loade
       if (request.url === '/api/ps') return send({ models: loaded.map((name) => ({ name })) });
       if (request.url === '/api/tags') return send({ models: [{ name: judgeSpec.model, digest: judgeSpec.digest }] });
       if (request.url === '/api/generate') return send({ done: true, done_reason: 'unload' });
+      if (request.url === '/api/chat' && hang) return;
       if (request.url === '/api/chat')
         return send({ message: { role: 'assistant', content: reply(JSON.parse(body)) }, done_reason: 'stop' });
       response.writeHead(404).end();
@@ -287,5 +298,42 @@ test('the judge command reads runner records, checks each mesh by its sha256 and
   } finally {
     judge.server.close();
     busy.server.close();
+  }
+});
+
+test('a signal during a judge request unloads the judge once and exits with the signal code', async () => {
+  const dir = mkdtempSync(join(realpathSync(tmpdir()), 'mesh-judge-signal-'));
+  mkdirSync(join(dir, 'tasks'));
+  writeFileSync(join(dir, 'tasks', 'box-a.json'), JSON.stringify(task));
+  writeFileSync(join(dir, 'box-a.glb'), reference);
+  const recordFile = join(dir, 'box-a.json');
+  writeFileSync(
+    recordFile,
+    JSON.stringify({
+      schemaVersion: 1,
+      case: 'box-a',
+      mesh: join(dir, 'box-a.glb'),
+      meshSha256: sha256(reference),
+      grade: gradeMesh(reference, task, input),
+    }),
+  );
+  const judge = await fakeJudge({ hang: true });
+  try {
+    const child = spawn(process.execPath, [
+      judgePath,
+      '--confirm-costly',
+      '--ollama=' + judge.endpoint,
+      '--tasks=' + join(dir, 'tasks'),
+      recordFile,
+    ]);
+    const closed = new Promise<number | null>((done) => child.on('close', (status) => done(status)));
+    while (!judge.calls.some((call) => call.path === '/api/chat')) await new Promise((done) => setTimeout(done, 20));
+    child.kill('SIGTERM');
+    assert.equal(await closed, 143);
+    const unloads = judge.calls.filter((call) => call.path === '/api/generate').map((call) => JSON.parse(call.body));
+    assert.deepEqual(unloads, [{ model: judgeSpec.model, keep_alive: 0 }]);
+  } finally {
+    judge.server.closeAllConnections();
+    judge.server.close();
   }
 });
