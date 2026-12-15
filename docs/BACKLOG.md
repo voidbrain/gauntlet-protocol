@@ -1,10 +1,10 @@
 # Gauntlet Protocol backlog
 
-Current work ledger, reviewed 15 December 2026 against main `36c3f86`. Closing sweep for 0.13.0, records only ([#213](https://github.com/voidbrain/gauntlet-protocol/pull/213)): PRs #207–#212 merged on green CI; released 0.13.0 (tag v0.13.0, owner standing OK 2026-12-15); closed B-006-T04, F-035-T07, F-032-T02 and F-032.
+Current work ledger, reviewed 15 December 2026 against main `e8f9d74`. Closed F-084 (F-084-T01) on its merged PR #204 and green CI: the 14.2.2 reconcile is on main. Closed in #214, the 14.4.0 reconcile, because `check:overlap` read the two reconcile steps as alike.
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 30.25 h agent + 2.25 h owner across 35 open steps of 14 features and 3 other records. Generated from the task files.
+**Remaining effort:** 30.5 h agent + 2.25 h owner across 35 open steps of 14 features and 3 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -374,42 +374,42 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
-### <a id="f-084"></a>[✨ F-084](#top)
+### <a id="f-085"></a>[✨ F-085](#top)
 
-**Reconcile Harness 14.2.1 -> 14.2.2**
+**Reconcile Harness 14.2.2 -> 14.4.0**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-084-T01 — Copy the changed files from v14.2.2 and move the stamp (Implemented; verification pending).
+💻 **→** Next: F-085-T01 — Copy the changed files from v14.4.0, reconcile AGENTS and move the stamp (Implemented; verification pending).
 
 | | |
 |---|---|
-| **Issue** | Harness v14.2.2 (2026-12-14) is a patch, released at agent speed: the copied tools/merge-when-green.mjs regenerates the archive recap in a merge train (B-177, which broke Bricks train #384) and, in an Angular project, tools/check-conventions.mjs skips files git ignores (B-176). This repository is on 14.2.1 |
+| **Issue** | Harness v14.3.0 and v14.4.0 (2026-12-15) are agent-speed releases: the Claude Code guard refuses an unbriefed agent, a PR update and a manual merge (B-178, B-179); ci-status and check-freshness read optional mainWorkflows (F-146); merge-when-green reads a conflict again before the PR goes back (B-180); new.mjs skips IDs on unmerged pushed branches, about 5x faster (B-181); check-conventions treats a declared public API as used (B-182). This repository is on 14.2.2 |
 | **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
-| **Check** | check-harness --strict matches v14.2.2; checks and CI green |
+| **Check** | check-harness --strict matches v14.4.0; checks and CI green |
 
 **Feature steps**
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-084-t01"></a>F-084-T01 — Copy the changed files from v14.2.2 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #204 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="f-085-t01"></a>F-085-T01 — Copy the changed files from v14.4.0, reconcile AGENTS and move the stamp | — | 0 h | 0.5 h | Implemented; verification pending | maintenance | PR #214 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-084.md)
+[Full notes & evidence](work/records/F-085.md)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-084-T01: PR #204 recorded. — |
+| PR / evidence | Steps: F-085-T01: PR #214 recorded. — |
 | Components | — |
 | Decisions | — |
-| Opened | 2026-12-14 |
+| Opened | 2026-12-15 |
 | Verification | Pending |
-| Reviewed | 2026-12-14 |
+| Reviewed | 2026-12-15 |
 
 </details>
 
