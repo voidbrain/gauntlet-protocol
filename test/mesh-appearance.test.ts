@@ -33,7 +33,7 @@ const task = validateMeshTask({
     { id: 'sphere', question: 'Is the object a sphere?', expect: 'no' },
   ],
 });
-const PINNED_FRONT = 'pending';
+const PINNED_FRONT = '817f14debde41bf4e05d2c78ca18fa1055ac942642dc6007922a6d2a04befe05';
 const right = { 'one-object': 'yes', 'box-shape': 'yes', sphere: 'no' };
 const reference = glb(boxTriangles([1, 2, 1]));
 const open = glb(boxTriangles([1, 2, 1], 1, ['top']));

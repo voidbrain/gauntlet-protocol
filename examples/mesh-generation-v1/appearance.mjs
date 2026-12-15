@@ -2,11 +2,11 @@
 // renderViews software-renders a mesh's triangles from the front (looking along -Z, +Y up, as the silhouette check),
 // three-quarter (from +X+Z) and back (from -Z) to 256 x 256 PNG: orthographic, flat grey shading from one fixed light, on
 // white, each view fitted with the aspect kept and centred. No texture is drawn. The same triangles always give the same
-// bytes. judgeMeshes sends only meshes that passed every deterministic check (grade.mjs) to the pinned F-021 judge
+// bytes, on any Node or zlib build (stored deflate blocks, no compression). judgeMeshes sends only meshes that passed every deterministic check (grade.mjs) to the pinned F-021 judge
 // (examples/image-generation-v1/judge.json: temperature 0, seed 0, thinking off) with the three views and the case's
 // fixed yes/no checklist; the expected answers stay here. The last judge request unloads the judge, and so does an error.
 import { createHash } from 'node:crypto';
-import { crc32, deflateSync } from 'node:zlib';
+import { crc32 } from 'node:zlib';
 import { judgeClient } from '../image-generation-v1/grade.mjs';
 import { parseGlb } from './grade.mjs';
 
@@ -21,6 +21,29 @@ const cameras = {
   threeQuarter: ([x, y, z]) => [c * x - c * z, y, c * x + c * z],
   back: ([x, y, z]) => [-x, y, -z],
 };
+
+// A zlib stream of stored (uncompressed) deflate blocks: the same bytes on every Node and zlib build.
+function stored(data) {
+  const blocks = [Buffer.from([0x78, 0x01])];
+  for (let at = 0; at < data.length; at += 65535) {
+    const length = Math.min(65535, data.length - at);
+    const header = Buffer.alloc(5);
+    header[0] = at + length >= data.length ? 1 : 0;
+    header.writeUInt16LE(length, 1);
+    header.writeUInt16LE(~length & 0xffff, 3);
+    blocks.push(header, data.subarray(at, at + length));
+  }
+  let a = 1,
+    b = 0;
+  for (const byte of data) {
+    a = (a + byte) % 65521;
+    b = (b + a) % 65521;
+  }
+  const adler = Buffer.alloc(4);
+  adler.writeUInt32BE(((b << 16) | a) >>> 0);
+  blocks.push(adler);
+  return Buffer.concat(blocks);
+}
 
 function encodePng(rgb) {
   const chunk = (type, data) => {
@@ -40,7 +63,7 @@ function encodePng(rgb) {
   return Buffer.concat([
     Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
     chunk('IHDR', header),
-    chunk('IDAT', deflateSync(raw, { level: 9 })),
+    chunk('IDAT', stored(raw)),
     chunk('IEND', Buffer.alloc(0)),
   ]);
 }

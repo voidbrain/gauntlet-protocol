@@ -4,12 +4,15 @@
 // Reads the records runner.mjs wrote beside each GLB: the mesh must match the record's sha256, and the record's
 // deterministic grade decides whether it goes to the judge (appearance.mjs). Ollama must hold no model when it starts
 // (or pass --unload-ollama); ComfyUI is freed by the runner. Writes the verdicts as JSON to --out or stdout; exits 1
-// when any mesh is an error. Loading the judge is costly: it needs --confirm-costly.
+// when any mesh is an error. Loading the judge is costly: it needs --confirm-costly. SIGINT or SIGTERM unloads the judge
+// before exiting.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { constants } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkOllama, defaultOllama } from '../image-generation-v1/comfy.mjs';
+import { judgeClient } from '../image-generation-v1/grade.mjs';
 import { appearancePrompt, judgeMeshes } from './appearance.mjs';
 import { validateMeshTask } from './grade.mjs';
 
@@ -45,6 +48,17 @@ try {
 } catch (error) {
   fail(String(error?.message ?? error));
 }
+// A stop signal during a long judge request would leave the judge loaded: unload it once, then exit with the signal.
+let stopping = false;
+for (const signal of ['SIGINT', 'SIGTERM'])
+  process.on(signal, async () => {
+    if (stopping) return;
+    stopping = true;
+    await judgeClient(ollama)
+      .unload()
+      .catch(() => {});
+    process.exit(128 + constants.signals[signal]);
+  });
 let judged;
 try {
   judged = await judgeMeshes(items, { endpoint: ollama, timeoutMs: Number(flag('timeout-ms') ?? 300000) });
