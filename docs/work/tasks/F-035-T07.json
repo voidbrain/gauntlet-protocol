@@ -4,7 +4,7 @@
   "parent": "F-035",
   "title": "Agent tags the release carrying vision-v1",
   "goal": "nerv:F-142-T07 can pin the pack",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner decision 2026-11-26 in chat (relayed by the coordinator): \"undo the F-143 dependency, park F-142 with its possible uses, and open the Gauntlet pack record\"; Italian is required (the owner uses NERV in Italian).",
     "The owner tags the release (docs/guides/release.md); the agent prepares the release PR first",
@@ -39,6 +39,10 @@
   },
   "category": "code",
   "prs": [
+    {
+      "pr": 212,
+      "note": "release 0.13.0 prepared; closes after the v0.13.0 tag"
+    },
     {
       "pr": 159,
       "note": "owner check became agent work"

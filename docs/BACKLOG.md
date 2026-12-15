@@ -82,7 +82,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="b-006-t05"></a>B-006-T05 — The bilingual prompts name the JSON keys (failing test first) | — | 0 h | 1 h | Implemented; verification pending | — | [B-006-T06](#b-006-t06) | packs | PR #186 plan; PR #194 implemented; awaiting CI |
 | 🟢 Small | <a id="b-006-t06"></a>B-006-T06 — Re-measure gemma4:12b on the pack with named keys | — | 0 h | 0.5 h | Planned | [B-006-T05](#b-006-t05) | [B-006-T04](#b-006-t04) | packs | PR #186 plan |
-| 🟢 Small | <a id="b-006-t04"></a>B-006-T04 — Agent tags the release carrying the fixed bilingual pack | 0.5 h | 0 h | 0.5 h | Planned | [B-006-T06](#b-006-t06) | — | packs | PR #133 plan; PR #159 owner check became agent work; PR #186 depends on T06 |
+| 🟢 Small | <a id="b-006-t04"></a>B-006-T04 — Agent tags the release carrying the fixed bilingual pack | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | [B-006-T06](#b-006-t06) | — | packs | PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #133 plan; PR #159 owner check became agent work; PR #186 depends on T06 |
 | 🟡 Medium | **Total** | 3 h (4 of 6 steps) | 0 h (0 of 6 steps recorded) | 2 h | 3 of 6 completed | | | | |
 
 <details><summary>Done steps (3)</summary>
@@ -102,7 +102,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-006-T01: PR #133 plan; PR #137 fix · B-006-T02: PR #133 plan; PR #137 fix · B-006-T03: PR #133 plan; PR #186 re-measure · B-006-T04: PR #133 plan; PR #159 owner check became agent work; PR #186 depends on T06 · B-006-T05: PR #186 plan; PR #194 implemented; awaiting CI · B-006-T06: PR #186 plan. — |
+| PR / evidence | Steps: B-006-T01: PR #133 plan; PR #137 fix · B-006-T02: PR #133 plan; PR #137 fix · B-006-T03: PR #133 plan; PR #186 re-measure · B-006-T04: PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #133 plan; PR #159 owner check became agent work; PR #186 depends on T06 · B-006-T05: PR #186 plan; PR #194 implemented; awaiting CI · B-006-T06: PR #186 plan. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-27 |
@@ -674,7 +674,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | 🟢 Small | <a id="f-035-t04"></a>F-035-T04 — Cases: image plus question, Italian and English | 1 h | 0 h | 1 h | Implemented; verification pending | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03) | [F-035-T05](#f-035-t05) | packs | PR #210 queue GA: cases |
 | 🟢 Small | <a id="f-035-t05"></a>F-035-T05 — Pack file, runner and index entry | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | [F-035-T04](#f-035-t04) | [F-035-T06](#f-035-t06) | packs | PR #211 queue GA2: pack, runner and index |
 | 🟢 Small | <a id="f-035-t06"></a>F-035-T06 — Run the pack against gemma4:12b | 0.5 h | 0 h | 0.5 h | Planned | [F-035-T05](#f-035-t05) | [F-035-T07](#f-035-t07) | packs | — |
-| 🟢 Small | <a id="f-035-t07"></a>F-035-T07 — Agent tags the release carrying vision-v1 | 0.5 h | 0 h | 0.5 h | Planned | [F-035-T06](#f-035-t06) | — | packs | PR #159 owner check became agent work |
+| 🟢 Small | <a id="f-035-t07"></a>F-035-T07 — Agent tags the release carrying vision-v1 | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | [F-035-T06](#f-035-t06) | — | packs | PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #159 owner check became agent work |
 | 🔴 Large | **Total** | 5.5 h | 0 h (0 of 7 steps recorded) | 5.5 h | 0 of 7 completed | | | | |
 
 <details>
@@ -684,7 +684,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-035-T01: PR #205 queue G: design · F-035-T02: PR #208 queue GBP: graders · F-035-T03: PR #208 queue GBP: fixtures · F-035-T04: PR #210 queue GA: cases · F-035-T05: PR #211 queue GA2: pack, runner and index · F-035-T07: PR #159 owner check became agent work. — |
+| PR / evidence | Steps: F-035-T01: PR #205 queue G: design · F-035-T02: PR #208 queue GBP: graders · F-035-T03: PR #208 queue GBP: fixtures · F-035-T04: PR #210 queue GA: cases · F-035-T05: PR #211 queue GA2: pack, runner and index · F-035-T07: PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #159 owner check became agent work. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |

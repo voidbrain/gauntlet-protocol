@@ -1,5 +1,20 @@
 # Releases
 
+## 0.13.0 — 2026-12-15 — the vision pack and the mesh-generation pack
+
+New packs, each independently versioned with regression and holdout cases (holdouts are public and therefore contamination-exposed, owner decision H1):
+
+- F-035: `vision@1.0.0` (area `ui-visual`): 24 cases, an Italian (`-it`) and an English (`-en`) question per image drawn by code (`examples/vision-v1/draw.mjs`, hashes in `images.json`): `count-circles-regression-*`, `count-squares-holdout-*`, `shape-colour-regression-*`, `shape-colour-holdout-*`, `ocr-italian-text-regression-*`, `ocr-italian-text-holdout-*`, `ocr-english-text-regression-*`, `ocr-english-text-holdout-*`, `shape-checklist-regression-*`, `shape-checklist-holdout-*`, `bar-chart-value-regression-*`, `bar-chart-value-holdout-*`. Holdout cases use only holdout images.
+  - New expected kinds `ocr` (catalog grader `ocr-v1`: accents, case and punctuation normalised, edit ratio at most `maxEditRatio`, default 0.1) and `checklist` (catalog grader `checklist-v1`: a JSON object of yes / sì / no answers per id). Both deterministic; `src/vision-graders.ts` joins the engine hash, so automatic cache reuse requires 0.13.0 evidence.
+  - A user message may carry `images` (1 to 4 `{path, sha256}` under `examples/vision-v1/images/`). Before any model call the runner checks each file's hash (`Image hash mismatch`) and bounds (PNG, at most 1024 x 1024 and 512 KiB: `Image is not a bounded PNG`); Ollama receives base64 `images`, an OpenAI-compatible runtime a data URL; HTTP 400 or 501 is `error`, `Runtime does not support images`. Rules: PROTOCOL, "JSON match grading". No real-model run; the gemma4:12b run is F-035-T06.
+- F-038: `mesh-generation@1.0.0` (area `cad-3d`): eight expensive cases, image-to-3D and text-to-3D: `character-regression`, `crate-regression`, `canopy-regression`, `treasure-chest-regression`, `lantern-holdout`, `robot-avatar-holdout`, `guscio-organico-holdout`, `mushroom-shell-holdout`. Registered runner `examples/mesh-generation-v1/runner.mjs` (`mesh-generation-reference`, TRELLIS.2 through the local ComfyUI on loopback, profile `examples/profiles/trellis2-4b-comfyui.json`) and the deterministic grader `grade.mjs` (checks `glb`, `texture`, `triangles`, `bytes`, `closed`, `proportions`, `silhouette`). The TRELLIS.2 `workflow.json` is not committed yet: until F-038-T02 records it, every case gives an `error` naming that step. The appearance judge is F-038-T08. No generator run. Rules: PROTOCOL, "Mesh-generation runner and grader".
+
+Pack case changes since 0.12.0:
+
+- `vision@1.0.0`, `mesh-generation@1.0.0`: new packs; every case above is added. Every other pack: added none; changed none; removed none.
+
+Correction to the 0.12.0 entry: 0.12.0 also carries F-032-T01, the expected kind `json-match` (catalog grader `json-match-v1`: exact JSON with declared ignored paths, numeric ranges or tolerances, and order-free arrays; in the engine identity), which that entry did not name. Rules: PROTOCOL, "JSON match grading".
+
 ## 0.12.0 — 2026-12-15 — the bilingual pack grades meaning; the tool-use pack states its shape
 
 B-006: `bilingual-it-en` expected the whole reply as exact JSON, including the free `reply` text, so almost any correct phrasing failed (gemma4:12b scored 0 of 4 on 2026-11-27 for that reason, not for language control).
