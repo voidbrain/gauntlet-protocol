@@ -11,6 +11,14 @@ import {
 } from './numeric.ts';
 import { gradeJsonMatch, validateJsonMatch, type JsonMatchExpectation } from './json-match.ts';
 import {
+  gradeChecklist,
+  gradeOcr,
+  validateChecklist,
+  validateOcr,
+  type ChecklistExpectation,
+  type OcrExpectation,
+} from './vision-graders.ts';
+import {
   gradeJsonRubric,
   gradeRubric,
   validateJsonRubric,
@@ -85,7 +93,17 @@ export interface Case {
   responseFormat?: 'json' | Record<string, unknown>;
   tools?: ToolDefinition[];
   expected?: {
-    kind: 'text' | 'json' | 'json-match' | 'json-rubric' | 'rubric' | 'defects' | 'numeric' | 'tool-call';
+    kind:
+      | 'text'
+      | 'json'
+      | 'json-match'
+      | 'json-rubric'
+      | 'rubric'
+      | 'defects'
+      | 'numeric'
+      | 'tool-call'
+      | 'ocr'
+      | 'checklist';
     value: unknown;
   };
 }
@@ -402,7 +420,11 @@ export function validatePack(input: unknown): Pack {
           throw Error('Response schema must be a bounded object schema');
         rejectSchemaReferences(schema);
       }
-      if (!['json', 'json-match', 'json-rubric', 'defects', 'numeric'].includes(String(record(c.expected).kind)))
+      if (
+        !['json', 'json-match', 'json-rubric', 'defects', 'numeric', 'checklist'].includes(
+          String(record(c.expected).kind),
+        )
+      )
         throw Error('Response format requires JSON grading');
     }
     seen.add(c.id);
@@ -431,9 +453,18 @@ export function validatePack(input: unknown): Pack {
       const e = record(c.expected);
       fields(e, ['kind', 'value']);
       if (
-        !['text', 'json', 'json-match', 'json-rubric', 'rubric', 'defects', 'numeric', 'tool-call'].includes(
-          String(e.kind),
-        ) ||
+        ![
+          'text',
+          'json',
+          'json-match',
+          'json-rubric',
+          'rubric',
+          'defects',
+          'numeric',
+          'tool-call',
+          'ocr',
+          'checklist',
+        ].includes(String(e.kind)) ||
         !Object.hasOwn(e, 'value') ||
         (e.kind === 'text' && typeof e.value !== 'string')
       )
@@ -446,6 +477,8 @@ export function validatePack(input: unknown): Pack {
       if (e.kind === 'json-rubric') validateJsonRubric(e.value);
       if (e.kind === 'defects') validateDefects(e.value);
       if (e.kind === 'numeric') validateNumeric(e.value);
+      if (e.kind === 'ocr') validateOcr(e.value);
+      if (e.kind === 'checklist') validateChecklist(e.value);
     }
   }
   return v as unknown as Pack;
@@ -1307,7 +1340,8 @@ export async function run(
               c.expected!.kind === 'json-match' ||
               c.expected!.kind === 'json-rubric' ||
               c.expected!.kind === 'defects' ||
-              c.expected!.kind === 'numeric'
+              c.expected!.kind === 'numeric' ||
+              c.expected!.kind === 'checklist'
             ) {
               try {
                 observed = JSON.parse(message.content) as unknown;
@@ -1351,6 +1385,14 @@ export async function run(
               const graded = gradeNumeric(observed, c.expected!.value as NumericExpectation);
               r.status = graded.passed ? 'passed' : 'failed';
               r.reason = graded.passed ? null : 'Numeric checks failed: ' + graded.failures.join(', ');
+            } else if (c.expected!.kind === 'ocr') {
+              const graded = gradeOcr(message.content, c.expected!.value as OcrExpectation);
+              r.status = graded.passed ? 'passed' : 'failed';
+              r.reason = graded.passed ? null : 'OCR checks failed: ' + graded.failures.join(', ');
+            } else if (c.expected!.kind === 'checklist') {
+              const graded = gradeChecklist(observed, c.expected!.value as ChecklistExpectation);
+              r.status = graded.passed ? 'passed' : 'failed';
+              r.reason = graded.passed ? null : 'Checklist checks failed: ' + graded.failures.join(', ');
             } else {
               r.status = isDeepStrictEqual(observed, c.expected!.value) ? 'passed' : 'failed';
               r.reason = r.status === 'passed' ? null : 'Independent acceptance mismatch';

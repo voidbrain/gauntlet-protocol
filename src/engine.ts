@@ -15,6 +15,7 @@ export function engineIdentity(): string {
     'defects',
     'numeric',
     'json-match',
+    'vision-graders',
     'tool-call',
     'engine',
   ])

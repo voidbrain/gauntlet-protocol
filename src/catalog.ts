@@ -75,7 +75,9 @@ export function catalog(packs: Pack[], reports: Report[] = []): CatalogEntry[] {
                   ? 'defects-v1'
                   : c.expected!.kind === 'numeric'
                     ? 'numeric-v1'
-                    : 'exact-' + c.expected!.kind + '-v1',
+                    : c.expected!.kind === 'ocr' || c.expected!.kind === 'checklist'
+                      ? c.expected!.kind + '-v1'
+                      : 'exact-' + c.expected!.kind + '-v1',
         requirements: c.requirements ?? [],
         evidence: reports
           .filter((r) => r.packHash === packHash)
