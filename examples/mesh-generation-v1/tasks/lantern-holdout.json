@@ -21,5 +21,22 @@
   },
   "silhouette": {
     "minIoU": 0.7
-  }
+  },
+  "checklist": [
+    {
+      "id": "lantern",
+      "question": "Is the model a lantern with a top ring or handle?",
+      "expect": "yes"
+    },
+    {
+      "id": "upright",
+      "question": "Is the lantern taller than it is wide?",
+      "expect": "yes"
+    },
+    {
+      "id": "flat",
+      "question": "Is the model a flat panel with almost no depth?",
+      "expect": "no"
+    }
+  ]
 }

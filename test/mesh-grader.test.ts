@@ -16,6 +16,7 @@ const task = validateMeshTask({
   closed: true,
   proportions: { size: [1, 2, 1], tolerance: 0.15 },
   silhouette: { minIoU: 0.7 },
+  checklist: [{ id: 'box-shape', question: 'Is the object a box?', expect: 'yes' }],
 });
 const grade = (bytes: Buffer) => gradeMesh(bytes, task, input);
 const reference = glb(boxTriangles([1, 2, 1]));

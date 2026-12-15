@@ -13,5 +13,22 @@
   "closed": false,
   "silhouette": {
     "minIoU": 0.7
-  }
+  },
+  "checklist": [
+    {
+      "id": "humanoid",
+      "question": "Is the model a humanoid figure with a head, a body, two arms and two legs?",
+      "expect": "yes"
+    },
+    {
+      "id": "standing",
+      "question": "Is the figure standing upright?",
+      "expect": "yes"
+    },
+    {
+      "id": "animal",
+      "question": "Is the model a four-legged animal?",
+      "expect": "no"
+    }
+  ]
 }

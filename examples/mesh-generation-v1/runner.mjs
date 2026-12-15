@@ -8,7 +8,7 @@
 // seed, fetch the GLB, free ComfyUI, grade it (grade.mjs, deterministic) and store the GLB with its record (seed,
 // workflow sha256, generator name and version, input and mesh sha256, grade) outside the repository (default
 // ~/gauntlet-mesh-runs). A stopped ComfyUI or Ollama, a missing workflow, a changed input or a failed generation is an
-// `error` result naming the cause on stderr. The appearance judge (V) is not part of this runner yet.
+// `error` result naming the cause on stderr. The appearance judge (V) runs after the runs, on these records: judge.mjs.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';

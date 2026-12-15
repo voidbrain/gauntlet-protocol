@@ -188,7 +188,7 @@ test('a wrong answer fails the mesh, and an unparseable answer is an error that 
   try {
     const { results } = await judgeMeshes([item('box-a', reference)], { endpoint: rambling.endpoint });
     assert.equal(results[0].status, 'error');
-    assert.match(String(results[0].reason), /Judge answer/);
+    assert.match(String((results[0] as { reason?: string }).reason), /Judge answer/);
     const last = rambling.calls.filter((call) => ['/api/chat', '/api/generate'].includes(call.path)).at(-1)!;
     assert.equal(JSON.parse(last.body).keep_alive, 0);
   } finally {
