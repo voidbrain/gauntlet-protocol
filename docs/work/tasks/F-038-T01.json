@@ -4,11 +4,12 @@
   "parent": "F-038",
   "title": "Design: runtime, generators and mesh grader",
   "goal": "An owner-approved design the runner and grader build on",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Owner request 2026-11-28 in the consumer session (𖣂 nerv chat): \"image to 3d, text to 3d … 3d avatar for web / gaming\"; nerv is the first consumer.",
     "docs/decisions/mesh-generation.md compares the local runtimes on the owner's Mac (TRELLIS.2 via ComfyUI nodes or trellis-mac on PyTorch MPS; Hunyuan3D 2.1 via its Mac port or ComfyUI wrapper; cloud services such as Hunyuan3D 3.0 or Meshy are out of scope for a local pack), memory use (runs alone, language models unloaded), the deterministic checks and how the F-021 judge is reused; the owner approves one option",
-    "Owner 2026-12-15 in chat: \"a\" = runtime A (ComfyUI) is final; docs/decisions/mesh-generation.md names A as decided and drops the open choice B"
+    "Owner 2026-12-15 in chat: \"a\" = runtime A (ComfyUI) is final; docs/decisions/mesh-generation.md names A as decided and drops the open choice B",
+    "2026-12-15, closed: owner decisions quoted in docs/decisions/mesh-generation.md, \"Decision\": generator TRELLIS.2, grader D+V as proposed (𖣂 NERV chat answering #148), and \"a\" = runtime A (ComfyUI) is final (PR #209); the page names A as decided and drops the open choice B."
   ],
   "dependsOn": [
     "F-021-T03"
@@ -50,6 +51,10 @@
     {
       "pr": 148,
       "note": "mesh-generation.md decision draft for owner approval"
+    },
+    {
+      "pr": 211,
+      "note": "decision recorded"
     }
   ],
   "areas": [
