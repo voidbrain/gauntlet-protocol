@@ -39,6 +39,10 @@
     {
       "pr": 125,
       "note": "plan"
+    },
+    {
+      "pr": 208,
+      "note": "queue GBP: SBOM evidence"
     }
   ],
   "areas": [
