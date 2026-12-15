@@ -203,3 +203,7 @@ Merge train #191: #187, #188, merged together from main and tested by one CI run
 ## 2026-12-14 — main `bf54dab`
 
 Closing sweep, records only ([#192](https://github.com/voidbrain/gauntlet-protocol/pull/192)): PRs #173–#191 merged on green CI. Closed B-009, F-033, F-076, F-077, F-078, F-080, F-081 and steps B-006-T03, F-028-T01, F-029-T01, F-032-T01. Open PRs #189 and #190 untouched.
+
+## 2026-12-15 — main `e8f9d74`
+
+Closed F-084 (F-084-T01) on its merged PR #204 and green CI: the 14.2.2 reconcile is on main. Closed in #214, the 14.4.0 reconcile, because `check:overlap` read the two reconcile steps as alike.
