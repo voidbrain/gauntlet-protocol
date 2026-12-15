@@ -105,6 +105,7 @@ const taskOf = (inputField: Record<string, unknown>) => ({
   closed: true,
   proportions: { size: [1, 2, 1], tolerance: 0.15 },
   silhouette: { minIoU: 0.7 },
+  checklist: [{ id: 'box-shape', question: 'Is the object a box?', expect: 'yes' }],
 });
 async function runOnce(
   mesh: Buffer,

@@ -9,9 +9,11 @@
 //   proportions after scaling to the task's height, width and depth within the relative tolerance
 //   silhouette  IoU of the front view (looking along -Z, +Y up) and the input image's foreground, both fitted to a
 //               64 x 64 grid with the aspect kept, at least silhouette.minIoU
-// Node transforms are not applied: a generator writes one mesh at its origin. The appearance judge (V) is separate.
+// Node transforms are not applied: a generator writes one mesh at its origin. The appearance judge (V) is separate
+// (appearance.mjs); `checklist` holds the case's fixed yes/no questions for it.
 import { decodePng } from '../image-generation-v1/grade.mjs';
 import { isClosedSolid } from '../cad-3d-v1/grade.mjs';
+import { validChecklist } from '../image-generation-v1/comfy.mjs';
 
 const grid = 64;
 const plain = (value, keys) =>
@@ -24,7 +26,17 @@ const positive = (value, max) => Number.isSafeInteger(value) && value > 0 && val
 export function validateMeshTask(task) {
   const input = task?.input;
   const ok =
-    plain(task, ['schemaVersion', 'input', 'seed', 'budget', 'texture', 'closed', 'proportions', 'silhouette']) &&
+    plain(task, [
+      'schemaVersion',
+      'input',
+      'seed',
+      'budget',
+      'texture',
+      'closed',
+      'proportions',
+      'silhouette',
+      'checklist',
+    ]) &&
     task.schemaVersion === 1 &&
     ((plain(input, ['image', 'sha256']) &&
       /^[a-z0-9-]{1,80}\.png$/.test(String(input.image)) &&
@@ -53,7 +65,8 @@ export function validateMeshTask(task) {
     plain(task.silhouette, ['minIoU']) &&
     typeof task.silhouette.minIoU === 'number' &&
     task.silhouette.minIoU > 0 &&
-    task.silhouette.minIoU <= 1;
+    task.silhouette.minIoU <= 1 &&
+    validChecklist(task.checklist);
   if (!ok) throw Error('Invalid mesh task');
   return task;
 }

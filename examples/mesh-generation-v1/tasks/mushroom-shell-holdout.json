@@ -13,5 +13,22 @@
   "closed": true,
   "silhouette": {
     "minIoU": 0.7
-  }
+  },
+  "checklist": [
+    {
+      "id": "mushroom",
+      "question": "Is the model shaped like a mushroom, a cap on a stem?",
+      "expect": "yes"
+    },
+    {
+      "id": "smooth",
+      "question": "Is its surface smooth and rounded?",
+      "expect": "yes"
+    },
+    {
+      "id": "box",
+      "question": "Is the model a box with flat faces?",
+      "expect": "no"
+    }
+  ]
 }
