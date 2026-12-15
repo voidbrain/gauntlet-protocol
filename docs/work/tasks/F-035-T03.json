@@ -4,7 +4,7 @@
   "parent": "F-035",
   "title": "Fixture images drawn by code",
   "goal": "The pack's images are reproducible and licence-clean",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner decision 2026-11-26 in chat (relayed by the coordinator): \"undo the F-143 dependency, park F-142 with its possible uses, and open the Gauntlet pack record\"; Italian is required (the owner uses NERV in Italian).",
     "A script under examples/vision-v1/ draws the images deterministically (same bytes each run, sha256 recorded): counted shapes, colour of a named object, rendered printed text in Italian and English, a bar chart with readable values",
