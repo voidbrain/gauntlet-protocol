@@ -13,5 +13,22 @@
   "closed": true,
   "silhouette": {
     "minIoU": 0.7
-  }
+  },
+  "checklist": [
+    {
+      "id": "shell",
+      "question": "Is the model a shell-like organic shape?",
+      "expect": "yes"
+    },
+    {
+      "id": "smooth",
+      "question": "Is its surface smooth, without sharp corners?",
+      "expect": "yes"
+    },
+    {
+      "id": "box",
+      "question": "Is the model a box with flat faces?",
+      "expect": "no"
+    }
+  ]
 }

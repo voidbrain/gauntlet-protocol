@@ -13,5 +13,22 @@
   "closed": false,
   "silhouette": {
     "minIoU": 0.7
-  }
+  },
+  "checklist": [
+    {
+      "id": "robot",
+      "question": "Is the model a robot or humanoid figure with a head, arms and legs?",
+      "expect": "yes"
+    },
+    {
+      "id": "arms-down",
+      "question": "Are its arms down along its sides?",
+      "expect": "yes"
+    },
+    {
+      "id": "vehicle",
+      "question": "Is the model a vehicle?",
+      "expect": "no"
+    }
+  ]
 }

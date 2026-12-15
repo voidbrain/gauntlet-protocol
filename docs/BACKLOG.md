@@ -1,6 +1,6 @@
 # Gauntlet Protocol backlog
 
-Current work ledger, reviewed 15 December 2026 against main `74fe7be`. Closed F-086 (F-086-T01) on its merged PR #215: the 14.5.0 reconcile is on main. Closed in the 14.5.1 reconcile (F-087), because `check:overlap` reads the two reconcile steps as alike.
+Current work ledger, reviewed 15 December 2026 against main `0ed9a01`. Closed F-087 (F-087-T01) on its merged PR #216: the 14.5.1 reconcile is on main. Closed in the 14.5.2 reconcile (F-088), because `check:overlap` reads the two reconcile steps as alike.
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
@@ -374,37 +374,37 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
-### <a id="f-087"></a>[✨ F-087](#top)
+### <a id="f-088"></a>[✨ F-088](#top)
 
-**Reconcile Harness 14.5.0 -> 14.5.1**
+**Reconcile Harness 14.5.1 -> 14.5.2**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-087-T01 — Copy the changed files from v14.5.1 and move the stamp (Implemented; verification pending).
+💻 **→** Next: F-088-T01 — Copy the changed files from v14.5.2 and move the stamp (Implemented; verification pending).
 
 | | |
 |---|---|
-| **Issue** | Harness v14.5.1 (2026-12-15) is a patch released at agent speed: the lander (tools/merge-when-green.mjs) lands ready PRs within ten rounds even while other listed PRs keep getting new heads, and docs/agents/parallel-work-landing.md says so (B-184). This repository is on 14.5.0 |
+| **Issue** | Harness v14.5.2 (2026-12-15) is a patch released at agent speed: 15 copied tools (archive-recap, backlog-dependencies, backlog-queue, check-audits, code-map, friction, maintenance, new, overlap, reconcile-preview, task-claims, usage-launch, verification, work-items, work-usage) compared import.meta.url with argv[1] without realpath, so started through a symlinked path they printed nothing and exited 0; they now compare real paths (B-186). This repository is on 14.5.1 |
 | **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
-| **Check** | check-harness --strict matches v14.5.1; checks and CI green |
+| **Check** | check-harness --strict matches v14.5.2; checks and CI green |
 
 **Feature steps**
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-087-t01"></a>F-087-T01 — Copy the changed files from v14.5.1 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #216 recorded |
+| 🟢 Small | <a id="f-088-t01"></a>F-088-T01 — Copy the changed files from v14.5.2 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #218 recorded |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-087.md)
+[Full notes & evidence](work/records/F-088.md)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-087-T01: PR #216 recorded. — |
+| PR / evidence | Steps: F-088-T01: PR #218 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-15 |
@@ -676,9 +676,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | 🟢 Small | <a id="f-038-t02"></a>F-038-T02 — Agent: install the chosen image-to-3D generator and run one example | 0.5 h | 0 h | 0.5 h | Planned | — | [F-038-T05](#f-038-t05) | packs | 🤖 | PR #139 plan; PR #159 owner check became agent work |
 | 🟡 Medium | <a id="f-038-t03"></a>F-038-T03 — Runner and deterministic mesh grader with fixtures | 2.5 h | 0 h | 2.5 h | Implemented; verification pending | — | [F-038-T04](#f-038-t04), [F-038-T08](#f-038-t08) | packs | 🤖 | PR #139 plan; PR #211 queue GA2: runner and deterministic grader |
 | 🟢 Small | <a id="f-038-t04"></a>F-038-T04 — Cases: avatars, props and printable organic shapes | 1 h | 0 h | 1 h | Implemented; verification pending | [F-038-T03](#f-038-t03) | [F-038-T05](#f-038-t05) | packs | 🤖 | PR #139 plan; PR #211 queue GA2: cases |
+| 🟡 Medium | <a id="f-038-t08"></a>F-038-T08 — Appearance judge (V): render views and reuse the F-021 judge | 2 h | 0 h | 2 h | Implemented; verification pending | [F-038-T03](#f-038-t03) | — | packs | 🤖 | PR #211 follow-up recorded; PR #217 queue GA3: appearance judge |
 | 🟢 Small | <a id="f-038-t05"></a>F-038-T05 — Night run of the mesh pack | 0.75 h | 0 h | 0.75 h | Planned | [F-038-T04](#f-038-t04), [F-038-T02](#f-038-t02) | [F-038-T06](#f-038-t06) | packs | ⏳ 🤖 | PR #139 plan |
 | 🟢 Small | <a id="f-038-t06"></a>F-038-T06 — Owner visual review of generated meshes | — | 0 h | 0.5 h owner | Planned | [F-038-T05](#f-038-t05) | — | packs | ⏳ 🤖 | PR #139 plan |
-| 🟡 Medium | <a id="f-038-t08"></a>F-038-T08 — Appearance judge (V): render views and reuse the F-021 judge | 2 h | 0 h | 2 h | Planned | [F-038-T03](#f-038-t03) | — | packs | ⏳ 🤖 | PR #211 follow-up recorded |
 | 🔴 Large | **Total** | 7.75 h (6 of 8 steps) | 0 h (0 of 8 steps recorded) | 6.75 h agent + 0.5 h owner | 2 of 8 completed | | | | | |
 
 <details><summary>Done steps (2)</summary>
@@ -697,7 +697,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-038-T01: PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval; PR #211 decision recorded · F-038-T02: PR #139 plan; PR #159 owner check became agent work · F-038-T03: PR #139 plan; PR #211 queue GA2: runner and deterministic grader · F-038-T04: PR #139 plan; PR #211 queue GA2: cases · F-038-T05: PR #139 plan · F-038-T06: PR #139 plan · F-038-T07: PR #171 added at the 13.1.1 reconcile from the record's Decision cue · F-038-T08: PR #211 follow-up recorded. — |
+| PR / evidence | Steps: F-038-T01: PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval; PR #211 decision recorded · F-038-T02: PR #139 plan; PR #159 owner check became agent work · F-038-T03: PR #139 plan; PR #211 queue GA2: runner and deterministic grader · F-038-T04: PR #139 plan; PR #211 queue GA2: cases · F-038-T05: PR #139 plan · F-038-T06: PR #139 plan · F-038-T07: PR #171 added at the 13.1.1 reconcile from the record's Decision cue · F-038-T08: PR #211 follow-up recorded; PR #217 queue GA3: appearance judge. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-28 |

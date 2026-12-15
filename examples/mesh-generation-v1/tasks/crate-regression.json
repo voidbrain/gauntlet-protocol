@@ -21,5 +21,22 @@
   },
   "silhouette": {
     "minIoU": 0.7
-  }
+  },
+  "checklist": [
+    {
+      "id": "box-shape",
+      "question": "Is the model shaped like a box or crate?",
+      "expect": "yes"
+    },
+    {
+      "id": "planks",
+      "question": "Can you see planks or bands across its sides?",
+      "expect": "yes"
+    },
+    {
+      "id": "round",
+      "question": "Is the model round like a ball or a barrel?",
+      "expect": "no"
+    }
+  ]
 }
