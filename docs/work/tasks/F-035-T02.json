@@ -4,7 +4,7 @@
   "parent": "F-035",
   "title": "OCR-with-tolerance and checklist graders (failing test first)",
   "goal": "Deterministic graders for read text and yes/no answers",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner decision 2026-11-26 in chat (relayed by the coordinator): \"undo the F-143 dependency, park F-142 with its possible uses, and open the Gauntlet pack record\"; Italian is required (the owner uses NERV in Italian).",
     "A committed failing test first for each rule, then the grader: OCR text compared after normalising case, accents, whitespace and punctuation, accepted within a stated edit-distance ratio; a yes/no checklist where every item must match (sì/si/yes, no accepted in both languages)",
@@ -43,7 +43,12 @@
     "estimateAgentHours": 1
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 208,
+      "note": "queue GBP: graders"
+    }
+  ],
   "areas": [
     "packs"
   ]

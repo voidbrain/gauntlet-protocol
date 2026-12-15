@@ -299,9 +299,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-031-T01 — SBOM step in CI (Planned).
+💻 **→** Next: F-031-T01 — SBOM step in CI (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -313,7 +313,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-031-t01"></a>F-031-T01 — SBOM step in CI | 0.5 h | 0 h | 0.5 h | Planned | maintenance | PR #125 plan |
+| 🟢 Small | <a id="f-031-t01"></a>F-031-T01 — SBOM step in CI | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | maintenance | PR #125 plan; PR #208 queue GBP: SBOM evidence |
 | 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
 
 <details>
@@ -323,7 +323,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-031-T01: PR #125 plan. — |
+| PR / evidence | Steps: F-031-T01: PR #125 plan; PR #208 queue GBP: SBOM evidence. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -536,7 +536,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | 🟢 Small | <a id="f-037-t03"></a>F-037-T03 — Night run of the drone-part cases on local models | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | — | [F-037-T04](#f-037-t04), [F-037-T05](#f-037-t05), [F-037-T06](#f-037-t06) | packs | PR #139 plan; PR #197 drone-part run on four local models |
 | 🟢 Small | <a id="f-037-t05"></a>F-037-T05 — Rerun gemma4:12b on the drone-part cases without the 2,048-token truncation | — | 0 h | 0.5 h | Implemented; verification pending | [F-037-T03](#f-037-t03) | — | packs | PR #197 opened by the F-037-T03 run; PR #202 implemented; awaiting CI |
 | 🟢 Small | <a id="f-037-t04"></a>F-037-T04 — Owner print check of the two best generated parts | — | 0 h | 0.5 h owner | Planned | [F-037-T03](#f-037-t03) | — | packs | PR #139 plan; PR #198 swap assumption |
-| 🟢 Small | <a id="f-037-t06"></a>F-037-T06 — Evaluate whether the owner's printed AOS 5 STLs are useful as references for the drone-part cases | — | 0 h | 0.5 h | Planned | [F-037-T03](#f-037-t03) | — | packs | PR #198 recorded |
+| 🟢 Small | <a id="f-037-t06"></a>F-037-T06 — Evaluate whether the owner's printed AOS 5 STLs are useful as references for the drone-part cases | — | 0 h | 0.5 h | Planned | [F-037-T03](#f-037-t03) | — | packs | PR #198 recorded; PR #208 queue GBP: still blocked |
 | 🟡 Medium | **Total** | 3.25 h (3 of 6 steps) | 0 h (0 of 6 steps recorded) | 1.75 h agent + 0.5 h owner | 2 of 6 completed | | | | |
 
 <details><summary>Done steps (2)</summary>
@@ -555,7 +555,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-037-T01: PR #139 plan; PR #148 cad-3d drone-part design · F-037-T02: PR #139 plan; PR #148 cad-3d v1.1 drone cases and geometric grader · F-037-T03: PR #139 plan; PR #197 drone-part run on four local models · F-037-T04: PR #139 plan; PR #198 swap assumption · F-037-T05: PR #197 opened by the F-037-T03 run; PR #202 implemented; awaiting CI · F-037-T06: PR #198 recorded. — |
+| PR / evidence | Steps: F-037-T01: PR #139 plan; PR #148 cad-3d drone-part design · F-037-T02: PR #139 plan; PR #148 cad-3d v1.1 drone cases and geometric grader · F-037-T03: PR #139 plan; PR #197 drone-part run on four local models · F-037-T04: PR #139 plan; PR #198 swap assumption · F-037-T05: PR #197 opened by the F-037-T03 run; PR #202 implemented; awaiting CI · F-037-T06: PR #198 recorded; PR #208 queue GBP: still blocked. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-28 |
@@ -669,8 +669,8 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-035-t01"></a>F-035-T01 — Design: image-case format, fixtures and graders | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | — | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03) | packs | PR #205 queue G: design |
-| 🟢 Small | <a id="f-035-t02"></a>F-035-T02 — OCR-with-tolerance and checklist graders (failing test first) | 1 h | 0 h | 1 h | Planned | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs | — |
-| 🟢 Small | <a id="f-035-t03"></a>F-035-T03 — Fixture images drawn by code | 1 h | 0 h | 1 h | Planned | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs | — |
+| 🟢 Small | <a id="f-035-t02"></a>F-035-T02 — OCR-with-tolerance and checklist graders (failing test first) | 1 h | 0 h | 1 h | Implemented; verification pending | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs | PR #208 queue GBP: graders |
+| 🟢 Small | <a id="f-035-t03"></a>F-035-T03 — Fixture images drawn by code | 1 h | 0 h | 1 h | Implemented; verification pending | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs | PR #208 queue GBP: fixtures |
 | 🟢 Small | <a id="f-035-t04"></a>F-035-T04 — Cases: image plus question, Italian and English | 1 h | 0 h | 1 h | Planned | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03) | [F-035-T05](#f-035-t05) | packs | — |
 | 🟢 Small | <a id="f-035-t05"></a>F-035-T05 — Pack file, runner and index entry | 0.75 h | 0 h | 0.75 h | Planned | [F-035-T04](#f-035-t04) | [F-035-T06](#f-035-t06) | packs | — |
 | 🟢 Small | <a id="f-035-t06"></a>F-035-T06 — Run the pack against gemma4:12b | 0.5 h | 0 h | 0.5 h | Planned | [F-035-T05](#f-035-t05) | [F-035-T07](#f-035-t07) | packs | — |
@@ -684,7 +684,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-035-T01: PR #205 queue G: design · F-035-T07: PR #159 owner check became agent work. — |
+| PR / evidence | Steps: F-035-T01: PR #205 queue G: design · F-035-T02: PR #208 queue GBP: graders · F-035-T03: PR #208 queue GBP: fixtures · F-035-T07: PR #159 owner check became agent work. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |

@@ -1,0 +1,62 @@
+{
+  "count-circles-regression.png": {
+    "sha256": "d9d2bfcc4d230c9e45b60d3b8a9a98eae52e5c88d2b465b59756dbe577fa8ab9",
+    "width": 512,
+    "height": 512,
+    "shows": "5 red circles and 3 blue circles"
+  },
+  "count-squares-holdout.png": {
+    "sha256": "d5db0a42fe6d34085e5987181352670576ea403fa2da52e56cde13d902adac7f",
+    "width": 512,
+    "height": 512,
+    "shows": "7 green squares and 2 red squares"
+  },
+  "shape-colour-regression.png": {
+    "sha256": "a6a392fc1648d496a5a5ebf263ffdd448f0cfe8bba922cf48b4b4550b7ac2926",
+    "width": 640,
+    "height": 320,
+    "shows": "left to right: a red circle, a blue square, a green triangle"
+  },
+  "shape-colour-holdout.png": {
+    "sha256": "c66df0cb1aeb6c8a3f480946daf4bc485c421cf7e35c941eda96d0ae789f2356",
+    "width": 640,
+    "height": 320,
+    "shows": "left to right: a blue triangle, a yellow circle, a red square"
+  },
+  "text-it-regression.png": {
+    "sha256": "68dbecb52dd8f6640cbfc3de5092982dfe10459e23f8e9fc29a501669a2abb33",
+    "width": 768,
+    "height": 320,
+    "shows": "printed: IL CAFFÈ È PRONTO"
+  },
+  "text-it-holdout.png": {
+    "sha256": "03a97734ece0689eb2a2172866b3bb581e56a7fecbca08bd9b29c1bb7838b6af",
+    "width": 768,
+    "height": 320,
+    "shows": "printed: PERCHÉ PIÙ TARDI? / LA CITTÀ DORME"
+  },
+  "text-en-regression.png": {
+    "sha256": "906f2927f8b8edbea8ba65d5f17b8a4f4b01ed04679f92efa2c40c91029f4e86",
+    "width": 768,
+    "height": 320,
+    "shows": "printed: PLATFORM 4 CLOSED"
+  },
+  "text-en-holdout.png": {
+    "sha256": "92c89e06c2b4763b20069bb158d4c6d0fa5f1c132b5bf541ea7d06ee8b8d33a7",
+    "width": 768,
+    "height": 320,
+    "shows": "printed: KEEP THE DOOR SHUT / AFTER 9 PM"
+  },
+  "bar-chart-regression.png": {
+    "sha256": "200ec6f6c4e91ed32ffdd82058473f9f791cc43b1646f0c4049640132c41ace6",
+    "width": 640,
+    "height": 480,
+    "shows": "bars A=20, B=35, C=10, D=45 on a 0 to 50 axis"
+  },
+  "bar-chart-holdout.png": {
+    "sha256": "64b532e68d0780f95280d4a14f089986df81320b96c280cd7cddfe33b6ed5d63",
+    "width": 640,
+    "height": 480,
+    "shows": "bars A=30, B=15, C=40, D=25 on a 0 to 50 axis"
+  }
+}
