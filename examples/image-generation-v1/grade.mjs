@@ -170,11 +170,14 @@ export function judgePrompt(task) {
   ].join('\n');
 }
 
-export function judgeRequest(task, bytes, { last }) {
+// `bytes` is one image or an array of images (the mesh appearance judge sends three rendered views with its own prompt).
+export function judgeRequest(task, bytes, { last, prompt = judgePrompt(task) }) {
   const ids = task.checklist.map((item) => item.id);
   return {
     model: judgeSpec.model,
-    messages: [{ role: 'user', content: judgePrompt(task), images: [Buffer.from(bytes).toString('base64')] }],
+    messages: [
+      { role: 'user', content: prompt, images: [bytes].flat().map((image) => Buffer.from(image).toString('base64')) },
+    ],
     format: {
       type: 'object',
       properties: Object.fromEntries(ids.map((id) => [id, { type: 'string', enum: ['yes', 'no'] }])),
@@ -262,9 +265,9 @@ export function judgeClient(endpoint, { timeoutMs = 300000 } = {}) {
       const version = await post(base, '/api/version', undefined, 30000);
       return { model: judgeSpec.model, digest: judgeSpec.digest, ollama: String(version?.version ?? 'unknown') };
     },
-    async ask(task, bytes, { last }) {
+    async ask(task, bytes, { last, prompt }) {
       const started = Date.now();
-      const response = await post(base, '/api/chat', judgeRequest(task, bytes, { last }), timeoutMs);
+      const response = await post(base, '/api/chat', judgeRequest(task, bytes, { last, prompt }), timeoutMs);
       if (response?.done_reason === 'length') throw Error('Judge answer was cut off at the output limit');
       const content = String(response?.message?.content ?? '');
       return { answers: parseAnswers(task, content), raw: content, durationMs: Date.now() - started };

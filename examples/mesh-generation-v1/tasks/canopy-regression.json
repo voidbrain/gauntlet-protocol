@@ -13,5 +13,22 @@
   "closed": true,
   "silhouette": {
     "minIoU": 0.7
-  }
+  },
+  "checklist": [
+    {
+      "id": "dome",
+      "question": "Is the model a dome or shell shape?",
+      "expect": "yes"
+    },
+    {
+      "id": "smooth",
+      "question": "Is its outer surface smooth and curved?",
+      "expect": "yes"
+    },
+    {
+      "id": "figure",
+      "question": "Is the model a person or an animal?",
+      "expect": "no"
+    }
+  ]
 }

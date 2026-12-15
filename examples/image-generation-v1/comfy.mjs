@@ -65,7 +65,7 @@ const plain = (value, keys) =>
   Object.keys(value).every((key) => keys.includes(key));
 const fraction = (value) => typeof value === 'number' && value >= 0 && value <= 1;
 // The judge's checklist (F-021-T04): one to eight fixed yes/no questions with distinct ids.
-function validChecklist(list) {
+export function validChecklist(list) {
   return (
     Array.isArray(list) &&
     list.length >= 1 &&
