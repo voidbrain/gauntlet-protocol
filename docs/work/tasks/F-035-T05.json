@@ -43,7 +43,12 @@
     "estimateAgentHours": 0.75
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 211,
+      "note": "queue GA2: pack, runner and index"
+    }
+  ],
   "areas": [
     "packs"
   ]
