@@ -1,6 +1,6 @@
 # Gauntlet Protocol backlog
 
-Current work ledger, reviewed 15 December 2026 against main `196db95`. Closed F-085 (F-085-T01) on its merged PR #214 and green CI: the 14.4.0 reconcile is on main. Closed in the 14.5.0 reconcile (F-086), because `check:overlap` reads the two reconcile steps as alike.
+Current work ledger, reviewed 15 December 2026 against main `74fe7be`. Closed F-086 (F-086-T01) on its merged PR #215: the 14.5.0 reconcile is on main. Closed in the 14.5.1 reconcile (F-087), because `check:overlap` reads the two reconcile steps as alike.
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
@@ -374,37 +374,37 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
-### <a id="f-086"></a>[✨ F-086](#top)
+### <a id="f-087"></a>[✨ F-087](#top)
 
-**Reconcile Harness 14.4.0 -> 14.5.0**
+**Reconcile Harness 14.5.0 -> 14.5.1**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-086-T01 — Copy the changed files from v14.5.0 and move the stamp (Implemented; verification pending).
+💻 **→** Next: F-087-T01 — Copy the changed files from v14.5.1 and move the stamp (Implemented; verification pending).
 
 | | |
 |---|---|
-| **Issue** | Harness v14.5.0 (2026-12-15) is a minor released at agent speed: agent lanes free their installs (parallel-work.md "Free the lane's disk", the brief rule in tools/new.mjs), a new tools/worktree-sweep.mjs (npm run worktree:sweep; --check-disk is the free-disk guard), tools/install-deps.mjs refuses below disk.minFreeGB of free disk, and tools/check-freshness.mjs lists other worktrees holding installs (F-147). This repository is on 14.4.0 |
+| **Issue** | Harness v14.5.1 (2026-12-15) is a patch released at agent speed: the lander (tools/merge-when-green.mjs) lands ready PRs within ten rounds even while other listed PRs keep getting new heads, and docs/agents/parallel-work-landing.md says so (B-184). This repository is on 14.5.0 |
 | **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
-| **Check** | check-harness --strict matches v14.5.0; checks and CI green |
+| **Check** | check-harness --strict matches v14.5.1; checks and CI green |
 
 **Feature steps**
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-086-t01"></a>F-086-T01 — Copy the changed files from v14.5.0 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #215 recorded |
+| 🟢 Small | <a id="f-087-t01"></a>F-087-T01 — Copy the changed files from v14.5.1 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #216 recorded |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-086.md)
+[Full notes & evidence](work/records/F-087.md)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-086-T01: PR #215 recorded. — |
+| PR / evidence | Steps: F-087-T01: PR #216 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-15 |
