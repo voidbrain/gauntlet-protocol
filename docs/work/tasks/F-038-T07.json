@@ -4,10 +4,11 @@
   "parent": "F-038",
   "title": "Owner approves the mesh-generation option and the D+V grader",
   "goal": "The owner decision the record waits on before F-038-T02 and F-038-T03, as its own step",
-  "status": "ready",
+  "status": "closed",
   "acceptance": [
     "The owner picks Option A, B or C in docs/decisions/mesh-generation.md and approves or changes the D+V grader",
-    "The choice and date are recorded in the record"
+    "The choice and date are recorded in the record",
+    "2026-12-15, closed: owner answered in chat, \"a\" = runtime A (ComfyUI) is final; the open choice B is closed. Generator TRELLIS.2 and grader D+V were answered earlier the same day (record notes)."
   ],
   "dependsOn": [],
   "resources": [
@@ -28,11 +29,11 @@
   "ownerLink": "docs/decisions/mesh-generation.md",
   "effort": {
     "size": "small",
-    "estimate": "0.25 h owner",
+    "estimate": "0 remaining",
     "basis": "Added 2026-12-13 at the harness 13.1.1 reconcile: the record's pending owner decision (its Human action cue) as a step, so the JSON record keeps it. Not a measurement.",
     "reviewed": "2026-12-13",
     "agentHours": 0,
-    "ownerHours": 0.25,
+    "ownerHours": 0,
     "ownerKind": "decision"
   },
   "category": "owner-check",
