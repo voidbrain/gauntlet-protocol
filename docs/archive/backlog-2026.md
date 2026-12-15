@@ -7,7 +7,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 10 | 3 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 11 | 3 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 2 | 2 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 11 | 4 |
 | [2026-11-09 – 2026-11-15](#archive-week-2026-11-09) | 12 | 1 |
@@ -1708,6 +1708,42 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-26 |
+
+</details>
+
+---
+
+### F-032
+
+**json-match grader: ignored paths, numeric tolerance, order-free arrays**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-15: released in v0.12.0.
+
+| | |
+|---|---|
+| **Issue** | `exact-json-v1` is a deep, order-sensitive equality (`src/index.ts:1234`, `isDeepStrictEqual`), so a correct answer whose free text or free numbers differ fails: openbando's command batches (free `reply` and positions), fpvbuddy's several batteries in one phrase, nerv's planner actions with free-text arguments such as a reminder title, and research-v1's cited source ids (a set) cannot be graded fairly. The consumers' cases are in Italian and English, so the free text is often Italian. Owner decision 2026-11-26 in chat: "ok to all" (accepts proposals 1 to 3 of the shared-asset review, coordinator:F-016-T09); same message: "nerv and all modules will need to work with Italian". |
+| **Reproduce** | A fixture whose answer differs from the expected only in `reply` text, or in array order, fails `exact-json-v1`. |
+| **Check** | A new expected kind (`json-match`) with declared ignored paths, per-path numeric ranges and order-free arrays; deterministic, proven by fixtures (pass and fail per rule, including Italian free text with accents under an ignored path); validated by `gauntlet validate`; documented in PROTOCOL; a tagged release. Consumers (openbando:F-057, fpvbuddy:F-022, nerv:F-120-T09) adopt through their pin. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-15: F-032-T01 json-match merged (#181), F-032-T02 release evidence (#210); CHANGELOG correction in #212; released in v0.12.0. 2026-12-15 (F-032-T02 closed): released in v0.12.0; the v0.13.0 CHANGELOG ([#212](https://github.com/voidbrain/gauntlet-protocol/pull/212)) adds the correction naming json-match as part of 0.12.0. 2026-12-15 (F-032-T02 implemented, branch `queue/ga-1215`, [#210](https://github.com/voidbrain/gauntlet-protocol/pull/210)): checked by the agent, no new tag needed. The annotated tag `v0.12.0` (tagger voidbrain, commit 757b91a, tagged 2026-12-15 00:20 CET, `package.json` 0.12.0) carries `src/json-match.ts` and the F-032-T01 fix commit 9ce9a67 (`git merge-base --is-ancestor 9ce9a67 v0.12.0` succeeds); `validatePack` and the catalog (`json-match-v1`) at that tag accept the kind. `gh release view v0.12.0` gives the published release https://github.com/voidbrain/gauntlet-protocol/releases/tag/v0.12.0 (2026-12-14T23:20:28Z, not draft, not prerelease). Consumers pin `v0.12.0` to get json-match. Gap noted: the 0.12.0 CHANGELOG entry does not name json-match; left as is (a released section). Consumers' adoption stays with their own repositories. 2026-11-26: opened from the shared-asset review of coordinator:F-016 ([page](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-shared-assets/gauntlet-protocol.md)), accepted by the owner in chat. Planning only: no code changed. Next: F-032-T01. 2026-12-14 (F-032-T01): `json-match` implemented in `src/json-match.ts` (catalog grader `json-match-v1`), validated by `validatePack`, with `test/json-match.test.ts` (a pass and a fail per rule, Italian accented text under an ignored path, validation errors, an end-to-end run), a PROTOCOL section and an example in the pack guide. Verified here: `check:fast`, `typecheck`, `build`; `npm test` 188 of 196 pass, the one failure is `test/cancellation.test.ts` (owner SIGTERM must kill a detached runner; the job sandbox cannot signal processes), not run against CI. Fresh-context design review fixes: order-free arrays use bipartite matching (the backtracking was factorial: 52 s at 12 elements), `json-match` is in the engine identity, `responseFormat` accepts it, `$.`-prefixed paths are refused and `extra:` names the parent path, not the reply's key. Started by a NERV API job. The tagged release and the consumers' adoption remain open. PR / evidence: [#126](https://github.com/voidbrain/gauntlet-protocol/pull/126) (plan); [#130](https://github.com/voidbrain/gauntlet-protocol/pull/130) (coordinator prefix); [review page](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-shared-assets/gauntlet-protocol.md); owner decision 2026-11-26
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-27 |
 
 </details>
 
