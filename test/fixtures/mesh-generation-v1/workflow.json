@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "generator": { "name": "fixture-image-to-3d", "version": "0.0.0-fixture" },
+  "graph": {
+    "1": { "class_type": "LoadImage", "inputs": { "image": "placeholder.png" } },
+    "2": { "class_type": "FixtureImageTo3D", "inputs": { "image": ["1", 0], "seed": 0 } },
+    "3": { "class_type": "FixtureSaveGLB", "inputs": { "mesh": ["2", 0], "filename_prefix": "gauntlet" } }
+  },
+  "image": { "node": "1", "input": "image" },
+  "seed": { "node": "2", "input": "seed" },
+  "output": "3"
+}
