@@ -45,7 +45,12 @@
     "estimateAgentHours": 1
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 210,
+      "note": "queue GA: cases"
+    }
+  ],
   "areas": [
     "packs"
   ]
