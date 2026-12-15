@@ -4,7 +4,7 @@
   "parent": "F-032",
   "title": "Agent tags the release carrying json-match",
   "goal": "Consumers can pin json-match",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner decision 2026-11-26 in chat: \"ok to all\" (accepts proposals 1 to 3 of the shared-asset review, coordinator:F-016-T09); same message: \"nerv and all modules will need to work with Italian\".",
     "The owner tags the release (docs/guides/release.md); the agent prepares the release PR first",
@@ -46,6 +46,10 @@
     {
       "pr": 159,
       "note": "owner check became agent work"
+    },
+    {
+      "pr": 210,
+      "note": "queue GA: release evidence"
     }
   ],
   "areas": [
