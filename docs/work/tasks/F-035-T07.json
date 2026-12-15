@@ -40,6 +40,10 @@
   "category": "code",
   "prs": [
     {
+      "pr": 212,
+      "note": "release 0.13.0 prepared; closes after the v0.13.0 tag"
+    },
+    {
       "pr": 159,
       "note": "owner check became agent work"
     }
