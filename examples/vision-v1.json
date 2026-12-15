@@ -1,0 +1,919 @@
+{
+  "schemaVersion": 1,
+  "id": "vision",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "count-circles-regression-it",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "vision",
+        "counting",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Quanti cerchi rossi e quanti cerchi blu ci sono nell'immagine? Restituisci solo JSON con esattamente due chiavi intere: {\"red\": <numero>, \"blue\": <numero>}.",
+          "images": [
+            {
+              "path": "vision-v1/images/count-circles-regression.png",
+              "sha256": "d9d2bfcc4d230c9e45b60d3b8a9a98eae52e5c88d2b465b59756dbe577fa8ab9"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "red": 5,
+            "blue": 3
+          }
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "count-circles-regression-en",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "vision",
+        "counting",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "How many red circles and how many blue circles are in the image? Return only JSON with exactly two integer keys: {\"red\": <number>, \"blue\": <number>}.",
+          "images": [
+            {
+              "path": "vision-v1/images/count-circles-regression.png",
+              "sha256": "d9d2bfcc4d230c9e45b60d3b8a9a98eae52e5c88d2b465b59756dbe577fa8ab9"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "red": 5,
+            "blue": 3
+          }
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "shape-colour-regression-it",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "vision",
+        "colour",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "L'immagine mostra tre forme in fila. Di che colore è ciascuna, da sinistra a destra? Restituisci solo JSON con esattamente le chiavi \"left\", \"middle\" e \"right\"; ogni valore è uno tra \"red\", \"blue\", \"green\", \"yellow\", \"black\" o \"white\".",
+          "images": [
+            {
+              "path": "vision-v1/images/shape-colour-regression.png",
+              "sha256": "a6a392fc1648d496a5a5ebf263ffdd448f0cfe8bba922cf48b4b4550b7ac2926"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "left": "red",
+            "middle": "blue",
+            "right": "green"
+          }
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "shape-colour-regression-en",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "vision",
+        "colour",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "The image shows three shapes in a row. What colour is each one, from left to right? Return only JSON with exactly the keys \"left\", \"middle\" and \"right\"; each value is one of \"red\", \"blue\", \"green\", \"yellow\", \"black\" or \"white\".",
+          "images": [
+            {
+              "path": "vision-v1/images/shape-colour-regression.png",
+              "sha256": "a6a392fc1648d496a5a5ebf263ffdd448f0cfe8bba922cf48b4b4550b7ac2926"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "left": "red",
+            "middle": "blue",
+            "right": "green"
+          }
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "ocr-italian-text-regression-it",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "vision",
+        "ocr"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Trascrivi esattamente il testo stampato nell'immagine, accenti compresi. Rispondi solo con il testo, senza commenti.",
+          "images": [
+            {
+              "path": "vision-v1/images/text-it-regression.png",
+              "sha256": "68dbecb52dd8f6640cbfc3de5092982dfe10459e23f8e9fc29a501669a2abb33"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "ocr",
+        "value": {
+          "text": "IL CAFFÈ È PRONTO",
+          "maxEditRatio": 0.1
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ]
+    },
+    {
+      "id": "ocr-italian-text-regression-en",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "vision",
+        "ocr"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Transcribe exactly the text printed in the image, accents included. Reply with the text only, no comments.",
+          "images": [
+            {
+              "path": "vision-v1/images/text-it-regression.png",
+              "sha256": "68dbecb52dd8f6640cbfc3de5092982dfe10459e23f8e9fc29a501669a2abb33"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "ocr",
+        "value": {
+          "text": "IL CAFFÈ È PRONTO",
+          "maxEditRatio": 0.1
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ]
+    },
+    {
+      "id": "ocr-english-text-regression-it",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "vision",
+        "ocr"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Trascrivi esattamente il testo stampato nell'immagine, accenti compresi. Rispondi solo con il testo, senza commenti.",
+          "images": [
+            {
+              "path": "vision-v1/images/text-en-regression.png",
+              "sha256": "906f2927f8b8edbea8ba65d5f17b8a4f4b01ed04679f92efa2c40c91029f4e86"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "ocr",
+        "value": {
+          "text": "PLATFORM 4 CLOSED",
+          "maxEditRatio": 0.1
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ]
+    },
+    {
+      "id": "ocr-english-text-regression-en",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "vision",
+        "ocr"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Transcribe exactly the text printed in the image, accents included. Reply with the text only, no comments.",
+          "images": [
+            {
+              "path": "vision-v1/images/text-en-regression.png",
+              "sha256": "906f2927f8b8edbea8ba65d5f17b8a4f4b01ed04679f92efa2c40c91029f4e86"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "ocr",
+        "value": {
+          "text": "PLATFORM 4 CLOSED",
+          "maxEditRatio": 0.1
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ]
+    },
+    {
+      "id": "shape-checklist-regression-it",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "vision",
+        "checklist",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Rispondi sì o no a ogni domanda sull'immagine. circle_red: c'è un cerchio rosso? square_blue: c'è un quadrato blu? triangle_yellow: c'è un triangolo giallo? three_shapes: ci sono esattamente tre forme? circle_rightmost: il cerchio è la forma più a destra? Restituisci solo JSON con esattamente le chiavi \"circle_red\", \"square_blue\", \"triangle_yellow\", \"three_shapes\", \"circle_rightmost\"; ogni valore è \"sì\" o \"no\".",
+          "images": [
+            {
+              "path": "vision-v1/images/shape-colour-regression.png",
+              "sha256": "a6a392fc1648d496a5a5ebf263ffdd448f0cfe8bba922cf48b4b4550b7ac2926"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "checklist",
+        "value": {
+          "items": {
+            "circle_red": true,
+            "square_blue": true,
+            "triangle_yellow": false,
+            "three_shapes": true,
+            "circle_rightmost": false
+          }
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "shape-checklist-regression-en",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "vision",
+        "checklist",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Answer yes or no to each question about the image. circle_red: is there a red circle? square_blue: is there a blue square? triangle_yellow: is there a yellow triangle? three_shapes: are there exactly three shapes? circle_rightmost: is the circle the rightmost shape? Return only JSON with exactly the keys \"circle_red\", \"square_blue\", \"triangle_yellow\", \"three_shapes\", \"circle_rightmost\"; each value is \"yes\" or \"no\".",
+          "images": [
+            {
+              "path": "vision-v1/images/shape-colour-regression.png",
+              "sha256": "a6a392fc1648d496a5a5ebf263ffdd448f0cfe8bba922cf48b4b4550b7ac2926"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "checklist",
+        "value": {
+          "items": {
+            "circle_red": true,
+            "square_blue": true,
+            "triangle_yellow": false,
+            "three_shapes": true,
+            "circle_rightmost": false
+          }
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "bar-chart-value-regression-it",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "vision",
+        "chart-reading",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Il grafico a barre ha un asse da 0 a 50. Qual è il valore della barra B? Restituisci solo JSON con esattamente una chiave intera: {\"value\": <numero>}.",
+          "images": [
+            {
+              "path": "vision-v1/images/bar-chart-regression.png",
+              "sha256": "200ec6f6c4e91ed32ffdd82058473f9f791cc43b1646f0c4049640132c41ace6"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "value": 35
+          },
+          "numbers": {
+            "value": {
+              "tolerance": 1
+            }
+          }
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "bar-chart-value-regression-en",
+      "layer": "model",
+      "split": "regression",
+      "capabilities": [
+        "vision",
+        "chart-reading",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "The bar chart has an axis from 0 to 50. What is the value of bar B? Return only JSON with exactly one integer key: {\"value\": <number>}.",
+          "images": [
+            {
+              "path": "vision-v1/images/bar-chart-regression.png",
+              "sha256": "200ec6f6c4e91ed32ffdd82058473f9f791cc43b1646f0c4049640132c41ace6"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "value": 35
+          },
+          "numbers": {
+            "value": {
+              "tolerance": 1
+            }
+          }
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "count-squares-holdout-it",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "vision",
+        "counting",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Quanti quadrati verdi e quanti quadrati rossi ci sono nell'immagine? Restituisci solo JSON con esattamente due chiavi intere: {\"green\": <numero>, \"red\": <numero>}.",
+          "images": [
+            {
+              "path": "vision-v1/images/count-squares-holdout.png",
+              "sha256": "d5db0a42fe6d34085e5987181352670576ea403fa2da52e56cde13d902adac7f"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "green": 7,
+            "red": 2
+          }
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "count-squares-holdout-en",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "vision",
+        "counting",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "How many green squares and how many red squares are in the image? Return only JSON with exactly two integer keys: {\"green\": <number>, \"red\": <number>}.",
+          "images": [
+            {
+              "path": "vision-v1/images/count-squares-holdout.png",
+              "sha256": "d5db0a42fe6d34085e5987181352670576ea403fa2da52e56cde13d902adac7f"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "green": 7,
+            "red": 2
+          }
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "shape-colour-holdout-it",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "vision",
+        "colour",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "L'immagine mostra tre forme in fila. Di che colore è ciascuna, da sinistra a destra? Restituisci solo JSON con esattamente le chiavi \"left\", \"middle\" e \"right\"; ogni valore è uno tra \"red\", \"blue\", \"green\", \"yellow\", \"black\" o \"white\".",
+          "images": [
+            {
+              "path": "vision-v1/images/shape-colour-holdout.png",
+              "sha256": "c66df0cb1aeb6c8a3f480946daf4bc485c421cf7e35c941eda96d0ae789f2356"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "left": "blue",
+            "middle": "yellow",
+            "right": "red"
+          }
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "shape-colour-holdout-en",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "vision",
+        "colour",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "The image shows three shapes in a row. What colour is each one, from left to right? Return only JSON with exactly the keys \"left\", \"middle\" and \"right\"; each value is one of \"red\", \"blue\", \"green\", \"yellow\", \"black\" or \"white\".",
+          "images": [
+            {
+              "path": "vision-v1/images/shape-colour-holdout.png",
+              "sha256": "c66df0cb1aeb6c8a3f480946daf4bc485c421cf7e35c941eda96d0ae789f2356"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "left": "blue",
+            "middle": "yellow",
+            "right": "red"
+          }
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "ocr-italian-text-holdout-it",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "vision",
+        "ocr"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Trascrivi esattamente il testo stampato nell'immagine, accenti compresi. Rispondi solo con il testo, senza commenti.",
+          "images": [
+            {
+              "path": "vision-v1/images/text-it-holdout.png",
+              "sha256": "03a97734ece0689eb2a2172866b3bb581e56a7fecbca08bd9b29c1bb7838b6af"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "ocr",
+        "value": {
+          "text": "PERCHÉ PIÙ TARDI? LA CITTÀ DORME",
+          "maxEditRatio": 0.1
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ]
+    },
+    {
+      "id": "ocr-italian-text-holdout-en",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "vision",
+        "ocr"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Transcribe exactly the text printed in the image, accents included. Reply with the text only, no comments.",
+          "images": [
+            {
+              "path": "vision-v1/images/text-it-holdout.png",
+              "sha256": "03a97734ece0689eb2a2172866b3bb581e56a7fecbca08bd9b29c1bb7838b6af"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "ocr",
+        "value": {
+          "text": "PERCHÉ PIÙ TARDI? LA CITTÀ DORME",
+          "maxEditRatio": 0.1
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ]
+    },
+    {
+      "id": "ocr-english-text-holdout-it",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "vision",
+        "ocr"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Trascrivi esattamente il testo stampato nell'immagine, accenti compresi. Rispondi solo con il testo, senza commenti.",
+          "images": [
+            {
+              "path": "vision-v1/images/text-en-holdout.png",
+              "sha256": "92c89e06c2b4763b20069bb158d4c6d0fa5f1c132b5bf541ea7d06ee8b8d33a7"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "ocr",
+        "value": {
+          "text": "KEEP THE DOOR SHUT AFTER 9 PM",
+          "maxEditRatio": 0.1
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ]
+    },
+    {
+      "id": "ocr-english-text-holdout-en",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "vision",
+        "ocr"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Transcribe exactly the text printed in the image, accents included. Reply with the text only, no comments.",
+          "images": [
+            {
+              "path": "vision-v1/images/text-en-holdout.png",
+              "sha256": "92c89e06c2b4763b20069bb158d4c6d0fa5f1c132b5bf541ea7d06ee8b8d33a7"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "ocr",
+        "value": {
+          "text": "KEEP THE DOOR SHUT AFTER 9 PM",
+          "maxEditRatio": 0.1
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ]
+    },
+    {
+      "id": "shape-checklist-holdout-it",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "vision",
+        "checklist",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Rispondi sì o no a ogni domanda sull'immagine. triangle_blue: c'è un triangolo blu? circle_green: c'è un cerchio verde? square_red: c'è un quadrato rosso? four_shapes: ci sono esattamente quattro forme? triangle_leftmost: il triangolo è la forma più a sinistra? Restituisci solo JSON con esattamente le chiavi \"triangle_blue\", \"circle_green\", \"square_red\", \"four_shapes\", \"triangle_leftmost\"; ogni valore è \"sì\" o \"no\".",
+          "images": [
+            {
+              "path": "vision-v1/images/shape-colour-holdout.png",
+              "sha256": "c66df0cb1aeb6c8a3f480946daf4bc485c421cf7e35c941eda96d0ae789f2356"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "checklist",
+        "value": {
+          "items": {
+            "triangle_blue": true,
+            "circle_green": false,
+            "square_red": true,
+            "four_shapes": false,
+            "triangle_leftmost": true
+          }
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "shape-checklist-holdout-en",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "vision",
+        "checklist",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Answer yes or no to each question about the image. triangle_blue: is there a blue triangle? circle_green: is there a green circle? square_red: is there a red square? four_shapes: are there exactly four shapes? triangle_leftmost: is the triangle the leftmost shape? Return only JSON with exactly the keys \"triangle_blue\", \"circle_green\", \"square_red\", \"four_shapes\", \"triangle_leftmost\"; each value is \"yes\" or \"no\".",
+          "images": [
+            {
+              "path": "vision-v1/images/shape-colour-holdout.png",
+              "sha256": "c66df0cb1aeb6c8a3f480946daf4bc485c421cf7e35c941eda96d0ae789f2356"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "checklist",
+        "value": {
+          "items": {
+            "triangle_blue": true,
+            "circle_green": false,
+            "square_red": true,
+            "four_shapes": false,
+            "triangle_leftmost": true
+          }
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "bar-chart-value-holdout-it",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "vision",
+        "chart-reading",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Il grafico a barre ha un asse da 0 a 50. Qual è il valore della barra C? Restituisci solo JSON con esattamente una chiave intera: {\"value\": <numero>}.",
+          "images": [
+            {
+              "path": "vision-v1/images/bar-chart-holdout.png",
+              "sha256": "64b532e68d0780f95280d4a14f089986df81320b96c280cd7cddfe33b6ed5d63"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "value": 40
+          },
+          "numbers": {
+            "value": {
+              "tolerance": 1
+            }
+          }
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    },
+    {
+      "id": "bar-chart-value-holdout-en",
+      "layer": "model",
+      "split": "holdout",
+      "capabilities": [
+        "vision",
+        "chart-reading",
+        "structured-output"
+      ],
+      "critical": false,
+      "expensive": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "The bar chart has an axis from 0 to 50. What is the value of bar C? Return only JSON with exactly one integer key: {\"value\": <number>}.",
+          "images": [
+            {
+              "path": "vision-v1/images/bar-chart-holdout.png",
+              "sha256": "64b532e68d0780f95280d4a14f089986df81320b96c280cd7cddfe33b6ed5d63"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "json-match",
+        "value": {
+          "expected": {
+            "value": 40
+          },
+          "numbers": {
+            "value": {
+              "tolerance": 1
+            }
+          }
+        }
+      },
+      "area": "ui-visual",
+      "requirements": [
+        "local-model-runtime"
+      ],
+      "responseFormat": "json"
+    }
+  ]
+}

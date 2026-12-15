@@ -4,7 +4,7 @@
   "parent": "F-035",
   "title": "Cases: image plus question, Italian and English",
   "goal": "Regression and holdout cases cover the capabilities",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner decision 2026-11-26 in chat (relayed by the coordinator): \"undo the F-143 dependency, park F-142 with its possible uses, and open the Gauntlet pack record\"; Italian is required (the owner uses NERV in Italian).",
     "Cases give an image and a question, each with an Italian and an English form: counting, colour, reading printed text (OCR), a yes/no checklist about the image, a chart value as json-match; regression and holdout splits with distinct fixture hashes",
