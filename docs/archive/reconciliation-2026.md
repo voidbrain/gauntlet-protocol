@@ -219,3 +219,7 @@ Closed F-086 (F-086-T01) on its merged PR #215: the 14.5.0 reconcile is on main.
 ## 2026-12-15 — main `0ed9a01`
 
 Closed F-087 (F-087-T01) on its merged PR #216: the 14.5.1 reconcile is on main. Closed in the 14.5.2 reconcile (F-088), because `check:overlap` reads the two reconcile steps as alike.
+
+## 2026-12-15 — merge train #219
+
+Merge train #219: #217, #218, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
