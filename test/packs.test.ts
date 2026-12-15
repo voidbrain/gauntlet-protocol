@@ -15,6 +15,7 @@ import {
   type Profile,
 } from '../src/index.ts';
 import { newPack } from '../src/new-pack.ts';
+import { imageMessages } from '../src/runtimes.ts';
 import { gradeCandidate, readTask, removeLeftoverWorkspaces } from '../examples/coding-v1/grade.mjs';
 import { trustedExecutor } from './fixtures/coding-trusted-executor.mjs';
 import { gradeDefects, type DefectExpectation } from '../src/defects.ts';
@@ -1059,7 +1060,7 @@ const visionCalls = (status = 200) => {
       );
     }
     return provider([])(input as string);
-  }) as typeof fetch;
+  }) as typeof globalThis.fetch;
   return { bodies, fetch, pack };
 };
 
@@ -1126,4 +1127,18 @@ test('message images are validated: user only, at most 4, a png under vision-v1/
   ])
     assert.throws(() => withImages({ images }), /Invalid message image/, JSON.stringify(images));
   assert.throws(() => withImages({ role: 'system' }), /Invalid message image/);
+});
+
+test('an OpenAI-compatible runtime receives the image as a data URL beside the text', () => {
+  const message = load('examples/vision-v1.json').cases[0]!.messages![0]!;
+  const bytes = readFileSync('examples/' + message.images![0]!.path).toString('base64');
+  assert.deepEqual(imageMessages([message], 'openai'), [
+    {
+      role: 'user',
+      content: [
+        { type: 'text', text: message.content },
+        { type: 'image_url', image_url: { url: 'data:image/png;base64,' + bytes } },
+      ],
+    },
+  ]);
 });

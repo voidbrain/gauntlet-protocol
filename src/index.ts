@@ -40,8 +40,10 @@ import { areas, type Area } from './catalog.ts';
 import {
   inspectRuntime,
   compatibleBody,
+  imageMessages,
   validateManifest,
   ollamaStream,
+  type Artifact,
   type RuntimeManifest,
   type RuntimeIdentity,
 } from './runtimes.ts';
@@ -89,6 +91,7 @@ export interface Case {
   messages?: {
     role: 'system' | 'user' | 'assistant';
     content: string;
+    images?: Artifact[];
   }[];
   responseFormat?: 'json' | Record<string, unknown>;
   tools?: ToolDefinition[];
@@ -444,9 +447,25 @@ export function validatePack(input: unknown): Pack {
       let size = 0;
       for (const input of c.messages) {
         const m = record(input);
-        fields(m, ['role', 'content']);
+        fields(m, ['role', 'content', 'images']);
         if (!['system', 'user', 'assistant'].includes(String(m.role)) || typeof m.content !== 'string')
           throw Error('Invalid message');
+        if (
+          m.images !== undefined &&
+          (m.role !== 'user' ||
+            !Array.isArray(m.images) ||
+            !m.images.length ||
+            m.images.length > 4 ||
+            !m.images.every(
+              (image) =>
+                typeof image === 'object' &&
+                image !== null &&
+                Object.keys(image).sort().join() === 'path,sha256' &&
+                /^vision-v1\/images\/[a-z0-9-]+\.png$/.test(String(image.path)) &&
+                /^[0-9a-f]{64}$/.test(String(image.sha256)),
+            ))
+        )
+          throw Error('Invalid message image');
         size += Buffer.byteLength(m.content);
       }
       if (size > 262144) throw Error('Prompt too large');
@@ -1234,7 +1253,7 @@ export async function run(
               if (profile.residency === 'suite') suiteModelRequested = true;
               const body = {
                 model: profile.model,
-                messages: c.messages,
+                messages: imageMessages(c.messages!, 'ollama'),
                 ...(c.responseFormat !== undefined ? { format: c.responseFormat } : {}),
                 ...(c.tools ? { tools: toolRequest(c.tools) } : {}),
                 stream: !!options.telemetry,
@@ -1260,7 +1279,11 @@ export async function run(
               } else response = record(await request('/api/chat', body, remaining()));
             } else {
               const raw = record(
-                await request('/v1/chat/completions', compatibleBody(profile, c.messages, c.tools), remaining()),
+                await request(
+                  '/v1/chat/completions',
+                  compatibleBody(profile, imageMessages(c.messages!, 'openai'), c.tools),
+                  remaining(),
+                ),
               );
               if (
                 profile.runtimeManifest?.serverFingerprint !== null &&
@@ -1411,8 +1434,17 @@ export async function run(
           }
         } catch (error) {
           r.status = 'error';
+          const images = c.messages?.some((m) => m.images);
           if (c.tools && error instanceof Error && /HTTP status (400|501)$/.test(error.message))
             r.reason = 'Runtime does not support tool calling';
+          else if (images && error instanceof Error && /HTTP status (400|501)$/.test(error.message))
+            r.reason = 'Runtime does not support images';
+          else if (
+            images &&
+            error instanceof Error &&
+            /^Image (hash mismatch|is not a bounded PNG)$/.test(error.message)
+          )
+            r.reason = error.message;
           else {
             r.reason = 'Adapter failed or violated identity/budget contract';
             if (c.layer !== 'system') known = false;
