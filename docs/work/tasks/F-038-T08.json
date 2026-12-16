@@ -4,10 +4,11 @@
   "parent": "F-038",
   "title": "Appearance judge (V): render views and reuse the F-021 judge",
   "goal": "Meshes that pass the deterministic checks are judged for appearance by the pinned gemma4:12b judge",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Follow-up found in F-038-T03 (2026-12-15): the D+V grader decided in docs/decisions/mesh-generation.md has its deterministic half; this step adds V. A failing test first: front, three-quarter and back views of a mesh software-rendered to PNG, deterministic bytes",
-    "Only meshes that pass every deterministic check go to the judge pinned in examples/image-generation-v1/judge.json (temperature 0, seed 0, thinking off) with the case's fixed yes/no checklist; a fake Ollama in CI; the judge is unloaded after its last request"
+    "Only meshes that pass every deterministic check go to the judge pinned in examples/image-generation-v1/judge.json (temperature 0, seed 0, thinking off) with the case's fixed yes/no checklist; a fake Ollama in CI; the judge is unloaded after its last request",
+    "2026-12-16, closed (derived closing, F-034-T02): #211 merged 2026-12-15 and #217 merged 2026-12-15, on green CI; validation automated"
   ],
   "dependsOn": [
     "F-038-T03"
@@ -36,7 +37,7 @@
     "estimate": "2 h agent",
     "basis": "Estimated 2026-12-15 at agent speed. Not a measurement.",
     "reviewed": "2026-12-15",
-    "agentHours": 2,
+    "agentHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2
   },
@@ -49,6 +50,10 @@
     {
       "pr": 217,
       "note": "queue GA3: appearance judge"
+    },
+    {
+      "pr": 220,
+      "note": "derived closing 2026-12-16"
     }
   ],
   "areas": [

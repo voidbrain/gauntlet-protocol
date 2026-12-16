@@ -4,7 +4,7 @@ Current work ledger, reviewed 15 December 2026 against main `0ed9a01`. Closed F-
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 30.25 h agent + 2.25 h owner across 35 open steps of 14 features and 3 other records. Generated from the task files.
+**Remaining effort:** 18.75 h agent + 2.25 h owner across 26 open steps of 10 features and 2 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -17,9 +17,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-006-T05 — The bilingual prompts name the JSON keys (failing test first) (Implemented; verification pending).
+💻 **→** Next: B-006-T06 — Re-measure gemma4:12b on the pack with named keys (Planned).
 
 | | |
 |---|---|
@@ -29,13 +29,12 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-006-t05"></a>B-006-T05 — The bilingual prompts name the JSON keys (failing test first) | — | 0 h | 1 h | Implemented; verification pending | — | [B-006-T06](#b-006-t06) | packs | PR #186 plan; PR #194 implemented; awaiting CI |
-| 🟢 Small | <a id="b-006-t06"></a>B-006-T06 — Re-measure gemma4:12b on the pack with named keys | — | 0 h | 0.5 h | Planned | [B-006-T05](#b-006-t05) | — | packs | PR #186 plan |
-| 🟡 Medium | **Total** | 3 h (4 of 6 steps) | 0 h (0 of 6 steps recorded) | 1.5 h | 4 of 6 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-006-t06"></a>B-006-T06 — Re-measure gemma4:12b on the pack with named keys | — | 0 h | 0.5 h | Planned | packs | PR #186 plan |
+| 🟢 Small | **Total** | 3 h (4 of 6 steps) | 0 h (0 of 6 steps recorded) | 0.5 h | 5 of 6 completed | | |
 
-<details><summary>Done steps (4)</summary>
+<details><summary>Done steps (5)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
@@ -43,6 +42,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | 🟢 Small | <a id="b-006-t02"></a>B-006-T02 — Grade the reply by meaning (failing test first) | 1.5 h | 0 h | Verified | PR #133 plan; PR #137 fix |
 | — | <a id="b-006-t03"></a>B-006-T03 — Re-measure gemma4:12b on the fixed pack and record it | 0.5 h | 0 h | Completed | PR #133 plan; PR #186 re-measure |
 | — | <a id="b-006-t04"></a>B-006-T04 — Agent tags the release carrying the fixed bilingual pack | 0.5 h | 0 h | Completed | PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #133 plan; PR #159 owner check became agent work; PR #186 depends on T06 |
+| — | <a id="b-006-t05"></a>B-006-T05 — The bilingual prompts name the JSON keys (failing test first) | — | 0 h | Completed | PR #186 plan; PR #194 implemented; awaiting CI; PR #220 derived closing 2026-12-16 |
 
 </details>
 
@@ -53,7 +53,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-006-T01: PR #133 plan; PR #137 fix · B-006-T02: PR #133 plan; PR #137 fix · B-006-T03: PR #133 plan; PR #186 re-measure · B-006-T04: PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #133 plan; PR #159 owner check became agent work; PR #186 depends on T06 · B-006-T05: PR #186 plan; PR #194 implemented; awaiting CI · B-006-T06: PR #186 plan. — |
+| PR / evidence | Steps: B-006-T01: PR #133 plan; PR #137 fix · B-006-T02: PR #133 plan; PR #137 fix · B-006-T03: PR #133 plan; PR #186 re-measure · B-006-T04: PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #133 plan; PR #159 owner check became agent work; PR #186 depends on T06 · B-006-T05: PR #186 plan; PR #194 implemented; awaiting CI; PR #220 derived closing 2026-12-16 · B-006-T06: PR #186 plan. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-27 |
@@ -160,9 +160,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: B-013-T01 — Make the fake-engine tests independent of process start time (failing test first) (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -172,10 +172,17 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-013-t01"></a>B-013-T01 — Make the fake-engine tests independent of process start time (failing test first) | — | 0 h | 1 h | Implemented; verification pending | runner-and-tools | PR #196 recorded; PR #203 implemented; awaiting CI |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-013-t01"></a>B-013-T01 — Make the fake-engine tests independent of process start time (failing test first) | — | 0 h | Completed | PR #196 recorded; PR #203 implemented; awaiting CI; PR #220 derived closing 2026-12-16 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -184,7 +191,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-013-T01: PR #196 recorded; PR #203 implemented; awaiting CI. — |
+| PR / evidence | Steps: B-013-T01: PR #196 recorded; PR #203 implemented; awaiting CI; PR #220 derived closing 2026-12-16. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-14 |
@@ -201,9 +208,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: F-029-T02 — Run the licence check in CI (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -213,16 +220,16 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-029-t02"></a>F-029-T02 — Run the licence check in CI | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | maintenance | PR #125 plan; PR #195 implemented; awaiting CI |
-| 🟢 Small | **Total** | 2 h | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | 2 h | 0 h (0 of 2 steps recorded) | 0 h | 2 of 2 completed | |
 
-<details><summary>Done steps (1)</summary>
+<details><summary>Done steps (2)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-029-t01"></a>F-029-T01 — Licence allow-list tool | 1.5 h | 0 h | Completed | PR #125 plan; PR #184 implemented; started by a NERV API job |
+| — | <a id="f-029-t02"></a>F-029-T02 — Run the licence check in CI | 0.5 h | 0 h | Completed | PR #125 plan; PR #195 implemented; awaiting CI; PR #220 derived closing 2026-12-16 |
 
 </details>
 
@@ -233,7 +240,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-029-T01: PR #125 plan; PR #184 implemented; started by a NERV API job · F-029-T02: PR #125 plan; PR #195 implemented; awaiting CI. — |
+| PR / evidence | Steps: F-029-T01: PR #125 plan; PR #184 implemented; started by a NERV API job · F-029-T02: PR #125 plan; PR #195 implemented; awaiting CI; PR #220 derived closing 2026-12-16. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -250,9 +257,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: F-031-T01 — SBOM step in CI (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -262,10 +269,17 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-031-t01"></a>F-031-T01 — SBOM step in CI | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | maintenance | PR #125 plan; PR #208 queue GBP: SBOM evidence |
-| 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-031-t01"></a>F-031-T01 — SBOM step in CI | 0.5 h | 0 h | Completed | PR #125 plan; PR #208 queue GBP: SBOM evidence; PR #220 derived closing 2026-12-16 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -274,12 +288,60 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-031-T01: PR #125 plan; PR #208 queue GBP: SBOM evidence. — |
+| PR / evidence | Steps: F-031-T01: PR #125 plan; PR #208 queue GBP: SBOM evidence; PR #220 derived closing 2026-12-16. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-26 |
+
+</details>
+
+---
+
+### <a id="f-079"></a>[✨ F-079](#top)
+
+**search-memory-v1: search and memory retrieval pack, Italian and English**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
+
+💻 **→** Next: all steps closed; verify and close the record.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-14 in chat: "trial xerj". 𖣂 NERV:F-219 trials XERJ (a local BM25, vector, hybrid and facts search engine) against SQLite FTS5; its step NERV:F-219-T02 needs a side-by-side quality run on the same questions in Italian and English. No pack measures search or memory retrieval over a stored corpus: long-context-v1 tests retrieval from one long prompt, not from an indexed store. The owner uses NERV in Italian. |
+| **Reproduce** | Not a defect. No pack in examples/ asks questions over an indexed corpus or scores declines (UNKNOWN) and conflicts (CONFLICT). |
+| **Check** | A search-memory-v1 pack with invented, neutral NERV-shaped documents and facts, and question cases in Italian and English: answerable, unanswerable (the right result is a decline) and contradictory (the right result is a conflict); each case scores correct, wrong, declined and conflict; the runner loads it, the checks accept it, and NERV:F-219-T02 can run it against XERJ and FTS5 results. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-079-t01"></a>F-079-T01 — search-memory-v1 pack: invented corpus and Italian and English cases, from the F-078 template | — | 0 h | Completed | PR #178 recorded; PR #205 queue G: pack, corpus, scorer; PR #220 derived closing 2026-12-16 |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-079.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-079-T01: PR #178 recorded; PR #205 queue G: pack, corpus, scorer; PR #220 derived closing 2026-12-16. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
 
 </details>
 
@@ -339,9 +401,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: F-083-T01 — Failing test, then the runner reports reason and failed check names (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -351,10 +413,17 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-083-t01"></a>F-083-T01 — Failing test, then the runner reports reason and failed check names | — | 0 h | 1 h | Implemented; verification pending | packs | PR #201 adapter result reason; cad-3d runner names grader reason and failed checks; morning summary lists failed cases |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-083-t01"></a>F-083-T01 — Failing test, then the runner reports reason and failed check names | — | 0 h | Completed | PR #201 adapter result reason; cad-3d runner names grader reason and failed checks; morning summary lists failed cases; PR #220 derived closing 2026-12-16 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -363,7 +432,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-083-T01: PR #201 adapter result reason; cad-3d runner names grader reason and failed checks; morning summary lists failed cases. — |
+| PR / evidence | Steps: F-083-T01: PR #201 adapter result reason; cad-3d runner names grader reason and failed checks; morning summary lists failed cases; PR #220 derived closing 2026-12-16. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-14 |
@@ -517,6 +586,61 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
+### <a id="f-038"></a>[✨ F-038](#top)
+
+**mesh-generation-v1: image and text to 3D mesh pack**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.25 h agent + 0.5 h owner | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-038-T02 — Agent: install the chosen image-to-3D generator and run one example (Planned).
+
+| | |
+|---|---|
+| **Issue** | No pack measures image-to-3D or text-to-3D generators (for example TRELLIS.2 or Hunyuan3D 2.1 running locally through ComfyUI). The owner wants game and web assets (avatars, props) and organic printable shapes (for example a drone canopy); quality today is judged by eye only. |
+| **Reproduce** | The index maps no case to mesh generation; F-021 covers 2D images only. |
+| **Check** | A recorded design decision (runtime, generators, grader), then a runner and grader as decided and examples/mesh-generation-v1.json: valid glTF/GLB with a texture, a closed mesh where the case asks for printing, triangle count and file size within a stated web/game budget, silhouette agreement with the input image from the same view, size after scaling, and the F-021 vision judge for appearance; text-to-3D as text-to-image then image-to-3D; a night run recorded and an owner visual review. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-038-t02"></a>F-038-T02 — Agent: install the chosen image-to-3D generator and run one example | 0.5 h | 0 h | 0.5 h | Planned | — | [F-038-T05](#f-038-t05) | packs | 🤖 | PR #139 plan; PR #159 owner check became agent work |
+| 🟢 Small | <a id="f-038-t05"></a>F-038-T05 — Night run of the mesh pack | 0.75 h | 0 h | 0.75 h | Planned | [F-038-T02](#f-038-t02) | [F-038-T06](#f-038-t06) | packs | ⏳ 🤖 | PR #139 plan |
+| 🟢 Small | <a id="f-038-t06"></a>F-038-T06 — Owner visual review of generated meshes | — | 0 h | 0.5 h owner | Planned | [F-038-T05](#f-038-t05) | — | packs | ⏳ 🤖 | PR #139 plan |
+| 🟡 Medium | **Total** | 7.75 h (6 of 8 steps) | 0 h (0 of 8 steps recorded) | 1.25 h agent + 0.5 h owner | 5 of 8 completed | | | | | |
+
+<details><summary>Done steps (5)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-038-t01"></a>F-038-T01 — Design: runtime, generators and mesh grader | 1 h | 0 h | Completed | PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval; PR #211 decision recorded |
+| — | <a id="f-038-t03"></a>F-038-T03 — Runner and deterministic mesh grader with fixtures | 2.5 h | 0 h | Completed | PR #139 plan; PR #211 queue GA2: runner and deterministic grader; PR #220 derived closing 2026-12-16 |
+| — | <a id="f-038-t04"></a>F-038-T04 — Cases: avatars, props and printable organic shapes | 1 h | 0 h | Completed | PR #139 plan; PR #211 queue GA2: cases; PR #220 derived closing 2026-12-16 |
+| — | <a id="f-038-t07"></a>F-038-T07 — Owner approves the mesh-generation option and the D+V grader | — | 0 h | Completed | PR #171 added at the 13.1.1 reconcile from the record's Decision cue |
+| — | <a id="f-038-t08"></a>F-038-T08 — Appearance judge (V): render views and reuse the F-021 judge | 2 h | 0 h | Completed | PR #211 follow-up recorded; PR #217 queue GA3: appearance judge; PR #220 derived closing 2026-12-16 |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-038.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-038-T01: PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval; PR #211 decision recorded · F-038-T02: PR #139 plan; PR #159 owner check became agent work · F-038-T03: PR #139 plan; PR #211 queue GA2: runner and deterministic grader; PR #220 derived closing 2026-12-16 · F-038-T04: PR #139 plan; PR #211 queue GA2: cases; PR #220 derived closing 2026-12-16 · F-038-T05: PR #139 plan · F-038-T06: PR #139 plan · F-038-T07: PR #171 added at the 13.1.1 reconcile from the record's Decision cue · F-038-T08: PR #211 follow-up recorded; PR #217 queue GA3: appearance judge; PR #220 derived closing 2026-12-16. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-28 |
+| Verification | Pending |
+| Reviewed | 2026-11-28 |
+
+</details>
+
+---
+
 ### <a id="f-041"></a>[✨ F-041](#top)
 
 **Evaluate FreeHand, a minimal agent harness, against Claude Code**
@@ -553,47 +677,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-09 |
 | Verification | Pending |
 | Reviewed | 2026-12-09 |
-
-</details>
-
----
-
-### <a id="f-079"></a>[✨ F-079](#top)
-
-**search-memory-v1: search and memory retrieval pack, Italian and English**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-079-T01 — search-memory-v1 pack: invented corpus and Italian and English cases, from the F-078 template (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Owner 2026-12-14 in chat: "trial xerj". 𖣂 NERV:F-219 trials XERJ (a local BM25, vector, hybrid and facts search engine) against SQLite FTS5; its step NERV:F-219-T02 needs a side-by-side quality run on the same questions in Italian and English. No pack measures search or memory retrieval over a stored corpus: long-context-v1 tests retrieval from one long prompt, not from an indexed store. The owner uses NERV in Italian. |
-| **Reproduce** | Not a defect. No pack in examples/ asks questions over an indexed corpus or scores declines (UNKNOWN) and conflicts (CONFLICT). |
-| **Check** | A search-memory-v1 pack with invented, neutral NERV-shaped documents and facts, and question cases in Italian and English: answerable, unanswerable (the right result is a decline) and contradictory (the right result is a conflict); each case scores correct, wrong, declined and conflict; the runner loads it, the checks accept it, and NERV:F-219-T02 can run it against XERJ and FTS5 results. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-079-t01"></a>F-079-T01 — search-memory-v1 pack: invented corpus and Italian and English cases, from the F-078 template | — | 0 h | 2 h | Implemented; verification pending | packs | PR #178 recorded; PR #205 queue G: pack, corpus, scorer |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-079.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-079-T01: PR #178 recorded; PR #205 queue G: pack, corpus, scorer. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-14 |
-| Verification | Pending |
-| Reviewed | 2026-12-14 |
 
 </details>
 
@@ -648,61 +731,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-26 |
-
-</details>
-
----
-
-### <a id="f-038"></a>[✨ F-038](#top)
-
-**mesh-generation-v1: image and text to 3D mesh pack**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🔴 Large | 6.75 h agent + 0.5 h owner | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-038-T02 — Agent: install the chosen image-to-3D generator and run one example (Planned).
-
-| | |
-|---|---|
-| **Issue** | No pack measures image-to-3D or text-to-3D generators (for example TRELLIS.2 or Hunyuan3D 2.1 running locally through ComfyUI). The owner wants game and web assets (avatars, props) and organic printable shapes (for example a drone canopy); quality today is judged by eye only. |
-| **Reproduce** | The index maps no case to mesh generation; F-021 covers 2D images only. |
-| **Check** | A recorded design decision (runtime, generators, grader), then a runner and grader as decided and examples/mesh-generation-v1.json: valid glTF/GLB with a texture, a closed mesh where the case asks for printing, triangle count and file size within a stated web/game budget, silhouette agreement with the input image from the same view, size after scaling, and the F-021 vision judge for appearance; text-to-3D as text-to-image then image-to-3D; a night run recorded and an owner visual review. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
-|---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-038-t02"></a>F-038-T02 — Agent: install the chosen image-to-3D generator and run one example | 0.5 h | 0 h | 0.5 h | Planned | — | [F-038-T05](#f-038-t05) | packs | 🤖 | PR #139 plan; PR #159 owner check became agent work |
-| 🟡 Medium | <a id="f-038-t03"></a>F-038-T03 — Runner and deterministic mesh grader with fixtures | 2.5 h | 0 h | 2.5 h | Implemented; verification pending | — | [F-038-T04](#f-038-t04), [F-038-T08](#f-038-t08) | packs | 🤖 | PR #139 plan; PR #211 queue GA2: runner and deterministic grader |
-| 🟢 Small | <a id="f-038-t04"></a>F-038-T04 — Cases: avatars, props and printable organic shapes | 1 h | 0 h | 1 h | Implemented; verification pending | [F-038-T03](#f-038-t03) | [F-038-T05](#f-038-t05) | packs | 🤖 | PR #139 plan; PR #211 queue GA2: cases |
-| 🟡 Medium | <a id="f-038-t08"></a>F-038-T08 — Appearance judge (V): render views and reuse the F-021 judge | 2 h | 0 h | 2 h | Implemented; verification pending | [F-038-T03](#f-038-t03) | — | packs | 🤖 | PR #211 follow-up recorded; PR #217 queue GA3: appearance judge |
-| 🟢 Small | <a id="f-038-t05"></a>F-038-T05 — Night run of the mesh pack | 0.75 h | 0 h | 0.75 h | Planned | [F-038-T04](#f-038-t04), [F-038-T02](#f-038-t02) | [F-038-T06](#f-038-t06) | packs | ⏳ 🤖 | PR #139 plan |
-| 🟢 Small | <a id="f-038-t06"></a>F-038-T06 — Owner visual review of generated meshes | — | 0 h | 0.5 h owner | Planned | [F-038-T05](#f-038-t05) | — | packs | ⏳ 🤖 | PR #139 plan |
-| 🔴 Large | **Total** | 7.75 h (6 of 8 steps) | 0 h (0 of 8 steps recorded) | 6.75 h agent + 0.5 h owner | 2 of 8 completed | | | | | |
-
-<details><summary>Done steps (2)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-038-t01"></a>F-038-T01 — Design: runtime, generators and mesh grader | 1 h | 0 h | Completed | PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval; PR #211 decision recorded |
-| — | <a id="f-038-t07"></a>F-038-T07 — Owner approves the mesh-generation option and the D+V grader | — | 0 h | Completed | PR #171 added at the 13.1.1 reconcile from the record's Decision cue |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-038.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-038-T01: PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval; PR #211 decision recorded · F-038-T02: PR #139 plan; PR #159 owner check became agent work · F-038-T03: PR #139 plan; PR #211 queue GA2: runner and deterministic grader · F-038-T04: PR #139 plan; PR #211 queue GA2: cases · F-038-T05: PR #139 plan · F-038-T06: PR #139 plan · F-038-T07: PR #171 added at the 13.1.1 reconcile from the record's Decision cue · F-038-T08: PR #211 follow-up recorded; PR #217 queue GA3: appearance judge. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-28 |
-| Verification | Pending |
-| Reviewed | 2026-11-28 |
 
 </details>
 
