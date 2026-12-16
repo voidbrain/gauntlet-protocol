@@ -44,6 +44,10 @@
     {
       "pr": 208,
       "note": "queue GBP: SBOM evidence"
+    },
+    {
+      "pr": 220,
+      "note": "derived closing 2026-12-16"
     }
   ],
   "areas": [

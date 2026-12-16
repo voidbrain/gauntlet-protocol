@@ -50,6 +50,10 @@
     {
       "pr": 211,
       "note": "queue GA2: runner and deterministic grader"
+    },
+    {
+      "pr": 220,
+      "note": "derived closing 2026-12-16"
     }
   ],
   "areas": [

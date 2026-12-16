@@ -49,6 +49,10 @@
     {
       "pr": 211,
       "note": "queue GA2: cases"
+    },
+    {
+      "pr": 220,
+      "note": "derived closing 2026-12-16"
     }
   ],
   "areas": [

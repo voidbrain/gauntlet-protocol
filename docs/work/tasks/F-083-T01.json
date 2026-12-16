@@ -35,6 +35,10 @@
     {
       "pr": 201,
       "note": "adapter result reason; cad-3d runner names grader reason and failed checks; morning summary lists failed cases"
+    },
+    {
+      "pr": 220,
+      "note": "derived closing 2026-12-16"
     }
   ],
   "areas": [
