@@ -4,11 +4,12 @@
   "parent": "F-028",
   "title": "Write the threat map",
   "goal": "The risks of gauntlet-protocol are listed with their evidence",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "`docs/security/threats.md` has one row per applicable Agentic and LLM top 10 risk: what reaches the model, a tool or a key, the control, the test that proves it or the gap record (a real record id) that owns the fix",
     "Every gap opens or cites a record with an owner; the checker passes in CI",
-    "No secret values or personal data in the page"
+    "No secret values or personal data in the page",
+    "2026-12-16, closed (closing sweep): #193 merged 2026-12-14 on green CI (run attempt 1); npm run check:threat-map run in this sweep: \"Threat map: every row cites an existing test or an open gap record.\" exit 0, and the check runs in ci.yml and check:fast; no secret-shaped value in docs/security/threats.md (grep)"
   ],
   "dependsOn": [
     "F-028-T01"
@@ -31,9 +32,9 @@
   "effort": {
     "size": "medium",
     "estimate": "1.5 h agent",
-    "basis": "Reading the repository once for external input, tools and keys, then 8 to 12 rows. Estimated 2026-11-26 at agent speed from the report's effort column. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 1.5,
+    "basis": "Reading the repository once for external input, tools and keys, then 8 to 12 rows. Estimated 2026-11-26 at agent speed from the report's effort column. Not a measurement. No actual: closed by the 2026-12-16 sweep, which cannot tell when the step started.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5
   },
@@ -46,6 +47,10 @@
     {
       "pr": 193,
       "note": "implementation"
+    },
+    {
+      "pr": 221,
+      "note": "closing sweep 2026-12-16"
     }
   ],
   "areas": [

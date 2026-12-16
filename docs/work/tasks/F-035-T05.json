@@ -4,11 +4,12 @@
   "parent": "F-035",
   "title": "Pack file, runner and index entry",
   "goal": "examples/vision-v1.json validates and is indexed",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner decision 2026-11-26 in chat (relayed by the coordinator): \"undo the F-143 dependency, park F-142 with its possible uses, and open the Gauntlet pack record\"; Italian is required (the owner uses NERV in Italian).",
     "A failing acceptance test in test/packs.test.ts first; the pack in examples/vision-v1.json; its path in both index:build and check:index (package.json) and in the catalog test in test/evidence-tools.test.ts; npm run index:build (commit docs/test-index.md) and npm run check:index",
-    "The runner sends the image to a local loopback Ollama model only, with the profile's sampling settings; gauntlet validate passes"
+    "The runner sends the image to a local loopback Ollama model only, with the profile's sampling settings; gauntlet validate passes",
+    "2026-12-16, closed (closing sweep): #211 merged 2026-12-15 on green CI (run attempt 1): examples/vision-v1.json is in index:build and check:index (package.json), which CI runs; runner tests use a fake loopback Ollama"
   ],
   "dependsOn": [
     "F-035-T04"
@@ -36,9 +37,9 @@
   "effort": {
     "size": "small",
     "estimate": "0.75 h agent",
-    "basis": "Estimated 2026-11-26 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 0.75,
+    "basis": "Estimated 2026-11-26 at agent speed. Not a measurement. No actual: closed by the 2026-12-16 sweep, which cannot tell when the step started.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "baselineAgentHours": 0.75,
     "estimateAgentHours": 0.75
   },
@@ -47,6 +48,10 @@
     {
       "pr": 211,
       "note": "queue GA2: pack, runner and index"
+    },
+    {
+      "pr": 221,
+      "note": "closing sweep 2026-12-16"
     }
   ],
   "areas": [

@@ -4,11 +4,12 @@
   "parent": "F-035",
   "title": "Cases: image plus question, Italian and English",
   "goal": "Regression and holdout cases cover the capabilities",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner decision 2026-11-26 in chat (relayed by the coordinator): \"undo the F-143 dependency, park F-142 with its possible uses, and open the Gauntlet pack record\"; Italian is required (the owner uses NERV in Italian).",
     "Cases give an image and a question, each with an Italian and an English form: counting, colour, reading printed text (OCR), a yes/no checklist about the image, a chart value as json-match; regression and holdout splits with distinct fixture hashes",
-    "Expected answers are never sent to the model; holdout images are not reused in regression"
+    "Expected answers are never sent to the model; holdout images are not reused in regression",
+    "2026-12-16, closed (closing sweep): #210 merged 2026-12-15 on green CI (run attempt 1): Italian and English cases with distinct regression and holdout fixture hashes; validation is npm test and CI"
   ],
   "dependsOn": [
     "F-035-T02",
@@ -38,9 +39,9 @@
   "effort": {
     "size": "small",
     "estimate": "1.0 h agent",
-    "basis": "Estimated 2026-11-26 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 1,
+    "basis": "Estimated 2026-11-26 at agent speed. Not a measurement. No actual: closed by the 2026-12-16 sweep, which cannot tell when the step started.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },
@@ -49,6 +50,10 @@
     {
       "pr": 210,
       "note": "queue GA: cases"
+    },
+    {
+      "pr": 221,
+      "note": "closing sweep 2026-12-16"
     }
   ],
   "areas": [

@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "id": "B-013",
-  "kind": "bug",
-  "title": "Container-path tests fail on a loaded machine: 1 s case timeout includes the fake engine's start",
-  "priority": "P3",
-  "opened": "2026-12-14",
-  "reviewed": "2026-12-14"
-}

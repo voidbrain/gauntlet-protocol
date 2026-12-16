@@ -7,7 +7,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 15 | 3 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 22 | 4 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 2 | 2 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 11 | 4 |
 | [2026-11-09 – 2026-11-15](#archive-week-2026-11-09) | 12 | 1 |
@@ -1888,6 +1888,296 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 | Opened | 2026-12-15 |
 | Verification | Pending |
 | Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+## Closed 2026-12-16
+
+### F-028
+
+**Threat map with the NERV checker**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-028-T01 F-028-T02), each with its own dated evidence; PRs #125, #183, #193, merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | gauntlet-protocol: it runs agents and models in containers, so model output, task input and container boundaries are the exposed surface. NERV keeps a threat map (OWASP Agentic and LLM top 10 rows, each citing a test or a gap record) and a checker (`tools/check-threat-map.mjs`, `docs/security/agentic-threats.md`); no other repository has either. NERV's map still cites closed records as gaps (report N6), so the checker here also fails on a gap that cites a closed record. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), inventory 10; class B item B1; N6. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 18). |
+| **Reproduce** | Search gauntlet-protocol for a threat map or a security page naming prompt injection, tool or key misuse: none. |
+| **Check** | A short threat map lists each applicable Agentic and LLM top 10 risk with the test or the gap record that covers it, and a checker in CI fails on a row without either and on a gap that cites a closed record (F-028-T01, F-028-T02). |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-028-T01 F-028-T02), each with its own dated evidence; PRs #125, #183, #193, merged on green CI. 2026-11-26: opened from the NERV practices transfer report, accepted by the owner in chat. Planning only: no code, tool or template text changed. Source to port: nerv `tools/check-threat-map.mjs`, its test and `docs/security/agentic-threats.md` at origin/main (read only); a shared form may later become a coordinator:F-016 asset. Next: F-028-T01. 2026-12-14: F-028-T01 implemented in [#183](https://github.com/voidbrain/gauntlet-protocol/pull/183): `tools/check-threat-map.mjs`, its test, in check:fast and CI; open = a record file exists, closed = an archive heading. A missing map passes until F-028-T02 creates it; T02 makes a missing map fail. Next: F-028-T02. 2026-12-14: F-028-T02 written: `docs/security/threats.md` (13 rows; the page name follows the task, so the checker now reads `threats.md` instead of `agentic-threats.md`) and a missing map now fails. Gaps: B-011 (open alerts) and, for a subprocess runner with no isolation, this record F-028 until the owner opens a record for runner isolation. Cited tests were read by name, not re-run for each claim. Stewarding (the API job coding-f-028-t02-d89c9197 started it): the credentials row's test did not assert the restricted environment, so `test/protocol.test.ts` now runs a fixture runner with an invented key in the host environment and fails if it sees anything beyond PATH, HOME and TMPDIR (checked to fail with the full environment passed); the supply-chain row cited closed B-011 and now cites `test/check-licences.test.ts` and `test/cad-3d.test.ts`; the subprocess-isolation gap is its own record B-012 (owner decision B-012-T01), not F-028. PR / evidence: [#125](https://github.com/voidbrain/gauntlet-protocol/pull/125) (plan); [#183](https://github.com/voidbrain/gauntlet-protocol/pull/183) (F-028-T01); [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); owner decision 2026-11-26
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-26 |
+
+</details>
+
+---
+
+### F-082
+
+**Reconcile Harness 14.2.0 -> 14.2.1**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-082-T01), each with its own dated evidence; PRs #190, merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.2.1 (2026-12-14) is a patch: the copied tools/work-items.mjs makes work:pr refuse a record ID of a JSON record unless --all-steps (B-175; a wrong call named 56 steps in one PR), tools/verification.mjs gains a JSDoc block, docs/agents/pull-requests.md names the step form. This repository is on 14.2.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.2.1; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-082-T01), each with its own dated evidence; PRs #190, merged on green CI. 2026-12-14: opened; first step F-082-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### F-088
+
+**Reconcile Harness 14.5.1 -> 14.5.2**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-088-T01), each with its own dated evidence; PRs #218, merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.5.2 (2026-12-15) is a patch released at agent speed: 15 copied tools (archive-recap, backlog-dependencies, backlog-queue, check-audits, code-map, friction, maintenance, new, overlap, reconcile-preview, task-claims, usage-launch, verification, work-items, work-usage) compared import.meta.url with argv[1] without realpath, so started through a symlinked path they printed nothing and exited 0; they now compare real paths (B-186). This repository is on 14.5.1 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.5.2; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-088-T01), each with its own dated evidence; PRs #218, merged on green CI. 2026-12-15: opened; first step F-088-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-15 |
+| Verification | Pending |
+| Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+### B-013
+
+**Container-path tests fail on a loaded machine: 1 s case timeout includes the fake engine's start**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (B-013-T01), each with its own dated evidence; PRs #196, #203, #220, merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | Periodic audit 2026-12-14: on the owner's Mac at load average 35, npm run test:coverage failed 3 tests: test/cad-3d.test.ts:132 (got timeout, wants build-error), test/coding-runner.test.ts:185 (got timeout, wants malformed-results) and :348 (got failed/timeout, wants error/executor-error). Each grades with timeoutMs: 1000 through test/fixtures/fake-docker.mjs, a Node process whose start counts against the case timer. Both files pass when run alone, and CI on main is green, so the result depends on host load, not on the code under test. |
+| **Reproduce** | With the machine busy (several agents running tests), run npm run test:coverage; or run the two files under load: node --test test/cad-3d.test.ts test/coding-runner.test.ts. |
+| **Check** | B-013-T01: the three tests give the same result on a loaded machine (their timeout no longer races the fake engine's start), a test shows the case timer still ends a hung run, and the full suite passes locally under the usual agent load. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (B-013-T01), each with its own dated evidence; PRs #196, #203, #220, merged on green CI. 2026-12-14: opened; first step B-013-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### F-029
+
+**Licence allow-list check for production dependencies**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-029-T01 F-029-T02), each with its own dated evidence; PRs #125, #184, #195, #220, merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | gauntlet-protocol (MIT, not private, `prepack`) ships to others. is published under MIT with a `prepack` step, so its dependencies travel with what it ships. None of the nine repositories checks the licences of its production dependencies, so an incompatible one could ship unseen. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), class B item B4; missing practice M5. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 19). |
+| **Reproduce** | Read the CI workflow and `package.json` scripts: no licence check. |
+| **Check** | A tool reads the production dependency tree from the lock file and fails on a licence outside an allow-list or an unknown licence, with the allow-list in the repository (F-029-T01); CI runs it on every PR (F-029-T02). |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-029-T01 F-029-T02), each with its own dated evidence; PRs #125, #184, #195, #220, merged on green CI. 2026-11-26: opened from the NERV practices transfer report, accepted by the owner in chat. Planning only: no code, tool or template text changed. The allow-list is the owner-visible choice: start from permissive SPDX identifiers (MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, 0BSD, BlueOak-1.0.0, CC0-1.0, Python-2.0) and record each addition with its reason. Next: F-029-T01. 2026-12-14 (F-029-T01, [#184](https://github.com/voidbrain/gauntlet-protocol/pull/184), a NERV API job started it): `tools/check-licences.mjs` and `npm run check:licences` read the lock file's production packages (not `dev`) and fail on a licence outside `docs/licences.json` or none; `OR` takes the best alternative, `AND` needs all. The current tree has no production dependencies, so it passes with no exceptions. The failing fixtures were committed first against an empty tool. Parentheses fail closed; an exception needs a reason. Next: F-029-T02 (CI). 2026-12-14 (F-029-T02, [#195](https://github.com/voidbrain/gauntlet-protocol/pull/195), a NERV API job started it): `npm run check:licences` is in `check:fast` and in the "Harness and record checks" step of `ci.yml`, so it runs on every PR. The green run on `main` is not yet seen: it follows the merge. PR / evidence: [#125](https://github.com/voidbrain/gauntlet-protocol/pull/125) (plan); [#184](https://github.com/voidbrain/gauntlet-protocol/pull/184) (F-029-T01); [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); owner decision 2026-11-26
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-26 |
+
+</details>
+
+---
+
+### F-031
+
+**SBOM as a CI artifact**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-031-T01), each with its own dated evidence; PRs #125, #208, #220, merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | Seven of the nine repositories attach a CycloneDX SBOM generated from the lock file to CI; gauntlet-protocol does not. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), class A item A8; missing practice M6. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 16). |
+| **Reproduce** | Read `.github/workflows/ci.yml`: no SBOM step. |
+| **Check** | CI generates a CycloneDX SBOM from the lock file and uploads it as an artifact (F-031-T01). |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-031-T01), each with its own dated evidence; PRs #125, #208, #220, merged on green CI. 2026-12-15 (F-031-T01 implemented, branch `queue/gbp-gauntlet`, [#208](https://github.com/voidbrain/gauntlet-protocol/pull/208)): already in place, no workflow change. The harness reconciliation 10.27.0 -> 13.1.1 (F-042-T01, commit 21d93e8, 2026-12-13) added `npm sbom --sbom-format cyclonedx > sbom.cdx.json` from the lock file and its upload as artifact `dependency-sbom` with `actions/upload-artifact` pinned by SHA (`cf430e0...`, v7.0.2) to `ci.yml`. Evidence: main CI run [49419485117](https://github.com/voidbrain/gauntlet-protocol/actions/runs/49419485117) (success, head 80151bc) lists the artifact `dependency-sbom` (19813 bytes). Closing needs only this PR's own CI run showing it too. 2026-11-26: opened from the NERV practices transfer report, accepted by the owner in chat. Planning only: no code, tool or template text changed. The template wording arrives with project-harness F-108-T06; this step copies a sibling repository's step now and reconciles later. Next: F-031-T01. PR / evidence: [#125](https://github.com/voidbrain/gauntlet-protocol/pull/125) (plan); [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); owner decision 2026-11-26
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-26 |
+
+</details>
+
+---
+
+### F-079
+
+**search-memory-v1: search and memory retrieval pack, Italian and English**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-079-T01), each with its own dated evidence; PRs #178, #205, #220, merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-14 in chat: "trial xerj". 𖣂 NERV:F-219 trials XERJ (a local BM25, vector, hybrid and facts search engine) against SQLite FTS5; its step NERV:F-219-T02 needs a side-by-side quality run on the same questions in Italian and English. No pack measures search or memory retrieval over a stored corpus: long-context-v1 tests retrieval from one long prompt, not from an indexed store. The owner uses NERV in Italian. |
+| **Reproduce** | Not a defect. No pack in examples/ asks questions over an indexed corpus or scores declines (UNKNOWN) and conflicts (CONFLICT). |
+| **Check** | A search-memory-v1 pack with invented, neutral NERV-shaped documents and facts, and question cases in Italian and English: answerable, unanswerable (the right result is a decline) and contradictory (the right result is a conflict); each case scores correct, wrong, declined and conflict; the runner loads it, the checks accept it, and NERV:F-219-T02 can run it against XERJ and FTS5 results. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-079-T01), each with its own dated evidence; PRs #178, #205, #220, merged on green CI. 2026-12-14 (F-079-T01 implemented, branch `queue/g-f035-f041`, [#205](https://github.com/voidbrain/gauntlet-protocol/pull/205)): `examples/search-memory-v1.json` (`search-memory@1.0.0`, area `conversation-memory`, from the F-078 template) with its invented corpus `examples/search-memory-v1/corpus.json` (4 documents, 8 facts, 4 chat episodes, Italian and English): 14 cases, 7 Italian, regression and holdout each: 6 answerable, 4 unanswerable (expected `UNKNOWN`), 4 contradictory (expected `CONFLICT` with the disagreeing ids). Every prompt carries the whole corpus, so `gauntlet run` grades a model and a search engine indexes the same file. `scoreSearchMemory` (exported, `src/search-memory.ts`) scores a reply correct, wrong, declined or conflict, so NERV:F-219-T02 can score XERJ and FTS5 answers on the same cases. Tests committed failing first (`test/packs.test.ts`, `test/search-memory.test.ts`, catalog in `test/evidence-tools.test.ts`); index regenerated; PROTOCOL, "Search-memory scoring". No real-model run. 2026-12-14: opened; first step F-079-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### F-083
+
+**cad-3d runner reports which checks failed**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-083-T01), each with its own dated evidence; PRs #201, #220, merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | The cad-3d-reference runner writes only passed or failed and a check count; the failed check names (hole missing, volume, build error, truncated reply) never reach the report or stderr, so a model run cannot say why a case failed without a patched runner copy (F-037-T03 used one, 2026-12-14). |
+| **Reproduce** | Run examples/cad-3d-v1/runner.mjs on a case whose candidate misses a hole: the report has status failed and checks 10, and no check name. |
+| **Check** | A failed case's runner result names its grader reason and failed checks (bounded, no candidate source), proven by a failing-first fixture test; the morning summary or inspect-failures shows them. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-083-T01), each with its own dated evidence; PRs #201, #220, merged on green CI. 2026-12-14: opened; first step F-083-T01. 2026-12-14: F-083-T01 implemented in #201 (adapter `reason` on failed results; cad-3d runner sends grader reason and failed checks; morning summary lists failed cases).
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
 
 </details>
 
