@@ -7,7 +7,8 @@
   "status": "implemented",
   "acceptance": [
     "In a night plan on a quiet Mac (docs/NIGHTS.md), local models only, the same profiles as the other cad-3d runs; validating reports go into the ledger in a reviewed PR the next morning",
-    "A short per-model table (cases passed, typical failures) in the record"
+    "A short per-model table (cases passed, typical failures) in the record",
+    "2026-12-16, kept implemented (closing sweep): the run and per-model table are recorded (#197), but the acceptance's ledger write was not done (an --only report is refused by the ledger, F-037 notes 2026-12-14); closing needs that part waived or done"
   ],
   "dependsOn": [
     "F-037-T02"

@@ -4,11 +4,12 @@
   "parent": "F-035",
   "title": "OCR-with-tolerance and checklist graders (failing test first)",
   "goal": "Deterministic graders for read text and yes/no answers",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner decision 2026-11-26 in chat (relayed by the coordinator): \"undo the F-143 dependency, park F-142 with its possible uses, and open the Gauntlet pack record\"; Italian is required (the owner uses NERV in Italian).",
     "A committed failing test first for each rule, then the grader: OCR text compared after normalising case, accents, whitespace and punctuation, accepted within a stated edit-distance ratio; a yes/no checklist where every item must match (sì/si/yes, no accepted in both languages)",
-    "Fixtures pass and fail per rule, including Italian text with accents; an empty or oversize answer fails; no model is called"
+    "Fixtures pass and fail per rule, including Italian text with accents; an empty or oversize answer fails; no model is called",
+    "2026-12-16, closed (closing sweep): #208 merged 2026-12-15 on green CI (run attempt 1): failing-first grader tests and fixtures; validation is npm test and CI. The owner-decision line is context, not an owner check"
   ],
   "dependsOn": [
     "F-035-T01"
@@ -36,9 +37,9 @@
   "effort": {
     "size": "small",
     "estimate": "1.0 h agent",
-    "basis": "Estimated 2026-11-26 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 1,
+    "basis": "Estimated 2026-11-26 at agent speed. Not a measurement. No actual: closed by the 2026-12-16 sweep, which cannot tell when the step started.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },

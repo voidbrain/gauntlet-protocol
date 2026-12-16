@@ -4,11 +4,12 @@
   "parent": "F-035",
   "title": "Fixture images drawn by code",
   "goal": "The pack's images are reproducible and licence-clean",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner decision 2026-11-26 in chat (relayed by the coordinator): \"undo the F-143 dependency, park F-142 with its possible uses, and open the Gauntlet pack record\"; Italian is required (the owner uses NERV in Italian).",
     "A script under examples/vision-v1/ draws the images deterministically (same bytes each run, sha256 recorded): counted shapes, colour of a named object, rendered printed text in Italian and English, a bar chart with readable values",
-    "Any non-drawn image is openly licensed, with licence, author and source URL recorded next to it; no generated image, no personal photo, no EXIF from a real device"
+    "Any non-drawn image is openly licensed, with licence, author and source URL recorded next to it; no generated image, no personal photo, no EXIF from a real device",
+    "2026-12-16, closed (closing sweep): #208 merged 2026-12-15 on green CI (run attempt 1): deterministic fixture drawing script with recorded sha256; validation is npm test and CI"
   ],
   "dependsOn": [
     "F-035-T01"
@@ -36,9 +37,9 @@
   "effort": {
     "size": "small",
     "estimate": "1.0 h agent",
-    "basis": "Estimated 2026-11-26 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 1,
+    "basis": "Estimated 2026-11-26 at agent speed. Not a measurement. No actual: closed by the 2026-12-16 sweep, which cannot tell when the step started.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },

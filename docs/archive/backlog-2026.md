@@ -7,7 +7,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 15 | 3 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 18 | 3 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 2 | 2 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 11 | 4 |
 | [2026-11-09 – 2026-11-15](#archive-week-2026-11-09) | 12 | 1 |
@@ -1877,6 +1877,116 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 <summary>Next action, estimates and evidence</summary>
 
 **Next action / closure evidence:** Closed 2026-12-15: Closed 2026-12-15: #216 merged 2026-12-15; main's .harness.json is at 14.5.1 on the merge commit 0ed9a013. 2026-12-15: opened; first step F-087-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-15 |
+| Verification | Pending |
+| Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+## Closed 2026-12-16
+
+### F-028
+
+**Threat map with the NERV checker**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-028-T01 F-028-T02), each with its own dated evidence; PRs #125, #183, #193, merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | gauntlet-protocol: it runs agents and models in containers, so model output, task input and container boundaries are the exposed surface. NERV keeps a threat map (OWASP Agentic and LLM top 10 rows, each citing a test or a gap record) and a checker (`tools/check-threat-map.mjs`, `docs/security/agentic-threats.md`); no other repository has either. NERV's map still cites closed records as gaps (report N6), so the checker here also fails on a gap that cites a closed record. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), inventory 10; class B item B1; N6. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 18). |
+| **Reproduce** | Search gauntlet-protocol for a threat map or a security page naming prompt injection, tool or key misuse: none. |
+| **Check** | A short threat map lists each applicable Agentic and LLM top 10 risk with the test or the gap record that covers it, and a checker in CI fails on a row without either and on a gap that cites a closed record (F-028-T01, F-028-T02). |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-028-T01 F-028-T02), each with its own dated evidence; PRs #125, #183, #193, merged on green CI. 2026-11-26: opened from the NERV practices transfer report, accepted by the owner in chat. Planning only: no code, tool or template text changed. Source to port: nerv `tools/check-threat-map.mjs`, its test and `docs/security/agentic-threats.md` at origin/main (read only); a shared form may later become a coordinator:F-016 asset. Next: F-028-T01. 2026-12-14: F-028-T01 implemented in [#183](https://github.com/voidbrain/gauntlet-protocol/pull/183): `tools/check-threat-map.mjs`, its test, in check:fast and CI; open = a record file exists, closed = an archive heading. A missing map passes until F-028-T02 creates it; T02 makes a missing map fail. Next: F-028-T02. 2026-12-14: F-028-T02 written: `docs/security/threats.md` (13 rows; the page name follows the task, so the checker now reads `threats.md` instead of `agentic-threats.md`) and a missing map now fails. Gaps: B-011 (open alerts) and, for a subprocess runner with no isolation, this record F-028 until the owner opens a record for runner isolation. Cited tests were read by name, not re-run for each claim. Stewarding (the API job coding-f-028-t02-d89c9197 started it): the credentials row's test did not assert the restricted environment, so `test/protocol.test.ts` now runs a fixture runner with an invented key in the host environment and fails if it sees anything beyond PATH, HOME and TMPDIR (checked to fail with the full environment passed); the supply-chain row cited closed B-011 and now cites `test/check-licences.test.ts` and `test/cad-3d.test.ts`; the subprocess-isolation gap is its own record B-012 (owner decision B-012-T01), not F-028. PR / evidence: [#125](https://github.com/voidbrain/gauntlet-protocol/pull/125) (plan); [#183](https://github.com/voidbrain/gauntlet-protocol/pull/183) (F-028-T01); [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); owner decision 2026-11-26
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-26 |
+
+</details>
+
+---
+
+### F-082
+
+**Reconcile Harness 14.2.0 -> 14.2.1**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-082-T01), each with its own dated evidence; PRs #190, merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.2.1 (2026-12-14) is a patch: the copied tools/work-items.mjs makes work:pr refuse a record ID of a JSON record unless --all-steps (B-175; a wrong call named 56 steps in one PR), tools/verification.mjs gains a JSDoc block, docs/agents/pull-requests.md names the step form. This repository is on 14.2.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.2.1; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-082-T01), each with its own dated evidence; PRs #190, merged on green CI. 2026-12-14: opened; first step F-082-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### F-088
+
+**Reconcile Harness 14.5.1 -> 14.5.2**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-088-T01), each with its own dated evidence; PRs #218, merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.5.2 (2026-12-15) is a patch released at agent speed: 15 copied tools (archive-recap, backlog-dependencies, backlog-queue, check-audits, code-map, friction, maintenance, new, overlap, reconcile-preview, task-claims, usage-launch, verification, work-items, work-usage) compared import.meta.url with argv[1] without realpath, so started through a symlinked path they printed nothing and exited 0; they now compare real paths (B-186). This repository is on 14.5.1 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.5.2; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: Closing sweep 2026-12-16: every step closed (F-088-T01), each with its own dated evidence; PRs #218, merged on green CI. 2026-12-15: opened; first step F-088-T01.
 
 **Estimates:** No remaining effort.
 

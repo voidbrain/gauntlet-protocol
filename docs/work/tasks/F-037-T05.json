@@ -4,9 +4,10 @@
   "parent": "F-037",
   "title": "Rerun gemma4:12b on the drone-part cases without the 2,048-token truncation",
   "goal": "gemma4:12b's drone-part result measures geometry, not the reply cap",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "On a quiet Mac (or the owner's go-ahead by day), gemma4:12b runs the eight drone cases with thinking off or a 4,096 output cap (a separate profile with its own hash); the 2026-12-14 run (3 of 8, five cases truncated at 2,048 tokens) is the before; result recorded in F-037 with date, machine and versions"
+    "On a quiet Mac (or the owner's go-ahead by day), gemma4:12b runs the eight drone cases with thinking off or a 4,096 output cap (a separate profile with its own hash); the 2026-12-14 run (3 of 8, five cases truncated at 2,048 tokens) is the before; result recorded in F-037 with date, machine and versions",
+    "2026-12-16, closed (closing sweep): #202 merged 2026-12-14 on green CI (run attempt 1): the gemma4:12b rerun at a 4,096-token cap (5 of 8) is recorded in F-037 with date, machine and versions, and in docs/evaluations/2026-12-14-cad-3d-drone-parts.md"
   ],
   "dependsOn": [
     "F-037-T03"
@@ -27,9 +28,9 @@
   "effort": {
     "size": "small",
     "estimate": "0.5 h agent",
-    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-14",
-    "agentHours": 0.5
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement. No actual: closed by the 2026-12-16 sweep, which cannot tell when the step started.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0
   },
   "category": "night-run",
   "prs": [
