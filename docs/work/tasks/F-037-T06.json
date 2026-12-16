@@ -13,7 +13,8 @@
     "Only if the verdict is useful: the build is recorded as new steps with their own tests (the STLs themselves stay in Blueprints' files folder, never in this public repository; fixtures stay invented, per this step's privacy line). If not useful, nothing is built"
   ],
   "dependsOn": [
-    "F-037-T03"
+    "F-037-T03",
+    "blueprints:F-001-T10"
   ],
   "resources": [
     "examples/**",
