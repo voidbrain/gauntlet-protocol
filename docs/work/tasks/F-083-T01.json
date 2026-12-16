@@ -4,9 +4,10 @@
   "parent": "F-083",
   "title": "Failing test, then the runner reports reason and failed check names",
   "goal": "Failing test, then the runner reports reason and failed check names",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "A failed case's runner result names its grader reason and failed checks (bounded, no candidate source), proven by a failing-first fixture test; the morning summary or inspect-failures shows them."
+    "A failed case's runner result names its grader reason and failed checks (bounded, no candidate source), proven by a failing-first fixture test; the morning summary or inspect-failures shows them.",
+    "2026-12-16, closed (derived closing, F-034-T02): #201 merged 2026-12-14, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -27,7 +28,7 @@
     "estimate": "0 remaining",
     "basis": "Measured 2026-12-14: implemented with tests and a design review in about 1 h agent.",
     "reviewed": "2026-12-14",
-    "agentHours": 1
+    "agentHours": 0
   },
   "category": "code",
   "prs": [

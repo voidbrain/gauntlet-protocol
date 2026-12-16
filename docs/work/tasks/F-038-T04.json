@@ -4,9 +4,10 @@
   "parent": "F-038",
   "title": "Cases: avatars, props and printable organic shapes",
   "goal": "examples/mesh-generation-v1.json has regression and holdout cases",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "About eight neutral invented cases: a stylised character for a web game (budget for example 20k triangles, one texture), props, and printable organic shapes (for example a canopy shell) with a closed-mesh requirement; text-to-3D cases chain the F-021 image generator; about half the prompts in Italian"
+    "About eight neutral invented cases: a stylised character for a web game (budget for example 20k triangles, one texture), props, and printable organic shapes (for example a canopy shell) with a closed-mesh requirement; text-to-3D cases chain the F-021 image generator; about half the prompts in Italian",
+    "2026-12-16, closed (derived closing, F-034-T02): #139 merged 2026-11-28 and #211 merged 2026-12-15, on green CI; validation automated"
   ],
   "dependsOn": [
     "F-038-T03"
@@ -35,7 +36,7 @@
     "estimate": "1 h agent",
     "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
     "reviewed": "2026-11-28",
-    "agentHours": 1,
+    "agentHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },
