@@ -50,6 +50,10 @@
     {
       "pr": 208,
       "note": "queue GBP: still blocked"
+    },
+    {
+      "pr": 222,
+      "note": "recorded"
     }
   ],
   "areas": [
