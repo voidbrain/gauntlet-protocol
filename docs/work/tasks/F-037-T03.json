@@ -50,6 +50,10 @@
     {
       "pr": 197,
       "note": "drone-part run on four local models"
+    },
+    {
+      "pr": 221,
+      "note": "closing sweep 2026-12-16"
     }
   ],
   "areas": [

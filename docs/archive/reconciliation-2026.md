@@ -223,3 +223,7 @@ Closed F-087 (F-087-T01) on its merged PR #216: the 14.5.1 reconcile is on main.
 ## 2026-12-15 — merge train #219
 
 Merge train #219: #217, #218, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-16 — main `23b1c6d`
+
+Closing sweep #221, records only, after derived-closing #220 (9 steps) merged: 8 more steps closed (F-028-T02, F-035-T01 to T05, F-037-T05, F-088-T01), and F-028, F-082, F-088, B-013, F-029, F-031, F-079 and F-083 archived. B-010-T02 (live Hugging Face rerun), F-037-T03 (ledger write) and F-042-T01 (no fresh-context review of #171 recorded) stay implemented with dated notes.

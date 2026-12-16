@@ -48,6 +48,10 @@
     {
       "pr": 208,
       "note": "queue GBP: graders"
+    },
+    {
+      "pr": 221,
+      "note": "closing sweep 2026-12-16"
     }
   ],
   "areas": [

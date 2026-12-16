@@ -70,6 +70,10 @@
     {
       "pr": 205,
       "note": "queue G: UI baseline n/a; review of #171 owed"
+    },
+    {
+      "pr": 221,
+      "note": "closing sweep 2026-12-16"
     }
   ]
 }

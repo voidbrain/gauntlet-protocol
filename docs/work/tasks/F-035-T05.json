@@ -48,6 +48,10 @@
     {
       "pr": 211,
       "note": "queue GA2: pack, runner and index"
+    },
+    {
+      "pr": 221,
+      "note": "closing sweep 2026-12-16"
     }
   ],
   "areas": [
