@@ -1,10 +1,10 @@
 # Gauntlet Protocol backlog
 
-Current work ledger, reviewed 15 December 2026 against main `0ed9a01`. Closed F-087 (F-087-T01) on its merged PR #216: the 14.5.1 reconcile is on main. Closed in the 14.5.2 reconcile (F-088), because `check:overlap` reads the two reconcile steps as alike.
+Current work ledger, reviewed 16 December 2026 against main `23b1c6d`. Closing sweep #221, records only, after derived-closing #220 (9 steps) merged: 8 more steps closed (F-028-T02, F-035-T01 to T05, F-037-T05, F-088-T01), and F-028, F-082, F-088, B-013, F-029, F-031, F-079 and F-083 archived.
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 18.75 h agent + 2.25 h owner across 26 open steps of 10 features and 2 other records. Generated from the task files.
+**Remaining effort:** 12 h agent + 2.25 h owner across 18 open steps of 8 features and 2 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -84,7 +84,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-010-t02"></a>B-010-T02 — Live scout still lists 25 of 25 candidates as size unknown: read the size from the model's files | 2 h | 0 h | 2 h | Implemented; verification pending | packs | PR #166 recorded by the 2026-12-09 audit; PR #189 implemented; started by a NERV API job, reworked by a steward; PR #200 closing sweep 2026-12-14 |
+| 🟡 Medium | <a id="b-010-t02"></a>B-010-T02 — Live scout still lists 25 of 25 candidates as size unknown: read the size from the model's files | 2 h | 0 h | 2 h | Implemented; verification pending | packs | PR #166 recorded by the 2026-12-09 audit; PR #189 implemented; started by a NERV API job, reworked by a steward; PR #200 closing sweep 2026-12-14; PR #221 closing sweep 2026-12-16 |
 | 🟡 Medium | **Total** | 4 h | 0 h (0 of 2 steps recorded) | 2 h | 1 of 2 completed | | |
 
 <details><summary>Done steps (1)</summary>
@@ -102,7 +102,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-010-T01: PR #160 recorded; PR #161 implemented · B-010-T02: PR #166 recorded by the 2026-12-09 audit; PR #189 implemented; started by a NERV API job, reworked by a steward; PR #200 closing sweep 2026-12-14. — |
+| PR / evidence | Steps: B-010-T01: PR #160 recorded; PR #161 implemented · B-010-T02: PR #166 recorded by the 2026-12-09 audit; PR #189 implemented; started by a NERV API job, reworked by a steward; PR #200 closing sweep 2026-12-14; PR #221 closing sweep 2026-12-16. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-04 |
@@ -133,7 +133,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-042-t01"></a>F-042-T01 — Reconcile to 🦺 Harness 12.5.0 (from 10.27.0) | 3 h | 0 h | 3 h | Implemented; verification pending | `project-harness:F-139-T04` | — | packs | PR #166 recorded by the 2026-12-09 audit; PR #169 recorded; PR #170 recorded; PR #171 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001; PR #205 queue G: UI baseline n/a; review of #171 owed |
+| 🟡 Medium | <a id="f-042-t01"></a>F-042-T01 — Reconcile to 🦺 Harness 12.5.0 (from 10.27.0) | 3 h | 0 h | 3 h | Implemented; verification pending | `project-harness:F-139-T04` | — | packs | PR #166 recorded by the 2026-12-09 audit; PR #169 recorded; PR #170 recorded; PR #171 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001; PR #205 queue G: UI baseline n/a; review of #171 owed; PR #221 closing sweep 2026-12-16 |
 | 🟡 Medium | **Total** | 3 h | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | | | |
 
 <details>
@@ -143,7 +143,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-042-T01: PR #166 recorded by the 2026-12-09 audit; PR #169 recorded; PR #170 recorded; PR #171 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001; PR #205 queue G: UI baseline n/a; review of #171 owed. — |
+| PR / evidence | Steps: F-042-T01: PR #166 recorded by the 2026-12-09 audit; PR #169 recorded; PR #170 recorded; PR #171 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001; PR #205 queue G: UI baseline n/a; review of #171 owed; PR #221 closing sweep 2026-12-16. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-09 |
@@ -154,375 +154,50 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
-### <a id="b-013"></a>[🐞 B-013](#top)
+### <a id="f-035"></a>[✨ F-035](#top)
 
-**Container-path tests fail on a loaded machine: 1 s case timeout includes the fake engine's start**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | Periodic audit 2026-12-14: on the owner's Mac at load average 35, npm run test:coverage failed 3 tests: test/cad-3d.test.ts:132 (got timeout, wants build-error), test/coding-runner.test.ts:185 (got timeout, wants malformed-results) and :348 (got failed/timeout, wants error/executor-error). Each grades with timeoutMs: 1000 through test/fixtures/fake-docker.mjs, a Node process whose start counts against the case timer. Both files pass when run alone, and CI on main is green, so the result depends on host load, not on the code under test. |
-| **Reproduce** | With the machine busy (several agents running tests), run npm run test:coverage; or run the two files under load: node --test test/cad-3d.test.ts test/coding-runner.test.ts. |
-| **Check** | B-013-T01: the three tests give the same result on a loaded machine (their timeout no longer races the fake engine's start), a test shows the case timer still ends a hung run, and the full suite passes locally under the usual agent load. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-013-t01"></a>B-013-T01 — Make the fake-engine tests independent of process start time (failing test first) | — | 0 h | Completed | PR #196 recorded; PR #203 implemented; awaiting CI; PR #220 derived closing 2026-12-16 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-013.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-013-T01: PR #196 recorded; PR #203 implemented; awaiting CI; PR #220 derived closing 2026-12-16. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-14 |
-| Verification | Pending |
-| Reviewed | 2026-12-14 |
-
-</details>
-
----
-
-### <a id="f-029"></a>[✨ F-029](#top)
-
-**Licence allow-list check for production dependencies**
+**Image-understanding pack (vision-v1)**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | gauntlet-protocol (MIT, not private, `prepack`) ships to others. is published under MIT with a `prepack` step, so its dependencies travel with what it ships. None of the nine repositories checks the licences of its production dependencies, so an incompatible one could ship unseen. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), class B item B4; missing practice M5. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 19). |
-| **Reproduce** | Read the CI workflow and `package.json` scripts: no licence check. |
-| **Check** | A tool reads the production dependency tree from the lock file and fails on a licence outside an allow-list or an unknown licence, with the allow-list in the repository (F-029-T01); CI runs it on every PR (F-029-T02). |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | 2 h | 0 h (0 of 2 steps recorded) | 0 h | 2 of 2 completed | |
-
-<details><summary>Done steps (2)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-029-t01"></a>F-029-T01 — Licence allow-list tool | 1.5 h | 0 h | Completed | PR #125 plan; PR #184 implemented; started by a NERV API job |
-| — | <a id="f-029-t02"></a>F-029-T02 — Run the licence check in CI | 0.5 h | 0 h | Completed | PR #125 plan; PR #195 implemented; awaiting CI; PR #220 derived closing 2026-12-16 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-029.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-029-T01: PR #125 plan; PR #184 implemented; started by a NERV API job · F-029-T02: PR #125 plan; PR #195 implemented; awaiting CI; PR #220 derived closing 2026-12-16. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-11-26 |
-
-</details>
-
----
-
-### <a id="f-031"></a>[✨ F-031](#top)
-
-**SBOM as a CI artifact**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
+💻 **→** Next: F-035-T06 — Run the pack against gemma4:12b (Planned).
 
 | | |
 |---|---|
-| **Issue** | Seven of the nine repositories attach a CycloneDX SBOM generated from the lock file to CI; gauntlet-protocol does not. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), class A item A8; missing practice M6. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 16). |
-| **Reproduce** | Read `.github/workflows/ci.yml`: no SBOM step. |
-| **Check** | CI generates a CycloneDX SBOM from the lock file and uploads it as an artifact (F-031-T01). |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-031-t01"></a>F-031-T01 — SBOM step in CI | 0.5 h | 0 h | Completed | PR #125 plan; PR #208 queue GBP: SBOM evidence; PR #220 derived closing 2026-12-16 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-031.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-031-T01: PR #125 plan; PR #208 queue GBP: SBOM evidence; PR #220 derived closing 2026-12-16. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-11-26 |
-
-</details>
-
----
-
-### <a id="f-079"></a>[✨ F-079](#top)
-
-**search-memory-v1: search and memory retrieval pack, Italian and English**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | Owner 2026-12-14 in chat: "trial xerj". 𖣂 NERV:F-219 trials XERJ (a local BM25, vector, hybrid and facts search engine) against SQLite FTS5; its step NERV:F-219-T02 needs a side-by-side quality run on the same questions in Italian and English. No pack measures search or memory retrieval over a stored corpus: long-context-v1 tests retrieval from one long prompt, not from an indexed store. The owner uses NERV in Italian. |
-| **Reproduce** | Not a defect. No pack in examples/ asks questions over an indexed corpus or scores declines (UNKNOWN) and conflicts (CONFLICT). |
-| **Check** | A search-memory-v1 pack with invented, neutral NERV-shaped documents and facts, and question cases in Italian and English: answerable, unanswerable (the right result is a decline) and contradictory (the right result is a conflict); each case scores correct, wrong, declined and conflict; the runner loads it, the checks accept it, and NERV:F-219-T02 can run it against XERJ and FTS5 results. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-079-t01"></a>F-079-T01 — search-memory-v1 pack: invented corpus and Italian and English cases, from the F-078 template | — | 0 h | Completed | PR #178 recorded; PR #205 queue G: pack, corpus, scorer; PR #220 derived closing 2026-12-16 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-079.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-079-T01: PR #178 recorded; PR #205 queue G: pack, corpus, scorer; PR #220 derived closing 2026-12-16. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-14 |
-| Verification | Pending |
-| Reviewed | 2026-12-14 |
-
-</details>
-
----
-
-### <a id="f-082"></a>[✨ F-082](#top)
-
-**Reconcile Harness 14.2.0 -> 14.2.1**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | Harness v14.2.1 (2026-12-14) is a patch: the copied tools/work-items.mjs makes work:pr refuse a record ID of a JSON record unless --all-steps (B-175; a wrong call named 56 steps in one PR), tools/verification.mjs gains a JSDoc block, docs/agents/pull-requests.md names the step form. This repository is on 14.2.0 |
-| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
-| **Check** | check-harness --strict matches v14.2.1; checks and CI green |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-082-t01"></a>F-082-T01 — Copy the changed files from v14.2.1 and move the stamp | — | 0 h | Completed | PR #190 recorded |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-082.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-082-T01: PR #190 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-14 |
-| Verification | Pending |
-| Reviewed | 2026-12-14 |
-
-</details>
-
----
-
-### <a id="f-083"></a>[✨ F-083](#top)
-
-**cad-3d runner reports which checks failed**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | The cad-3d-reference runner writes only passed or failed and a check count; the failed check names (hole missing, volume, build error, truncated reply) never reach the report or stderr, so a model run cannot say why a case failed without a patched runner copy (F-037-T03 used one, 2026-12-14). |
-| **Reproduce** | Run examples/cad-3d-v1/runner.mjs on a case whose candidate misses a hole: the report has status failed and checks 10, and no check name. |
-| **Check** | A failed case's runner result names its grader reason and failed checks (bounded, no candidate source), proven by a failing-first fixture test; the morning summary or inspect-failures shows them. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-083-t01"></a>F-083-T01 — Failing test, then the runner reports reason and failed check names | — | 0 h | Completed | PR #201 adapter result reason; cad-3d runner names grader reason and failed checks; morning summary lists failed cases; PR #220 derived closing 2026-12-16 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-083.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-083-T01: PR #201 adapter result reason; cad-3d runner names grader reason and failed checks; morning summary lists failed cases; PR #220 derived closing 2026-12-16. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-14 |
-| Verification | Pending |
-| Reviewed | 2026-12-14 |
-
-</details>
-
----
-
-### <a id="f-088"></a>[✨ F-088](#top)
-
-**Reconcile Harness 14.5.1 -> 14.5.2**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-088-T01 — Copy the changed files from v14.5.2 and move the stamp (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Harness v14.5.2 (2026-12-15) is a patch released at agent speed: 15 copied tools (archive-recap, backlog-dependencies, backlog-queue, check-audits, code-map, friction, maintenance, new, overlap, reconcile-preview, task-claims, usage-launch, verification, work-items, work-usage) compared import.meta.url with argv[1] without realpath, so started through a symlinked path they printed nothing and exited 0; they now compare real paths (B-186). This repository is on 14.5.1 |
-| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
-| **Check** | check-harness --strict matches v14.5.2; checks and CI green |
+| **Issue** | Gauntlet has no pack that tests a model's understanding of an image: only `image-generation-v1`, which uses gemma4:12b as a judge. nerv:F-142 (vision in chat, parked until the owner picks a use) needs one to qualify a local vision model, and other consumers may too. Per coordinator:F-016's shared-asset rule, gauntlet owns general packs. The owner uses NERV in Italian, so every question has an Italian and an English form. Owner decision 2026-11-26 in chat: "open the Gauntlet pack record". |
+| **Reproduce** | `ls examples` has no vision pack; `gauntlet validate` has no case with an image. |
+| **Check** | `examples/vision-v1.json` gives an image and a question per case, in Italian and English, with regression and holdout splits; answers are graded deterministically (exact or json-match, OCR text within a stated tolerance, yes/no checklists), each rule proven by pass and fail fixtures; fixture images are drawn by code or openly licensed with the licence recorded, never model-generated (no Qwen images); a local model that accepts images (gemma4:12b on Ollama) has a recorded run; the pack has an index entry and a tagged release the owner cuts. |
 
 **Feature steps**
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-088-t01"></a>F-088-T01 — Copy the changed files from v14.5.2 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #218 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="f-035-t06"></a>F-035-T06 — Run the pack against gemma4:12b | 0.5 h | 0 h | 0.5 h | Planned | packs | — |
+| 🟢 Small | **Total** | 5.5 h | 0 h (0 of 7 steps recorded) | 0.5 h | 6 of 7 completed | | |
 
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-088.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-088-T01: PR #218 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-15 |
-| Verification | Pending |
-| Reviewed | 2026-12-15 |
-
-</details>
-
----
-
-### <a id="f-028"></a>[✨ F-028](#top)
-
-**Threat map with the NERV checker**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-028-T02 — Write the threat map (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | gauntlet-protocol: it runs agents and models in containers, so model output, task input and container boundaries are the exposed surface. NERV keeps a threat map (OWASP Agentic and LLM top 10 rows, each citing a test or a gap record) and a checker (`tools/check-threat-map.mjs`, `docs/security/agentic-threats.md`); no other repository has either. NERV's map still cites closed records as gaps (report N6), so the checker here also fails on a gap that cites a closed record. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), inventory 10; class B item B1; N6. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 18). |
-| **Reproduce** | Search gauntlet-protocol for a threat map or a security page naming prompt injection, tool or key misuse: none. |
-| **Check** | A short threat map lists each applicable Agentic and LLM top 10 risk with the test or the gap record that covers it, and a checker in CI fails on a row without either and on a gap that cites a closed record (F-028-T01, F-028-T02). |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-028-t02"></a>F-028-T02 — Write the threat map | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | maintenance | PR #125 plan; PR #193 implementation |
-| 🟡 Medium | **Total** | 2.5 h | 0 h (0 of 2 steps recorded) | 1.5 h | 1 of 2 completed | | |
-
-<details><summary>Done steps (1)</summary>
+<details><summary>Done steps (6)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
-| — | <a id="f-028-t01"></a>F-028-T01 — Threat-map checker with the closed-gap rule | 1 h | 0 h | Completed | PR #125 plan; PR #183 implemented; started by a NERV API job |
+| — | <a id="f-035-t01"></a>F-035-T01 — Design: image-case format, fixtures and graders | 0.75 h | 0 h | Completed | PR #205 queue G: design; PR #221 closing sweep 2026-12-16 |
+| — | <a id="f-035-t02"></a>F-035-T02 — OCR-with-tolerance and checklist graders (failing test first) | 1 h | 0 h | Completed | PR #208 queue GBP: graders; PR #221 closing sweep 2026-12-16 |
+| — | <a id="f-035-t03"></a>F-035-T03 — Fixture images drawn by code | 1 h | 0 h | Completed | PR #208 queue GBP: fixtures; PR #221 closing sweep 2026-12-16 |
+| — | <a id="f-035-t04"></a>F-035-T04 — Cases: image plus question, Italian and English | 1 h | 0 h | Completed | PR #210 queue GA: cases; PR #221 closing sweep 2026-12-16 |
+| — | <a id="f-035-t05"></a>F-035-T05 — Pack file, runner and index entry | 0.75 h | 0 h | Completed | PR #211 queue GA2: pack, runner and index; PR #221 closing sweep 2026-12-16 |
+| — | <a id="f-035-t07"></a>F-035-T07 — Agent tags the release carrying vision-v1 | 0.5 h | 0 h | Completed | PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #159 owner check became agent work |
 
 </details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-028.md)
+[Full notes & evidence](work/records/F-035.md)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-028-T01: PR #125 plan; PR #183 implemented; started by a NERV API job · F-028-T02: PR #125 plan; PR #193 implementation. — |
+| PR / evidence | Steps: F-035-T01: PR #205 queue G: design; PR #221 closing sweep 2026-12-16 · F-035-T02: PR #208 queue GBP: graders; PR #221 closing sweep 2026-12-16 · F-035-T03: PR #208 queue GBP: fixtures; PR #221 closing sweep 2026-12-16 · F-035-T04: PR #210 queue GA: cases; PR #221 closing sweep 2026-12-16 · F-035-T05: PR #211 queue GA2: pack, runner and index; PR #221 closing sweep 2026-12-16 · F-035-T07: PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #159 owner check became agent work. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -539,7 +214,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.75 h agent + 0.5 h owner | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.25 h agent + 0.5 h owner | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-037-T03 — Night run of the drone-part cases on local models (Implemented; verification pending).
 
@@ -553,18 +228,18 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-037-t03"></a>F-037-T03 — Night run of the drone-part cases on local models | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | — | [F-037-T04](#f-037-t04), [F-037-T05](#f-037-t05), [F-037-T06](#f-037-t06) | packs | PR #139 plan; PR #197 drone-part run on four local models |
-| 🟢 Small | <a id="f-037-t05"></a>F-037-T05 — Rerun gemma4:12b on the drone-part cases without the 2,048-token truncation | — | 0 h | 0.5 h | Implemented; verification pending | [F-037-T03](#f-037-t03) | — | packs | PR #197 opened by the F-037-T03 run; PR #202 implemented; awaiting CI |
+| 🟢 Small | <a id="f-037-t03"></a>F-037-T03 — Night run of the drone-part cases on local models | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | — | [F-037-T04](#f-037-t04), [F-037-T06](#f-037-t06) | packs | PR #139 plan; PR #197 drone-part run on four local models; PR #221 closing sweep 2026-12-16 |
 | 🟢 Small | <a id="f-037-t04"></a>F-037-T04 — Owner print check of the two best generated parts | — | 0 h | 0.5 h owner | Planned | [F-037-T03](#f-037-t03) | — | packs | PR #139 plan; PR #198 swap assumption |
 | 🟢 Small | <a id="f-037-t06"></a>F-037-T06 — Evaluate whether the owner's printed AOS 5 STLs are useful as references for the drone-part cases | — | 0 h | 0.5 h | Planned | [F-037-T03](#f-037-t03) | — | packs | PR #198 recorded; PR #208 queue GBP: still blocked |
-| 🟡 Medium | **Total** | 3.25 h (3 of 6 steps) | 0 h (0 of 6 steps recorded) | 1.75 h agent + 0.5 h owner | 2 of 6 completed | | | | |
+| 🟡 Medium | **Total** | 3.25 h (3 of 6 steps) | 0 h (0 of 6 steps recorded) | 1.25 h agent + 0.5 h owner | 3 of 6 completed | | | | |
 
-<details><summary>Done steps (2)</summary>
+<details><summary>Done steps (3)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-037-t01"></a>F-037-T01 — Design: drone-part case list, tolerances and Italian prompts | 0.5 h | 0 h | Completed | PR #139 plan; PR #148 cad-3d drone-part design |
 | — | <a id="f-037-t02"></a>F-037-T02 — Cases and grader checks for hole patterns, diameters and angles | 2 h | 0 h | Completed | PR #139 plan; PR #148 cad-3d v1.1 drone cases and geometric grader |
+| — | <a id="f-037-t05"></a>F-037-T05 — Rerun gemma4:12b on the drone-part cases without the 2,048-token truncation | — | 0 h | Completed | PR #197 opened by the F-037-T03 run; PR #202 implemented; awaiting CI; PR #221 closing sweep 2026-12-16 |
 
 </details>
 
@@ -575,7 +250,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-037-T01: PR #139 plan; PR #148 cad-3d drone-part design · F-037-T02: PR #139 plan; PR #148 cad-3d v1.1 drone cases and geometric grader · F-037-T03: PR #139 plan; PR #197 drone-part run on four local models · F-037-T04: PR #139 plan; PR #198 swap assumption · F-037-T05: PR #197 opened by the F-037-T03 run; PR #202 implemented; awaiting CI · F-037-T06: PR #198 recorded; PR #208 queue GBP: still blocked. — |
+| PR / evidence | Steps: F-037-T01: PR #139 plan; PR #148 cad-3d drone-part design · F-037-T02: PR #139 plan; PR #148 cad-3d v1.1 drone cases and geometric grader · F-037-T03: PR #139 plan; PR #197 drone-part run on four local models; PR #221 closing sweep 2026-12-16 · F-037-T04: PR #139 plan; PR #198 swap assumption · F-037-T05: PR #197 opened by the F-037-T03 run; PR #202 implemented; awaiting CI; PR #221 closing sweep 2026-12-16 · F-037-T06: PR #198 recorded; PR #208 queue GBP: still blocked. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-28 |
@@ -677,60 +352,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-09 |
 | Verification | Pending |
 | Reviewed | 2026-12-09 |
-
-</details>
-
----
-
-### <a id="f-035"></a>[✨ F-035](#top)
-
-**Image-understanding pack (vision-v1)**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🔴 Large | 5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-035-T01 — Design: image-case format, fixtures and graders (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Gauntlet has no pack that tests a model's understanding of an image: only `image-generation-v1`, which uses gemma4:12b as a judge. nerv:F-142 (vision in chat, parked until the owner picks a use) needs one to qualify a local vision model, and other consumers may too. Per coordinator:F-016's shared-asset rule, gauntlet owns general packs. The owner uses NERV in Italian, so every question has an Italian and an English form. Owner decision 2026-11-26 in chat: "open the Gauntlet pack record". |
-| **Reproduce** | `ls examples` has no vision pack; `gauntlet validate` has no case with an image. |
-| **Check** | `examples/vision-v1.json` gives an image and a question per case, in Italian and English, with regression and holdout splits; answers are graded deterministically (exact or json-match, OCR text within a stated tolerance, yes/no checklists), each rule proven by pass and fail fixtures; fixture images are drawn by code or openly licensed with the licence recorded, never model-generated (no Qwen images); a local model that accepts images (gemma4:12b on Ollama) has a recorded run; the pack has an index entry and a tagged release the owner cuts. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-035-t01"></a>F-035-T01 — Design: image-case format, fixtures and graders | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | — | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03) | packs | PR #205 queue G: design |
-| 🟢 Small | <a id="f-035-t02"></a>F-035-T02 — OCR-with-tolerance and checklist graders (failing test first) | 1 h | 0 h | 1 h | Implemented; verification pending | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs | PR #208 queue GBP: graders |
-| 🟢 Small | <a id="f-035-t03"></a>F-035-T03 — Fixture images drawn by code | 1 h | 0 h | 1 h | Implemented; verification pending | [F-035-T01](#f-035-t01) | [F-035-T04](#f-035-t04) | packs | PR #208 queue GBP: fixtures |
-| 🟢 Small | <a id="f-035-t04"></a>F-035-T04 — Cases: image plus question, Italian and English | 1 h | 0 h | 1 h | Implemented; verification pending | [F-035-T02](#f-035-t02), [F-035-T03](#f-035-t03) | [F-035-T05](#f-035-t05) | packs | PR #210 queue GA: cases |
-| 🟢 Small | <a id="f-035-t05"></a>F-035-T05 — Pack file, runner and index entry | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | [F-035-T04](#f-035-t04) | [F-035-T06](#f-035-t06) | packs | PR #211 queue GA2: pack, runner and index |
-| 🟢 Small | <a id="f-035-t06"></a>F-035-T06 — Run the pack against gemma4:12b | 0.5 h | 0 h | 0.5 h | Planned | [F-035-T05](#f-035-t05) | — | packs | — |
-| 🔴 Large | **Total** | 5.5 h | 0 h (0 of 7 steps recorded) | 5 h | 1 of 7 completed | | | | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-035-t07"></a>F-035-T07 — Agent tags the release carrying vision-v1 | 0.5 h | 0 h | Completed | PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #159 owner check became agent work |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-035.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-035-T01: PR #205 queue G: design · F-035-T02: PR #208 queue GBP: graders · F-035-T03: PR #208 queue GBP: fixtures · F-035-T04: PR #210 queue GA: cases · F-035-T05: PR #211 queue GA2: pack, runner and index · F-035-T07: PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #159 owner check became agent work. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-11-26 |
 
 </details>
 

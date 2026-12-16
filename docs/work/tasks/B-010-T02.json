@@ -10,7 +10,8 @@
     "Investigate first: what the Hugging Face listing returns for these models (file list and sizes absent unless requested?) and why Ollama contributed none; a committed failing test with a recorded live-shaped response, then the fix",
     "A live rerun for the same profile lists sized text models that fit, grouped and ranked by fit and downloads; the run is recorded on B-010",
     "Also seen in the same run: candidates with licence unknown are listed by default (allowUnknownLicence defaults to true in src/scout.ts:336); the fix decides, with a test, whether an unknown licence is listed by default, and the report says why",
-    "2026-12-14, kept implemented (closing sweep): acceptance names an owner, visual, device or live check: live rerun"
+    "2026-12-14, kept implemented (closing sweep): acceptance names an owner, visual, device or live check: live rerun",
+    "2026-12-16, kept implemented (closing sweep): the live scout rerun queries Hugging Face, a live external service this sweep does not call; #189 is merged green"
   ],
   "dependsOn": [],
   "resources": [
@@ -56,6 +57,10 @@
     {
       "pr": 200,
       "note": "closing sweep 2026-12-14"
+    },
+    {
+      "pr": 221,
+      "note": "closing sweep 2026-12-16"
     }
   ]
 }
