@@ -4,10 +4,11 @@
   "parent": "F-038",
   "title": "Runner and deterministic mesh grader with fixtures",
   "goal": "Generated meshes are graded the same way every run",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A committed failing fixture test first: an open mesh, an over-budget mesh and a mesh whose silhouette does not match fail; the reference mesh passes",
-    "The runner talks to the runtime on loopback only and records seed, workflow and generator version per result, as F-021 does"
+    "The runner talks to the runtime on loopback only and records seed, workflow and generator version per result, as F-021 does",
+    "2026-12-16, closed (derived closing, F-034-T02): #139 merged 2026-11-28 and #211 merged 2026-12-15, on green CI; validation automated"
   ],
   "dependsOn": [
     "F-038-T01"
@@ -36,7 +37,7 @@
     "estimate": "2.5 h agent",
     "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
     "reviewed": "2026-11-28",
-    "agentHours": 2.5,
+    "agentHours": 0,
     "baselineAgentHours": 2.5,
     "estimateAgentHours": 2.5
   },
@@ -49,6 +50,10 @@
     {
       "pr": 211,
       "note": "queue GA2: runner and deterministic grader"
+    },
+    {
+      "pr": 220,
+      "note": "derived closing 2026-12-16"
     }
   ],
   "areas": [

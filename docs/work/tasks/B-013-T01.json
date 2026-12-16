@@ -4,9 +4,10 @@
   "parent": "B-013",
   "title": "Make the fake-engine tests independent of process start time (failing test first)",
   "goal": "Make the fake-engine tests independent of process start time (failing test first)",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "B-013-T01: the three tests give the same result on a loaded machine (their timeout no longer races the fake engine's start), a test shows the case timer still ends a hung run, and the full suite passes locally under the usual agent load."
+    "B-013-T01: the three tests give the same result on a loaded machine (their timeout no longer races the fake engine's start), a test shows the case timer still ends a hung run, and the full suite passes locally under the usual agent load.",
+    "2026-12-16, closed (derived closing, F-034-T02): #196 merged 2026-12-14 and #203 merged 2026-12-14, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -27,7 +28,7 @@
     "estimate": "1 h agent",
     "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
     "reviewed": "2026-12-14",
-    "agentHours": 1
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
@@ -38,6 +39,10 @@
     {
       "pr": 203,
       "note": "implemented; awaiting CI"
+    },
+    {
+      "pr": 220,
+      "note": "derived closing 2026-12-16"
     }
   ],
   "areas": [
