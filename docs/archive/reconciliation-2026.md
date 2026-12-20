@@ -232,6 +232,9 @@ B-010-T02 (live Hugging Face rerun), F-037-T03 (ledger write) and F-042-T01 (no 
 
 ## 2026-12-20 — main `1d5eeaf`
 
+Periodic full audit (PR #225): [report](../audits/2026-12-20-periodic-audit.md). All eight areas checked, 0 new confirmed product defects.
+
+Findings are annotations addressed by the in-flight reconciles (#223 harness 14.9.0, #224 records) plus a carried review obligation (F-042-T01, the #171 fresh-context review) and a tests build-order proposal. See the report for evidence and limits.
 Backlog reconcile: logged #222, closed B-006-T01/T02 (verified → closed), and moved older F-035 and F-038 implementation evidence to the evidence archive to fit the record budget.
 
 #222 (docs F-037-T06, still blocked on Blueprints) merged on green CI since the 2026-12-16 sweep and needs no record change beyond its own. B-006-T01 and B-006-T02 were verified 2026-12-01 on merged #137 (green CI) — "Verified is a transition, not a permanent holding pen". The evidence moved verbatim to [evidence-2026.md](evidence-2026.md) is F-035 (T01–T05) and F-038 (T01, T03, T04, T08), dated 2026-12-14/15; both records now sit under the 1,500-token budget.
