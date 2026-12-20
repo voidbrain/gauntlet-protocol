@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-20T23:14:13.000Z",
+  "baseline": "1d5eeafdcae7bd73758beab178377872699ef306",
+  "report": "docs/audits/2026-12-20-periodic-audit.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "format:check, lint, typecheck, build, check:tooling, check:source-sizes, check:conflict-markers pass; no TODO/FIXME/@ts-ignore/@ts-nocheck in src/ or bin/. Read in full the code changed since 814b0aa1 (#189-#222): src/vision-graders.ts (ocr + checklist), imageMessages in src/runtimes.ts, src/search-memory.ts, and the src/scout.ts B-010-T02 change. Input bounded/validated (OCR text <=1000, maxEditRatio 0-0.5; checklist 1-10 items with id regex; OCR oversize short-circuit caps Levenshtein at O(ref^2)); grader failures carry ids/ratios only.",
+      "limits": "Read by risk, not line by line; no live model, Ollama, ComfyUI or Docker run."
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "Traced an image case end to end: validatePack requires each image path to match ^vision-v1/images/[a-z0-9-]+\\.png$ with a 64-hex sha256, so imageMessages cannot read outside examples/; it re-reads, re-checks the sha256 (missing/changed -> error Image hash mismatch) and PNG bounds (magic + IHDR <=1024, 24 B-512 KiB) before any model call. gradeChecklist guards the prototype with Object.hasOwn; gradeOcr cannot divide by zero (reference validated non-empty); scoreSearchMemory maps UNKNOWN/CONFLICT/other correctly.",
+      "limits": "No live scout, mesh or vision run; graders exercised through fixtures only."
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "With dist/ built first, npm run test:coverage: 292 tests, 285 pass, 0 fail, 7 skipped (80 s). Coverage lines 95.35%, statements 95.35%, branches 86.02%, functions 92.84%. check:threat-map passes. CI runs build then test:coverage and is green on main. Finding 1 is a build-order ergonomics proposal.",
+      "limits": "Run without a prior npm run build, 15 tests fail with ERR_MODULE_NOT_FOUND on dist/index.js (finding 1); fakes/fixtures only, no real model or device."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "check:index (Test index current) and check:impact pass. docs/PROTOCOL.md describes the ocr and checklist graders and the message images handling in terms that match src/vision-graders.ts and imageMessages exactly (normalisation, maxEditRatio 0-0.5 default 0.1, oversize >4x, 1-10 items, bounded PNG, error reasons). README documents the current CLI.",
+      "limits": "No media or recorded guides in scope."
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": ".harness.json names 14.5.2 while the template is 14.9.0: check:harness lists ~18 copied tools and 9 agent pages updated and 4 adapted files to reconcile. check:rules, check:rule-load, check:maintenance (current, reviewed 2026-12-15, 8 outcomes), check:archive-recap, check:integrations pass. Push guard adopted (not installed in this ephemeral clone). Finding 2; addressed by in-flight #223 (F-042-T02).",
+      "limits": "Template content not reviewed here; behaviour runner not invoked."
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "npm audit --omit=dev: 0 vulnerabilities. 0 open code-scanning alerts and 0 open Dependabot alerts via gh api. check:licences and check:threat-map pass. The image handler reads only path-validated files under examples/, hash- and bounds-checked before any call; evidence written wx/0600 under a 0700 dir, refusing .git paths; failure strings never leak candidate or reply text. B-012 (unisolated subprocess runners, an owner decision) is archived.",
+      "limits": "Static inspection only; no penetration test, no live runtime."
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "CI, Push on main and Backlog views green on 1d5eeaf (latest main, 2026-12-16); Maintenance freshness green daily through 2026-12-20. package.json 0.13.0 and newest tag v0.13.0 (#212), so the vision pack and json-match additions are in a published release; the 2026-12-14 finding 3 (untagged packs) is resolved.",
+      "limits": "No release cut in this audit; no live external service checked."
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "10 active records (B-006, B-010, F-035-F-042) read with their steps; check:work, check:backlog, check:overlap, check:dependencies, check:queue pass. F-035 (~1,666) and F-038 (~1,800) exceed the 1,500-token record budget and B-006-T01/T02 linger in verified (findings 3, 4), both addressed by in-flight #224. F-042-T01 stays implemented with no fresh-context review of #171 recorded (finding 5, carried from 2026-12-14). B-013 archived (2026-12-14 flake finding resolved, #203).",
+      "limits": "Owner steps (F-036-T09, F-037-T04, F-038-T06, F-039-T04, F-040-T03) not re-checked with the owner; live/owner evidence for B-010-T02 and F-037-T03 not re-run."
+    }
+  },
+  "findings": [
+    {
+      "id": "audit-2026-12-20-1",
+      "text": "Proposal (tests): bin/gauntlet.mjs imports dist/index.js, so npm run test:coverage without a prior npm run build fails 15 tests with ERR_MODULE_NOT_FOUND. CI builds first so main is green. Consider a pretest build or a clear build-first error. Report-only; no owning record yet.",
+      "evidence": "bin/gauntlet.mjs"
+    },
+    {
+      "id": "audit-2026-12-20-2",
+      "text": "Annotation (harness drift): .harness.json names 14.5.2 while the template is 14.9.0; ~18 copied tools, 9 agent pages and 4 adapted files behind. Addressed by in-flight PR #223 (F-042-T02).",
+      "evidence": ".harness.json"
+    },
+    {
+      "id": "audit-2026-12-20-3",
+      "text": "Annotation (record budget): F-035 (~1,666 tokens) and F-038 (~1,800) exceed the 1,500-token record budget; check:backlog warns. Addressed by in-flight PR #224 (older evidence moved to docs/archive/evidence-2026.md).",
+      "evidence": "docs/work/records/F-038.md"
+    },
+    {
+      "id": "audit-2026-12-20-4",
+      "text": "Annotation (stale state): B-006-T01 and B-006-T02 are verified while siblings T03-T05 are closed; verified 2026-12-01 on merged #137. Verified is a transition, not a holding pen. Addressed by in-flight PR #224.",
+      "evidence": "docs/work/tasks/B-006-T01.json"
+    },
+    {
+      "id": "audit-2026-12-20-5",
+      "text": "Annotation (review owed): F-042-T01 is implemented with no fresh-context review of the 13.1.1 reconcile (#171) recorded on the PR or in F-042. Carried from the 2026-12-14 audit finding 2; record a review or a step before F-042 closes.",
+      "evidence": "docs/work/tasks/F-042-T01.json"
+    }
+  ]
+}

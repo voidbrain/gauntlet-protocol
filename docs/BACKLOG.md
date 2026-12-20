@@ -1,6 +1,6 @@
 # Gauntlet Protocol backlog
 
-Current work ledger, reviewed 20 December 2026 against main `1d5eeaf`. Backlog reconcile: logged #222, closed B-006-T01/T02 (verified → closed), and moved older F-035 and F-038 implementation evidence to the evidence archive to fit the record budget.
+Current work ledger, reviewed 20 December 2026 against main `1d5eeaf`. Periodic full audit (PR #225): [report](../audits/2026-12-20-periodic-audit.md). All eight areas checked, 0 new confirmed product defects.
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
