@@ -4,7 +4,7 @@ Current work ledger, reviewed 16 December 2026 against main `23b1c6d`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 12 h agent + 2.25 h owner across 18 open steps of 8 features and 2 other records. Generated from the task files.
+**Remaining effort:** 14 h agent + 2.25 h owner across 19 open steps of 8 features and 2 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -119,9 +119,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 3 h | `project-harness:F-139-T04` | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🔴 Large | 5 h | `project-harness:F-139-T04` | — | 🤖 | — | — |
 
-💻 **→** Next: F-042-T01 — Reconcile to 🦺 Harness 12.5.0 (from 10.27.0) (Implemented; verification pending).
+💻 **→** Next: F-042-T02 — Reconcile to 🦺 Harness 14.9.0 (from 14.5.2) (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -134,7 +134,8 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="f-042-t01"></a>F-042-T01 — Reconcile to 🦺 Harness 12.5.0 (from 10.27.0) | 3 h | 0 h | 3 h | Implemented; verification pending | `project-harness:F-139-T04` | — | packs | PR #166 recorded by the 2026-12-09 audit; PR #169 recorded; PR #170 recorded; PR #171 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001; PR #205 queue G: UI baseline n/a; review of #171 owed; PR #221 closing sweep 2026-12-16 |
-| 🟡 Medium | **Total** | 3 h | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | | | |
+| 🟡 Medium | <a id="f-042-t02"></a>F-042-T02 — Reconcile to 🦺 Harness 14.9.0 (from 14.5.2) | — | 0 h | 2 h | Implemented; verification pending | — | — | packs | PR #223 reconcile to 14.9.0 |
+| 🔴 Large | **Total** | 3 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 5 h | 0 of 2 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -143,7 +144,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-042-T01: PR #166 recorded by the 2026-12-09 audit; PR #169 recorded; PR #170 recorded; PR #171 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001; PR #205 queue G: UI baseline n/a; review of #171 owed; PR #221 closing sweep 2026-12-16. — |
+| PR / evidence | Steps: F-042-T01: PR #166 recorded by the 2026-12-09 audit; PR #169 recorded; PR #170 recorded; PR #171 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001; PR #205 queue G: UI baseline n/a; review of #171 owed; PR #221 closing sweep 2026-12-16 · F-042-T02: PR #223 reconcile to 14.9.0. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-09 |
