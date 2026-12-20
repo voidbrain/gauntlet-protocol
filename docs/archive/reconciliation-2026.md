@@ -229,3 +229,11 @@ Merge train #219: #217, #218, merged together from main and tested by one CI run
 Closing sweep #221, records only, after derived-closing #220 (9 steps) merged: 8 more steps closed (F-028-T02, F-035-T01 to T05, F-037-T05, F-088-T01), and F-028, F-082, F-088, B-013, F-029, F-031, F-079 and F-083 archived.
 
 B-010-T02 (live Hugging Face rerun), F-037-T03 (ledger write) and F-042-T01 (no fresh-context review of #171 recorded) stay implemented with dated notes.
+
+## 2026-12-20 — main `1d5eeaf`
+
+Backlog reconcile: logged #222, closed B-006-T01/T02 (verified → closed), and moved older F-035 and F-038 implementation evidence to the evidence archive to fit the record budget.
+
+#222 (docs F-037-T06, still blocked on Blueprints) merged on green CI since the 2026-12-16 sweep and needs no record change beyond its own. B-006-T01 and B-006-T02 were verified 2026-12-01 on merged #137 (green CI) — "Verified is a transition, not a permanent holding pen". The evidence moved verbatim to [evidence-2026.md](evidence-2026.md) is F-035 (T01–T05) and F-038 (T01, T03, T04, T08), dated 2026-12-14/15; both records now sit under the 1,500-token budget.
+
+B-010-T02 (live Hugging Face rerun), F-037-T03 (ledger write) and F-042-T01 (no fresh-context review of #171 recorded) stay implemented with dated notes. This reconcile is PR #224. The 🦺 Harness 14.9.0 reconcile is its own PR (#223, F-042-T02).

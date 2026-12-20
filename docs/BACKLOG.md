@@ -1,10 +1,10 @@
 # Gauntlet Protocol backlog
 
-Current work ledger, reviewed 16 December 2026 against main `23b1c6d`. Closing sweep #221, records only, after derived-closing #220 (9 steps) merged: 8 more steps closed (F-028-T02, F-035-T01 to T05, F-037-T05, F-088-T01), and F-028, F-082, F-088, B-013, F-029, F-031, F-079 and F-083 archived.
+Current work ledger, reviewed 20 December 2026 against main `1d5eeaf`. Backlog reconcile: logged #222, closed B-006-T01/T02 (verified → closed), and moved older F-035 and F-038 implementation evidence to the evidence archive to fit the record budget.
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 14 h agent + 2.25 h owner across 19 open steps of 8 features and 2 other records. Generated from the task files.
+**Remaining effort:** 14 h agent + 2.25 h owner across 17 open steps of 8 features and 2 other records. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -38,8 +38,8 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
-| 🟢 Small | <a id="b-006-t01"></a>B-006-T01 — Design: how a free-text reply is graded by meaning, Italian and English | 0.5 h | 0 h | Verified | PR #133 plan; PR #137 fix |
-| 🟢 Small | <a id="b-006-t02"></a>B-006-T02 — Grade the reply by meaning (failing test first) | 1.5 h | 0 h | Verified | PR #133 plan; PR #137 fix |
+| — | <a id="b-006-t01"></a>B-006-T01 — Design: how a free-text reply is graded by meaning, Italian and English | 0.5 h | 0 h | Completed | PR #133 plan; PR #137 fix |
+| — | <a id="b-006-t02"></a>B-006-T02 — Grade the reply by meaning (failing test first) | 1.5 h | 0 h | Completed | PR #133 plan; PR #137 fix |
 | — | <a id="b-006-t03"></a>B-006-T03 — Re-measure gemma4:12b on the fixed pack and record it | 0.5 h | 0 h | Completed | PR #133 plan; PR #186 re-measure |
 | — | <a id="b-006-t04"></a>B-006-T04 — Agent tags the release carrying the fixed bilingual pack | 0.5 h | 0 h | Completed | PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #133 plan; PR #159 owner check became agent work; PR #186 depends on T06 |
 | — | <a id="b-006-t05"></a>B-006-T05 — The bilingual prompts name the JSON keys (failing test first) | — | 0 h | Completed | PR #186 plan; PR #194 implemented; awaiting CI; PR #220 derived closing 2026-12-16 |
