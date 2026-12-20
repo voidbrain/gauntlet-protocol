@@ -1,23 +1,23 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-15T12:09:17.040Z",
+  "reviewed": "2026-12-20T23:00:33.380Z",
   "policy": "4060dedaa8bb433aadf2fac72caad0be62f50ed1a90367c82b8dcf591d6b0a76",
   "inputs": {
-    "AGENTS.md": "e26b3ce93a50c39b86eec2a96e13f40ec741f877340b8c2ea21152b043965ce9",
-    "docs/BACKLOG-RULES.md": "0c04fd6d23d9a772a3446578e69a2469cbccba9d9399878d2157e09a2448c96b",
-    "docs/agents/architecture-review.md": "510f31a98b5d3baf8ea2a86609588c81d67b55c49918f70e9aeb05c9d9b9af5b",
+    "AGENTS.md": "bf1e23d5f6292138e63917a5e75663dd207561624c383d8ba4851d9828d5bb4f",
+    "docs/BACKLOG-RULES.md": "f5948873a38ca5bf14c1cb6c04368d3170b0814ac38eff1954e41f2c692c5384",
+    "docs/agents/architecture-review.md": "8ce97ccb0de183650bf4cd7f53ddeeb859c4d8eddb41e18dfdb3852115154059",
     "docs/agents/areas.md": "171636323e1cd991b33d5b723329d14dd51919a24fd78778b33d8a2a17dde539",
-    "docs/agents/audit-outputs.md": "72ce9e97cd1942c876b2f0aec23f1b5bdc613b332e48e6f5fca82a1ada0b5d4d",
-    "docs/agents/audit.md": "b9f48b2ba0da30fbcc6d20acc4d253cc93274f155e95e05a8e122d6618f6f415",
+    "docs/agents/audit-outputs.md": "2d760d4cef06075adf7dfccf05bd25316c367f839deeafa458c1d203e8ed8089",
+    "docs/agents/audit.md": "1580298b4adbb8d0a9462b8bf0a2533c8dffea75a167e6fd7677fa9c020e61f5",
     "docs/agents/change-impact.md": "dc1c473e274f76bd70a87ff57bbc53fc75dc75a35d121cf67baf163a2fd2e975",
     "docs/agents/coverage-guide.md": "3d539eb8beedfa101a5e47d9973cdf85dce197436fab2ab096f760e12d208106",
     "docs/agents/maintenance.md": "79aa7907fb54f3ef001b8a823dd9fadc560f32c6d6a686aa4b02c25a3b7928d4",
     "docs/agents/mcp.md": "7bafc3ad6eb4d137f7f1be21847680d337c41671c710d9c24605eccb46f1d86d",
-    "docs/agents/parallel-work-landing.md": "dda2b7b76751564219811839832cf72eae0031ad54853cb247d518e96c1fae6e",
+    "docs/agents/parallel-work-landing.md": "a40913b754db2c5c35bbf4c53e902580be4bbf098c3a896bcbe2190e11aff4df",
     "docs/agents/parallel-work-plans.md": "d171d89ec5431668ff770e5fcb0098ad518da6289a0d12a56aafdae60930d567",
-    "docs/agents/parallel-work-queues.md": "81ea54d09382d9efd68af429e021a6ba0019527100fa69bb8570c3b3826f4fed",
-    "docs/agents/parallel-work.md": "576a9067719a44ffbeccfc6a2df07d4cc63ea2819328987b1db49c817c2ad013",
-    "docs/agents/procedures.md": "b368b36afa6302ca2ed48ff16cfa884a0a260e9804ef5f0dd5577ab4d7d06c92",
+    "docs/agents/parallel-work-queues.md": "cbd4dce910164fdff4deb778f427eeb1932b034961f8f0974fa684ded840ebda",
+    "docs/agents/parallel-work.md": "4b56a082615a95e2b3a0d175d18ae567748c883bf362ff54f104bb3b5ae6811d",
+    "docs/agents/procedures.md": "01b236507a63e53a9419e8bfd9cd658f56f6020755a5c8f799ca8323b7cddf54",
     "docs/agents/prompt-caching.md": "3b8962bd4f2f713d5730e999e65338ebdd90347ee09dffbd9c8da98e2405a21e",
     "docs/agents/skills-discovery.md": "ad322a2b93f2dc1b8f27d0b052248d57c050ca852077589ba889447577357057",
     "docs/agents/skills.md": "19188993940c915ad662a6a7d2d633d5fb177799ca51cb1e802d8ac0e5d22c74",
@@ -27,12 +27,12 @@
     "docs/agents/work-usage.md": "9a4c574e6cd2b0af3ddd1cb5a70560dc84c962c991d42567b7829b9a25cae3be",
     "tools/task-claims.mjs": "38e261747c07a61846dc2a215ad3355f2c4556bca08317cf999a75728580953e",
     "tools/usage-launch.mjs": "f4e77eca2eedddad6d7297a73513cd7345ec262e6fc413935e51c6a494254ee6",
-    "tools/work-items.mjs": "558ac66a2f70c1eb260b5a0dc54b01c2d52036518189a414a9136cec3088c568",
+    "tools/work-items.mjs": "f44834be5ab163177b8b987c948f7925257048e14ebca49af2e9d07b6e333404",
     "tools/work-usage.mjs": "dce1d86985bebe45ab0885608d76ef5cf9d0d15e422e52c9939991383d58df20"
   },
   "measurements": {
-    "samples": 10,
-    "latestAt": "2026-12-13T20:46:45.058Z",
+    "samples": 1,
+    "latestAt": "2026-12-20T23:00:33.131Z",
     "operations": {
       "adoption": {
         "samples": 0,
@@ -58,78 +58,41 @@
         }
       },
       "reconciliation": {
-        "samples": 10,
+        "samples": 1,
         "durationMs": {
-          "observed": 10,
+          "observed": 1,
           "missing": 0,
-          "median": 53240
+          "median": 2100000
         },
         "conflicts": {
-          "observed": 3,
-          "missing": 7,
+          "observed": 1,
+          "missing": 0,
           "median": 0
         },
         "unnecessaryPrompts": {
-          "observed": 0,
-          "missing": 10,
-          "median": null
+          "observed": 1,
+          "missing": 0,
+          "median": 0
         },
         "repeatedContextLoads": {
-          "observed": 0,
-          "missing": 10,
-          "median": null
+          "observed": 1,
+          "missing": 0,
+          "median": 0
         }
       }
     }
   },
   "outcomes": [
     {
-      "kind": "tool",
+      "kind": "rule",
       "disposition": "implemented",
-      "target": "tools/work-items.mjs",
-      "evidence": "2026-12-14 (F-080-T01): Harness reconcile v14.0.0 -> v14.1.0: copied files byte-identical to the v14.1.0 tag (check-harness), the split procedure pages (parallel-work-landing, parallel-work-queues, audit-outputs) added to copied, step-fields.md adapted, template diffs carried into BACKLOG-RULES.md and steps.md."
-    },
-    {
-      "kind": "none",
-      "disposition": "backlog",
-      "target": "F-042",
-      "evidence": "The UI baseline waits on project-harness:F-139-T04 (planned, not in 13.1.1); the step stays open for it."
+      "target": ".harness.json",
+      "evidence": "Reconciled harness rules, tools and backlog pages to template v14.9.0 (F-042-T02): re-copied every updated copied tool/agent page byte-for-byte, added parallel-work-tasks.md and records-json.md, and carried the template's rule changes into the adapted AGENTS.md (worktree-sweep ask-first exception, style-guide command), BACKLOG-RULES.md (F-154 frozen-archive closure wording) and docs/archive/README.md. Inputs reviewed; no project-specific rule divergence introduced."
     },
     {
       "kind": "none",
       "disposition": "no-change",
-      "target": "docs/agents/skills.md",
-      "evidence": "F-081-T01: Harness 14.1.0 -> 14.2.0 copied docs/agents/skills.md (Adopted external skills: modern-web-guidance pinned 1.0.4, telemetry off) and tools/behaviour.mjs (grader fix) byte for byte; no project rule changes."
-    },
-    {
-      "kind": "none",
-      "disposition": "no-change",
-      "target": "tools/work-items.mjs",
-      "evidence": "F-082-T01: Harness 14.2.0 -> 14.2.1 copied tools/work-items.mjs (work:pr refuses a record ID unless --all-steps), tools/verification.mjs (JSDoc) and docs/agents/pull-requests.md byte for byte; no project rule changes."
-    },
-    {
-      "kind": "none",
-      "disposition": "no-change",
-      "target": "AGENTS.md",
-      "evidence": "F-085-T01: Harness 14.2.2 -> 14.4.0 copied tools/guard.mjs (Claude Code adapter refuses an unbriefed agent, a PR update and a manual merge, B-178/B-179), tools/new.mjs (B-181), tools/ci-status.mjs and tools/check-freshness.mjs (mainWorkflows, F-146), tools/merge-when-green.mjs (B-180) byte for byte; AGENTS push-guard line takes the template wording; no project rule changes."
-    },
-    {
-      "kind": "none",
-      "disposition": "no-change",
-      "target": "docs/agents/parallel-work.md",
-      "evidence": "F-086-T01: Harness 14.4.0 -> 14.5.0 copied tools/check-freshness.mjs, tools/install-deps.mjs, tools/new.mjs, tools/worktree-sweep.mjs and docs/agents/parallel-work.md (\"Free the lane's disk\", F-147) byte for byte and added the worktree:sweep script; no project rule changes."
-    },
-    {
-      "kind": "none",
-      "disposition": "no-change",
-      "target": "docs/agents/parallel-work-landing.md",
-      "evidence": "F-087-T01: Harness 14.5.0 -> 14.5.1 copied tools/merge-when-green.mjs and docs/agents/parallel-work-landing.md (ready PRs land within ten rounds while others get new heads, B-184) byte for byte; no project rule changes."
-    },
-    {
-      "kind": "none",
-      "disposition": "no-change",
-      "target": "tools/work-items.mjs",
-      "evidence": "F-088-T01: Harness 14.5.1 -> 14.5.2 copied tools/archive-recap.mjs, tools/backlog-dependencies.mjs, tools/backlog-queue.mjs, tools/check-audits.mjs, tools/code-map.mjs, tools/friction.mjs, tools/maintenance.mjs, tools/new.mjs, tools/overlap.mjs, tools/reconcile-preview.mjs, tools/task-claims.mjs, tools/usage-launch.mjs, tools/verification.mjs, tools/work-items.mjs and tools/work-usage.mjs byte for byte (they compare real paths, so a start through a symlinked path no longer exits 0 silently, B-186); no project rule changes."
+      "evidence": "Copied tools (check-*, merge-when-green, work-items, rule-load, etc.) were taken verbatim from v14.9.0; no project fork or local tool change is warranted. check:harness is clean against v14.9.0."
     }
   ]
 }
