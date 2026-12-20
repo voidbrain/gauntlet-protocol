@@ -232,6 +232,6 @@ B-010-T02 (live Hugging Face rerun), F-037-T03 (ledger write) and F-042-T01 (no 
 
 ## 2026-12-20 — main `1d5eeaf`
 
-Periodic full audit (PR #225): [report](audits/2026-12-20-periodic-audit.md). All eight areas checked, 0 new confirmed product defects.
+Periodic full audit (PR #225): [report](../audits/2026-12-20-periodic-audit.md). All eight areas checked, 0 new confirmed product defects.
 
 Findings are annotations addressed by the in-flight reconciles (#223 harness 14.9.0, #224 records) plus a carried review obligation (F-042-T01, the #171 fresh-context review) and a tests build-order proposal. See the report for evidence and limits.
