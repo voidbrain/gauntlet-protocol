@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "14.5.2",
+  "version": "14.9.0",
   "stacks": [
     "core"
   ],
@@ -80,7 +80,8 @@
     ".github/workflows/backlog-views.yml": "core/.github/workflows/backlog-views.yml",
     "docs/agents/parallel-work-landing.md": "core/docs/agents/parallel-work-landing.md",
     "docs/agents/parallel-work-queues.md": "core/docs/agents/parallel-work-queues.md",
-    "docs/agents/audit-outputs.md": "core/docs/agents/audit-outputs.md"
+    "docs/agents/audit-outputs.md": "core/docs/agents/audit-outputs.md",
+    "docs/agents/parallel-work-tasks.md": "core/docs/agents/parallel-work-tasks.md"
   },
   "forked": {},
   "freshness": {
@@ -164,7 +165,8 @@
     ".npmrc": "core/npmrc.txt",
     "docs/backlog/human-action.md": "core/docs/backlog/human-action.md",
     "docs/backlog/ledger-header.md": "core/docs/backlog/ledger-header.md",
-    "docs/backlog/step-fields.md": "core/docs/backlog/step-fields.md"
+    "docs/backlog/step-fields.md": "core/docs/backlog/step-fields.md",
+    "docs/backlog/records-json.md": "core/docs/backlog/records-json.md"
   },
   "ciStatus": {
     "workflow": "CI",
