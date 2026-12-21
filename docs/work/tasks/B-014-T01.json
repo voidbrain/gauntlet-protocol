@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "B-014-T01",
+  "parent": "B-014",
+  "status": "planned",
+  "title": "Scout reads the current Ollama library markup: size tags, update date and downloads",
+  "goal": "Ollama candidates can fit a machine and rank among the Hugging Face ones",
+  "acceptance": [
+    "F-040-T03 live run 2026-12-21 (docs/evaluations/2026-12-21-scout-mac-36gb.md): every Ollama entry is size unknown with no date, so none fits and all rank last; the page (https://ollama.com/search) has no x-test-size or x-test-updated spans any more: the date is in a title attribute (\"Updated December 15, 2026\"), downloads in a title (\"601,891 downloads\"), sizes only in the description or the model page",
+    "Failing test first: a recorded fragment of the current markup (one entry, neutral) parsed by parseOllamaLibraryHtml gives the date and downloads; the size comes from the listing or one bounded model-page request per entry, or stays unknown with the reason in the report",
+    "The old-markup fixture keeps passing or is retired with the reason; a live rerun for the 36 GB profile lists sized Ollama entries, recorded on B-014"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/scout.ts",
+    "test/**",
+    "docs/**",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; recorded public metadata shapes only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm test",
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-21 from the F-040-T03 run. Not a measurement.",
+    "reviewed": "2026-12-21",
+    "agentHours": 1,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1,
+    "ownerHours": 0
+  },
+  "category": "code",
+  "areas": [
+    "runner-and-tools"
+  ],
+  "prs": [
+    {
+      "pr": 229,
+      "note": "recorded from the F-040-T03 live scout run"
+    }
+  ]
+}
