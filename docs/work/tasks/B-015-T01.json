@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "B-015-T01",
+  "parent": "B-015",
+  "status": "planned",
+  "title": "Scout sizes Hugging Face builds from per-type parameters and file sizes, not a wrong total",
+  "goal": "A scout size within reach of the real download for GGUF repos and pre-quantized builds",
+  "acceptance": [
+    "F-040-T03 live run 2026-12-21 (docs/evaluations/2026-12-21-scout-mac-36gb.md): six of 40 sizes read wrong against the Hugging Face model API: GGUF repos whose gguf.total is one small file (~0.0 GiB for a 35B), a safetensors.total of 664,944 next to BF16 35.1 G, and NVFP4 builds whose packed U8 weights halve the count (12.1 GiB against a 23.4 GB download)",
+    "Failing test first, with the recorded live-shaped rows: the parameter count is the sum of safetensors.parameters when the total disagrees; a pre-quantized build (FP8, NVFP4, AWQ, GPTQ) is sized from totalFileSize; a GGUF repo whose gguf metadata is far below the parameter count in its name reads size unknown or uses the file size, never fits on a near-zero size",
+    "Each rule has a pass and a fail fixture; docs/PROTOCOL.md says which size basis each kind of build gets; a live rerun recorded on B-015"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/scout.ts",
+    "test/**",
+    "docs/PROTOCOL.md",
+    "docs/**",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; recorded public metadata shapes only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm test",
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-21 from the F-040-T03 run. Not a measurement.",
+    "reviewed": "2026-12-21",
+    "agentHours": 1,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1,
+    "ownerHours": 0
+  },
+  "category": "code",
+  "areas": [
+    "runner-and-tools"
+  ],
+  "prs": [
+    {
+      "pr": 229,
+      "note": "recorded from the F-040-T03 live scout run"
+    }
+  ]
+}
