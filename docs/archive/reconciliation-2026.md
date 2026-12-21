@@ -243,7 +243,7 @@ B-010-T02 (live Hugging Face rerun), F-037-T03 (ledger write) and F-042-T01 (no 
 
 ## 2026-12-21 — main `12ee5ca`
 
-Closing sweep #PRNUM, records only: #223 and #224 merged on green CI; F-042-T02 closed; B-010-T02, F-037-T03 and F-042-T01 kept implemented. No audit due.
+Closing sweep #226, records only: #223 and #224 merged on green CI; F-042-T02 closed; B-010-T02, F-037-T03 and F-042-T01 kept implemented. No audit due.
 
 #223 (F-042-T02, Harness 14.5.2 to 14.9.0) and #224 (records reconcile) merged on green CI; #225 (full audit 2026-12-20) is records and audit evidence only. Main CI green on every completed run since 2026-12-16 (6 of 6) and the scheduled Maintenance freshness runs green daily, so no flake history blocks a closure.
 
