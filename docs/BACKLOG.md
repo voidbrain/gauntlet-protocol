@@ -70,9 +70,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-010-T02 — Live scout still lists 25 of 25 candidates as size unknown: read the size from the model's files (Implemented; verification pending).
+💻 **→** Next: B-010-T02 — Live scout still lists 25 of 25 candidates as size unknown: read the size from the model's files (Ready).
 
 | | |
 |---|---|
@@ -84,7 +84,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-010-t02"></a>B-010-T02 — Live scout still lists 25 of 25 candidates as size unknown: read the size from the model's files | 2 h | 0 h | 2 h | Implemented; verification pending | packs | PR #166 recorded by the 2026-12-09 audit; PR #189 implemented; started by a NERV API job, reworked by a steward; PR #200 closing sweep 2026-12-14; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21 |
+| 🟡 Medium | <a id="b-010-t02"></a>B-010-T02 — Live scout still lists 25 of 25 candidates as size unknown: read the size from the model's files | 2 h | 0 h | 2 h | Ready | packs | PR #166 recorded by the 2026-12-09 audit; PR #189 implemented; started by a NERV API job, reworked by a steward; PR #200 closing sweep 2026-12-14; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #228 lane triage 2026-12-21: set ready |
 | 🟡 Medium | **Total** | 4 h | 0 h (0 of 2 steps recorded) | 2 h | 1 of 2 completed | | |
 
 <details><summary>Done steps (1)</summary>
@@ -102,7 +102,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-010-T01: PR #160 recorded; PR #161 implemented · B-010-T02: PR #166 recorded by the 2026-12-09 audit; PR #189 implemented; started by a NERV API job, reworked by a steward; PR #200 closing sweep 2026-12-14; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21. — |
+| PR / evidence | Steps: B-010-T01: PR #160 recorded; PR #161 implemented · B-010-T02: PR #166 recorded by the 2026-12-09 audit; PR #189 implemented; started by a NERV API job, reworked by a steward; PR #200 closing sweep 2026-12-14; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #228 lane triage 2026-12-21: set ready. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-04 |
@@ -119,9 +119,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 3 h | `project-harness:F-139-T04` | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-042-T01 — Reconcile to 🦺 Harness 12.5.0 (from 10.27.0) (Implemented; verification pending).
+💻 **→** Next: F-042-T01 — Reconcile to 🦺 Harness 12.5.0 (from 10.27.0) (Ready).
 
 | | |
 |---|---|
@@ -131,10 +131,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-042-t01"></a>F-042-T01 — Reconcile to 🦺 Harness 12.5.0 (from 10.27.0) | 3 h | 0 h | 3 h | Implemented; verification pending | `project-harness:F-139-T04` | — | packs | PR #166 recorded by the 2026-12-09 audit; PR #169 recorded; PR #170 recorded; PR #171 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001; PR #205 queue G: UI baseline n/a; review of #171 owed; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21 |
-| 🟡 Medium | **Total** | 3 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 3 h | 1 of 2 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-042-t01"></a>F-042-T01 — Reconcile to 🦺 Harness 12.5.0 (from 10.27.0) | 3 h | 0 h | 3 h | Ready | packs | PR #166 recorded by the 2026-12-09 audit; PR #169 recorded; PR #170 recorded; PR #171 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001; PR #205 queue G: UI baseline n/a; review of #171 owed; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #228 lane triage 2026-12-21: set ready |
+| 🟡 Medium | **Total** | 3 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 3 h | 1 of 2 completed | | |
 
 <details><summary>Done steps (1)</summary>
 
@@ -151,7 +151,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-042-T01: PR #166 recorded by the 2026-12-09 audit; PR #169 recorded; PR #170 recorded; PR #171 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001; PR #205 queue G: UI baseline n/a; review of #171 owed; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21 · F-042-T02: PR #223 reconcile to 14.9.0; PR #226 closing sweep 2026-12-21. — |
+| PR / evidence | Steps: F-042-T01: PR #166 recorded by the 2026-12-09 audit; PR #169 recorded; PR #170 recorded; PR #171 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001; PR #205 queue G: UI baseline n/a; review of #171 owed; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #228 lane triage 2026-12-21: set ready · F-042-T02: PR #223 reconcile to 14.9.0; PR #226 closing sweep 2026-12-21. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-09 |
@@ -224,7 +224,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h agent + 0.25 h owner | — | — | 🤖 | — | ⏳ 🤔 |
 
-💻 **→** Next: F-040-T03 — Run &#96;gauntlet scout&#96; for the owner's machines and record the proposed candidates (Planned).
+💻 **→** Next: F-040-T03 — Run &#96;gauntlet scout&#96; for the owner's machines and record the proposed candidates (Ready).
 
 | | |
 |---|---|
@@ -236,7 +236,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-040-t03"></a>F-040-T03 — Run &#96;gauntlet scout&#96; for the owner's machines and record the proposed candidates | — | 0 h | 0.25 h | Planned | — | [F-040-T04](#f-040-t04) | runner-and-tools | 🤖 | PR #227 owner-step triage |
+| 🟢 Small | <a id="f-040-t03"></a>F-040-T03 — Run &#96;gauntlet scout&#96; for the owner's machines and record the proposed candidates | — | 0 h | 0.25 h | Ready | — | [F-040-T04](#f-040-t04) | runner-and-tools | 🤖 | PR #227 owner-step triage; PR #228 lane triage 2026-12-21: set ready |
 | 🟢 Small | <a id="f-040-t04"></a>F-040-T04 — Owner: pick which scout proposals get a profile and a night run | — | 0 h | 0 h agent + 0.25 h owner | Planned | [F-040-T03](#f-040-t03) | — | runner-and-tools | ⏳ 🤔 | PR #227 owner-step triage |
 | 🟢 Small | **Total** | 2.5 h (2 of 4 steps) | 0 h (0 of 4 steps recorded) | 0.25 h agent + 0.25 h owner | 2 of 4 completed | | | | | |
 
@@ -256,7 +256,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-040-T01: PR #150 scout library and tests · F-040-T02: PR #150 gauntlet scout CLI command and docs · F-040-T03: PR #227 owner-step triage · F-040-T04: PR #227 owner-step triage. — |
+| PR / evidence | Steps: F-040-T01: PR #150 scout library and tests · F-040-T02: PR #150 gauntlet scout CLI command and docs · F-040-T03: PR #227 owner-step triage; PR #228 lane triage 2026-12-21: set ready · F-040-T04: PR #227 owner-step triage. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-02 |
