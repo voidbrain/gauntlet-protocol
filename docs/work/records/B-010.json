@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "id": "B-010",
-  "kind": "bug",
-  "title": "`gauntlet scout` marks models of unknown size as fitting and lists unranked noise",
-  "priority": "P2",
-  "opened": "2026-12-04",
-  "reviewed": "2026-12-04"
-}

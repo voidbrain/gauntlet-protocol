@@ -7,7 +7,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 1 | 0 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 1 | 1 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 22 | 4 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 2 | 2 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 11 | 4 |
@@ -2218,6 +2218,42 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 | Opened | 2026-12-09 |
 | Verification | Pending |
 | Reviewed | 2026-12-09 |
+
+</details>
+
+---
+
+### B-010
+
+**`gauntlet scout` marks models of unknown size as fitting and lists unranked noise**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-21: Live scout rerun 2026-12-21 at 96d37a8 recorded in docs/evaluations/2026-12-21-scout-mac-36gb.md (#229, #230); fixes #161 #189 merged on green CI; follow-ups B-014, B-015.
+
+| | |
+|---|---|
+| **Issue** | NERV owner 2026-12-04, asking for a stronger model for Neo Tokyo-3 ("more powerful for mac?"); the agent ran `gauntlet scout` for a 36 GB Apple M3 Pro profile. 25 of 25 proposals: size unknown but "fits"; newest uploads of the day, not the strongest; non-text models included. |
+| **Reproduce** | `gauntlet scout --machines=<36 GB darwin arm64 profile> --limit=25` on 2026-12-04. |
+| **Check** | B-010-T01 tests; a rerun lists sized, grouped, ranked text models; feeds F-040-T03. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-21: Live scout rerun 2026-12-21 at 96d37a8 recorded in docs/evaluations/2026-12-21-scout-mac-36gb.md (#229, #230); fixes #161 #189 merged on green CI; follow-ups B-014, B-015. 2026-12-21 (B-010-T02, live rerun, [#230](https://github.com/voidbrain/gauntlet-protocol/pull/230)): the Check passes. A live scout for the 36 GB M3 Pro at 96d37a8 listed 40 sized text-generation candidates in 34 groups, all fitting and ranked by fit then downloads, with no unknown-licence rows by default ([run and list](../evaluations/2026-12-21-scout-mac-36gb.md), F-040-T03 #229). A `--since-days=30` run kept 7 recent Hugging Face rows, so the `lastModified` sort is not needed. Ollama contributed none because its page markup changed: B-014. Six sizes read wrong against the Hugging Face metadata: B-015. No test: the live listing is an external service; the manual check is this rerun, and B-014 and B-015 start from recorded live-shaped rows. Closed 2026-12-21. 2026-12-14: B-010-T02 implemented in [#189](https://github.com/voidbrain/gauntlet-protocol/pull/189) (a NERV API job started it; not yet verified live): the Hugging Face list call used `full=true`, which returns file names without sizes and no parameter counts, so every size stayed unknown; it now asks `expand[]=safetensors,gguf` for text-generation models by downloads, and sizes from the parameter count (Q4 estimate). A Hugging Face model with no licence tag is no longer listed by default (`--allow-unknown-licence` lists it; Ollama's page has no licence field, so its entries stay listed, marked to check; `--allow-unknown-licence` documented in `docs/PROTOCOL.md`). The live rerun for the 36 GB profile was not possible in the job sandbox (no network), and why Ollama contributed none is not confirmed: both stay open for the Check row. The rerun also needs a `--since-days` run: ranked by all-time downloads, the Hugging Face listing keeps few recently updated models (review 2026-12-14; trade-off stated in `docs/PROTOCOL.md`); if that run proposes nothing new, sort by `lastModified` when `--since-days` is set. 2026-12-09: the periodic audit's live rerun failed the Check (25 of 25 size unknown, none fits a 36 GB Mac, newest uploads first); B-010-T02 added in [#166](https://github.com/voidbrain/gauntlet-protocol/pull/166). Next: B-010-T02. 2026-12-06: B-010-T01 implemented in #161 (Antigravity queue): sized, text-only, grouped and ranked proposals; next: a live `gauntlet scout` rerun for the Check row. 2026-12-04: recorded from a scout run for NERV's owner. Next: B-010-T01. PR / evidence: Recorded in [#160](https://github.com/voidbrain/gauntlet-protocol/pull/160)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-04 |
+| Verification | No test: live external listing; manual check is the 2026-12-21 rerun |
+| Reviewed | 2026-12-04 |
 
 </details>
 
