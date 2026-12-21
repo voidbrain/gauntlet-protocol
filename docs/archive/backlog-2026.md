@@ -7,6 +7,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 0 | 1 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 22 | 4 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 2 | 2 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 11 | 4 |
@@ -2178,6 +2179,45 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+<a id="archive-week-2026-12-21"></a>
+## Closed 2026-12-21
+
+### B-006
+
+**The bilingual pack grades free-text replies by exact wording**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-21: B-006-T06 gemma4:12b 4 of 4 on bilingual-it-en@2.1.0 (2026-12-21, #233); fixes #137 #194 merged on green CI; release v0.12.0/v0.13.0 carry the pack.
+
+| | |
+|---|---|
+| **Issue** | The released `bilingual-it-en` pack (4 cases: summarize and clarify, Italian and English) expects the whole reply as exact JSON under `exact-json-v1`, including the free `reply` text (for example `The meeting moved to Tuesday.`, `Quale file devo aprire?`). Almost any correct phrasing fails, so a pass measures luck with wording, not language control. On 2026-11-27 (night run, MacBook M3 Pro 36 GB) `gemma4:12b` scored 0 of 4, every case `Independent acceptance mismatch` (report `extra-night/gemma4-12b-bilingual-it-en.json`, kept outside Git). Owner approval 2026-11-27 morning ("ok") to open this record. Related: F-032 plans `json-match` (ignored paths, ranges, order-free arrays) for the same class of case; this record decides how `reply` text is graded. |
+| **Reproduce** | `gauntlet model-run --pack=bilingual-it-en` on any model that answers correctly in other words (for example `La riunione è stata spostata a martedì.`): the case fails with `Independent acceptance mismatch`. |
+| **Check** | A correct paraphrase of each of the four cases, in Italian and English, passes; a wrong-meaning, wrong-language or wrong-`intent` reply fails; each rule is proven by pass and fail fixtures committed failing first; the pack carries a new version, the index is regenerated, and a recorded gemma4:12b run no longer fails on wording alone. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-21: B-006-T06 gemma4:12b 4 of 4 on bilingual-it-en@2.1.0 (2026-12-21, #233); fixes #137 #194 merged on green CI; release v0.12.0/v0.13.0 carry the pack. 2026-12-21 (B-006-T06, [#233](https://github.com/voidbrain/gauntlet-protocol/pull/233), owner run request "ok"): `gauntlet run --pack=examples/bilingual-it-en-v1.json` (bilingual-it-en@2.1.0, engine 122edc24a4b0) on gemma4:12b (digest 6114515d63c1, profile `examples/profiles/gemma4-12b.json`, limits `examples/limits-slow-host.json`, `--capture-failures`), Ollama 0.40.19, MacBook Pro M3 Pro 36 GB, busy day Mac (load average about 25): **4 of 4 passed**, 1,186 output tokens, 49 s wall time. Before: 0 of 4 on 2026-12-14 (keys not named) and on 2026-11-27 (wording). The Check passes. No ledger write. 2026-12-21: owner "Gauntlet B-006-T06 and F-035-T06 ok": run request; B-006-T06 ready ([#231](https://github.com/voidbrain/gauntlet-protocol/pull/231)). 2026-12-15 (B-006-T04 closed): v0.12.0 already carries `bilingual-it-en@2.1.0` and v0.13.0 ([release](https://github.com/voidbrain/gauntlet-protocol/releases/tag/v0.13.0), [#212](https://github.com/voidbrain/gauntlet-protocol/pull/212)) keeps it; consumers can pin either. Next: B-006-T06 re-measure on gemma4:12b (explicit run request). 2026-12-14 (B-006-T05 implemented, [#194](https://github.com/voidbrain/gauntlet-protocol/pull/194), a NERV API job started it): the four prompts now name `intent` (`summarize` or `clarify`), `language` (`en` or `it`) and `reply`, in the request's language; pack `bilingual-it-en@2.1.0`, `docs/test-index.md` regenerated, PROTOCOL updated. Failing test first (`test/packs.test.ts`, committed before the fix); no existing test edited. Before: the T03 replies under `summary`, `riepilogo`, `message`, `risposta`. No model call made; the effect on gemma4:12b is B-006-T06. 2026-12-14 (B-006-T03 implemented, owner go-ahead for real local runs in this session): `gauntlet run --pack=examples/bilingual-it-en-v1.json` (bilingual-it-en@2.0.0, engine b423bb5c276f) on gemma4:12b (digest 6114515d63c1, profile `examples/profiles/gemma4-12b.json`, limits `examples/limits-slow-host.json`), Ollama 0.40.19, MacBook Pro M3 Pro 36 GB, a busy day Mac (load average about 40, gemma4:26b loaded by another process), two runs: **0 of 4 both times**, 1,124 output tokens each, 46 s and 85 s wall time (cases 8 to 42 s; timings not representative of a quiet Mac). Reports kept outside Git. Cause, from `--capture-failures`: every reply was correct in meaning and language but used its own key (`{"summary": "The meeting was rescheduled to Tuesday."}`, `{"riepilogo": "La riunione neutrale è stata spostata a martedì."}`, `{"message": "Which file would you like me to open?"}`, `{"risposta": "Quale file intendi? Hai indicato solo 'aprilo'."}`), failing `keys, exact:intent, exact:language, reply:not-text`. The prompts say only "Return only JSON" and never name `intent`, `language` or `reply`, so the pack no longer fails on wording but fails on keys it never states. Before: 2026-11-27 night, 0 of 4 `Independent acceptance mismatch`. Next: B-006-T05 prompts name the keys (failing test first, pack version bump), B-006-T06 re-measure; B-006-T04 release now waits on T06. No ledger write. 2026-11-27 (T01, T02 implemented): design chosen: a deterministic rubric on `reply` (required facts in Italian and English, forbidden negation and wrong-day phrases, question mark for clarify), `intent` and `language` exact, new kind `json-rubric`; a model judge is rejected because each case has a few checkable facts and a judge is neither deterministic nor independent of the model under test. Limits are in PROTOCOL, "JSON reply with a free-text field". Pack `bilingual-it-en@2.0.0`, failing test first. Next: B-006-T03 re-measure (owner OK in a night). Earlier: opened from the owner's approval after the night run. Planning only: no code changed. Steps: B-006-T01 design (rubric or json-match for `reply`; no model judge unless a rubric cannot separate), B-006-T02 failing test then fix and a pack version bump, B-006-T03 re-measure gemma4:12b (real run on the owner's go-ahead), B-006-T04 the owner tags the release. T02 may build on [F-032-T01](../work/records/B-006.md#f-032-t01) if the design picks json-match. Verification: Unit/integration · 2026-12-01 · B-006-T01 and B-006-T02 verified on merged PR #137 green CI. Real model · 2026-12-21 · B-006-T06 gemma4:12b 4 of 4 on bilingual-it-en@2.1.0 (#233); the 2026-12-14 run (0 of 4, keys) is in Notes PR / evidence: Plan: [#133](https://github.com/voidbrain/gauntlet-protocol/pull/133); fix (T01, T02): [#137](https://github.com/voidbrain/gauntlet-protocol/pull/137); owner approval 2026-11-27 ("ok"); re-measure (T03) and new steps T05, T06: [#186](https://github.com/voidbrain/gauntlet-protocol/pull/186)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-27 |
+| Verification | Pending |
+| Reviewed | 2026-12-01 |
 
 </details>
 
