@@ -4,10 +4,11 @@
   "parent": "F-039",
   "title": "Owner review of the case set's realism",
   "goal": "The cases describe aircraft the owner would really design",
-  "status": "planned",
+  "status": "closed",
   "ownerLink": "docs/decisions/aero-design.md",
   "acceptance": [
-    "The owner reads the case list (one line each) and marks unrealistic inputs; changes are made before the night run"
+    "The owner reads the case list (one line each) and marks unrealistic inputs; changes are made before the night run",
+    "Owner 2026-12-21 in a 𖣂 NERV chat (relayed by the coordinator): \"realistic\": all 15 aero cases accepted as they are; no change before the night run. Closed 2026-12-21"
   ],
   "dependsOn": [
     "F-039-T03"
@@ -33,9 +34,9 @@
   "effort": {
     "size": "small",
     "estimate": "0.5 h owner",
-    "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-28",
-    "ownerHours": 0.5,
+    "basis": "Estimated 2026-11-28 at agent speed. Not a measurement. Closed 2026-12-21. No actual: the owner's reading time was not recorded.",
+    "reviewed": "2026-12-21",
+    "ownerHours": 0,
     "ownerKind": "decision"
   },
   "category": "owner-check",
@@ -43,6 +44,10 @@
     {
       "pr": 139,
       "note": "plan"
+    },
+    {
+      "pr": 231,
+      "note": "owner answers 2026-12-21"
     }
   ],
   "areas": [

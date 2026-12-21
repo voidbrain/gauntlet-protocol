@@ -4,10 +4,11 @@
   "parent": "F-038",
   "title": "Agent: install the chosen image-to-3D generator and run one example",
   "goal": "The chosen generator runs on the owner's Mac and its memory and time per mesh are known",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
     "The owner or an agent with the owner's approval installs the chosen generator in the existing ComfyUI (or as decided), runs one neutral example image to a GLB, and records time per mesh and peak memory; weights and licences are noted",
-    "Owner 2026-12-04 in a 𖣂 nerv session (\"revaluate human steps, convert to agent where possible\"): the agent runs this check itself (browser automation with screenshots, the CLI, logs or CI on this Mac, the dev stack or the base) and records the evidence; a part only a person or a physical device can show goes back to the owner as a new step"
+    "Owner 2026-12-04 in a 𖣂 nerv session (\"revaluate human steps, convert to agent where possible\"): the agent runs this check itself (browser automation with screenshots, the CLI, logs or CI on this Mac, the dev stack or the base) and records the evidence; a part only a person or a physical device can show goes back to the owner as a new step",
+    "Owner 2026-12-21 in a 𖣂 NERV chat (relayed by the coordinator): \"F-038-T02 ok if space enough, we already chose ComfyUI\": runtime A (ComfyUI), final since 2026-12-15. The Mac had 52 GB free and TRELLIS.2 needs about 16-20 GB. The install starts only if `df -h ~` shows at least 40 GB free just before the download; otherwise it stops and reports"
   ],
   "dependsOn": [
     "F-038-T01"
@@ -48,6 +49,10 @@
     {
       "pr": 159,
       "note": "owner check became agent work"
+    },
+    {
+      "pr": 231,
+      "note": "owner answers 2026-12-21"
     }
   ],
   "areas": [
