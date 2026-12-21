@@ -4,7 +4,7 @@ Current work ledger, reviewed 21 December 2026 against main `12ee5ca`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 15.5 h agent + 1.75 h owner across 18 open steps of 8 features and 4 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 12.5 h agent + 1.75 h owner across 17 open steps of 7 features and 4 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -108,55 +108,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-04 |
 | Verification | Pending |
 | Reviewed | 2026-12-04 |
-
-</details>
-
----
-
-### <a id="f-042"></a>[✨ F-042](#top)
-
-**Reconcile Gauntlet to the current 🦺 Harness**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-042-T01 — Reconcile to 🦺 Harness 12.5.0 (from 10.27.0) (Ready).
-
-| | |
-|---|---|
-| **Issue** | Periodic audit 2026-12-09: Gauntlet is on 🦺 Harness 10.27.0 while the template is at 12.5.0, and no record tracked the gap. `npm run check:archive-recap` fails (F-001: archived record has no closing date); the check is not yet in Gauntlet's CI, and 🦺 Harness:F-135 puts it there. |
-| **Reproduce** | `grep version .harness.json` reads 10.27.0; `npm run check:archive-recap` fails on F-001. |
-| **Check** | F-042-T01: `.harness.json` names 12.5.0 or later, every upgrade note applied, the archive check passes in CI, and a fresh-context review is recorded. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-042-t01"></a>F-042-T01 — Reconcile to 🦺 Harness 12.5.0 (from 10.27.0) | 3 h | 0 h | 3 h | Ready | packs | PR #166 recorded by the 2026-12-09 audit; PR #169 recorded; PR #170 recorded; PR #171 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001; PR #205 queue G: UI baseline n/a; review of #171 owed; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #228 lane triage 2026-12-21: set ready |
-| 🟡 Medium | **Total** | 3 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 3 h | 1 of 2 completed | | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-042-t02"></a>F-042-T02 — Reconcile to 🦺 Harness 14.9.0 (from 14.5.2) | — | 0 h | Completed | PR #223 reconcile to 14.9.0; PR #226 closing sweep 2026-12-21 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-042.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-042-T01: PR #166 recorded by the 2026-12-09 audit; PR #169 recorded; PR #170 recorded; PR #171 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; archive closing dates for F-001 and B-001; PR #205 queue G: UI baseline n/a; review of #171 owed; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #228 lane triage 2026-12-21: set ready · F-042-T02: PR #223 reconcile to 14.9.0; PR #226 closing sweep 2026-12-21. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-09 |
-| Verification | Pending |
-| Reviewed | 2026-12-09 |
 
 </details>
 
