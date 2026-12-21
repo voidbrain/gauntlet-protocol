@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "F-037-T07",
+  "parent": "F-037",
+  "title": "Full-pack night run of the cad-3d pack on local models, for the ledger",
+  "goal": "The drone-part results reach the ledger through a full-pack report",
+  "status": "ready",
+  "acceptance": [
+    "Owner 2026-12-21 in a 𖣂 NERV chat (relayed by the coordinator): \"do a full-pack run later\" (on F-037-T03's ledger write, which an --only report cannot make)",
+    "In a night plan (docs/NIGHTS.md), local models only, the same profiles as F-037-T03: the whole cad-3d pack, not --only; each report validates for the ledger",
+    "The reviewed reports go to the consumer's ledger through its own procedure (the ledger is the consumer's); the run and its per-model table are recorded on F-037, then F-037-T03 closes"
+  ],
+  "dependsOn": [
+    "F-037-T02"
+  ],
+  "resources": [
+    "examples/**",
+    "test/**",
+    "docs/**",
+    "docs/work/records/F-037.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "evidence-review"
+  ],
+  "privacy": "Neutral invented cases and fixtures only; no consumer data, private reports or credentials in Git.",
+  "validation": [
+    "npm test",
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "No knowledge of any consumer; a consumer-specific need goes to that consumer's backlog",
+    "Material scope or effort growth goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-21 from F-037-T03 (four models, about 30 min of runs for the drone cases only); the full pack is longer. Not a measurement.",
+    "reviewed": "2026-12-21",
+    "agentHours": 1,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1,
+    "ownerHours": 0
+  },
+  "category": "night-run",
+  "areas": [
+    "packs"
+  ],
+  "prs": [
+    {
+      "pr": 231,
+      "note": "recorded from the owner's answer"
+    }
+  ]
+}

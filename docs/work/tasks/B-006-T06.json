@@ -4,10 +4,11 @@
   "parent": "B-006",
   "title": "Re-measure gemma4:12b on the pack with named keys",
   "goal": "A recorded local run showing the pack no longer fails on wording or unstated keys",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
     "A real local run, one model at a time: gauntlet run --pack=examples/bilingual-it-en-v1.json on gemma4:12b with --capture-failures; result, time and output tokens recorded in the record with date and machine; the 2026-12-14 run (0 of 4, keys) is the before",
-    "No ledger write unless the owner reviews the report"
+    "No ledger write unless the owner reviews the report",
+    "Owner 2026-12-21 in a 𖣂 NERV chat (relayed by the coordinator): \"Gauntlet B-006-T06 and F-035-T06 ok\": the explicit run request for the local gemma4:12b run (already pulled, no download); result, time, output tokens and model digest recorded; no ledger write unless the owner reviews the report"
   ],
   "dependsOn": [
     "B-006-T05"
@@ -37,6 +38,10 @@
     {
       "pr": 186,
       "note": "plan"
+    },
+    {
+      "pr": 231,
+      "note": "owner answers 2026-12-21"
     }
   ],
   "areas": [
