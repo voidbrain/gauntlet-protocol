@@ -233,7 +233,16 @@ export function parseOllamaLibraryHtml(html: string, nowMs = Date.now()): RawSco
     );
     const sizes = sizeMatches.length ? sizeMatches : [''];
     const updatedMatch = /<span\b[^<>]{0,500}x-test-updated[^<>]{0,500}>([^<]{1,200})<\/span>/i.exec(inner);
-    const releasedAt = updatedMatch ? parseRelativeDate(updatedMatch[1], nowMs) : null;
+    // B-014-T01: the current page carries the date and downloads in title attributes
+    const titleDate = /\btitle="Updated ([A-Za-z]{3,9} \d{1,2}, \d{4})"/.exec(inner)?.[1];
+    const titleMs = titleDate ? Date.parse(`${titleDate} UTC`) : Number.NaN;
+    const releasedAt = !Number.isNaN(titleMs)
+      ? new Date(titleMs).toISOString()
+      : updatedMatch
+        ? parseRelativeDate(updatedMatch[1], nowMs)
+        : null;
+    const downloadsText = /\btitle="([\d,]{1,20}) downloads"/.exec(inner)?.[1];
+    const downloads = downloadsText ? Number(downloadsText.replaceAll(',', '')) : null;
     const descMatch = /<p\b[^<>]{0,500}>([\s\S]{0,5000}?)<\/p>/i.exec(inner);
     const notes = descMatch
       ? descMatch[1]
@@ -253,6 +262,7 @@ export function parseOllamaLibraryHtml(html: string, nowMs = Date.now()): RawSco
         licence: 'unknown',
         releasedAt,
         url: `https://ollama.com/library/${slug}`,
+        ...(downloads !== null ? { downloads } : {}),
         ...(notes ? { notes } : {}),
       });
     }
