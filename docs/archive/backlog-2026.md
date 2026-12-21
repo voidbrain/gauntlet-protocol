@@ -8,6 +8,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 1 | 1 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 0 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 22 | 4 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 2 | 2 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 11 | 4 |
@@ -2238,11 +2239,27 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 | **Issue** | NERV owner 2026-12-04, asking for a stronger model for Neo Tokyo-3 ("more powerful for mac?"); the agent ran `gauntlet scout` for a 36 GB Apple M3 Pro profile. 25 of 25 proposals: size unknown but "fits"; newest uploads of the day, not the strongest; non-text models included. |
 | **Reproduce** | `gauntlet scout --machines=<36 GB darwin arm64 profile> --limit=25` on 2026-12-04. |
 | **Check** | B-010-T01 tests; a rerun lists sized, grouped, ranked text models; feeds F-040-T03. |
+### F-035
+
+**Image-understanding pack (vision-v1)**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-21: F-035-T06 gemma4:12b 24 of 24 on vision@1.0.0 (2026-12-21, #235); vision@1.0.0 released in v0.13.0 (#212); steps merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | Gauntlet has no pack that tests a model's understanding of an image: only `image-generation-v1`, which uses gemma4:12b as a judge. nerv:F-142 (vision in chat, parked until the owner picks a use) needs one to qualify a local vision model, and other consumers may too. Per coordinator:F-016's shared-asset rule, gauntlet owns general packs. The owner uses NERV in Italian, so every question has an Italian and an English form. Owner decision 2026-11-26 in chat: "open the Gauntlet pack record". |
+| **Reproduce** | `ls examples` has no vision pack; `gauntlet validate` has no case with an image. |
+| **Check** | `examples/vision-v1.json` gives an image and a question per case, in Italian and English, with regression and holdout splits; answers are graded deterministically (exact or json-match, OCR text within a stated tolerance, yes/no checklists), each rule proven by pass and fail fixtures; fixture images are drawn by code or openly licensed with the licence recorded, never model-generated (no Qwen images); a local model that accepts images (gemma4:12b on Ollama) has a recorded run; the pack has an index entry and a tagged release the owner cuts. |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
 **Next action / closure evidence:** Closed 2026-12-21: Live scout rerun 2026-12-21 at 96d37a8 recorded in docs/evaluations/2026-12-21-scout-mac-36gb.md (#229, #230); fixes #161 #189 merged on green CI; follow-ups B-014, B-015. 2026-12-21 (B-010-T02, live rerun, [#230](https://github.com/voidbrain/gauntlet-protocol/pull/230)): the Check passes. A live scout for the 36 GB M3 Pro at 96d37a8 listed 40 sized text-generation candidates in 34 groups, all fitting and ranked by fit then downloads, with no unknown-licence rows by default ([run and list](../evaluations/2026-12-21-scout-mac-36gb.md), F-040-T03 #229). A `--since-days=30` run kept 7 recent Hugging Face rows, so the `lastModified` sort is not needed. Ollama contributed none because its page markup changed: B-014. Six sizes read wrong against the Hugging Face metadata: B-015. No test: the live listing is an external service; the manual check is this rerun, and B-014 and B-015 start from recorded live-shaped rows. Closed 2026-12-21. 2026-12-14: B-010-T02 implemented in [#189](https://github.com/voidbrain/gauntlet-protocol/pull/189) (a NERV API job started it; not yet verified live): the Hugging Face list call used `full=true`, which returns file names without sizes and no parameter counts, so every size stayed unknown; it now asks `expand[]=safetensors,gguf` for text-generation models by downloads, and sizes from the parameter count (Q4 estimate). A Hugging Face model with no licence tag is no longer listed by default (`--allow-unknown-licence` lists it; Ollama's page has no licence field, so its entries stay listed, marked to check; `--allow-unknown-licence` documented in `docs/PROTOCOL.md`). The live rerun for the 36 GB profile was not possible in the job sandbox (no network), and why Ollama contributed none is not confirmed: both stay open for the Check row. The rerun also needs a `--since-days` run: ranked by all-time downloads, the Hugging Face listing keeps few recently updated models (review 2026-12-14; trade-off stated in `docs/PROTOCOL.md`); if that run proposes nothing new, sort by `lastModified` when `--since-days` is set. 2026-12-09: the periodic audit's live rerun failed the Check (25 of 25 size unknown, none fits a 36 GB Mac, newest uploads first); B-010-T02 added in [#166](https://github.com/voidbrain/gauntlet-protocol/pull/166). Next: B-010-T02. 2026-12-06: B-010-T01 implemented in #161 (Antigravity queue): sized, text-only, grouped and ranked proposals; next: a live `gauntlet scout` rerun for the Check row. 2026-12-04: recorded from a scout run for NERV's owner. Next: B-010-T01. PR / evidence: Recorded in [#160](https://github.com/voidbrain/gauntlet-protocol/pull/160)
+**Next action / closure evidence:** Closed 2026-12-21: F-035-T06 gemma4:12b 24 of 24 on vision@1.0.0 (2026-12-21, #235); vision@1.0.0 released in v0.13.0 (#212); steps merged on green CI. 2026-12-21 (F-035-T06, [#235](https://github.com/voidbrain/gauntlet-protocol/pull/235)): `vision@1.0.0` on gemma4:12b (digest 6114515d63c1, Ollama 0.40.19, M3 Pro 36 GB, busy day Mac): **24 of 24 passed**, Italian and English, regression and holdout; 6,677 output tokens, 259 s. Run with a private limits file allowing 24 cases (the example limits stop at 4 or 10). Images stayed local. No ledger write. The Check passes. 2026-12-21: owner "Gauntlet B-006-T06 and F-035-T06 ok": run request; F-035-T06 ready ([#231](https://github.com/voidbrain/gauntlet-protocol/pull/231)). 2026-12-15 (F-035-T07 closed): `vision@1.0.0` released in v0.13.0 ([release](https://github.com/voidbrain/gauntlet-protocol/releases/tag/v0.13.0), PR [#212](https://github.com/voidbrain/gauntlet-protocol/pull/212), tag on merge commit 36c3f86 after green main CI); nerv:F-142-T07 can pin v0.13.0. Next: F-035-T06 (run on gemma4:12b, on explicit request). Earlier implementation evidence (dated 2026-12-14/15, steps F-035-T05, F-035-T04, F-035-T03, F-035-T02, F-035-T01) was moved verbatim to the [evidence archive](evidence-2026.md#f-035) in the 2026-12-20 reconciliation, keeping this record within the token budget. 2026-11-26: opened from the owner's decision in chat. Planning only: no code changed. Steps: F-035-T01 design, T02 graders (failing test first), T03 code-drawn fixtures, T04 cases, T05 pack and index, T06 run on gemma4:12b (explicit run request), T07 owner release. Used by nerv:F-142-T07 (parked there); json-match comes from [F-032](../work/records/F-035.md#f-032). PR / evidence: Plan: pending; nerv:F-142; [#128](https://github.com/voidbrain/gauntlet-protocol/pull/128)
 
 **Estimates:** No remaining effort.
 
@@ -2254,6 +2271,9 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 | Opened | 2026-12-04 |
 | Verification | No test: live external listing; manual check is the 2026-12-21 rerun |
 | Reviewed | 2026-12-04 |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-26 |
 
 </details>
 
