@@ -10,7 +10,8 @@
     "Owner 2026-12-04 in a 𖣂 nerv session (\"revaluate human steps, convert to agent where possible\"): the agent runs this check itself (browser automation with screenshots, the CLI, logs or CI on this Mac, the dev stack or the base) and records the evidence; a part only a person or a physical device can show goes back to the owner as a new step",
     "Owner 2026-12-21 in a 𖣂 NERV chat (relayed by the coordinator): \"F-038-T02 ok if space enough, we already chose ComfyUI\": runtime A (ComfyUI), final since 2026-12-15. The Mac had 52 GB free and TRELLIS.2 needs about 16-20 GB. The install starts only if `df -h ~` shows at least 40 GB free just before the download; otherwise it stops and reports",
     "2026-12-21 (#236), stopped before any download (42 GB free at the check): TRELLIS.2-4B weights are public (16.2 GB, MIT), but its pipeline.json also loads facebook/dinov3-vitl16-pretrain-lvd1689m (Hugging Face gated: manual approval by Meta) and briaai/RMBG-2.0 (gated, licence CC BY-NC 4.0: non-commercial). Owner first: with the owner's Hugging Face account, request access to the DINOv3 model and accept RMBG-2.0 (or say to replace RMBG-2.0 with the ungated MIT ZhengPeng7/BiRefNet), create a read token and export it as HF_TOKEN in the shell that runs the install (never in a file or a commit); then this step goes back to ready",
-    "Owner 2026-12-21 in a 𖣂 NERV chat: \"BiRefNet ok\": background removal uses ZhengPeng7/BiRefNet (MIT, ungated) instead of briaai/RMBG-2.0; the pipeline config is swapped and the versions pinned (TRELLIS.2-4B revision, custom node commit, BiRefNet revision) after the 2026-12-22 night run, only with at least 40 GB free then. The download of the gated facebook/dinov3-vitl16-pretrain-lvd1689m still waits on the owner requesting access on Hugging Face and exporting HF_TOKEN in the install shell (never in a file or commit)"
+    "Owner 2026-12-21 in a 𖣂 NERV chat: \"BiRefNet ok\": background removal uses ZhengPeng7/BiRefNet (MIT, ungated) instead of briaai/RMBG-2.0; the pipeline config is swapped and the versions pinned (TRELLIS.2-4B revision, custom node commit, BiRefNet revision) after the 2026-12-22 night run, only with at least 40 GB free then. The download of the gated facebook/dinov3-vitl16-pretrain-lvd1689m still waits on the owner requesting access on Hugging Face and exporting HF_TOKEN in the install shell (never in a file or commit)",
+    "Owner 2026-12-21 in a 𖣂 NERV chat: \"request to access model facebook/dinov3-convnext-base-pretrain-lvd1689m on huggingface.co has been accepted\". That is not the model TRELLIS.2-4B's pipeline.json loads (facebook/dinov3-vitl16-pretrain-lvd1689m, gated, manual approval). Open owner check: whether access to the vitl16 model is granted, and if not, request it on https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m. The install still runs only after the 2026-12-22 night run, with at least 40 GB free, and HF_TOKEN set only in the install shell"
   ],
   "dependsOn": [
     "F-038-T01"
@@ -61,6 +62,10 @@
     {
       "pr": 236,
       "note": "night plan 2026-12-22 / F-038-T02 owner prerequisite"
+    },
+    {
+      "pr": 239,
+      "note": "DINOv3 access: convnext accepted, vitl16 open"
     }
   ],
   "areas": [
