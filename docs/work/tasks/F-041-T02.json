@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "F-041-T02",
+  "parent": "F-041",
+  "title": "Isolate FreeHand for the evaluation: a throwaway container that reaches only the local model",
+  "goal": "FreeHand can run Gauntlet cases without access to the owner's files, tokens or repositories",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-21 \"Gauntlet F-041-T01 ok\" with the condition that FreeHand has no access to tokens, ~/.nerv* folders or primary checkouts; found 2026-12-21 that only real isolation meets it",
+    "Reuse the coding-sandbox boundary of docs/decisions/domain-packs.md (option A, OCI container): FreeHand and the chosen cases in a throwaway container from a pinned image, non-root user, cap-drop ALL, no-new-privileges, read-only root with a tmpfs workspace, memory and pids limits, no host mounts except the case folder copied in; network only to the host's Ollama on loopback (host.docker.internal:11434), nothing else",
+    "A check, recorded with its output: from inside the container, reading $HOME, ~/.nerv*, a primary checkout path and an outside URL all fail, and a request to the local Ollama succeeds; the container is removed after the run",
+    "No owner secret enters the container; the hosted run (F-041-T01) passes its key only as an env var at run time, never in an image, file or commit"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/work/records/F-041.md",
+    "docs/evaluations/**",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Public benchmark cases and invented fixtures only; no owner data, tokens or credentials reach FreeHand or a hosted model.",
+  "validation": [
+    "Isolation check output recorded in F-041"
+  ],
+  "escalation": [
+    "Docker Desktop (or Colima) must be running; if no container engine runs, the owner decides between starting one and a macOS sandbox-exec profile",
+    "No model downloads without the owner's OK"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-21: image and run script about 1 h, isolation check and record 0.5 h. Not a measurement.",
+    "reviewed": "2026-12-21",
+    "agentHours": 1.5,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5,
+    "ownerHours": 0
+  },
+  "category": "code",
+  "areas": [
+    "runner-and-tools"
+  ],
+  "prs": [
+    {
+      "pr": 236,
+      "note": "recorded"
+    }
+  ]
+}
