@@ -4,10 +4,11 @@
   "parent": "F-035",
   "title": "Run the pack against gemma4:12b",
   "goal": "The first evidence for a local vision model",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
     "Owner decision 2026-11-26 in chat (relayed by the coordinator): \"undo the F-143 dependency, park F-142 with its possible uses, and open the Gauntlet pack record\"; Italian is required (the owner uses NERV in Italian).",
-    "Only on an explicit run request (real model calls and downloads need one): run the pack on gemma4:12b in Ollama, record the result and the model digest in the evidence; no cloud model sees an image"
+    "Only on an explicit run request (real model calls and downloads need one): run the pack on gemma4:12b in Ollama, record the result and the model digest in the evidence; no cloud model sees an image",
+    "Owner 2026-12-21 in a 𖣂 NERV chat (relayed by the coordinator): \"Gauntlet B-006-T06 and F-035-T06 ok\": the explicit run request; gemma4:12b is already pulled in Ollama, so no download"
   ],
   "dependsOn": [
     "F-035-T05"
@@ -42,7 +43,12 @@
     "estimateAgentHours": 0.5
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 231,
+      "note": "owner answers 2026-12-21"
+    }
+  ],
   "areas": [
     "packs"
   ]
