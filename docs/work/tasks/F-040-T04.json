@@ -34,7 +34,12 @@
     "ownerKind": "decision"
   },
   "category": "owner-check",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 227,
+      "note": "owner-step triage"
+    }
+  ],
   "areas": [
     "runner-and-tools"
   ]

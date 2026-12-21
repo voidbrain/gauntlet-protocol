@@ -36,7 +36,12 @@
     "ownerHours": 0
   },
   "category": "research",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 227,
+      "note": "owner-step triage"
+    }
+  ],
   "areas": [
     "runner-and-tools"
   ]
