@@ -38,9 +38,14 @@
     {
       "pr": 227,
       "note": "owner-step triage"
+    },
+    {
+      "pr": 229,
+      "note": "ownerLink to the proposal list"
     }
   ],
   "areas": [
     "runner-and-tools"
-  ]
+  ],
+  "ownerLink": "docs/evaluations/2026-12-21-scout-mac-36gb.md"
 }
