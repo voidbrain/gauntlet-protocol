@@ -9,7 +9,7 @@
     "A real local run, one model at a time: gauntlet run --pack=examples/bilingual-it-en-v1.json on gemma4:12b with --capture-failures; result, time and output tokens recorded in the record with date and machine; the 2026-12-14 run (0 of 4, keys) is the before",
     "No ledger write unless the owner reviews the report",
     "Owner 2026-12-21 in a 𖣂 NERV chat (relayed by the coordinator): \"Gauntlet B-006-T06 and F-035-T06 ok\": the explicit run request for the local gemma4:12b run (already pulled, no download); result, time, output tokens and model digest recorded; no ledger write unless the owner reviews the report",
-    "2026-12-21 run (#233): gauntlet run --pack=examples/bilingual-it-en-v1.json (bilingual-it-en@2.1.0, engine 122edc24a4b0) on gemma4:12b (digest 6114515d63c1, profile gemma4-12b.json, limits-slow-host.json, --capture-failures), Ollama 0.40.19, MacBook Pro M3 Pro 36 GB, busy day Mac (load average about 25): 4 of 4 passed, 1,186 output tokens, 49 s wall time (cases 9 to 19 s, the first with a 10.7 s model load). Report kept outside Git. No ledger write"
+    "2026-12-21 run (#234): gauntlet run --pack=examples/bilingual-it-en-v1.json (bilingual-it-en@2.1.0, engine 122edc24a4b0) on gemma4:12b (digest 6114515d63c1, profile gemma4-12b.json, limits-slow-host.json, --capture-failures), Ollama 0.40.19, MacBook Pro M3 Pro 36 GB, busy day Mac (load average about 25): 4 of 4 passed, 1,186 output tokens, 49 s wall time (cases 9 to 19 s, the first with a 10.7 s model load). Report kept outside Git. No ledger write"
   ],
   "dependsOn": [
     "B-006-T05"
@@ -47,7 +47,7 @@
       "note": "owner answers 2026-12-21"
     },
     {
-      "pr": 233,
+      "pr": 234,
       "note": "gemma4:12b re-measure: 4 of 4"
     }
   ],
