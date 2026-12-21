@@ -252,3 +252,7 @@ Closed F-042-T02 on #223: design-reviewer APPROVE (fresh context) posted on the 
 ## 2026-12-21 — merge train #233
 
 Merge train #233: #229, #231, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-21 — merge train #238
+
+Merge train #238: #230, #235, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
