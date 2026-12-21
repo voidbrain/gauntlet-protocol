@@ -233,7 +233,16 @@ export function parseOllamaLibraryHtml(html: string, nowMs = Date.now()): RawSco
     );
     const sizes = sizeMatches.length ? sizeMatches : [''];
     const updatedMatch = /<span\b[^<>]{0,500}x-test-updated[^<>]{0,500}>([^<]{1,200})<\/span>/i.exec(inner);
-    const releasedAt = updatedMatch ? parseRelativeDate(updatedMatch[1], nowMs) : null;
+    // B-014-T01: the current markup puts the date ("Updated December 15, 2026") and downloads ("601,891 downloads") in title attributes
+    const titleDate = /\btitle="Updated ([A-Za-z]{3,9} \d{1,2}, \d{4})"/.exec(inner)?.[1];
+    const titleDateMs = titleDate ? Date.parse(`${titleDate} UTC`) : Number.NaN;
+    const releasedAt = !Number.isNaN(titleDateMs)
+      ? new Date(titleDateMs).toISOString()
+      : updatedMatch
+        ? parseRelativeDate(updatedMatch[1], nowMs)
+        : null;
+    const downloadsText = /\btitle="([\d,]{1,15}) downloads"/.exec(inner)?.[1];
+    const downloads = downloadsText ? Number(downloadsText.replace(/,/g, '')) : null;
     const descMatch = /<p\b[^<>]{0,500}>([\s\S]{0,5000}?)<\/p>/i.exec(inner);
     const notes = descMatch
       ? descMatch[1]
@@ -252,6 +261,7 @@ export function parseOllamaLibraryHtml(html: string, nowMs = Date.now()): RawSco
         sizeBasis: est !== null ? 'estimated-q4' : 'unknown',
         licence: 'unknown',
         releasedAt,
+        ...(downloads !== null && Number.isFinite(downloads) ? { downloads } : {}),
         url: `https://ollama.com/library/${slug}`,
         ...(notes ? { notes } : {}),
       });
