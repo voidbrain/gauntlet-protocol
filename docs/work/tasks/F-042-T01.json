@@ -13,7 +13,8 @@
     "NERV owner 2026-12-10 \"yes\" to the optional harness parts below, adopted in this reconcile: Records as JSON plus prose (Harness 12.4.0, node tools/work-items.mjs migrate), so the live index and NERV read them without parsing Markdown; CI actions pinned by commit (ciActionPins in .harness.json, as nerv)",
     "The UI baseline (project-harness:F-139-T04, owner 2026-12-10 \"all projects! force in next reconcile, again and again!\"): docs/ui-baseline.json adopted at the counts of 2026-12-10 (no UI: all counts 0, kept at 0); its check runs in CI, the counts can only go down, and every later reconcile lowers them",
     "The lander lands in trains by default (project-harness:B-152, 12.7.0); the reconcile targets 12.7.0 or later",
-    "2026-12-16, kept implemented (closing sweep): no fresh-context review of #171 (or #204) is recorded on the PRs or in F-042; everything else is met (.harness.json 14.5.2, check:archive-recap in CI, UI baseline n/a)"
+    "2026-12-16, kept implemented (closing sweep): no fresh-context review of #171 (or #204) is recorded on the PRs or in F-042; everything else is met (.harness.json 14.5.2, check:archive-recap in CI, UI baseline n/a)",
+    "2026-12-21, kept implemented (closing sweep): the #223 review covers 14.5.2 to 14.9.0 only; a fresh-context review of #171 is still not recorded"
   ],
   "dependsOn": [
     "project-harness:F-139-T04"
@@ -74,6 +75,10 @@
     {
       "pr": 221,
       "note": "closing sweep 2026-12-16"
+    },
+    {
+      "pr": 226,
+      "note": "closing sweep 2026-12-21"
     }
   ]
 }

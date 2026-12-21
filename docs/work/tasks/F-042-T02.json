@@ -4,13 +4,14 @@
   "parent": "F-042",
   "title": "Reconcile to 🦺 Harness 14.9.0 (from 14.5.2)",
   "goal": "Gauntlet runs the same rules and tools as the other projects at 14.9.0",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Follow APPLY.md \"Reconciling\" and the upgrade notes 14.5.3 through 14.9.0: re-copy every copied tool and agent page the template updated (byte-for-byte from v14.9.0 core/), add the new copied page docs/agents/parallel-work-tasks.md and the adapted page docs/backlog/records-json.md, and reconcile the diverged adapted files (AGENTS.md style-guide and worktree-sweep ask-first lines, BACKLOG-RULES.md F-154 closure wording, docs/archive/README.md frozen-archive wording) from the template diff, keeping project content",
     "The 7 docs/backlog pages that were byte-identical to the v14.5.2 base (closure, ordering, records, review, steps, ledger-header, step-fields) take the v14.9.0 template wholesale; STYLE-GUIDE.md needs no change (no-UI project, no Components/style-entries section)",
     ".harness.json names 14.9.0; the 14.7.0 CI concurrency block is added to .github/workflows/ci.yml; lander.gateJobs n/a (single validate job); liveIndex n/a (not set)",
     "check:harness clean against v14.9.0 (only the local push-guard-install warning), check:fast, npm test and CI pass; the reconcile gets a fresh-context review before merge",
-    "Template-backlog gate: session-start \"Harness release\" waits while the template backlog is non-empty (16 open); this reconcile to the published v14.9.0 tag was explicitly directed by the owner/coordinator in the 2026-12-20 maintenance run, recorded here as the exception"
+    "Template-backlog gate: session-start \"Harness release\" waits while the template backlog is non-empty (16 open); this reconcile to the published v14.9.0 tag was explicitly directed by the owner/coordinator in the 2026-12-20 maintenance run, recorded here as the exception",
+    "Closed 2026-12-21 (closing sweep): #223 merged 2026-12-20 on green CI with a fresh-context design-reviewer APPROVE posted on the PR; check:harness on main 12ee5ca reports v14.9.0 with every copied file matching"
   ],
   "dependsOn": [],
   "resources": [
@@ -31,13 +32,17 @@
     "estimate": "2 h agent",
     "basis": "Estimated 2026-12-20 at agent speed. Not a measurement.",
     "reviewed": "2026-12-20",
-    "agentHours": 2
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
     {
       "pr": 223,
       "note": "reconcile to 14.9.0"
+    },
+    {
+      "pr": 226,
+      "note": "closing sweep 2026-12-21"
     }
   ],
   "areas": [
