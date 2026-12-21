@@ -4,14 +4,17 @@
   "parent": "F-041",
   "title": "Evaluate FreeHand against Claude Code on Gauntlet cases, and read EvalOpt and SkillOpt",
   "goal": "Know whether a minimal harness (one bash tool, a short prompt, self-managed context) does better or worse than Claude Code on our cases, with a hosted and a local model, and what EvalOpt and SkillOpt offer Gauntlet and 🦺 Harness skills",
-  "status": "ready",
+  "status": "planned",
   "acceptance": [
     "Owner 2026-12-09 (\"Gauntlet evaluation ok\"), after reading https://microsoft.github.io/FreeHand/ (Microsoft Research, MIT, alpha, December 2026; paper arXiv 2612.02442): FreeHand and Claude Code each run the same small set of Gauntlet cases (3 to 5, chosen from existing packs) in throwaway worktrees, once with one hosted model and once with one local Ollama model through FreeHand's OpenAI-compatible endpoint; results (pass, time, tokens or cost) are recorded in the ledger and a short report in docs/",
     "FreeHand has no sandbox: it runs only in a disposable folder with no access to the owner's tokens, ~/.nerv* folders or repositories' primary checkouts",
     "The report also reads EvalOpt (https://microsoft.github.io/EvalOpt/) and SkillOpt (https://microsoft.github.io/SkillOpt/) and says, per idea, whether it fits Gauntlet's judging or 🦺 Harness skills, as proposals only; any follow-up is a record in the repository that owns it",
-    "Owner 2026-12-21 in a 𖣂 NERV chat (relayed by the coordinator): \"Gauntlet F-041-T01 ok\": FreeHand is installed only in a disposable folder with no access to tokens, ~/.nerv* folders or primary checkouts, and the local-model run is done. The hosted run needs the owner's API key: never asked for in a file or a commit; the agent stops there and reports the env var the owner sets and the expected cost"
+    "Owner 2026-12-21 in a 𖣂 NERV chat (relayed by the coordinator): \"Gauntlet F-041-T01 ok\": FreeHand is installed only in a disposable folder with no access to tokens, ~/.nerv* folders or primary checkouts, and the local-model run is done. The hosted run needs the owner's API key: never asked for in a file or a commit; the agent stops there and reports the env var the owner sets and the expected cost",
+    "2026-12-21 (#236): FreeHand runs model-written bash with no sandbox of its own; a plain disposable folder does not keep it from the owner's tokens, ~/.nerv* folders or primary checkouts, since it runs as the owner's user. The local run waits on F-041-T02, the isolation; the hosted run still waits on the owner's key in an env var"
   ],
-  "dependsOn": [],
+  "dependsOn": [
+    "F-041-T02"
+  ],
   "resources": [
     "docs/work/records/F-041.md",
     "generated:backlog-views"
@@ -50,6 +53,10 @@
     {
       "pr": 231,
       "note": "owner answers 2026-12-21"
+    },
+    {
+      "pr": 236,
+      "note": "isolation first: F-041-T02"
     }
   ],
   "areas": [
