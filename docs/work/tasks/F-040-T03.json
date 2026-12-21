@@ -4,11 +4,12 @@
   "parent": "F-040",
   "title": "Run `gauntlet scout` for the owner's machines and record the proposed candidates",
   "goal": "Real candidate proposals for the owner's machines are recorded in F-040 for the owner to choose from",
-  "status": "ready",
+  "status": "closed",
   "acceptance": [
     "The agent runs `gauntlet scout --machines=<machine.json> --ledger=<ledger.json> --profiles=<profiles>` (optionally with --query) with the machines in docs/MAC-PROFILES.md, and pastes the proposal list as the command prints it into F-040, checked against the public metadata it cites; a proposal that reads wrong against the public metadata becomes a B- record",
     "2026-12-21 (owner-step triage): relabelled from an owner procedure: running the command and checking the list against public metadata is agent work; only the choice stays the owner's, split into F-040-T04 (decision). No model is pulled and no run started",
-    "2026-12-21 (lane triage): ready; prerequisite F-040-T02 is closed and the run needs no model pull, only the public listing"
+    "2026-12-21 (lane triage): ready; prerequisite F-040-T02 is closed and the run needs no model pull, only the public listing",
+    "Closed 2026-12-21: live run at 96d37a8 for the 36 GB M3 Pro with NERV ledger and examples/profiles; the list as printed and the metadata check are in docs/evaluations/2026-12-21-scout-mac-36gb.md (linked from F-040: 40 rows exceed the record budget); six rows read wrong against the Hugging Face metadata (B-015) and Ollama contributed no sized entry (B-014). No model pulled or run"
   ],
   "dependsOn": [
     "F-040-T02"
@@ -31,10 +32,14 @@
   "effort": {
     "size": "small",
     "estimate": "0.25 h agent",
-    "basis": "Estimated 2026-12-02 at agent speed. Not a measurement. 2026-12-21: relabelled from 0.25 h owner to 0.25 h agent (owner-step triage); the owner's choice moved to F-040-T04.",
+    "basis": "Estimated 2026-12-02 at agent speed. Not a measurement. 2026-12-21: relabelled from 0.25 h owner to 0.25 h agent (owner-step triage); the owner's choice moved to F-040-T04. Actual 2026-12-21: about 0.75 h stated (two live runs, metadata check of six rows, records), more than the 0.25 h baseline because the sizes needed checking.",
     "reviewed": "2026-12-21",
-    "agentHours": 0.25,
-    "ownerHours": 0
+    "agentHours": 0,
+    "ownerHours": 0,
+    "baselineAgentHours": 0.25,
+    "estimateAgentHours": 0.25,
+    "actualAgentHours": 0.75,
+    "actualSource": "stated"
   },
   "category": "research",
   "prs": [
@@ -45,6 +50,10 @@
     {
       "pr": 228,
       "note": "lane triage 2026-12-21: set ready"
+    },
+    {
+      "pr": 229,
+      "note": "live scout run recorded; B-014 and B-015 opened"
     }
   ],
   "areas": [
