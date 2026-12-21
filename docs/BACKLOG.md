@@ -4,7 +4,7 @@ Current work ledger, reviewed 21 December 2026 against main `12ee5ca`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 10.75 h agent + 2 h owner across 15 open steps of 6 features and 2 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 10.75 h agent + 1.75 h owner across 15 open steps of 6 features and 2 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -209,9 +209,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.25 h agent + 0.75 h owner | — | — | 🤖 | 🧑‍🔧 | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.25 h agent + 0.5 h owner | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-038-T02 — Agent: install the chosen image-to-3D generator and run one example (Planned).
+💻 **→** Next: F-038-T02 — Agent: install the chosen image-to-3D generator and run one example (Ready).
 
 | | |
 |---|---|
@@ -223,10 +223,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-038-t02"></a>F-038-T02 — Agent: install the chosen image-to-3D generator and run one example | 0.5 h | 0 h | 0.5 h agent + 0.25 h owner | Planned | — | [F-038-T05](#f-038-t05) | packs | 🤖 [🧑‍🔧](decisions/mesh-generation.md) | PR #139 plan; PR #159 owner check became agent work; PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite |
+| 🟢 Small | <a id="f-038-t02"></a>F-038-T02 — Agent: install the chosen image-to-3D generator and run one example | 0.5 h | 0 h | 0.5 h | Ready | — | [F-038-T05](#f-038-t05) | packs | 🤖 | PR #139 plan; PR #159 owner check became agent work; PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #240 DINOv3 access: convnext accepted, vitl16 open |
 | 🟢 Small | <a id="f-038-t05"></a>F-038-T05 — Night run of the mesh pack | 0.75 h | 0 h | 0.75 h | Planned | [F-038-T02](#f-038-t02) | [F-038-T06](#f-038-t06) | packs | ⏳ 🤖 | PR #139 plan |
 | 🟢 Small | <a id="f-038-t06"></a>F-038-T06 — Owner visual review of generated meshes | — | 0 h | 0.5 h owner | Planned | [F-038-T05](#f-038-t05) | — | packs | ⏳ 🤖 | PR #139 plan |
-| 🟡 Medium | **Total** | 7.75 h (6 of 8 steps) | 0 h (0 of 8 steps recorded) | 1.25 h agent + 0.75 h owner | 5 of 8 completed | | | | | |
+| 🟡 Medium | **Total** | 7.75 h (6 of 8 steps) | 0 h (0 of 8 steps recorded) | 1.25 h agent + 0.5 h owner | 5 of 8 completed | | | | | |
 
 <details><summary>Done steps (5)</summary>
 
@@ -247,7 +247,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-038-T01: PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval; PR #211 decision recorded · F-038-T02: PR #139 plan; PR #159 owner check became agent work; PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite · F-038-T03: PR #139 plan; PR #211 queue GA2: runner and deterministic grader; PR #220 derived closing 2026-12-16 · F-038-T04: PR #139 plan; PR #211 queue GA2: cases; PR #220 derived closing 2026-12-16 · F-038-T05: PR #139 plan · F-038-T06: PR #139 plan · F-038-T07: PR #171 added at the 13.1.1 reconcile from the record's Decision cue · F-038-T08: PR #211 follow-up recorded; PR #217 queue GA3: appearance judge; PR #220 derived closing 2026-12-16. — |
+| PR / evidence | Steps: F-038-T01: PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval; PR #211 decision recorded · F-038-T02: PR #139 plan; PR #159 owner check became agent work; PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #240 DINOv3 access: convnext accepted, vitl16 open · F-038-T03: PR #139 plan; PR #211 queue GA2: runner and deterministic grader; PR #220 derived closing 2026-12-16 · F-038-T04: PR #139 plan; PR #211 queue GA2: cases; PR #220 derived closing 2026-12-16 · F-038-T05: PR #139 plan · F-038-T06: PR #139 plan · F-038-T07: PR #171 added at the 13.1.1 reconcile from the record's Decision cue · F-038-T08: PR #211 follow-up recorded; PR #217 queue GA3: appearance judge; PR #220 derived closing 2026-12-16. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-28 |
