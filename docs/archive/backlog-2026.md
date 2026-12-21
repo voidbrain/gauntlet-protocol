@@ -7,7 +7,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 0 | 1 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 1 | 1 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 22 | 4 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 2 | 2 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 11 | 4 |
@@ -2186,6 +2186,42 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 
 <a id="archive-week-2026-12-21"></a>
 ## Closed 2026-12-21
+
+### F-042
+
+**Reconcile Gauntlet to the current 🦺 Harness**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-21: #171 #204 #223 merged on green CI; fresh-context reviews: #223 (design-reviewer APPROVE), #171 (design-reviewer APPROVE 2026-12-21, comment on #171); ciActionPins added in #232.
+
+| | |
+|---|---|
+| **Issue** | Periodic audit 2026-12-09: Gauntlet is on 🦺 Harness 10.27.0 while the template is at 12.5.0, and no record tracked the gap. `npm run check:archive-recap` fails (F-001: archived record has no closing date); the check is not yet in Gauntlet's CI, and 🦺 Harness:F-135 puts it there. |
+| **Reproduce** | `grep version .harness.json` reads 10.27.0; `npm run check:archive-recap` fails on F-001. |
+| **Check** | F-042-T01: `.harness.json` names 12.5.0 or later, every upgrade note applied, the archive check passes in CI, and a fresh-context review is recorded. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-21: #171 #204 #223 merged on green CI; fresh-context reviews: #223 (design-reviewer APPROVE), #171 (design-reviewer APPROVE 2026-12-21, comment on #171); ciActionPins added in #232. 2026-12-21 (F-042-T01 closed, [#232](https://github.com/voidbrain/gauntlet-protocol/pull/232)): the owed fresh-context review of [#171](https://github.com/voidbrain/gauntlet-protocol/pull/171#issuecomment-7914256723) is APPROVE; its one finding, `ciActionPins` missing from `.harness.json`, is fixed here. F-042 has no open step left. 2026-12-14 (F-042-T01 implemented, branch `queue/g-f035-f041`, [#205](https://github.com/voidbrain/gauntlet-protocol/pull/205)): `.harness.json` names 14.2.2 (#171 to 13.1.1, then #204), past the 12.7.0 the lander-trains line needs. UI baseline: not applicable. Gauntlet has no UI, and the harness counts hand-built UI only through a stack's `check:conventions` (`tools/check-freshness.mjs` section 4d reads `docs/ui-baseline.json` only when it exists); this project's stack is `core`, with no `check:conventions`, so no baseline file is added (every count is 0 by construction). Still open: [#171](https://github.com/voidbrain/gauntlet-protocol/pull/171) records no fresh-context review in its body or reviews, so the review the acceptance asks for was not done before merge; a fresh-context review of the 13.1.1 reconcile after the fact is the check left before this step is verified. 2026-12-09: opened by the periodic audit ([report](../audits/2026-12-09-periodic-audit.md)). Next: F-042-T01. 2026-12-14: periodic audit ([report](../audits/2026-12-14-periodic-audit.md)): `.harness.json` names 14.2.1, `check:archive-recap` runs in CI (`.github/workflows/ci.yml:82`) and passes, and the blocker project-harness:F-139-T04 is closed. What is left of F-042-T01 is to confirm a fresh-context review was recorded and the UI-baseline note (Gauntlet has no UI), then close it at the next sweep. PR / evidence: [#166](https://github.com/voidbrain/gauntlet-protocol/pull/166) (audit)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-09 |
+| Verification | Pending |
+| Reviewed | 2026-12-09 |
+
+</details>
+
+---
 
 ### B-006
 
