@@ -512,3 +512,13 @@ test('B-010-T02: an unknown Hugging Face licence is not listed by default, and i
   assert.ok(ollama.candidates.length > 0);
   assert.ok(ollama.candidates.every((c) => c.licenceStatus === 'unverified'));
 });
+
+test('B-014-T01: the current Ollama library markup gives the update date and downloads from title attributes', () => {
+  const html = `<li><a href="/library/neutral-model"><div><p>A neutral model for tests.</p>
+    <span title="Updated December 15, 2026">6 days ago</span><span title="601,891 downloads">601.9K</span></div></a></li>`;
+  const [entry] = parseOllamaLibraryHtml(html, Date.parse('2026-12-21T00:00:00.000Z'));
+  assert.equal(entry.name, 'neutral-model');
+  assert.equal(entry.releasedAt, '2026-12-15T00:00:00.000Z');
+  assert.equal(entry.downloads, 601_891);
+  assert.equal(entry.sizeBasis, 'unknown');
+});
