@@ -4,11 +4,12 @@
   "parent": "F-035",
   "title": "Run the pack against gemma4:12b",
   "goal": "The first evidence for a local vision model",
-  "status": "ready",
+  "status": "closed",
   "acceptance": [
     "Owner decision 2026-11-26 in chat (relayed by the coordinator): \"undo the F-143 dependency, park F-142 with its possible uses, and open the Gauntlet pack record\"; Italian is required (the owner uses NERV in Italian).",
     "Only on an explicit run request (real model calls and downloads need one): run the pack on gemma4:12b in Ollama, record the result and the model digest in the evidence; no cloud model sees an image",
-    "Owner 2026-12-21 in a 𖣂 NERV chat (relayed by the coordinator): \"Gauntlet B-006-T06 and F-035-T06 ok\": the explicit run request; gemma4:12b is already pulled in Ollama, so no download"
+    "Owner 2026-12-21 in a 𖣂 NERV chat (relayed by the coordinator): \"Gauntlet B-006-T06 and F-035-T06 ok\": the explicit run request; gemma4:12b is already pulled in Ollama, so no download",
+    "2026-12-21 run (#235): gauntlet run --pack=examples/vision-v1.json (vision@1.0.0, engine 122edc24a4b0) on gemma4:12b in Ollama 0.40.19 (digest 6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b, profile gemma4-12b.json), all 24 cases with a private limits file (caseMs 180000, suiteMs 3600000, maxCases 24; no example limits file allows 24 cases, limits-slow-host stops at 4), MacBook Pro M3 Pro 36 GB, busy day Mac (load average 25 to 44): 24 of 24 passed (12 regression, 12 holdout, Italian and English), 6,677 output tokens, 259 s wall time (cases 5 to 24 s). Images stayed local; no cloud model. Report kept outside Git; no ledger write"
   ],
   "dependsOn": [
     "F-035-T05"
@@ -35,10 +36,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "Estimated 2026-11-26 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 0.5,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-26 at agent speed. Not a measurement. 2026-12-21: run and recorded. No actual: started in a lane session with no measured time. Closed 2026-12-21.",
+    "reviewed": "2026-12-21",
+    "agentHours": 0,
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5
   },
@@ -47,6 +48,10 @@
     {
       "pr": 231,
       "note": "owner answers 2026-12-21"
+    },
+    {
+      "pr": 235,
+      "note": "gemma4:12b 24 of 24 on vision@1.0.0"
     }
   ],
   "areas": [
