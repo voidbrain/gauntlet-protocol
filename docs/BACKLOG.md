@@ -4,65 +4,12 @@ Current work ledger, reviewed 21 December 2026 against main `12ee5ca`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 10 h agent + 1.75 h owner across 15 open steps of 6 features and 3 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 10.75 h agent + 2 h owner across 15 open steps of 6 features and 2 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
 
 Bugs (B-) and features (F-) in one list, most urgent first.
-
-### <a id="b-006"></a>[🐞 B-006](#top)
-
-**The bilingual pack grades free-text replies by exact wording**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-006-T06 — Re-measure gemma4:12b on the pack with named keys (Ready).
-
-| | |
-|---|---|
-| **Issue** | The released `bilingual-it-en` pack (4 cases: summarize and clarify, Italian and English) expects the whole reply as exact JSON under `exact-json-v1`, including the free `reply` text (for example `The meeting moved to Tuesday.`, `Quale file devo aprire?`). Almost any correct phrasing fails, so a pass measures luck with wording, not language control. On 2026-11-27 (night run, MacBook M3 Pro 36 GB) `gemma4:12b` scored 0 of 4, every case `Independent acceptance mismatch` (report `extra-night/gemma4-12b-bilingual-it-en.json`, kept outside Git). Owner approval 2026-11-27 morning ("ok") to open this record. Related: F-032 plans `json-match` (ignored paths, ranges, order-free arrays) for the same class of case; this record decides how `reply` text is graded. |
-| **Reproduce** | `gauntlet model-run --pack=bilingual-it-en` on any model that answers correctly in other words (for example `La riunione è stata spostata a martedì.`): the case fails with `Independent acceptance mismatch`. |
-| **Check** | A correct paraphrase of each of the four cases, in Italian and English, passes; a wrong-meaning, wrong-language or wrong-`intent` reply fails; each rule is proven by pass and fail fixtures committed failing first; the pack carries a new version, the index is regenerated, and a recorded gemma4:12b run no longer fails on wording alone. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-006-t06"></a>B-006-T06 — Re-measure gemma4:12b on the pack with named keys | — | 0 h | 0.5 h | Ready | packs | PR #186 plan; PR #231 owner answers 2026-12-21 |
-| 🟢 Small | **Total** | 3 h (4 of 6 steps) | 0 h (0 of 6 steps recorded) | 0.5 h | 5 of 6 completed | | |
-
-<details><summary>Done steps (5)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-006-t01"></a>B-006-T01 — Design: how a free-text reply is graded by meaning, Italian and English | 0.5 h | 0 h | Completed | PR #133 plan; PR #137 fix |
-| — | <a id="b-006-t02"></a>B-006-T02 — Grade the reply by meaning (failing test first) | 1.5 h | 0 h | Completed | PR #133 plan; PR #137 fix |
-| — | <a id="b-006-t03"></a>B-006-T03 — Re-measure gemma4:12b on the fixed pack and record it | 0.5 h | 0 h | Completed | PR #133 plan; PR #186 re-measure |
-| — | <a id="b-006-t04"></a>B-006-T04 — Agent tags the release carrying the fixed bilingual pack | 0.5 h | 0 h | Completed | PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #133 plan; PR #159 owner check became agent work; PR #186 depends on T06 |
-| — | <a id="b-006-t05"></a>B-006-T05 — The bilingual prompts name the JSON keys (failing test first) | — | 0 h | Completed | PR #186 plan; PR #194 implemented; awaiting CI; PR #220 derived closing 2026-12-16 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-006.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-006-T01: PR #133 plan; PR #137 fix · B-006-T02: PR #133 plan; PR #137 fix · B-006-T03: PR #133 plan; PR #186 re-measure · B-006-T04: PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #133 plan; PR #159 owner check became agent work; PR #186 depends on T06 · B-006-T05: PR #186 plan; PR #194 implemented; awaiting CI; PR #220 derived closing 2026-12-16 · B-006-T06: PR #186 plan; PR #231 owner answers 2026-12-21. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-27 |
-| Verification | Pending |
-| Reviewed | 2026-12-01 |
-
-</details>
-
----
 
 ### <a id="b-014"></a>[🐞 B-014](#top)
 
@@ -152,9 +99,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h agent + 0.5 h owner | — | — | 🤖 | 🧑‍🔧 | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h agent + 0.5 h owner | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-036-T09 — Owner approves a first real night plan and reviews the morning report (Ready).
+💻 **→** Next: F-036-T09 — Owner approves a first real night plan and reviews the morning report (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -166,8 +113,8 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
 |---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-036-t09"></a>F-036-T09 — Owner approves a first real night plan and reviews the morning report | 0.5 h | 0 h | 0.5 h agent + 0.5 h owner | Ready | runner-and-tools | 🤖 [🧑‍🔧](MAC-PROFILES.md) | PR #231 owner answers 2026-12-21 |
-| 🟢 Small | **Total** | 8.5 h | 0 h (0 of 9 steps recorded) | 0.5 h agent + 0.5 h owner | 8 of 9 completed | | | |
+| 🟢 Small | <a id="f-036-t09"></a>F-036-T09 — Owner approves a first real night plan and reviews the morning report | 0.5 h | 0 h | 0.25 h agent + 0.5 h owner | Implemented; verification pending | runner-and-tools | 🤖 [🧑‍🔧](guides/night-runs.md#3-read-the-morning-summary-and-merge-reviewed-reports) | PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite |
+| 🟢 Small | **Total** | 8.5 h | 0 h (0 of 9 steps recorded) | 0.25 h agent + 0.5 h owner | 8 of 9 completed | | | |
 
 <details><summary>Done steps (8)</summary>
 
@@ -191,7 +138,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-036-T01: PR #133 night lessons; PR #147 implemented and verified · F-036-T02: PR #147 implemented and verified · F-036-T03: PR #147 implemented and verified · F-036-T04: PR #147 implemented and verified · F-036-T05: PR #147 implemented and verified · F-036-T06: PR #133 night lessons; PR #147 implemented and verified · F-036-T07: PR #147 implemented and verified · F-036-T08: PR #147 implemented and verified · F-036-T09: PR #231 owner answers 2026-12-21. — |
+| PR / evidence | Steps: F-036-T01: PR #133 night lessons; PR #147 implemented and verified · F-036-T02: PR #147 implemented and verified · F-036-T03: PR #147 implemented and verified · F-036-T04: PR #147 implemented and verified · F-036-T05: PR #147 implemented and verified · F-036-T06: PR #133 night lessons; PR #147 implemented and verified · F-036-T07: PR #147 implemented and verified · F-036-T08: PR #147 implemented and verified · F-036-T09: PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -262,9 +209,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.25 h agent + 0.5 h owner | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.25 h agent + 0.75 h owner | — | — | 🤖 | 🧑‍🔧 | — |
 
-💻 **→** Next: F-038-T02 — Agent: install the chosen image-to-3D generator and run one example (Ready).
+💻 **→** Next: F-038-T02 — Agent: install the chosen image-to-3D generator and run one example (Planned).
 
 | | |
 |---|---|
@@ -276,10 +223,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-038-t02"></a>F-038-T02 — Agent: install the chosen image-to-3D generator and run one example | 0.5 h | 0 h | 0.5 h | Ready | — | [F-038-T05](#f-038-t05) | packs | 🤖 | PR #139 plan; PR #159 owner check became agent work; PR #231 owner answers 2026-12-21 |
+| 🟢 Small | <a id="f-038-t02"></a>F-038-T02 — Agent: install the chosen image-to-3D generator and run one example | 0.5 h | 0 h | 0.5 h agent + 0.25 h owner | Planned | — | [F-038-T05](#f-038-t05) | packs | 🤖 [🧑‍🔧](decisions/mesh-generation.md) | PR #139 plan; PR #159 owner check became agent work; PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite |
 | 🟢 Small | <a id="f-038-t05"></a>F-038-T05 — Night run of the mesh pack | 0.75 h | 0 h | 0.75 h | Planned | [F-038-T02](#f-038-t02) | [F-038-T06](#f-038-t06) | packs | ⏳ 🤖 | PR #139 plan |
 | 🟢 Small | <a id="f-038-t06"></a>F-038-T06 — Owner visual review of generated meshes | — | 0 h | 0.5 h owner | Planned | [F-038-T05](#f-038-t05) | — | packs | ⏳ 🤖 | PR #139 plan |
-| 🟡 Medium | **Total** | 7.75 h (6 of 8 steps) | 0 h (0 of 8 steps recorded) | 1.25 h agent + 0.5 h owner | 5 of 8 completed | | | | | |
+| 🟡 Medium | **Total** | 7.75 h (6 of 8 steps) | 0 h (0 of 8 steps recorded) | 1.25 h agent + 0.75 h owner | 5 of 8 completed | | | | | |
 
 <details><summary>Done steps (5)</summary>
 
@@ -300,7 +247,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-038-T01: PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval; PR #211 decision recorded · F-038-T02: PR #139 plan; PR #159 owner check became agent work; PR #231 owner answers 2026-12-21 · F-038-T03: PR #139 plan; PR #211 queue GA2: runner and deterministic grader; PR #220 derived closing 2026-12-16 · F-038-T04: PR #139 plan; PR #211 queue GA2: cases; PR #220 derived closing 2026-12-16 · F-038-T05: PR #139 plan · F-038-T06: PR #139 plan · F-038-T07: PR #171 added at the 13.1.1 reconcile from the record's Decision cue · F-038-T08: PR #211 follow-up recorded; PR #217 queue GA3: appearance judge; PR #220 derived closing 2026-12-16. — |
+| PR / evidence | Steps: F-038-T01: PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval; PR #211 decision recorded · F-038-T02: PR #139 plan; PR #159 owner check became agent work; PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite · F-038-T03: PR #139 plan; PR #211 queue GA2: runner and deterministic grader; PR #220 derived closing 2026-12-16 · F-038-T04: PR #139 plan; PR #211 queue GA2: cases; PR #220 derived closing 2026-12-16 · F-038-T05: PR #139 plan · F-038-T06: PR #139 plan · F-038-T07: PR #171 added at the 13.1.1 reconcile from the record's Decision cue · F-038-T08: PR #211 follow-up recorded; PR #217 queue GA3: appearance judge; PR #220 derived closing 2026-12-16. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-28 |
@@ -331,7 +278,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-039-t05"></a>F-039-T05 — Night run of the aero pack on local models | 0.75 h | 0 h | 0.75 h | Ready | — | [F-039-T06](#f-039-t06) | packs | 🤖 | PR #139 plan; PR #231 owner answers 2026-12-21 |
+| 🟢 Small | <a id="f-039-t05"></a>F-039-T05 — Night run of the aero pack on local models | 0.75 h | 0 h | 0.75 h | Ready | — | [F-039-T06](#f-039-t06) | packs | 🤖 | PR #139 plan; PR #231 owner answers 2026-12-21; PR #236 night of 2026-12-22, four models |
 | 🟢 Small | <a id="f-039-t06"></a>F-039-T06 — Results summary: which model to trust for which calculation | 0.75 h | 0 h | 0.75 h | Planned | [F-039-T05](#f-039-t05) | — | packs | ⏳ 🤖 | PR #139 plan |
 | 🟡 Medium | **Total** | 6 h (5 of 6 steps) | 0 h (0 of 6 steps recorded) | 1.5 h | 4 of 6 completed | | | | | |
 
@@ -353,7 +300,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-039-T01: PR #139 plan; PR #148 aero-design.md design · F-039-T02: PR #139 plan; PR #148 numeric tolerance grader and aero calculator · F-039-T03: PR #139 plan; PR #148 aero-design-v1 pack and NACA rib cases · F-039-T04: PR #139 plan; PR #231 owner answers 2026-12-21 · F-039-T05: PR #139 plan; PR #231 owner answers 2026-12-21 · F-039-T06: PR #139 plan. — |
+| PR / evidence | Steps: F-039-T01: PR #139 plan; PR #148 aero-design.md design · F-039-T02: PR #139 plan; PR #148 numeric tolerance grader and aero calculator · F-039-T03: PR #139 plan; PR #148 aero-design-v1 pack and NACA rib cases · F-039-T04: PR #139 plan; PR #231 owner answers 2026-12-21 · F-039-T05: PR #139 plan; PR #231 owner answers 2026-12-21; PR #236 night of 2026-12-22, four models · F-039-T06: PR #139 plan. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-28 |
@@ -370,9 +317,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 3.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-041-T01 — Evaluate FreeHand against Claude Code on Gauntlet cases, and read EvalOpt and SkillOpt (Ready).
+💻 **→** Next: F-041-T02 — Isolate FreeHand for the evaluation: a throwaway container that reaches only the local model (Planned).
 
 | | |
 |---|---|
@@ -382,10 +329,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-041-t01"></a>F-041-T01 — Evaluate FreeHand against Claude Code on Gauntlet cases, and read EvalOpt and SkillOpt | 2 h | 0 h | 2 h | Ready | runner-and-tools | PR #165 recorded; PR #205 queue G: reading part; runs pending; PR #231 owner answers 2026-12-21 |
-| 🟡 Medium | **Total** | 2 h | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-041-t02"></a>F-041-T02 — Isolate FreeHand for the evaluation: a throwaway container that reaches only the local model | 1.5 h | 0 h | 1.5 h | Planned | — | [F-041-T01](#f-041-t01) | runner-and-tools | PR #236 recorded |
+| 🟡 Medium | <a id="f-041-t01"></a>F-041-T01 — Evaluate FreeHand against Claude Code on Gauntlet cases, and read EvalOpt and SkillOpt | 2 h | 0 h | 2 h | Planned | [F-041-T02](#f-041-t02) | — | runner-and-tools | PR #165 recorded; PR #205 queue G: reading part; runs pending; PR #231 owner answers 2026-12-21; PR #236 isolation first: F-041-T02 |
+| 🟡 Medium | **Total** | 3.5 h | 0 h (0 of 2 steps recorded) | 3.5 h | 0 of 2 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -394,7 +342,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-041-T01: PR #165 recorded; PR #205 queue G: reading part; runs pending; PR #231 owner answers 2026-12-21. — |
+| PR / evidence | Steps: F-041-T01: PR #165 recorded; PR #205 queue G: reading part; runs pending; PR #231 owner answers 2026-12-21; PR #236 isolation first: F-041-T02 · F-041-T02: PR #236 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-09 |

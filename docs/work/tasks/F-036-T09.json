@@ -4,12 +4,13 @@
   "parent": "F-036",
   "title": "Owner approves a first real night plan and reviews the morning report",
   "goal": "First real night run, owner-reviewed",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "Owner request 2026-11-26 in the consumer session (𖣂 nerv): \"maybe useful to suggest, planning for nights run\"; nerv runs campaigns through tools/gauntlet.mjs and is the first consumer.",
     "The owner runs night-plan, approves the queue, lets the runner go overnight and reviews the morning summary; the agent then records the evidence and merges the reviewed reports into the ledger",
     "Recorded: planned against actual minutes per stage, to calibrate the estimate",
-    "Owner 2026-12-21 in a 𖣂 NERV chat (relayed by the coordinator): \"Gauntlet F-036-T09 ok\": approval of the first real night plan. The agent drafts tonight's plan with night-plan (local models only, within the queues' disk and night rules), records it here and starts it per docs/NIGHTS.md; the owner reviews the morning summary"
+    "Owner 2026-12-21 in a 𖣂 NERV chat (relayed by the coordinator): \"Gauntlet F-036-T09 ok\": approval of the first real night plan. The agent drafts tonight's plan with night-plan (local models only, within the queues' disk and night rules), records it here and starts it per docs/NIGHTS.md; the owner reviews the morning summary",
+    "2026-12-21 (#236): plan drafted and started for the night of 2026-12-22 (F-036 notes): aero first, cad-3d only if at least 40 GB free and Docker up; what remains is the owner reading the morning summary and the agent recording planned against actual minutes"
   ],
   "dependsOn": [
     "F-036-T08"
@@ -32,8 +33,8 @@
     "size": "small",
     "estimate": "0.5 h owner",
     "basis": "Estimated 2026-11-26 at agent speed. Not a measurement. 2026-12-21: 0.5 h agent added for drafting, starting and recording the plan after the owner's approval.",
-    "reviewed": "2026-11-26",
-    "agentHours": 0.5,
+    "reviewed": "2026-12-21",
+    "agentHours": 0.25,
     "baselineAgentHours": 0,
     "estimateAgentHours": 0.5,
     "ownerHours": 0.5,
@@ -44,9 +45,13 @@
     {
       "pr": 231,
       "note": "owner answers 2026-12-21"
+    },
+    {
+      "pr": 236,
+      "note": "night plan 2026-12-22 / F-038-T02 owner prerequisite"
     }
   ],
-  "ownerLink": "docs/MAC-PROFILES.md",
+  "ownerLink": "docs/guides/night-runs.md#3-read-the-morning-summary-and-merge-reviewed-reports",
   "areas": [
     "runner-and-tools"
   ]
