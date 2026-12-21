@@ -4,7 +4,7 @@ Current work ledger, reviewed 21 December 2026 against main `12ee5ca`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 12.5 h agent + 1.75 h owner across 17 open steps of 7 features and 4 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 10 h agent + 1.75 h owner across 15 open steps of 6 features and 3 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -59,55 +59,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-11-27 |
 | Verification | Pending |
 | Reviewed | 2026-12-01 |
-
-</details>
-
----
-
-### <a id="b-010"></a>[🐞 B-010](#top)
-
-**`gauntlet scout` marks models of unknown size as fitting and lists unranked noise**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-010-T02 — Live scout still lists 25 of 25 candidates as size unknown: read the size from the model's files (Ready).
-
-| | |
-|---|---|
-| **Issue** | NERV owner 2026-12-04, asking for a stronger model for Neo Tokyo-3 ("more powerful for mac?"); the agent ran `gauntlet scout` for a 36 GB Apple M3 Pro profile. 25 of 25 proposals: size unknown but "fits"; newest uploads of the day, not the strongest; non-text models included. |
-| **Reproduce** | `gauntlet scout --machines=<36 GB darwin arm64 profile> --limit=25` on 2026-12-04. |
-| **Check** | B-010-T01 tests; a rerun lists sized, grouped, ranked text models; feeds F-040-T03. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-010-t02"></a>B-010-T02 — Live scout still lists 25 of 25 candidates as size unknown: read the size from the model's files | 2 h | 0 h | 2 h | Ready | packs | PR #166 recorded by the 2026-12-09 audit; PR #189 implemented; started by a NERV API job, reworked by a steward; PR #200 closing sweep 2026-12-14; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #228 lane triage 2026-12-21: set ready |
-| 🟡 Medium | **Total** | 4 h | 0 h (0 of 2 steps recorded) | 2 h | 1 of 2 completed | | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-010-t01"></a>B-010-T01 — Scout says a model fits only when its size is known, and lists only text-generation models | 2 h | 0 h | Completed | PR #160 recorded; PR #161 implemented |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-010.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-010-T01: PR #160 recorded; PR #161 implemented · B-010-T02: PR #166 recorded by the 2026-12-09 audit; PR #189 implemented; started by a NERV API job, reworked by a steward; PR #200 closing sweep 2026-12-14; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #228 lane triage 2026-12-21: set ready. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-04 |
-| Verification | Pending |
-| Reviewed | 2026-12-04 |
 
 </details>
 
@@ -190,60 +141,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-21 |
 | Verification | Pending |
 | Reviewed | 2026-12-21 |
-
-</details>
-
----
-
-### <a id="f-035"></a>[✨ F-035](#top)
-
-**Image-understanding pack (vision-v1)**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-035-T06 — Run the pack against gemma4:12b (Ready).
-
-| | |
-|---|---|
-| **Issue** | Gauntlet has no pack that tests a model's understanding of an image: only `image-generation-v1`, which uses gemma4:12b as a judge. nerv:F-142 (vision in chat, parked until the owner picks a use) needs one to qualify a local vision model, and other consumers may too. Per coordinator:F-016's shared-asset rule, gauntlet owns general packs. The owner uses NERV in Italian, so every question has an Italian and an English form. Owner decision 2026-11-26 in chat: "open the Gauntlet pack record". |
-| **Reproduce** | `ls examples` has no vision pack; `gauntlet validate` has no case with an image. |
-| **Check** | `examples/vision-v1.json` gives an image and a question per case, in Italian and English, with regression and holdout splits; answers are graded deterministically (exact or json-match, OCR text within a stated tolerance, yes/no checklists), each rule proven by pass and fail fixtures; fixture images are drawn by code or openly licensed with the licence recorded, never model-generated (no Qwen images); a local model that accepts images (gemma4:12b on Ollama) has a recorded run; the pack has an index entry and a tagged release the owner cuts. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-035-t06"></a>F-035-T06 — Run the pack against gemma4:12b | 0.5 h | 0 h | 0.5 h | Ready | packs | PR #231 owner answers 2026-12-21 |
-| 🟢 Small | **Total** | 5.5 h | 0 h (0 of 7 steps recorded) | 0.5 h | 6 of 7 completed | | |
-
-<details><summary>Done steps (6)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-035-t01"></a>F-035-T01 — Design: image-case format, fixtures and graders | 0.75 h | 0 h | Completed | PR #205 queue G: design; PR #221 closing sweep 2026-12-16 |
-| — | <a id="f-035-t02"></a>F-035-T02 — OCR-with-tolerance and checklist graders (failing test first) | 1 h | 0 h | Completed | PR #208 queue GBP: graders; PR #221 closing sweep 2026-12-16 |
-| — | <a id="f-035-t03"></a>F-035-T03 — Fixture images drawn by code | 1 h | 0 h | Completed | PR #208 queue GBP: fixtures; PR #221 closing sweep 2026-12-16 |
-| — | <a id="f-035-t04"></a>F-035-T04 — Cases: image plus question, Italian and English | 1 h | 0 h | Completed | PR #210 queue GA: cases; PR #221 closing sweep 2026-12-16 |
-| — | <a id="f-035-t05"></a>F-035-T05 — Pack file, runner and index entry | 0.75 h | 0 h | Completed | PR #211 queue GA2: pack, runner and index; PR #221 closing sweep 2026-12-16 |
-| — | <a id="f-035-t07"></a>F-035-T07 — Agent tags the release carrying vision-v1 | 0.5 h | 0 h | Completed | PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #159 owner check became agent work |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-035.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-035-T01: PR #205 queue G: design; PR #221 closing sweep 2026-12-16 · F-035-T02: PR #208 queue GBP: graders; PR #221 closing sweep 2026-12-16 · F-035-T03: PR #208 queue GBP: fixtures; PR #221 closing sweep 2026-12-16 · F-035-T04: PR #210 queue GA: cases; PR #221 closing sweep 2026-12-16 · F-035-T05: PR #211 queue GA2: pack, runner and index; PR #221 closing sweep 2026-12-16 · F-035-T06: PR #231 owner answers 2026-12-21 · F-035-T07: PR #212 release 0.13.0 prepared; closes after the v0.13.0 tag; PR #159 owner check became agent work. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-11-26 |
 
 </details>
 
