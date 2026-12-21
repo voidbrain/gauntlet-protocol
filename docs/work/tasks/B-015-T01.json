@@ -2,7 +2,7 @@
   "version": 1,
   "id": "B-015-T01",
   "parent": "B-015",
-  "status": "planned",
+  "status": "implemented",
   "title": "Scout sizes Hugging Face builds from per-type parameters and file sizes, not a wrong total",
   "goal": "A scout size within reach of the real download for GGUF repos and pre-quantized builds",
   "acceptance": [
