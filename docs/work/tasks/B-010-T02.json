@@ -2,7 +2,7 @@
   "version": 1,
   "id": "B-010-T02",
   "parent": "B-010",
-  "status": "implemented",
+  "status": "ready",
   "title": "Live scout still lists 25 of 25 candidates as size unknown: read the size from the model's files",
   "goal": "A live scout run answers \"what stronger model fits this machine\" with sized, fitting candidates",
   "acceptance": [
@@ -12,7 +12,8 @@
     "Also seen in the same run: candidates with licence unknown are listed by default (allowUnknownLicence defaults to true in src/scout.ts:336); the fix decides, with a test, whether an unknown licence is listed by default, and the report says why",
     "2026-12-14, kept implemented (closing sweep): acceptance names an owner, visual, device or live check: live rerun",
     "2026-12-16, kept implemented (closing sweep): the live scout rerun queries Hugging Face, a live external service this sweep does not call; #189 is merged green",
-    "2026-12-21, kept implemented (closing sweep): the live Hugging Face scout rerun is still not run or recorded on B-010"
+    "2026-12-21, kept implemented (closing sweep): the live Hugging Face scout rerun is still not run or recorded on B-010",
+    "2026-12-21 (lane triage): back to ready so an agent can claim the live Hugging Face rerun (no model pull); if the rerun still lists unsized candidates, the fix starts with a failing test from the recorded response"
   ],
   "dependsOn": [],
   "resources": [
@@ -66,6 +67,10 @@
     {
       "pr": 226,
       "note": "closing sweep 2026-12-21"
+    },
+    {
+      "pr": 228,
+      "note": "lane triage 2026-12-21: set ready"
     }
   ]
 }
