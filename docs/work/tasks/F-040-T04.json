@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "F-040-T04",
+  "parent": "F-040",
+  "title": "Owner: pick which scout proposals get a profile and a night run",
+  "goal": "The owner decides from the agent's recorded proposal list",
+  "status": "planned",
+  "acceptance": [
+    "The owner reads the proposal list F-040-T03 recorded in F-040 and replies which candidates, if any, get a profile and a night run (or none); the agent records the answer in F-040"
+  ],
+  "dependsOn": [
+    "F-040-T03"
+  ],
+  "resources": [
+    "docs/work/records/F-040.md"
+  ],
+  "capabilities": [
+    "evidence-review"
+  ],
+  "privacy": "Public model metadata only; no weights pulled without owner action.",
+  "validation": [
+    "Owner answer recorded in F-040"
+  ],
+  "escalation": [
+    "Any model pull or evaluation run requires explicit owner approval"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "Split 2026-12-21 from F-040-T03 (owner-step triage): only the choice is the owner's. Not a measurement.",
+    "reviewed": "2026-12-21",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "decision"
+  },
+  "category": "owner-check",
+  "prs": [],
+  "areas": [
+    "runner-and-tools"
+  ]
+}
