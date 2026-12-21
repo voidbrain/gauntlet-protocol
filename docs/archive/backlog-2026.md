@@ -7,7 +7,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 1 | 0 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 0 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 22 | 4 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 2 | 2 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 11 | 4 |
@@ -2218,6 +2218,42 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 | Opened | 2026-12-09 |
 | Verification | Pending |
 | Reviewed | 2026-12-09 |
+
+</details>
+
+---
+
+### F-035
+
+**Image-understanding pack (vision-v1)**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-21: F-035-T06 gemma4:12b 24 of 24 on vision@1.0.0 (2026-12-21, #235); vision@1.0.0 released in v0.13.0 (#212); steps merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | Gauntlet has no pack that tests a model's understanding of an image: only `image-generation-v1`, which uses gemma4:12b as a judge. nerv:F-142 (vision in chat, parked until the owner picks a use) needs one to qualify a local vision model, and other consumers may too. Per coordinator:F-016's shared-asset rule, gauntlet owns general packs. The owner uses NERV in Italian, so every question has an Italian and an English form. Owner decision 2026-11-26 in chat: "open the Gauntlet pack record". |
+| **Reproduce** | `ls examples` has no vision pack; `gauntlet validate` has no case with an image. |
+| **Check** | `examples/vision-v1.json` gives an image and a question per case, in Italian and English, with regression and holdout splits; answers are graded deterministically (exact or json-match, OCR text within a stated tolerance, yes/no checklists), each rule proven by pass and fail fixtures; fixture images are drawn by code or openly licensed with the licence recorded, never model-generated (no Qwen images); a local model that accepts images (gemma4:12b on Ollama) has a recorded run; the pack has an index entry and a tagged release the owner cuts. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-21: F-035-T06 gemma4:12b 24 of 24 on vision@1.0.0 (2026-12-21, #235); vision@1.0.0 released in v0.13.0 (#212); steps merged on green CI. 2026-12-21 (F-035-T06, [#235](https://github.com/voidbrain/gauntlet-protocol/pull/235)): `vision@1.0.0` on gemma4:12b (digest 6114515d63c1, Ollama 0.40.19, M3 Pro 36 GB, busy day Mac): **24 of 24 passed**, Italian and English, regression and holdout; 6,677 output tokens, 259 s. Run with a private limits file allowing 24 cases (the example limits stop at 4 or 10). Images stayed local. No ledger write. The Check passes. 2026-12-21: owner "Gauntlet B-006-T06 and F-035-T06 ok": run request; F-035-T06 ready ([#231](https://github.com/voidbrain/gauntlet-protocol/pull/231)). 2026-12-15 (F-035-T07 closed): `vision@1.0.0` released in v0.13.0 ([release](https://github.com/voidbrain/gauntlet-protocol/releases/tag/v0.13.0), PR [#212](https://github.com/voidbrain/gauntlet-protocol/pull/212), tag on merge commit 36c3f86 after green main CI); nerv:F-142-T07 can pin v0.13.0. Next: F-035-T06 (run on gemma4:12b, on explicit request). Earlier implementation evidence (dated 2026-12-14/15, steps F-035-T05, F-035-T04, F-035-T03, F-035-T02, F-035-T01) was moved verbatim to the [evidence archive](evidence-2026.md#f-035) in the 2026-12-20 reconciliation, keeping this record within the token budget. 2026-11-26: opened from the owner's decision in chat. Planning only: no code changed. Steps: F-035-T01 design, T02 graders (failing test first), T03 code-drawn fixtures, T04 cases, T05 pack and index, T06 run on gemma4:12b (explicit run request), T07 owner release. Used by nerv:F-142-T07 (parked there); json-match comes from [F-032](../work/records/F-035.md#f-032). PR / evidence: Plan: pending; nerv:F-142; [#128](https://github.com/voidbrain/gauntlet-protocol/pull/128)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-26 |
 
 </details>
 
