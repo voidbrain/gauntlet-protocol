@@ -248,3 +248,7 @@ Closing sweep #226, records only: #223 and #224 merged on green CI; F-042-T02 cl
 #223 (F-042-T02, Harness 14.5.2 to 14.9.0) and #224 (records reconcile) merged on green CI; #225 (full audit 2026-12-20) is records and audit evidence only. Main CI green on every completed run since 2026-12-16 (6 of 6) and the scheduled Maintenance freshness runs green daily, so no flake history blocks a closure.
 
 Closed F-042-T02 on #223: design-reviewer APPROVE (fresh context) posted on the PR, check:harness on main reports v14.9.0 with copied files matching. F-042 stays open for F-042-T01 (the #223 review covers 14.5.2 to 14.9.0 only; no fresh-context review of #171 recorded). Kept: B-010-T02 (live Hugging Face scout rerun not run), F-037-T03 (ledger write neither done nor waived). All eight audit areas fresh from docs/audits/2026-12-20-periodic-audit.md.
+
+## 2026-12-21 — merge train #233
+
+Merge train #233: #229, #231, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.

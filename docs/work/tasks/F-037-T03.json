@@ -9,7 +9,8 @@
     "In a night plan on a quiet Mac (docs/NIGHTS.md), local models only, the same profiles as the other cad-3d runs; validating reports go into the ledger in a reviewed PR the next morning",
     "A short per-model table (cases passed, typical failures) in the record",
     "2026-12-16, kept implemented (closing sweep): the run and per-model table are recorded (#197), but the acceptance's ledger write was not done (an --only report is refused by the ledger, F-037 notes 2026-12-14); closing needs that part waived or done",
-    "2026-12-21, kept implemented (closing sweep): the ledger write is still neither done nor waived"
+    "2026-12-21, kept implemented (closing sweep): the ledger write is still neither done nor waived",
+    "Owner 2026-12-21 in a 𖣂 NERV chat (relayed by the coordinator): \"do a full-pack run later\": the ledger write is not waived; it comes from a later full-pack night run, F-037-T07. This step stays implemented until that run validates for the ledger"
   ],
   "dependsOn": [
     "F-037-T02"
@@ -59,6 +60,10 @@
     {
       "pr": 226,
       "note": "closing sweep 2026-12-21"
+    },
+    {
+      "pr": 231,
+      "note": "owner answers 2026-12-21"
     }
   ],
   "areas": [

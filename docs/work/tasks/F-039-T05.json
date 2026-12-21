@@ -4,9 +4,10 @@
   "parent": "F-039",
   "title": "Night run of the aero pack on local models",
   "goal": "Each local model has a result on the aero pack",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
-    "In a night plan (docs/NIGHTS.md), local models only; validating reports go into the ledger in a reviewed PR the next morning"
+    "In a night plan (docs/NIGHTS.md), local models only; validating reports go into the ledger in a reviewed PR the next morning",
+    "2026-12-21: F-039-T04 closed (owner: \"realistic\"); this night run goes into the owner-approved night plan (F-036-T09, \"ok\" 2026-12-21)"
   ],
   "dependsOn": [
     "F-039-T04"
@@ -44,6 +45,10 @@
     {
       "pr": 139,
       "note": "plan"
+    },
+    {
+      "pr": 231,
+      "note": "owner answers 2026-12-21"
     }
   ],
   "areas": [
