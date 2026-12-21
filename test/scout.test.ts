@@ -170,6 +170,23 @@ test('B-011-T01: the Ollama library parser stays fast on hostile HTML and leaves
   assert.equal(entry.notes, 'Small script model');
 });
 
+test('B-014-T01: the Ollama parser reads the date and downloads from the current title attributes', () => {
+  const html = `
+<li x-test-model>
+  <a href="/library/inkling2-mini">
+    <h2>inkling2-mini</h2>
+    <p>Compact reasoning model</p>
+    <span title="601,891 downloads">601.9K</span>
+    <span title="Updated December 15, 2026">1 week ago</span>
+  </a>
+</li>`;
+  const [entry] = parseOllamaLibraryHtml(html, Date.parse('2026-12-21T00:00:00.000Z'));
+  assert.equal(entry.name, 'inkling2-mini');
+  assert.equal(entry.sizeBasis, 'unknown');
+  assert.equal(entry.releasedAt, '2026-12-15T00:00:00.000Z');
+  assert.equal(entry.downloads, 601_891);
+});
+
 test('F-040-T01: scoutCandidates filters by machine memory, licence, recency and ledger coverage without downloading', async () => {
   const seenUrls: string[] = [];
   const fakeFetch = (async (input: unknown) => {
