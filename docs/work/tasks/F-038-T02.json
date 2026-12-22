@@ -12,7 +12,8 @@
     "2026-12-21 (#236), stopped before any download (42 GB free at the check): TRELLIS.2-4B weights are public (16.2 GB, MIT), but its pipeline.json also loads facebook/dinov3-vitl16-pretrain-lvd1689m (Hugging Face gated: manual approval by Meta) and briaai/RMBG-2.0 (gated, licence CC BY-NC 4.0: non-commercial). Owner first: with the owner's Hugging Face account, request access to the DINOv3 model and accept RMBG-2.0 (or say to replace RMBG-2.0 with the ungated MIT ZhengPeng7/BiRefNet), create a read token and export it as HF_TOKEN in the shell that runs the install (never in a file or a commit); then this step goes back to ready",
     "Owner 2026-12-21 in a 𖣂 NERV chat: \"BiRefNet ok\": background removal uses ZhengPeng7/BiRefNet (MIT, ungated) instead of briaai/RMBG-2.0; the pipeline config is swapped and the versions pinned (TRELLIS.2-4B revision, custom node commit, BiRefNet revision) after the 2026-12-22 night run, only with at least 40 GB free then. The download of the gated facebook/dinov3-vitl16-pretrain-lvd1689m still waits on the owner requesting access on Hugging Face and exporting HF_TOKEN in the install shell (never in a file or commit)",
     "Owner 2026-12-21 in a 𖣂 NERV chat: \"request to access model facebook/dinov3-convnext-base-pretrain-lvd1689m on huggingface.co has been accepted\". That is not the model TRELLIS.2-4B's pipeline.json loads (facebook/dinov3-vitl16-pretrain-lvd1689m, gated, manual approval). Open owner check: whether access to the vitl16 model is granted, and if not, request it on https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m. The install still runs only after the 2026-12-22 night run, with at least 40 GB free, and HF_TOKEN set only in the install shell",
-    "Owner 2026-12-21 in a 𖣂 NERV chat: \"i have access\" (to facebook/dinov3-vitl16-pretrain-lvd1689m): the owner's access part is done. What remains is agent work after the 2026-12-22 night run: at least 40 GB free, BiRefNet in place of RMBG-2.0, pinned versions; at the download the agent stops and asks the owner to set HF_TOKEN in the install shell only (for example `! export HF_TOKEN=...` in the session), never in a file or commit"
+    "Owner 2026-12-21 in a 𖣂 NERV chat: \"i have access\" (to facebook/dinov3-vitl16-pretrain-lvd1689m): the owner's access part is done. What remains is agent work after the 2026-12-22 night run: at least 40 GB free, BiRefNet in place of RMBG-2.0, pinned versions; at the download the agent stops and asks the owner to set HF_TOKEN in the install shell only (for example `! export HF_TOKEN=...` in the session), never in a file or commit",
+    "2026-12-22: still waiting: 27 GB free at 17:35 CET, under the 40 GB asked, and HF_TOKEN is the owner's to set at the download. The wait stood only in this text, so queues offered the step; F-038 now carries a hold. Lift it when both are met: at least 40 GB free, and the owner there to set HF_TOKEN"
   ],
   "dependsOn": [
     "F-038-T01"
@@ -66,6 +67,10 @@
     {
       "pr": 240,
       "note": "DINOv3 access: convnext accepted, vitl16 open"
+    },
+    {
+      "pr": 254,
+      "note": "the wait made readable (hold)"
     }
   ],
   "areas": [

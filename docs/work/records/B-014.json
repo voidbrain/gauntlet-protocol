@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "id": "B-014",
-  "kind": "bug",
-  "title": "`gauntlet scout` finds no sized Ollama entry: the library page markup changed",
-  "priority": "P3",
-  "opened": "2026-12-21",
-  "reviewed": "2026-12-21"
-}

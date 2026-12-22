@@ -1,1 +1,0 @@
-B-014-T01 implemented in [#251](https://github.com/voidbrain/gauntlet-protocol/pull/251): sizes come from each model's own page. Live rerun 2026-12-22 for the 36 GB profile: 17 sized Ollama builds that fit, 4 cloud-only models, 5 builds too large.

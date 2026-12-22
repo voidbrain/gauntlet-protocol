@@ -5,5 +5,9 @@
   "title": "mesh-generation-v1: image and text to 3D mesh pack",
   "priority": "P3",
   "opened": "2026-11-28",
-  "reviewed": "2026-11-28"
+  "reviewed": "2026-12-22",
+  "hold": {
+    "state": "Blocked",
+    "why": "F-038-T02 needs at least 40 GB free on the Mac (27 GB on 2026-12-22) and the owner to set HF_TOKEN at the download; F-038-T05 and F-038-T06 come after it"
+  }
 }
