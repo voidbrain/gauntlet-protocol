@@ -152,6 +152,38 @@ test('F-040-T01: parsers extract size, licence, release date and source URLs fro
   assert.equal(ollama[0].releasedAt, '2026-11-30T00:00:00.000Z');
 });
 
+test('B-014-T01: the Ollama library parser reads date and downloads from title attributes and sizes from the description', () => {
+  const html = `
+<ul>
+  <li x-test-model>
+    <a href="/library/inkling3" class="group">
+      <h2>inkling3</h2>
+      <p>Compact model in 3b and 8b sizes</p>
+      <span title="601,891 downloads">601.9K Pulls</span>
+      <span title="Updated December 15, 2026">1 week ago</span>
+    </a>
+  </li>
+  <li x-test-model>
+    <a href="/library/nosize">
+      <h2>nosize</h2>
+      <p>Describes no size</p>
+    </a>
+  </li>
+</ul>`;
+  const entries = parseOllamaLibraryHtml(html, Date.parse('2026-12-22T00:00:00.000Z'));
+  assert.deepEqual(
+    entries.map((e) => e.name),
+    ['inkling3:3b', 'inkling3:8b', 'nosize'],
+  );
+  assert.equal(entries[0].releasedAt, '2026-12-15T00:00:00.000Z');
+  assert.equal(entries[0].downloads, 601_891);
+  assert.equal(entries[1].sizeBasis, 'estimated-q4');
+  assert.ok((entries[1].sizeBytes ?? 0) > 4_000_000_000);
+  assert.equal(entries[2].sizeBasis, 'unknown');
+  assert.equal(entries[2].releasedAt, null);
+  assert.equal(entries[2].downloads, undefined);
+});
+
 test('B-011-T01: the Ollama library parser stays fast on hostile HTML and leaves no angle bracket in notes', () => {
   const hostile = [
     '<a ' + 'href="/library/-"'.repeat(20000),
