@@ -8,7 +8,7 @@ The [expanded general-assistant pack](docs/EXPANDED-PACK.md) defines 28 stable c
 
 `gauntlet new-pack --name=<name> [--dir=examples]` writes a pack skeleton with one Italian and one English example case and adds it to the `index:build` and `check:index` scripts; then run `npm run index:build`.
 
-The generated [pack catalog](docs/test-index.md) lists every pack with its current version and cases. Six focused packs have regression and holdout coverage:
+The generated [pack catalog](docs/test-index.md) lists the packs with their current versions and cases, except the separate [`neutral-smoke-schema`](examples/smoke-schema-v1.json). Six focused packs have regression and holdout coverage:
 
 - `structured-output-robustness` — six constrained JSON and schema cases;
 - `tool-use` — six tool-selection and argument cases as JSON text, and six through the runtime's native tool calling;

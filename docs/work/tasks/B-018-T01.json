@@ -7,7 +7,8 @@
   "status": "implemented",
   "acceptance": [
     "README links CHANGELOG.md, the pack index and .harness.json instead of numbers and describes every pack in docs/test-index.md; the packs scope in docs/areas.json matches, words only.",
-    "2026-12-23, implemented: versions and case counts compared with examples/*.json; README links the changelog, the index and .harness.json, and describes aero-design and search-memory. Nothing reads the areas' scope text by exact match (searched in coordinator, NERV, project-harness and here)."
+    "2026-12-23, implemented: versions and case counts compared with examples/*.json; README links the changelog, the index and .harness.json, and describes aero-design and search-memory. Nothing reads the areas' scope text by exact match (searched in coordinator, NERV, project-harness and here).",
+    "2026-12-23, review of b96abf7f: the README says the catalog leaves out neutral-smoke-schema, which index:build does not include."
   ],
   "dependsOn": [],
   "resources": [
