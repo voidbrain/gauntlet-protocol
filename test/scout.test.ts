@@ -447,6 +447,66 @@ test('B-010-T01: unknown size never fits, non-text models are skipped, rows are 
   assert.match(md, /`newest\/mystery-model`[^\n]*\| size unknown \|/);
 });
 
+// B-015-T01: rows shaped like the F-040-T03 live run (docs/evaluations/2026-12-21-scout-mac-36gb.md), invented names.
+const hfRow = (id: string, extra: Record<string, unknown>) => ({
+  id,
+  lastModified: '2026-12-10T00:00:00.000Z',
+  pipeline_tag: 'text-generation',
+  tags: ['license:apache-2.0'],
+  ...extra,
+});
+const GIB = 1024 ** 3;
+
+test('B-015-T01: the parameter count is the sum of safetensors.parameters when the total disagrees', () => {
+  const [wrong, right] = parseHuggingFaceModels([
+    hfRow('lab/Big-1.0-35B', {
+      safetensors: { parameters: { BF16: 35_100_000_000 }, total: 664_944 },
+      totalFileSize: 70_200_000_000,
+    }),
+    hfRow('lab/Plain-9B', { safetensors: { parameters: { BF16: 9_000_000_000 }, total: 9_000_000_000 } }),
+  ]);
+  assert.equal(wrong.sizeBasis, 'estimated-q4');
+  assert.equal(Math.round(wrong.sizeBytes! / GIB), Math.round(35.1 * 0.65));
+  assert.equal(right.sizeBytes, Math.round(9 * 0.65 * GIB));
+});
+
+test('B-015-T01: a pre-quantized build is sized from totalFileSize, a plain one is not', () => {
+  const [packed, awq, noFileSize, plain] = parseHuggingFaceModels([
+    hfRow('vendor/Model-35B-A3B-NVFP4', {
+      safetensors: { parameters: { U8: 18_700_000_000 }, total: 18_700_000_000 },
+      totalFileSize: 23_400_000_000,
+    }),
+    hfRow('vendor/Model-8B-AWQ', {
+      tags: ['license:mit', 'awq'],
+      safetensors: { parameters: { I32: 1_000_000_000 }, total: 1_000_000_000 },
+      totalFileSize: 5_700_000_000,
+    }),
+    hfRow('vendor/Model-8B-FP8', { safetensors: { parameters: { F8_E4M3: 8_000_000_000 }, total: 8_000_000_000 } }),
+    hfRow('lab/Plain-8B', {
+      safetensors: { parameters: { BF16: 8_000_000_000 }, total: 8_000_000_000 },
+      totalFileSize: 16_000_000_000,
+    }),
+  ]);
+  assert.deepEqual([packed.sizeBytes, packed.sizeBasis], [23_400_000_000, 'exact']);
+  assert.deepEqual([awq.sizeBytes, awq.sizeBasis], [5_700_000_000, 'exact']);
+  // no file size recorded: the count is not trusted for a packed build
+  assert.deepEqual([noFileSize.sizeBytes, noFileSize.sizeBasis], [null, 'unknown']);
+  assert.equal(plain.sizeBasis, 'estimated-q4');
+});
+
+test("B-015-T01: a GGUF repo whose metadata is far below the name's parameter count reads size unknown", () => {
+  const [tiny, ok] = parseHuggingFaceModels([
+    hfRow('quant/Model-35B-A3B-Heretic-GGUF', {
+      gguf: { total: 49_900_000, architecture: 'llama' },
+      totalFileSize: 200_000_000,
+    }),
+    hfRow('quant/Model-9B-GGUF', { gguf: { total: 9_000_000_000, architecture: 'llama' } }),
+  ]);
+  assert.deepEqual([tiny.sizeBytes, tiny.sizeBasis], [null, 'unknown']);
+  assert.equal(ok.sizeBasis, 'estimated-q4');
+  assert.equal(ok.sizeBytes, Math.round(9 * 0.65 * GIB));
+});
+
 // B-010-T02: the Hugging Face list endpoint answers `full=true` with file names only (no sizes) and the parameter counts
 // only when asked for with `expand[]`. This fake answers the way the live endpoint does.
 function liveShapedHuggingFace(url: string): unknown[] {

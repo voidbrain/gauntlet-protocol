@@ -58,9 +58,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-015-T01 — Scout sizes Hugging Face builds from per-type parameters and file sizes, not a wrong total (Planned).
+💻 **→** Next: B-015-T01 — Scout sizes Hugging Face builds from per-type parameters and file sizes, not a wrong total (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -72,7 +72,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-015-t01"></a>B-015-T01 — Scout sizes Hugging Face builds from per-type parameters and file sizes, not a wrong total | 1 h | 0 h | 1 h | Planned | runner-and-tools | PR #229 recorded from the F-040-T03 live scout run |
+| 🟢 Small | <a id="b-015-t01"></a>B-015-T01 — Scout sizes Hugging Face builds from per-type parameters and file sizes, not a wrong total | 1 h | 0 h | 1 h | Implemented; verification pending | runner-and-tools | PR #229 recorded from the F-040-T03 live scout run; PR #242 opened by NERV |
 | 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
 
 <details>
@@ -82,7 +82,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-015-T01: PR #229 recorded from the F-040-T03 live scout run. — |
+| PR / evidence | Steps: B-015-T01: PR #229 recorded from the F-040-T03 live scout run; PR #242 opened by NERV. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-21 |
