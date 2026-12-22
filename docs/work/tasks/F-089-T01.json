@@ -9,10 +9,11 @@
     "After the Harness release that carries project-harness:F-164-T01: verification is on at the records level and CI runs the plan step; these take its condition: typecheck, build and test:coverage; check:index is split from that command and always runs",
     "Read the seven test files that name docs/ (embedded-grader, evidence-tools, mesh-runner, scout, threat-map, vision-cases, vision-graders). What a test reads is given a fixture, listed in notRecords or run on every PR; a records change that breaks a test turns its own PR red",
     "Shown by one CI run of each: a records-only PR (heavy steps skipped, all check names reported) and a code PR (everything ran); no job is renamed and no repository setting changes",
-    "2026-12-22, implemented with the reconcile to 14.12.0 (F-090-T01): verification is on at the records level; the type check, the tests with coverage and the coverage table take the plan's condition. The build and check:index always run: the index check, the later checks and the packaged CLI read dist/. The suite was run without docs/work, docs/archive, docs/audits and docs/BACKLOG.md: 301 passed, 0 failed, 7 skipped, so notRecords is empty. The tree step (F-165) is left out: CI on main uploads the coverage summary the tests write, and the rule keeps such a step running. Open: one CI run of each kind"
+    "2026-12-22, implemented with the reconcile to 14.13.0 (F-090-T01): verification is on at the records level; the type check, the tests with coverage and the coverage table take the plan's condition. The build and check:index always run: the index check, the later checks and the packaged CLI read dist/. The suite was run without docs/work, docs/archive, docs/audits and docs/BACKLOG.md: 301 passed, 0 failed, 7 skipped, so notRecords is empty. The tree step (F-165) is left out: CI on main uploads the coverage summary the tests write, and the rule keeps such a step running. Open: one CI run of each kind"
   ],
   "dependsOn": [
-    "project-harness:F-164-T01"
+    "project-harness:F-164-T01",
+    "F-090-T01"
   ],
   "resources": [
     "AGENTS.md"

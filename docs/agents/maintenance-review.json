@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-22T14:34:43.479Z",
+  "reviewed": "2026-12-22T17:55:02.022Z",
   "policy": "4060dedaa8bb433aadf2fac72caad0be62f50ed1a90367c82b8dcf591d6b0a76",
   "inputs": {
-    "AGENTS.md": "4fd32a6abc0b76734f0a585c43d10af39442f9943cb43158be5c55d05e9301f2",
+    "AGENTS.md": "c135448bc890643344673d2184050d8895c1d79aeeae37e48efc85f1ff220317",
     "docs/BACKLOG-RULES.md": "3d2236ccce0a03b901b4235d076bf15cd2b786ada91353d68ec570bd3142412d",
     "docs/agents/architecture-review.md": "85b25c304497685212f58599b92df3d85bf0d947ec231736feab00ae63610fb6",
     "docs/agents/areas.md": "171636323e1cd991b33d5b723329d14dd51919a24fd78778b33d8a2a17dde539",
@@ -27,7 +27,7 @@
     "docs/agents/work-usage.md": "9a4c574e6cd2b0af3ddd1cb5a70560dc84c962c991d42567b7829b9a25cae3be",
     "tools/task-claims.mjs": "4bd49d69ec65ddc31cd24190045935868f797024476253da8c984a469c44a436",
     "tools/usage-launch.mjs": "f4e77eca2eedddad6d7297a73513cd7345ec262e6fc413935e51c6a494254ee6",
-    "tools/work-items.mjs": "04c6d0f1fed680aa0eebbe6b6c0de7568772dad4f1deffdc7cbfa8899a98a8a8",
+    "tools/work-items.mjs": "b741e3a951421702a3dffa37074dd0e4dc336c275152b1a98aba3c7f150e82bb",
     "tools/work-usage.mjs": "dce1d86985bebe45ab0885608d76ef5cf9d0d15e422e52c9939991383d58df20"
   },
   "measurements": {
@@ -87,7 +87,7 @@
       "kind": "rule",
       "disposition": "implemented",
       "target": "AGENTS.md",
-      "evidence": "F-090-T01: Harness to 14.12.0; copied tools and pages byte for byte, adapted files with the template diff, every project line kept. AGENTS.md: re-read a procedure after a compaction (F-161) and the sweep may remove a finished coding job's detached worktree (B-200); backlog pages: evidence goes into the step's JSON (F-155). No other requirement added or removed"
+      "evidence": "F-090-T01: Harness to 14.13.0; copied tools and pages byte for byte, adapted files with the template diff, every project line kept. AGENTS.md: re-read a procedure after a compaction (F-161) and the sweep may remove a finished coding job's detached worktree (B-200); the optional guard's adapter also refuses an install in a shared primary checkout (B-218); backlog pages: evidence goes into the step's JSON (F-155), with a landing history (F-155-T06). No other requirement added or removed"
     },
     {
       "kind": "rule",
