@@ -7,7 +7,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 2 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 4 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 22 | 4 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 2 | 2 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 11 | 4 |
@@ -2326,6 +2326,80 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 | Opened | 2026-11-27 |
 | Verification | Pending |
 | Reviewed | 2026-12-01 |
+
+</details>
+
+---
+
+## Closed 2026-12-22
+
+### B-014
+
+**`gauntlet scout` finds no sized Ollama entry: the library page markup changed**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-22: [#244](https://github.com/voidbrain/gauntlet-protocol/pull/244) and [#251](https://github.com/voidbrain/gauntlet-protocol/pull/251) merged on green CI; second live run 2026-12-22 16:36 UTC: 17 of 21 Ollama entries sized, 4 cloud only.
+
+| | |
+|---|---|
+| **Issue** | The live scout for the 36 GB Mac on 2026-12-21 (F-040-T03) listed no Ollama entry with a size or a date: the Ollama search page no longer carries the `x-test-size` and `x-test-updated` spans `parseOllamaLibraryHtml` reads. Every Ollama candidate is "size unknown", fits no machine and ranks below every Hugging Face row, so a `--limit` run shows none. |
+| **Reproduce** | `gauntlet scout --machines=<36 GB darwin arm64 profile> --sources=ollama --json` on 2026-12-21: 20 candidates, all `sizeBasis: unknown`, `releasedAt: null`, no fitting machine. |
+| **Check** | B-014-T01: a recorded fragment of the current markup parses to a date and downloads, sizes come from the listing or a bounded model-page read, and a live rerun lists sized Ollama entries. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-22: [#244](https://github.com/voidbrain/gauntlet-protocol/pull/244) and [#251](https://github.com/voidbrain/gauntlet-protocol/pull/251) merged on green CI; second live run 2026-12-22 16:36 UTC: 17 of 21 Ollama entries sized, 4 cloud only. 2026-12-22 ([#254](https://github.com/voidbrain/gauntlet-protocol/pull/254)): B-014-T01 closed. The sizes and the live rerun the note below leaves open came with #251. 2026-12-22: B-014-T01 implemented in [#251](https://github.com/voidbrain/gauntlet-protocol/pull/251): sizes come from each model's own page. Live rerun 2026-12-22 for the 36 GB profile: 17 sized Ollama builds that fit, 4 cloud-only models, 5 builds too large. 2026-12-21: recorded from F-040-T03 ([evaluation page](../evaluations/2026-12-21-scout-mac-36gb.md)). Next: B-014-T01. 2026-12-22, B-014-T01 (branch queue/q2-b155, not pushed, PR number pending): `parseOllamaLibraryHtml` now reads the date from `title="Updated <Month> <d>, <yyyy>"` and downloads from `title="<n> downloads"` (test B-014-T01 in test/scout.test.ts failed first, in its own commit). The old-markup fixture still passes. Still open: sizes (the neutral fragment has none, and the real model-page markup was not recorded, so none is invented: sizes stay `unknown`) and the live rerun for the 36 GB profile, which needs the live site and an owner-run scout. Next: record a model-page fragment, then read sizes from it. PR / evidence: Recorded in [#229](https://github.com/voidbrain/gauntlet-protocol/pull/229)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#229](https://github.com/voidbrain/gauntlet-protocol/pull/229), [#244](https://github.com/voidbrain/gauntlet-protocol/pull/244), [#251](https://github.com/voidbrain/gauntlet-protocol/pull/251) |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-21 |
+| Verification | failing tests first, on main; CI green on the PRs and on main f6d4073; two live reruns for the 36 GB profile |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-016
+
+**The night launcher logs exit=0 when the night did not run**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-22: [#248](https://github.com/voidbrain/gauntlet-protocol/pull/248) merged on green CI, review APPROVE; test/night-launcher.test.ts and test/night-join.test.ts pass.
+
+| | |
+|---|---|
+| **Issue** | The night of 2026-12-22 (F-036-T09) left no report, yet its launch.log ends with exit=0. The launcher was written by hand, outside Git: it did `cd <night worktree> && … night-run`, and the worktree was gone. The cd error went to no log, and the last line, `echo "$(date …) exit=$?"`, prints the exit code of date, not of the run. docs/guides/night-runs.md gives no launcher, although `npm run new -- night` already writes one that makes a fresh worktree when the night starts and logs each stage's own exit code. What removed the worktree is unknown. |
+| **Reproduce** | `bash -c 'cd /gone && true; echo "$(date) exit=$?"'` prints exit=0 |
+| **Check** | The launcher the guide gives, run with its checkout gone, exits 1 and logs the reason; with a failing stage it logs that stage's exit code (test/night-launcher.test.ts) |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-22: [#248](https://github.com/voidbrain/gauntlet-protocol/pull/248) merged on green CI, review APPROVE; test/night-launcher.test.ts and test/night-join.test.ts pass. 2026-12-22 ([#254](https://github.com/voidbrain/gauntlet-protocol/pull/254)): B-016-T01 and B-016-T02 closed. What removed the night worktree stays unknown; the guide's launcher makes its own. 2026-12-22: opened; first step B-016-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#248](https://github.com/voidbrain/gauntlet-protocol/pull/248) |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | failing tests first, on main; CI green on the PRs and on main f6d4073; no real night has used the launcher yet (F-039-T05) |
+| Reviewed | 2026-12-22 |
 
 </details>
 
