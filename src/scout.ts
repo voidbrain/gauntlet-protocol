@@ -90,6 +90,11 @@ const ALLOWED_HOSTS = new Set(['huggingface.co', 'ollama.com']);
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
 const BYTES_PER_B_PARAM_Q4 = 0.65 * 1024 ** 3; // ~0.65 GiB per billion params at Q4_K_M
 
+// B-015-T02: element types of plain weights and index buffers; any other type holds quantized, packed values.
+const PLAIN_TYPES = new Set(['F64', 'F32', 'F16', 'BF16', 'I64', 'BOOL']);
+// The bytes of one element; 1 for the 8-bit types and any other.
+const TYPE_BYTES: Record<string, number> = { F64: 8, I64: 8, F32: 4, I32: 4, U32: 4, F16: 2, BF16: 2, I16: 2, U16: 2 };
+
 function normalizeModelKey(name: string): string {
   return name
     .trim()
@@ -186,20 +191,32 @@ export function parseHuggingFaceModels(payload: unknown): RawScoutEntry[] {
       const field = (o: unknown, key: string): unknown =>
         o && typeof o === 'object' ? (o as Record<string, unknown>)[key] : undefined;
       const positive = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n > 0;
-      const perType = Object.values((field(item.safetensors, 'parameters') as object | undefined) ?? {})
-        .filter(positive)
-        .reduce((sum, n) => sum + n, 0);
-      const sizes = [item.totalFileSize, field(item.safetensors, 'totalFileSize'), field(item.gguf, 'totalFileSize')];
-      const fileSize = sizes.find(positive);
+      const types = Object.entries((field(item.safetensors, 'parameters') as object | undefined) ?? {}).filter(
+        (entry): entry is [string, number] => positive(entry[1]),
+      );
+      const perType = types.reduce((sum, [, n]) => sum + n, 0);
+      // B-015-T02: a GGUF listing's totalFileSize is one of its files, so it is not read.
+      const fileSize = [item.totalFileSize, field(item.safetensors, 'totalFileSize')].find(positive);
+      const packedCount = types.reduce((sum, [type, n]) => sum + (PLAIN_TYPES.has(type) ? 0 : n), 0);
+      // The most bytes one set of files can hold; a total far above it covers a second set.
+      const maxBytes = types.reduce((sum, [type, n]) => sum + n * (TYPE_BYTES[type] ?? 1), 0);
+      // The fewest: plain elements at full width, packed ones at 1 bit; a total below it leaves weights out.
+      const minBytes = types.reduce(
+        (sum, [type, n]) => sum + n * (PLAIN_TYPES.has(type) ? (TYPE_BYTES[type] ?? 1) : 1 / 8),
+        0,
+      );
+      const plausible = (bytes: number) => bytes >= minBytes && (maxBytes === 0 || bytes <= maxBytes * 1.5);
       const params = [perType, field(item.safetensors, 'total'), field(item.gguf, 'total')].find(positive);
       const prequantized =
-        /(?:^|[-_/.])(?:fp8|nvfp4|awq|gptq)(?:[-_.]|$)/i.test(id) || tags.some((t) => /^(?:awq|gptq)$/i.test(t));
+        packedCount > perType * 0.01 ||
+        /(?:^|[-_/.])(?:fp8|nvfp4|awq|gptq)(?:[-_.]|$)/i.test(id) ||
+        tags.some((t) => /^(?:awq|gptq)$/i.test(t));
       const named = Math.max(
         0,
         ...[...id.matchAll(/(?:^|[-_/.])(\d+(?:\.\d+)?)b(?=[-_.]|$)/gi)].map((m) => Number(m[1])),
       );
       if (prequantized) {
-        if (fileSize !== undefined) {
+        if (fileSize !== undefined && plausible(fileSize)) {
           sizeBytes = fileSize;
           sizeBasis = 'exact';
         }
