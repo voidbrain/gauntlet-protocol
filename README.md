@@ -1,14 +1,14 @@
 # Gauntlet Protocol
 
-Version 0.11.0 adds the italian-quality, cad-3d and code-review domain packs; version 0.10.0 added the coding, logic-math and embedded domain packs; version 0.9.0 added six focused evaluation packs; version 0.8.0 added incremental pending-only runs, private checkpoints, interrupted-campaign resume and observable partial ledger merges. Version 0.4.0 added [bounded private failure captures and selected diagnostics](docs/FAILURES.md); earlier releases added [reusable machine/load-scenario contracts](docs/ENVIRONMENTS.md), a [generated capability index](docs/test-index.md), [conservative evidence reuse](docs/EVIDENCE.md), [performance telemetry](docs/PERFORMANCE.md) and [local runtime adapters](docs/RUNTIMES.md).
-
 An independent TypeScript library and CLI for capability-scoped AI evaluation. It records the tested configuration, bounded execution and independent acceptance evidence. It never grants production permission or promotes a model automatically.
+
+What each release changed is in the [changelog](CHANGELOG.md). Main guides: [reusable machine and load-scenario contracts](docs/ENVIRONMENTS.md), the generated [pack and capability index](docs/test-index.md), [conservative evidence reuse](docs/EVIDENCE.md), [performance telemetry](docs/PERFORMANCE.md), [local runtime adapters](docs/RUNTIMES.md) and [bounded private failure captures](docs/FAILURES.md).
 
 The [expanded general-assistant pack](docs/EXPANDED-PACK.md) defines 28 stable coverage identities and transcript-based correction cases without claiming interactive execution or hidden-test isolation.
 
 `gauntlet new-pack --name=<name> [--dir=examples]` writes a pack skeleton with one Italian and one English example case and adds it to the `index:build` and `check:index` scripts; then run `npm run index:build`.
 
-The generated [pack catalog](docs/test-index.md) also lists six focused 1.0.0 packs with regression and holdout coverage:
+The generated [pack catalog](docs/test-index.md) lists the packs with their current versions and cases, except the separate [`neutral-smoke-schema`](examples/smoke-schema-v1.json). Six focused packs have regression and holdout coverage:
 
 - `structured-output-robustness` — six constrained JSON and schema cases;
 - `tool-use` — six tool-selection and argument cases as JSON text, and six through the runtime's native tool calling;
@@ -29,7 +29,11 @@ The `estimation` pack holds eight exact-answer estimation cases under `estimatio
 
 The `research` pack holds eight exact-answer cases under `research` over three or four short invented sources supplied in each prompt: the JSON answer carries the value and the ids of the sources it relies on, both graded exactly by `exact-json-v1` (single source, two sources, newest date wins a conflict, and an unanswerable question expecting `{"answer": null, "sources": []}`), four regression and four holdout, half of them in Italian. Live web research is out of scope. Its holdout cases are public, so they are exposed examples, not unseen holdouts.
 
-The `cad-3d` pack holds six exact-answer 3D-printing and CAD questions under `cad-3d` (slicer parameters, filament material choice and dimensional tolerances) plus four OpenSCAD coding tasks rendered in the coding container sandbox (`examples/cad-3d-v1/runner.mjs`) and graded by measured STL bounding box and volume ([OpenSCAD grader](docs/PROTOCOL.md#openscad-build-and-measure-grader)). Its holdout cases are public (H1), so they are exposed examples, not unseen holdouts.
+The `cad-3d` pack holds exact-answer 3D-printing and CAD questions under `cad-3d` (slicer parameters, filament material choice and dimensional tolerances) plus OpenSCAD coding tasks, from simple solids to drone mounts and plates, rendered in the coding container sandbox (`examples/cad-3d-v1/runner.mjs`) and graded by measured STL bounding box and volume ([OpenSCAD grader](docs/PROTOCOL.md#openscad-build-and-measure-grader)). Its holdout cases are public (H1), so they are exposed examples, not unseen holdouts.
+
+The `aero-design` pack holds small fixed-wing and solar aircraft calculations under `math` (sizing, speeds, stability, tail volume, power and endurance, solar energy), graded against reference values with stated tolerances ([numeric grading](docs/PROTOCOL.md#numeric-tolerance-grading)), plus wing-rib tasks in OpenSCAD under `cad-3d`, graded like the `cad-3d` pack's ([design](docs/decisions/aero-design.md)). Its holdout cases are public, so they are exposed examples, not unseen holdouts.
+
+The `search-memory` pack holds questions under `conversation-memory` over one invented collection of saved documents, facts and chat episodes in Italian and English. The answer names the items it relies on, and says so when no item answers or when items disagree ([scoring](docs/PROTOCOL.md#search-memory-scoring)). Its holdout cases are public, so they are exposed examples, not unseen holdouts.
 
 The `italian-quality` pack holds six Italian-only free-text cases under `language-translation` (summary, rewrite and register control in regression and holdout splits), graded deterministically by `rubric-v1` ([rubric grading](docs/PROTOCOL.md#rubric-grading)). Its holdout cases are public, so they are exposed examples, not unseen holdouts.
 
@@ -48,7 +52,7 @@ Recording a partial or resumed report merges only its graded cases into the ledg
 
 The [repeatable comparison contract](docs/COMPARISONS.md) defines candidate identity, compatibility and repetition rules without running a campaign or selecting a winner.
 
-Requires Node 24. Install with `npm ci`, then `npm run build`. This project adopts [project-harness](https://github.com/voidbrain/project-harness) 4.8.0 for development. The harness does not depend on Gauntlet. Consumer projects own their domain packs and adapters.
+Requires Node 24. Install with `npm ci`, then `npm run build`. This project adopts [project-harness](https://github.com/voidbrain/project-harness) for development, at the release named in [`.harness.json`](.harness.json). The harness does not depend on Gauntlet. Consumer projects own their domain packs and adapters.
 
 ```sh
 node bin/gauntlet.mjs validate --pack=examples/smoke-v1.json --profile=examples/profiles/gemma4-12b.json
@@ -75,4 +79,4 @@ Failure captures are off by default and separate from public evidence. Use a new
 
 Ollama structured outputs are explicit per case: `responseFormat: "json"` or an object schema. The separate `examples/smoke-schema-v1.json` pack tests schema-constrained answers without changing the original smoke pack. Plan it with `node bin/gauntlet.mjs plan --pack=examples/smoke-schema-v1.json --profile=examples/profiles/gemma4-12b.json --allow-models`. See [format contracts](docs/PROTOCOL.md#ollama-response-formats). Planning makes no model calls.
 
-Development backlog records live in `docs/work/records`; task JSON owns upfront steps, effort and status. Run `npm run work:build` after source changes and `npm run check:work` to validate the generated ledger. [Planning rules](docs/BACKLOG-RULES.md#optional-upfront-feature-plans) preserve parent acceptance and owner agreement for material changes; [usage guidance](docs/agents/work-usage.md) covers private step-level development metadata independently of evaluation runtime telemetry.
+Development backlog records live in `docs/work/records`; task JSON owns upfront steps, effort and status. Run `npm run work:build` after source changes and `npm run check:work` to validate the generated ledger. [Planning rules](docs/backlog/feature-plans.md#optional-upfront-feature-plans) preserve parent acceptance and owner agreement for material changes; [usage guidance](docs/agents/work-usage.md) covers private step-level development metadata independently of evaluation runtime telemetry.

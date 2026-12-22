@@ -3,7 +3,7 @@
     {
       "id": "packs",
       "title": "Domain packs",
-      "scope": "Packs for the capability areas the index maps at 0 cases, in this order: coding with a sandboxed reference runner; embedded (Arduino, ESP32, Raspberry Pi); logic and math; Italian quality; CAD and 3D printing; code review; then image generation after a design decision, and a pack-or-skip decision for estimation, research, scheduling-time and backlog-management (roadmap milestone 4)",
+      "scope": "Packs for the capability areas of the index (docs/test-index.md), such as coding, embedded, logic and math, Italian quality, CAD and 3D printing, aircraft design, code review, and image and mesh generation; an area still at 0 cases gets a pack or a recorded skip",
       "acceptance": "Each pack has regression and holdout splits, a deterministic grader proven by fixtures, an area from the index taxonomy, an index entry and a tagged release; each remaining area has a pack record or a recorded skip. Recorded skips: backlog-management and live web research (decisions/remaining-areas.md)"
     },
     {
