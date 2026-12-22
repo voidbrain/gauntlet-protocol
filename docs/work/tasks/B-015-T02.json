@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "B-015-T02",
+  "parent": "B-015",
+  "title": "Scout uses totalFileSize whenever the weights are packed, failing test first",
+  "goal": "A packed build outside the named formats gets its real size",
+  "status": "planned",
+  "acceptance": [
+    "Found by the review of #242 (2026-12-22): formats outside FP8, NVFP4, AWQ and GPTQ are still sized from a parameter count that packing makes too small: an AutoRound int4 build reads 8.0 GB, not 43.5; an MLX 4-bit 30B reads 3.4, not 17.8. Also affected: MLX 8-bit, W4A16, bnb-4bit and MXFP8. The scout takes totalFileSize as the exact size whenever the weights are packed, told from the listing and not from a list of names; a failing test first with one live-shaped row per format, and a plain BF16 build keeps its Q4 estimate"
+  ],
+  "dependsOn": [
+    "B-015-T01"
+  ],
+  "resources": [
+    "src/scout.ts",
+    "test/scout.test.ts",
+    "docs/PROTOCOL.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 248,
+      "note": "recorded (review of #242)"
+    }
+  ],
+  "areas": [
+    "runner-and-tools"
+  ]
+}

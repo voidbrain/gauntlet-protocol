@@ -60,6 +60,27 @@ caffeinate -dimsu -- gauntlet night-run \
   --allow-models
 ```
 
+To start it at 01:00 unattended, generate the launcher from the checkout's root; never write one by hand (B-016):
+
+```bash
+export NIGHT_DIR="$PWD/night-out"
+npm run -s new -- night --name gauntlet --repo "$PWD" --start 01:00 --deadline 06:00 \
+  --cleanup true --log "$NIGHT_DIR/launch.log" --stage night-run --minutes 240 \
+  --run 'echo "commit $(git rev-parse HEAD)" && npm ci --prefer-offline && npm run build && node bin/gauntlet.mjs night-run --plan "$NIGHT_DIR/night-plan.json" --out-dir "$NIGHT_DIR" --execute --allow-models' \
+  > "$NIGHT_DIR/launch.sh"
+nohup bash "$NIGHT_DIR/launch.sh" > /dev/null 2>&1 &
+```
+
+It keeps the Mac awake and makes its own worktree from `origin/main` when the night starts, so no earlier cleanup can remove it. That can be a newer commit than the one the plan was made on: `launch.log` names it (`commit <hash>`).
+
+In the morning `launch.log` must have the line `end night-run: exit 0`: at least one stage passed and none failed. Stages can still have been skipped, so read the summary too (section 3). Any other code is a failed night, and `stop: no fresh worktree` means nothing ran.
+
+The night leaves its worktree behind. Once the summary is read (the reports are in `night-out`, not in the worktree), remove it from the checkout's root; git refuses if it holds changes:
+
+```bash
+git worktree remove "$(sed -n 's/.*; the worktree \(.*\) stays for review$/\1/p' night-out/launch.log | tail -1)"
+```
+
 What `night-run` enforces automatically:
 
 - Refuses to start if `"approved": true` is not set or `--execute` is omitted.
@@ -69,6 +90,7 @@ What `night-run` enforces automatically:
 - Chains stages on real exit status and validated stage report files (never log scraping).
 - Unloads Ollama (`keep_alive: 0`) or frees ComfyUI (`/free`) after every stage, including on failure.
 - Stops cleanly on a failed stage and marks remaining stages skipped.
+- Exits 1 when a stage failed or when no stage passed (for example, every stage was skipped).
 - Writes one report per stage plus `./night-out/night-run.json`; **never modifies `ledger.json`**.
 
 ---

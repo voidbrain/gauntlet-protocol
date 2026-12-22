@@ -4,7 +4,7 @@ Current work ledger, reviewed 22 December 2026 against main `1a93da7`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 10.75 h agent + 1.75 h owner across 15 open steps of 6 features and 2 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 11.75 h agent + 1.75 h owner across 18 open steps of 6 features and 3 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -52,42 +52,43 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
-### <a id="b-015"></a>[🐞 B-015](#top)
+### <a id="b-016"></a>[🐞 B-016](#top)
 
-**`gauntlet scout` misreads the size of GGUF repos and pre-quantized Hugging Face builds**
+**The night launcher logs exit=0 when the night did not run**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-015-T01 — Scout sizes Hugging Face builds from per-type parameters and file sizes, not a wrong total (Implemented; verification pending).
+💻 **→** Next: B-016-T01 — The guide's night launcher reports a missing checkout and a failed stage, failing test first (Implemented; verification pending).
 
 | | |
 |---|---|
-| **Issue** | The live scout for the 36 GB Mac on 2026-12-21 (F-040-T03) sized six of 40 Hugging Face rows wrongly against the public model API: GGUF repos whose `gguf.total` describes one small file (~0.0 GiB for a 35B model), a `safetensors.total` far below its per-type parameter counts, and NVFP4 builds whose 4-bit weights packed in U8 halve the count (~12.1 GiB against a 23.4 GB download). Those rows "fit" a machine they may not fit. |
-| **Reproduce** | `gauntlet scout --machines=<36 GB darwin arm64 profile> --limit=40 --json` on 2026-12-21, then `https://huggingface.co/api/models/<id>?expand[]=safetensors&expand[]=gguf` for the rows in the [evaluation page](evaluations/2026-12-21-scout-mac-36gb.md). |
-| **Check** | B-015-T01: recorded live-shaped rows as failing tests; pre-quantized builds sized from their file size, a wrong total replaced by the per-type sum, a near-zero GGUF size never fits; a live rerun recorded. |
+| **Issue** | The night of 2026-12-22 (F-036-T09) left no report, yet its launch.log ends with exit=0. The launcher was written by hand, outside Git: it did `cd <night worktree> && … night-run`, and the worktree was gone. The cd error went to no log, and the last line, `echo "$(date …) exit=$?"`, prints the exit code of date, not of the run. docs/guides/night-runs.md gives no launcher, although `npm run new -- night` already writes one that makes a fresh worktree when the night starts and logs each stage's own exit code. What removed the worktree is unknown. |
+| **Reproduce** | `bash -c 'cd /gone && true; echo "$(date) exit=$?"'` prints exit=0 |
+| **Check** | The launcher the guide gives, run with its checkout gone, exits 1 and logs the reason; with a failing stage it logs that stage's exit code (test/night-launcher.test.ts) |
 
 **Steps**
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-015-t01"></a>B-015-T01 — Scout sizes Hugging Face builds from per-type parameters and file sizes, not a wrong total | 1 h | 0 h | 1 h | Implemented; verification pending | runner-and-tools | PR #229 recorded from the F-040-T03 live scout run; PR #242 opened by NERV |
-| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="b-016-t01"></a>B-016-T01 — The guide's night launcher reports a missing checkout and a failed stage, failing test first | 0.5 h | 0 h | 0 h | Implemented; verification pending | runner-and-tools | PR #248 implemented |
+| 🟢 Small | <a id="b-016-t02"></a>B-016-T02 — night-run exits non-zero when no stage ran, failing test first | 0.5 h | 0 h | 0 h | Implemented; verification pending | runner-and-tools | PR #248 implemented |
+| 🟢 Small | **Total** | 1 h | 0 h (0 of 2 steps recorded) | 0 h | 0 of 2 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/B-015.md)
+[Full notes & evidence](work/records/B-016.md)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-015-T01: PR #229 recorded from the F-040-T03 live scout run; PR #242 opened by NERV. — |
+| PR / evidence | Steps: B-016-T01: PR #248 implemented · B-016-T02: PR #248 implemented. — |
 | Components | — |
 | Decisions | — |
-| Opened | 2026-12-21 |
+| Opened | 2026-12-22 |
 | Verification | Pending |
-| Reviewed | 2026-12-21 |
+| Reviewed | 2026-12-22 |
 
 </details>
 
@@ -113,7 +114,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
 |---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-036-t09"></a>F-036-T09 — Owner approves a first real night plan and reviews the morning report | 0.5 h | 0 h | 0.25 h agent + 0.5 h owner | Ready | runner-and-tools | 🤖 [🧑‍🔧](guides/night-runs.md#3-read-the-morning-summary-and-merge-reviewed-reports) | PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #247 closing sweep 2026-12-22 |
+| 🟢 Small | <a id="f-036-t09"></a>F-036-T09 — Owner approves a first real night plan and reviews the morning report | 0.5 h | 0 h | 0.25 h agent + 0.5 h owner | Ready | runner-and-tools | 🤖 [🧑‍🔧](guides/night-runs.md#3-read-the-morning-summary-and-merge-reviewed-reports) | PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #247 closing sweep 2026-12-22; PR #248 launcher (B-016) |
 | 🟢 Small | **Total** | 8.5 h | 0 h (0 of 9 steps recorded) | 0.25 h agent + 0.5 h owner | 8 of 9 completed | | | |
 
 <details><summary>Done steps (8)</summary>
@@ -138,12 +139,54 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-036-T01: PR #133 night lessons; PR #147 implemented and verified · F-036-T02: PR #147 implemented and verified · F-036-T03: PR #147 implemented and verified · F-036-T04: PR #147 implemented and verified · F-036-T05: PR #147 implemented and verified · F-036-T06: PR #133 night lessons; PR #147 implemented and verified · F-036-T07: PR #147 implemented and verified · F-036-T08: PR #147 implemented and verified · F-036-T09: PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #247 closing sweep 2026-12-22. — |
+| PR / evidence | Steps: F-036-T01: PR #133 night lessons; PR #147 implemented and verified · F-036-T02: PR #147 implemented and verified · F-036-T03: PR #147 implemented and verified · F-036-T04: PR #147 implemented and verified · F-036-T05: PR #147 implemented and verified · F-036-T06: PR #133 night lessons; PR #147 implemented and verified · F-036-T07: PR #147 implemented and verified · F-036-T08: PR #147 implemented and verified · F-036-T09: PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #247 closing sweep 2026-12-22; PR #248 launcher (B-016). — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-12-01 |
+
+</details>
+
+---
+
+### <a id="b-015"></a>[🐞 B-015](#top)
+
+**`gauntlet scout` misreads the size of GGUF repos and pre-quantized Hugging Face builds**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-015-T01 — Scout sizes Hugging Face builds from per-type parameters and file sizes, not a wrong total (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | The live scout for the 36 GB Mac on 2026-12-21 (F-040-T03) sized six of 40 Hugging Face rows wrongly against the public model API: GGUF repos whose `gguf.total` describes one small file (~0.0 GiB for a 35B model), a `safetensors.total` far below its per-type parameter counts, and NVFP4 builds whose 4-bit weights packed in U8 halve the count (~12.1 GiB against a 23.4 GB download). Those rows "fit" a machine they may not fit. |
+| **Reproduce** | `gauntlet scout --machines=<36 GB darwin arm64 profile> --limit=40 --json` on 2026-12-21, then `https://huggingface.co/api/models/<id>?expand[]=safetensors&expand[]=gguf` for the rows in the [evaluation page](evaluations/2026-12-21-scout-mac-36gb.md). |
+| **Check** | B-015-T01: recorded live-shaped rows as failing tests; pre-quantized builds sized from their file size, a wrong total replaced by the per-type sum, a near-zero GGUF size never fits; a live rerun recorded. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-015-t01"></a>B-015-T01 — Scout sizes Hugging Face builds from per-type parameters and file sizes, not a wrong total | 1 h | 0 h | 1 h | Implemented; verification pending | — | [B-015-T02](#b-015-t02) | runner-and-tools | PR #229 recorded from the F-040-T03 live scout run; PR #242 opened by NERV |
+| 🟢 Small | <a id="b-015-t02"></a>B-015-T02 — Scout uses totalFileSize whenever the weights are packed, failing test first | — | 0 h | 1 h | Planned | [B-015-T01](#b-015-t01) | — | runner-and-tools | PR #248 recorded (review of #242) |
+| 🟡 Medium | **Total** | 1 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 2 h | 0 of 2 completed | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-015.md) · [Notes](work/notes/B-015/)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-015-T01: PR #229 recorded from the F-040-T03 live scout run; PR #242 opened by NERV · B-015-T02: PR #248 recorded (review of #242). — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-21 |
+| Verification | Pending |
+| Reviewed | 2026-12-21 |
 
 </details>
 
