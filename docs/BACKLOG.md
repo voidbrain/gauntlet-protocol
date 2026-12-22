@@ -1,6 +1,6 @@
 # Gauntlet Protocol backlog
 
-Current work ledger, reviewed 21 December 2026 against main `12ee5ca`. Closing sweep #226, records only: #223 and #224 merged on green CI; F-042-T02 closed; B-010-T02, F-037-T03 and F-042-T01 kept implemented. No audit due.
+Current work ledger, reviewed 22 December 2026 against main `1a93da7`. Closing sweep #247, records only: #226 to #240 merged on green CI (trains #233, #238 and #239 included); no step closed; F-036-T09 back to ready because the night of 2026-12-22 did not run.
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
@@ -99,9 +99,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h agent + 0.5 h owner | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h agent + 0.5 h owner | — | — | 🤖 | 🧑‍🔧 | — |
 
-💻 **→** Next: F-036-T09 — Owner approves a first real night plan and reviews the morning report (Implemented; verification pending).
+💻 **→** Next: F-036-T09 — Owner approves a first real night plan and reviews the morning report (Ready).
 
 | | |
 |---|---|
@@ -113,7 +113,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
 |---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-036-t09"></a>F-036-T09 — Owner approves a first real night plan and reviews the morning report | 0.5 h | 0 h | 0.25 h agent + 0.5 h owner | Implemented; verification pending | runner-and-tools | 🤖 [🧑‍🔧](guides/night-runs.md#3-read-the-morning-summary-and-merge-reviewed-reports) | PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite |
+| 🟢 Small | <a id="f-036-t09"></a>F-036-T09 — Owner approves a first real night plan and reviews the morning report | 0.5 h | 0 h | 0.25 h agent + 0.5 h owner | Ready | runner-and-tools | 🤖 [🧑‍🔧](guides/night-runs.md#3-read-the-morning-summary-and-merge-reviewed-reports) | PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #247 closing sweep 2026-12-22 |
 | 🟢 Small | **Total** | 8.5 h | 0 h (0 of 9 steps recorded) | 0.25 h agent + 0.5 h owner | 8 of 9 completed | | | |
 
 <details><summary>Done steps (8)</summary>
@@ -138,7 +138,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-036-T01: PR #133 night lessons; PR #147 implemented and verified · F-036-T02: PR #147 implemented and verified · F-036-T03: PR #147 implemented and verified · F-036-T04: PR #147 implemented and verified · F-036-T05: PR #147 implemented and verified · F-036-T06: PR #133 night lessons; PR #147 implemented and verified · F-036-T07: PR #147 implemented and verified · F-036-T08: PR #147 implemented and verified · F-036-T09: PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite. — |
+| PR / evidence | Steps: F-036-T01: PR #133 night lessons; PR #147 implemented and verified · F-036-T02: PR #147 implemented and verified · F-036-T03: PR #147 implemented and verified · F-036-T04: PR #147 implemented and verified · F-036-T05: PR #147 implemented and verified · F-036-T06: PR #133 night lessons; PR #147 implemented and verified · F-036-T07: PR #147 implemented and verified · F-036-T08: PR #147 implemented and verified · F-036-T09: PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #247 closing sweep 2026-12-22. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -169,8 +169,8 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-037-t03"></a>F-037-T03 — Night run of the drone-part cases on local models | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | — | [F-037-T04](#f-037-t04), [F-037-T06](#f-037-t06) | packs | PR #139 plan; PR #197 drone-part run on four local models; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #231 owner answers 2026-12-21 |
-| 🟢 Small | <a id="f-037-t07"></a>F-037-T07 — Full-pack night run of the cad-3d pack on local models, for the ledger | 1 h | 0 h | 1 h | Ready | — | — | packs | PR #231 recorded from the owner's answer |
+| 🟢 Small | <a id="f-037-t03"></a>F-037-T03 — Night run of the drone-part cases on local models | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | — | [F-037-T04](#f-037-t04), [F-037-T06](#f-037-t06) | packs | PR #139 plan; PR #197 drone-part run on four local models; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #231 owner answers 2026-12-21; PR #247 closing sweep 2026-12-22 |
+| 🟢 Small | <a id="f-037-t07"></a>F-037-T07 — Full-pack night run of the cad-3d pack on local models, for the ledger | 1 h | 0 h | 1 h | Ready | — | — | packs | PR #231 recorded from the owner's answer; PR #247 closing sweep 2026-12-22 |
 | 🟢 Small | <a id="f-037-t04"></a>F-037-T04 — Owner print check of the two best generated parts | — | 0 h | 0.5 h owner | Planned | [F-037-T03](#f-037-t03) | — | packs | PR #139 plan; PR #198 swap assumption |
 | 🟢 Small | <a id="f-037-t06"></a>F-037-T06 — Evaluate whether the owner's printed AOS 5 STLs are useful as references for the drone-part cases | — | 0 h | 0.5 h | Planned | [F-037-T03](#f-037-t03), `blueprints:F-001-T10` | — | packs | PR #198 recorded; PR #208 queue GBP: still blocked; PR #222 recorded |
 | 🟡 Medium | **Total** | 4.25 h (4 of 7 steps) | 0 h (0 of 7 steps recorded) | 2.25 h agent + 0.5 h owner | 3 of 7 completed | | | | |
@@ -192,7 +192,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-037-T01: PR #139 plan; PR #148 cad-3d drone-part design · F-037-T02: PR #139 plan; PR #148 cad-3d v1.1 drone cases and geometric grader · F-037-T03: PR #139 plan; PR #197 drone-part run on four local models; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #231 owner answers 2026-12-21 · F-037-T04: PR #139 plan; PR #198 swap assumption · F-037-T05: PR #197 opened by the F-037-T03 run; PR #202 implemented; awaiting CI; PR #221 closing sweep 2026-12-16 · F-037-T06: PR #198 recorded; PR #208 queue GBP: still blocked; PR #222 recorded · F-037-T07: PR #231 recorded from the owner's answer. — |
+| PR / evidence | Steps: F-037-T01: PR #139 plan; PR #148 cad-3d drone-part design · F-037-T02: PR #139 plan; PR #148 cad-3d v1.1 drone cases and geometric grader · F-037-T03: PR #139 plan; PR #197 drone-part run on four local models; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #231 owner answers 2026-12-21; PR #247 closing sweep 2026-12-22 · F-037-T04: PR #139 plan; PR #198 swap assumption · F-037-T05: PR #197 opened by the F-037-T03 run; PR #202 implemented; awaiting CI; PR #221 closing sweep 2026-12-16 · F-037-T06: PR #198 recorded; PR #208 queue GBP: still blocked; PR #222 recorded · F-037-T07: PR #231 recorded from the owner's answer; PR #247 closing sweep 2026-12-22. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-28 |
@@ -278,7 +278,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-039-t05"></a>F-039-T05 — Night run of the aero pack on local models | 0.75 h | 0 h | 0.75 h | Ready | — | [F-039-T06](#f-039-t06) | packs | 🤖 | PR #139 plan; PR #231 owner answers 2026-12-21; PR #236 night of 2026-12-22, four models |
+| 🟢 Small | <a id="f-039-t05"></a>F-039-T05 — Night run of the aero pack on local models | 0.75 h | 0 h | 0.75 h | Ready | — | [F-039-T06](#f-039-t06) | packs | 🤖 | PR #139 plan; PR #231 owner answers 2026-12-21; PR #236 night of 2026-12-22, four models; PR #247 closing sweep 2026-12-22 |
 | 🟢 Small | <a id="f-039-t06"></a>F-039-T06 — Results summary: which model to trust for which calculation | 0.75 h | 0 h | 0.75 h | Planned | [F-039-T05](#f-039-t05) | — | packs | ⏳ 🤖 | PR #139 plan |
 | 🟡 Medium | **Total** | 6 h (5 of 6 steps) | 0 h (0 of 6 steps recorded) | 1.5 h | 4 of 6 completed | | | | | |
 
@@ -300,7 +300,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-039-T01: PR #139 plan; PR #148 aero-design.md design · F-039-T02: PR #139 plan; PR #148 numeric tolerance grader and aero calculator · F-039-T03: PR #139 plan; PR #148 aero-design-v1 pack and NACA rib cases · F-039-T04: PR #139 plan; PR #231 owner answers 2026-12-21 · F-039-T05: PR #139 plan; PR #231 owner answers 2026-12-21; PR #236 night of 2026-12-22, four models · F-039-T06: PR #139 plan. — |
+| PR / evidence | Steps: F-039-T01: PR #139 plan; PR #148 aero-design.md design · F-039-T02: PR #139 plan; PR #148 numeric tolerance grader and aero calculator · F-039-T03: PR #139 plan; PR #148 aero-design-v1 pack and NACA rib cases · F-039-T04: PR #139 plan; PR #231 owner answers 2026-12-21 · F-039-T05: PR #139 plan; PR #231 owner answers 2026-12-21; PR #236 night of 2026-12-22, four models; PR #247 closing sweep 2026-12-22 · F-039-T06: PR #139 plan. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-28 |
