@@ -1,56 +1,15 @@
 # Gauntlet Protocol backlog
 
-Current work ledger, reviewed 22 December 2026 against main `1a93da7`. Closing sweep #247, records only: #226 to #240 merged on green CI (trains #233, #238 and #239 included); no step closed; F-036-T09 back to ready because the night of 2026-12-22 did not run.
+Current work ledger, reviewed 22 December 2026 against main `f6d4073`. Closing sweep #254, with the fix of B-015-T03: B-014 and B-016 closed and archived, B-015-T01 and B-015-T02 closed, B-015-T03 recorded and implemented; five waits written only in text made readable. CI green on #242, #244, #246 to #248 and #250 to #252, and on main.
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 12.75 h agent + 1.75 h owner across 20 open steps of 7 features and 4 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 12 h agent + 1.75 h owner across 16 open steps of 7 features and 2 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
 
 Bugs (B-) and features (F-) in one list, most urgent first.
-
-### <a id="b-014"></a>[🐞 B-014](#top)
-
-**`gauntlet scout` finds no sized Ollama entry: the library page markup changed**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-014-T01 — Scout reads the current Ollama library markup: size tags, update date and downloads (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | The live scout for the 36 GB Mac on 2026-12-21 (F-040-T03) listed no Ollama entry with a size or a date: the Ollama search page no longer carries the `x-test-size` and `x-test-updated` spans `parseOllamaLibraryHtml` reads. Every Ollama candidate is "size unknown", fits no machine and ranks below every Hugging Face row, so a `--limit` run shows none. |
-| **Reproduce** | `gauntlet scout --machines=<36 GB darwin arm64 profile> --sources=ollama --json` on 2026-12-21: 20 candidates, all `sizeBasis: unknown`, `releasedAt: null`, no fitting machine. |
-| **Check** | B-014-T01: a recorded fragment of the current markup parses to a date and downloads, sizes come from the listing or a bounded model-page read, and a live rerun lists sized Ollama entries. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-014-t01"></a>B-014-T01 — Scout reads the current Ollama library markup: size tags, update date and downloads | 1 h | 0 h | 0 h | Implemented; verification pending | runner-and-tools | PR #229 recorded from the F-040-T03 live scout run; PR #244 opened by NERV; PR #251 implemented: sizes from the model pages |
-| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-014.md) · [Notes](work/notes/B-014/)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-014-T01: PR #229 recorded from the F-040-T03 live scout run; PR #244 opened by NERV; PR #251 implemented: sizes from the model pages. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-21 |
-| Verification | Pending |
-| Reviewed | 2026-12-21 |
-
-</details>
-
----
 
 ### <a id="b-015"></a>[🐞 B-015](#top)
 
@@ -58,9 +17,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-015-T01 — Scout sizes Hugging Face builds from per-type parameters and file sizes, not a wrong total (Implemented; verification pending).
+💻 **→** Next: B-015-T03 — Scout sizes a GGUF repo from its own model files, failing test first (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -70,11 +29,19 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-015-t01"></a>B-015-T01 — Scout sizes Hugging Face builds from per-type parameters and file sizes, not a wrong total | 1 h | 0 h | 1 h | Implemented; verification pending | — | [B-015-T02](#b-015-t02) | runner-and-tools | PR #229 recorded from the F-040-T03 live scout run; PR #242 opened by NERV |
-| 🟢 Small | <a id="b-015-t02"></a>B-015-T02 — Scout uses totalFileSize whenever the weights are packed, failing test first | 1 h | 0 h | 0 h | Implemented; verification pending | [B-015-T01](#b-015-t01) | — | runner-and-tools | PR #248 recorded (review of #242); PR #250 implemented |
-| 🟢 Small | **Total** | 2 h | 0 h (0 of 2 steps recorded) | 1 h | 0 of 2 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-015-t03"></a>B-015-T03 — Scout sizes a GGUF repo from its own model files, failing test first | 1.5 h | 0 h | 0.25 h | Implemented; verification pending | runner-and-tools | PR #254 recorded and implemented |
+| 🟢 Small | **Total** | 3.5 h | 0 h (0 of 3 steps recorded) | 0.25 h | 2 of 3 completed | | |
+
+<details><summary>Done steps (2)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-015-t01"></a>B-015-T01 — Scout sizes Hugging Face builds from per-type parameters and file sizes, not a wrong total | 1 h | 0 h | Completed | PR #229 recorded from the F-040-T03 live scout run; PR #242 opened by NERV; PR #254 closing sweep 2026-12-22 |
+| — | <a id="b-015-t02"></a>B-015-T02 — Scout uses totalFileSize whenever the weights are packed, failing test first | 1 h | 0 h | Completed | PR #248 recorded (review of #242); PR #250 implemented; PR #254 closing sweep 2026-12-22 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -83,52 +50,63 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-015-T01: PR #229 recorded from the F-040-T03 live scout run; PR #242 opened by NERV · B-015-T02: PR #248 recorded (review of #242); PR #250 implemented. — |
+| PR / evidence | Steps: B-015-T01: PR #229 recorded from the F-040-T03 live scout run; PR #242 opened by NERV; PR #254 closing sweep 2026-12-22 · B-015-T02: PR #248 recorded (review of #242); PR #250 implemented; PR #254 closing sweep 2026-12-22 · B-015-T03: PR #254 recorded and implemented. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-21 |
 | Verification | Pending |
-| Reviewed | 2026-12-21 |
+| Reviewed | 2026-12-22 |
 
 </details>
 
 ---
 
-### <a id="b-016"></a>[🐞 B-016](#top)
+### <a id="f-039"></a>[✨ F-039](#top)
 
-**The night launcher logs exit=0 when the night did not run**
+**aero-design-v1: fixed-wing and solar UAV design calculations**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+| 🟣 Blocked | ◻️ P3 | 🟡 Medium | 1.75 h | — | [F-036-T09](#f-036-t09), [F-037-T07](#f-037-t07) | 🤖 | — | — |
 
-💻 **→** Next: B-016-T01 — The guide's night launcher reports a missing checkout and a failed stage, failing test first (Implemented; verification pending).
+💻 **→** Next: F-039-T05 — Night run of the aero pack on local models (Planned).
 
 | | |
 |---|---|
-| **Issue** | The night of 2026-12-22 (F-036-T09) left no report, yet its launch.log ends with exit=0. The launcher was written by hand, outside Git: it did `cd <night worktree> && … night-run`, and the worktree was gone. The cd error went to no log, and the last line, `echo "$(date …) exit=$?"`, prints the exit code of date, not of the run. docs/guides/night-runs.md gives no launcher, although `npm run new -- night` already writes one that makes a fresh worktree when the night starts and logs each stage's own exit code. What removed the worktree is unknown. |
-| **Reproduce** | `bash -c 'cd /gone && true; echo "$(date) exit=$?"'` prints exit=0 |
-| **Check** | The launcher the guide gives, run with its checkout gone, exits 1 and logs the reason; with a failing stage it logs that stage's exit code (test/night-launcher.test.ts) |
+| **Issue** | No pack measures whether a model can do the physics of a small autonomous fixed-wing aircraft, including solar ones: sizing ratios, stability and energy balance. The owner wants to use local models for that design work, so wrong numbers must be caught. |
+| **Reproduce** | The index has no case that grades a numeric engineering calculation against a reference within a tolerance. |
+| **Check** | A design decision, a deterministic reference calculator and grader (answers as structured JSON numbers, each within a stated tolerance), and examples/aero-design-v1.json: wing area, span, aspect ratio, mean aerodynamic chord and wing loading; stall and cruise speed from a lift coefficient; Reynolds number; centre of gravity, neutral point and static margin; horizontal and vertical tail volume coefficients; drag polar, required power and thrust-to-weight; battery endurance and range; solar energy balance (panel area and efficiency, irradiance by latitude and season, MPPT and storage for the night); plus wing rib and spar geometry cases reusing the cad-3d grader; a night run recorded and an owner review of realism. |
 
-**Steps**
+**Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-016-t01"></a>B-016-T01 — The guide's night launcher reports a missing checkout and a failed stage, failing test first | 0.5 h | 0 h | 0 h | Implemented; verification pending | runner-and-tools | PR #248 implemented |
-| 🟢 Small | <a id="b-016-t02"></a>B-016-T02 — night-run exits non-zero when no stage ran, failing test first | 0.5 h | 0 h | 0 h | Implemented; verification pending | runner-and-tools | PR #248 implemented |
-| 🟢 Small | **Total** | 1 h | 0 h (0 of 2 steps recorded) | 0 h | 0 of 2 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-039-t05"></a>F-039-T05 — Night run of the aero pack on local models | 1 h | 0 h | 1 h | Planned | — | [F-036-T09](#f-036-t09), [F-037-T07](#f-037-t07), [F-039-T06](#f-039-t06) | packs | 🤖 | PR #139 plan; PR #231 owner answers 2026-12-21; PR #236 night of 2026-12-22, four models; PR #247 closing sweep 2026-12-22; PR #254 starting and timing the night moved here |
+| 🟢 Small | <a id="f-039-t06"></a>F-039-T06 — Results summary: which model to trust for which calculation | 0.75 h | 0 h | 0.75 h | Planned | [F-039-T05](#f-039-t05) | — | packs | ⏳ 🤖 | PR #139 plan |
+| 🟡 Medium | **Total** | 6.25 h (5 of 6 steps) | 0 h (0 of 6 steps recorded) | 1.75 h | 4 of 6 completed | | | | | |
+
+<details><summary>Done steps (4)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-039-t01"></a>F-039-T01 — Design: case families, reference formulas and tolerances | 1 h | 0 h | Completed | PR #139 plan; PR #148 aero-design.md design |
+| — | <a id="f-039-t02"></a>F-039-T02 — Reference calculator and numeric grader with fixtures | 2 h | 0 h | Completed | PR #139 plan; PR #148 numeric tolerance grader and aero calculator |
+| — | <a id="f-039-t03"></a>F-039-T03 — Cases: about twelve numeric and three geometry cases | 1.5 h | 0 h | Completed | PR #139 plan; PR #148 aero-design-v1 pack and NACA rib cases |
+| — | <a id="f-039-t04"></a>F-039-T04 — Owner review of the case set's realism | — | 0 h | Completed | PR #139 plan; PR #231 owner answers 2026-12-21 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/B-016.md)
+[Full notes & evidence](work/records/F-039.md)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-016-T01: PR #248 implemented · B-016-T02: PR #248 implemented. — |
+| PR / evidence | Steps: F-039-T01: PR #139 plan; PR #148 aero-design.md design · F-039-T02: PR #139 plan; PR #148 numeric tolerance grader and aero calculator · F-039-T03: PR #139 plan; PR #148 aero-design-v1 pack and NACA rib cases · F-039-T04: PR #139 plan; PR #231 owner answers 2026-12-21 · F-039-T05: PR #139 plan; PR #231 owner answers 2026-12-21; PR #236 night of 2026-12-22, four models; PR #247 closing sweep 2026-12-22; PR #254 starting and timing the night moved here · F-039-T06: PR #139 plan. — |
 | Components | — |
 | Decisions | — |
-| Opened | 2026-12-22 |
+| Opened | 2026-11-28 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
 
@@ -142,9 +120,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h agent + 0.5 h owner | — | — | 🤖 | 🧑‍🔧 | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h owner | [F-039-T05](#f-039-t05) | — | — | ⏳ 🧑‍🔧 | — |
 
-💻 **→** Next: F-036-T09 — Owner approves a first real night plan and reviews the morning report (Ready).
+💻 **→** Next: F-036-T09 — Owner approves a first real night plan and reviews the morning report (Planned).
 
 | | |
 |---|---|
@@ -154,10 +132,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
-|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-036-t09"></a>F-036-T09 — Owner approves a first real night plan and reviews the morning report | 0.5 h | 0 h | 0.25 h agent + 0.5 h owner | Ready | runner-and-tools | 🤖 [🧑‍🔧](guides/night-runs.md#3-read-the-morning-summary-and-merge-reviewed-reports) | PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #247 closing sweep 2026-12-22; PR #248 launcher (B-016) |
-| 🟢 Small | **Total** | 8.5 h | 0 h (0 of 9 steps recorded) | 0.25 h agent + 0.5 h owner | 8 of 9 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-036-t09"></a>F-036-T09 — Owner approves a first real night plan and reviews the morning report | 0.5 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-039-T05](#f-039-t05) | — | runner-and-tools | ⏳ 🧑‍🔧 | PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #247 closing sweep 2026-12-22; PR #248 launcher (B-016); PR #254 waits for the night run |
+| 🟢 Small | **Total** | 8.5 h | 0 h (0 of 9 steps recorded) | 0.5 h owner | 8 of 9 completed | | | | | |
 
 <details><summary>Done steps (8)</summary>
 
@@ -181,12 +159,12 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-036-T01: PR #133 night lessons; PR #147 implemented and verified · F-036-T02: PR #147 implemented and verified · F-036-T03: PR #147 implemented and verified · F-036-T04: PR #147 implemented and verified · F-036-T05: PR #147 implemented and verified · F-036-T06: PR #133 night lessons; PR #147 implemented and verified · F-036-T07: PR #147 implemented and verified · F-036-T08: PR #147 implemented and verified · F-036-T09: PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #247 closing sweep 2026-12-22; PR #248 launcher (B-016). — |
+| PR / evidence | Steps: F-036-T01: PR #133 night lessons; PR #147 implemented and verified · F-036-T02: PR #147 implemented and verified · F-036-T03: PR #147 implemented and verified · F-036-T04: PR #147 implemented and verified · F-036-T05: PR #147 implemented and verified · F-036-T06: PR #133 night lessons; PR #147 implemented and verified · F-036-T07: PR #147 implemented and verified · F-036-T08: PR #147 implemented and verified · F-036-T09: PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #247 closing sweep 2026-12-22; PR #248 launcher (B-016); PR #254 waits for the night run. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
 | Verification | Pending |
-| Reviewed | 2026-12-01 |
+| Reviewed | 2026-12-22 |
 
 </details>
 
@@ -280,7 +258,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2.25 h agent + 0.5 h owner | `blueprints:F-001-T10` | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 2.25 h agent + 0.5 h owner | [F-039-T05](#f-039-t05), `blueprints:F-001-T10` | — | 🤖 | — | — |
 
 💻 **→** Next: F-037-T03 — Night run of the drone-part cases on local models (Implemented; verification pending).
 
@@ -295,9 +273,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-037-t03"></a>F-037-T03 — Night run of the drone-part cases on local models | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | — | [F-037-T04](#f-037-t04), [F-037-T06](#f-037-t06) | packs | PR #139 plan; PR #197 drone-part run on four local models; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #231 owner answers 2026-12-21; PR #247 closing sweep 2026-12-22 |
-| 🟢 Small | <a id="f-037-t07"></a>F-037-T07 — Full-pack night run of the cad-3d pack on local models, for the ledger | 1 h | 0 h | 1 h | Ready | — | — | packs | PR #231 recorded from the owner's answer; PR #247 closing sweep 2026-12-22 |
 | 🟢 Small | <a id="f-037-t04"></a>F-037-T04 — Owner print check of the two best generated parts | — | 0 h | 0.5 h owner | Planned | [F-037-T03](#f-037-t03) | — | packs | PR #139 plan; PR #198 swap assumption |
 | 🟢 Small | <a id="f-037-t06"></a>F-037-T06 — Evaluate whether the owner's printed AOS 5 STLs are useful as references for the drone-part cases | — | 0 h | 0.5 h | Planned | [F-037-T03](#f-037-t03), `blueprints:F-001-T10` | — | packs | PR #198 recorded; PR #208 queue GBP: still blocked; PR #222 recorded |
+| 🟢 Small | <a id="f-037-t07"></a>F-037-T07 — Full-pack night run of the cad-3d pack on local models, for the ledger | 1 h | 0 h | 1 h | Planned | [F-039-T05](#f-039-t05) | — | packs | PR #231 recorded from the owner's answer; PR #247 closing sweep 2026-12-22; PR #254 after F-039-T05; planned until Docker is up |
 | 🟡 Medium | **Total** | 4.25 h (4 of 7 steps) | 0 h (0 of 7 steps recorded) | 2.25 h agent + 0.5 h owner | 3 of 7 completed | | | | |
 
 <details><summary>Done steps (3)</summary>
@@ -317,162 +295,12 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-037-T01: PR #139 plan; PR #148 cad-3d drone-part design · F-037-T02: PR #139 plan; PR #148 cad-3d v1.1 drone cases and geometric grader · F-037-T03: PR #139 plan; PR #197 drone-part run on four local models; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #231 owner answers 2026-12-21; PR #247 closing sweep 2026-12-22 · F-037-T04: PR #139 plan; PR #198 swap assumption · F-037-T05: PR #197 opened by the F-037-T03 run; PR #202 implemented; awaiting CI; PR #221 closing sweep 2026-12-16 · F-037-T06: PR #198 recorded; PR #208 queue GBP: still blocked; PR #222 recorded · F-037-T07: PR #231 recorded from the owner's answer; PR #247 closing sweep 2026-12-22. — |
+| PR / evidence | Steps: F-037-T01: PR #139 plan; PR #148 cad-3d drone-part design · F-037-T02: PR #139 plan; PR #148 cad-3d v1.1 drone cases and geometric grader · F-037-T03: PR #139 plan; PR #197 drone-part run on four local models; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #231 owner answers 2026-12-21; PR #247 closing sweep 2026-12-22 · F-037-T04: PR #139 plan; PR #198 swap assumption · F-037-T05: PR #197 opened by the F-037-T03 run; PR #202 implemented; awaiting CI; PR #221 closing sweep 2026-12-16 · F-037-T06: PR #198 recorded; PR #208 queue GBP: still blocked; PR #222 recorded · F-037-T07: PR #231 recorded from the owner's answer; PR #247 closing sweep 2026-12-22; PR #254 after F-039-T05; planned until Docker is up. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-28 |
 | Verification | Pending |
-| Reviewed | 2026-11-28 |
-
-</details>
-
----
-
-### <a id="f-038"></a>[✨ F-038](#top)
-
-**mesh-generation-v1: image and text to 3D mesh pack**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.25 h agent + 0.5 h owner | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-038-T02 — Agent: install the chosen image-to-3D generator and run one example (Ready).
-
-| | |
-|---|---|
-| **Issue** | No pack measures image-to-3D or text-to-3D generators (for example TRELLIS.2 or Hunyuan3D 2.1 running locally through ComfyUI). The owner wants game and web assets (avatars, props) and organic printable shapes (for example a drone canopy); quality today is judged by eye only. |
-| **Reproduce** | The index maps no case to mesh generation; F-021 covers 2D images only. |
-| **Check** | A recorded design decision (runtime, generators, grader), then a runner and grader as decided and examples/mesh-generation-v1.json: valid glTF/GLB with a texture, a closed mesh where the case asks for printing, triangle count and file size within a stated web/game budget, silhouette agreement with the input image from the same view, size after scaling, and the F-021 vision judge for appearance; text-to-3D as text-to-image then image-to-3D; a night run recorded and an owner visual review. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
-|---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-038-t02"></a>F-038-T02 — Agent: install the chosen image-to-3D generator and run one example | 0.5 h | 0 h | 0.5 h | Ready | — | [F-038-T05](#f-038-t05) | packs | 🤖 | PR #139 plan; PR #159 owner check became agent work; PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #240 DINOv3 access: convnext accepted, vitl16 open |
-| 🟢 Small | <a id="f-038-t05"></a>F-038-T05 — Night run of the mesh pack | 0.75 h | 0 h | 0.75 h | Planned | [F-038-T02](#f-038-t02) | [F-038-T06](#f-038-t06) | packs | ⏳ 🤖 | PR #139 plan |
-| 🟢 Small | <a id="f-038-t06"></a>F-038-T06 — Owner visual review of generated meshes | — | 0 h | 0.5 h owner | Planned | [F-038-T05](#f-038-t05) | — | packs | ⏳ 🤖 | PR #139 plan |
-| 🟡 Medium | **Total** | 7.75 h (6 of 8 steps) | 0 h (0 of 8 steps recorded) | 1.25 h agent + 0.5 h owner | 5 of 8 completed | | | | | |
-
-<details><summary>Done steps (5)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-038-t01"></a>F-038-T01 — Design: runtime, generators and mesh grader | 1 h | 0 h | Completed | PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval; PR #211 decision recorded |
-| — | <a id="f-038-t03"></a>F-038-T03 — Runner and deterministic mesh grader with fixtures | 2.5 h | 0 h | Completed | PR #139 plan; PR #211 queue GA2: runner and deterministic grader; PR #220 derived closing 2026-12-16 |
-| — | <a id="f-038-t04"></a>F-038-T04 — Cases: avatars, props and printable organic shapes | 1 h | 0 h | Completed | PR #139 plan; PR #211 queue GA2: cases; PR #220 derived closing 2026-12-16 |
-| — | <a id="f-038-t07"></a>F-038-T07 — Owner approves the mesh-generation option and the D+V grader | — | 0 h | Completed | PR #171 added at the 13.1.1 reconcile from the record's Decision cue |
-| — | <a id="f-038-t08"></a>F-038-T08 — Appearance judge (V): render views and reuse the F-021 judge | 2 h | 0 h | Completed | PR #211 follow-up recorded; PR #217 queue GA3: appearance judge; PR #220 derived closing 2026-12-16 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-038.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-038-T01: PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval; PR #211 decision recorded · F-038-T02: PR #139 plan; PR #159 owner check became agent work; PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #240 DINOv3 access: convnext accepted, vitl16 open · F-038-T03: PR #139 plan; PR #211 queue GA2: runner and deterministic grader; PR #220 derived closing 2026-12-16 · F-038-T04: PR #139 plan; PR #211 queue GA2: cases; PR #220 derived closing 2026-12-16 · F-038-T05: PR #139 plan · F-038-T06: PR #139 plan · F-038-T07: PR #171 added at the 13.1.1 reconcile from the record's Decision cue · F-038-T08: PR #211 follow-up recorded; PR #217 queue GA3: appearance judge; PR #220 derived closing 2026-12-16. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-28 |
-| Verification | Pending |
-| Reviewed | 2026-11-28 |
-
-</details>
-
----
-
-### <a id="f-039"></a>[✨ F-039](#top)
-
-**aero-design-v1: fixed-wing and solar UAV design calculations**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-039-T05 — Night run of the aero pack on local models (Ready).
-
-| | |
-|---|---|
-| **Issue** | No pack measures whether a model can do the physics of a small autonomous fixed-wing aircraft, including solar ones: sizing ratios, stability and energy balance. The owner wants to use local models for that design work, so wrong numbers must be caught. |
-| **Reproduce** | The index has no case that grades a numeric engineering calculation against a reference within a tolerance. |
-| **Check** | A design decision, a deterministic reference calculator and grader (answers as structured JSON numbers, each within a stated tolerance), and examples/aero-design-v1.json: wing area, span, aspect ratio, mean aerodynamic chord and wing loading; stall and cruise speed from a lift coefficient; Reynolds number; centre of gravity, neutral point and static margin; horizontal and vertical tail volume coefficients; drag polar, required power and thrust-to-weight; battery endurance and range; solar energy balance (panel area and efficiency, irradiance by latitude and season, MPPT and storage for the night); plus wing rib and spar geometry cases reusing the cad-3d grader; a night run recorded and an owner review of realism. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
-|---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-039-t05"></a>F-039-T05 — Night run of the aero pack on local models | 0.75 h | 0 h | 0.75 h | Ready | — | [F-039-T06](#f-039-t06) | packs | 🤖 | PR #139 plan; PR #231 owner answers 2026-12-21; PR #236 night of 2026-12-22, four models; PR #247 closing sweep 2026-12-22 |
-| 🟢 Small | <a id="f-039-t06"></a>F-039-T06 — Results summary: which model to trust for which calculation | 0.75 h | 0 h | 0.75 h | Planned | [F-039-T05](#f-039-t05) | — | packs | ⏳ 🤖 | PR #139 plan |
-| 🟡 Medium | **Total** | 6 h (5 of 6 steps) | 0 h (0 of 6 steps recorded) | 1.5 h | 4 of 6 completed | | | | | |
-
-<details><summary>Done steps (4)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-039-t01"></a>F-039-T01 — Design: case families, reference formulas and tolerances | 1 h | 0 h | Completed | PR #139 plan; PR #148 aero-design.md design |
-| — | <a id="f-039-t02"></a>F-039-T02 — Reference calculator and numeric grader with fixtures | 2 h | 0 h | Completed | PR #139 plan; PR #148 numeric tolerance grader and aero calculator |
-| — | <a id="f-039-t03"></a>F-039-T03 — Cases: about twelve numeric and three geometry cases | 1.5 h | 0 h | Completed | PR #139 plan; PR #148 aero-design-v1 pack and NACA rib cases |
-| — | <a id="f-039-t04"></a>F-039-T04 — Owner review of the case set's realism | — | 0 h | Completed | PR #139 plan; PR #231 owner answers 2026-12-21 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-039.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-039-T01: PR #139 plan; PR #148 aero-design.md design · F-039-T02: PR #139 plan; PR #148 numeric tolerance grader and aero calculator · F-039-T03: PR #139 plan; PR #148 aero-design-v1 pack and NACA rib cases · F-039-T04: PR #139 plan; PR #231 owner answers 2026-12-21 · F-039-T05: PR #139 plan; PR #231 owner answers 2026-12-21; PR #236 night of 2026-12-22, four models; PR #247 closing sweep 2026-12-22 · F-039-T06: PR #139 plan. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-28 |
-| Verification | Pending |
-| Reviewed | 2026-11-28 |
-
-</details>
-
----
-
-### <a id="f-041"></a>[✨ F-041](#top)
-
-**Evaluate FreeHand, a minimal agent harness, against Claude Code**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 3.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-041-T02 — Isolate FreeHand for the evaluation: a throwaway container that reaches only the local model (Planned).
-
-| | |
-|---|---|
-| **Issue** | Owner 2026-12-09 in a 𖣂 NERV session, on [FreeHand](https://microsoft.github.io/FreeHand/) (Microsoft Research, MIT, alpha, December 2026): "Gauntlet evaluation ok". FreeHand gives a model one bash tool, a prompt of about 200 words and control of its own context; its paper ([arXiv 2612.02442](https://arxiv.org/abs/2612.02442)) reports that it beats first-party harnesses with frontier models but not with weaker ones. No Gauntlet run compares harnesses today, only models. |
-| **Reproduce** | The Gauntlet ledger has no entry that runs the same case under two harnesses. |
-| **Check** | F-041-T01: the same 3 to 5 Gauntlet cases run under FreeHand and Claude Code, with one hosted and one local model, in disposable folders; results in the ledger and a short report in docs/ that also says what EvalOpt and SkillOpt offer Gauntlet's judging and 🦺 Harness skills (proposals only). |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-041-t02"></a>F-041-T02 — Isolate FreeHand for the evaluation: a throwaway container that reaches only the local model | 1.5 h | 0 h | 1.5 h | Planned | — | [F-041-T01](#f-041-t01) | runner-and-tools | PR #236 recorded |
-| 🟡 Medium | <a id="f-041-t01"></a>F-041-T01 — Evaluate FreeHand against Claude Code on Gauntlet cases, and read EvalOpt and SkillOpt | 2 h | 0 h | 2 h | Planned | [F-041-T02](#f-041-t02) | — | runner-and-tools | PR #165 recorded; PR #205 queue G: reading part; runs pending; PR #231 owner answers 2026-12-21; PR #236 isolation first: F-041-T02 |
-| 🟡 Medium | **Total** | 3.5 h | 0 h (0 of 2 steps recorded) | 3.5 h | 0 of 2 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-041.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-041-T01: PR #165 recorded; PR #205 queue G: reading part; runs pending; PR #231 owner answers 2026-12-21; PR #236 isolation first: F-041-T02 · F-041-T02: PR #236 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-09 |
-| Verification | Pending |
-| Reviewed | 2026-12-09 |
+| Reviewed | 2026-12-22 |
 
 </details>
 
@@ -523,7 +351,104 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Decisions | — |
 | Opened | 2026-12-02 |
 | Verification | Pending |
-| Reviewed | 2026-12-02 |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="f-038"></a>[✨ F-038](#top)
+
+**mesh-generation-v1: image and text to 3D mesh pack**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟣 Blocked | ◻️ P3 | 🟡 Medium | 1.25 h agent + 0.5 h owner | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-038-T02 — Agent: install the chosen image-to-3D generator and run one example (Ready).
+
+| | |
+|---|---|
+| **Issue** | No pack measures image-to-3D or text-to-3D generators (for example TRELLIS.2 or Hunyuan3D 2.1 running locally through ComfyUI). The owner wants game and web assets (avatars, props) and organic printable shapes (for example a drone canopy); quality today is judged by eye only. |
+| **Reproduce** | The index maps no case to mesh generation; F-021 covers 2D images only. |
+| **Check** | A recorded design decision (runtime, generators, grader), then a runner and grader as decided and examples/mesh-generation-v1.json: valid glTF/GLB with a texture, a closed mesh where the case asks for printing, triangle count and file size within a stated web/game budget, silhouette agreement with the input image from the same view, size after scaling, and the F-021 vision judge for appearance; text-to-3D as text-to-image then image-to-3D; a night run recorded and an owner visual review. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-038-t02"></a>F-038-T02 — Agent: install the chosen image-to-3D generator and run one example | 0.5 h | 0 h | 0.5 h | Ready | — | [F-038-T05](#f-038-t05) | packs | 🤖 | PR #139 plan; PR #159 owner check became agent work; PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #240 DINOv3 access: convnext accepted, vitl16 open; PR #254 the wait made readable (hold) |
+| 🟢 Small | <a id="f-038-t05"></a>F-038-T05 — Night run of the mesh pack | 0.75 h | 0 h | 0.75 h | Planned | [F-038-T02](#f-038-t02) | [F-038-T06](#f-038-t06) | packs | ⏳ 🤖 | PR #139 plan |
+| 🟢 Small | <a id="f-038-t06"></a>F-038-T06 — Owner visual review of generated meshes | — | 0 h | 0.5 h owner | Planned | [F-038-T05](#f-038-t05) | — | packs | ⏳ 🤖 | PR #139 plan |
+| 🟡 Medium | **Total** | 7.75 h (6 of 8 steps) | 0 h (0 of 8 steps recorded) | 1.25 h agent + 0.5 h owner | 5 of 8 completed | | | | | |
+
+<details><summary>Done steps (5)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-038-t01"></a>F-038-T01 — Design: runtime, generators and mesh grader | 1 h | 0 h | Completed | PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval; PR #211 decision recorded |
+| — | <a id="f-038-t03"></a>F-038-T03 — Runner and deterministic mesh grader with fixtures | 2.5 h | 0 h | Completed | PR #139 plan; PR #211 queue GA2: runner and deterministic grader; PR #220 derived closing 2026-12-16 |
+| — | <a id="f-038-t04"></a>F-038-T04 — Cases: avatars, props and printable organic shapes | 1 h | 0 h | Completed | PR #139 plan; PR #211 queue GA2: cases; PR #220 derived closing 2026-12-16 |
+| — | <a id="f-038-t07"></a>F-038-T07 — Owner approves the mesh-generation option and the D+V grader | — | 0 h | Completed | PR #171 added at the 13.1.1 reconcile from the record's Decision cue |
+| — | <a id="f-038-t08"></a>F-038-T08 — Appearance judge (V): render views and reuse the F-021 judge | 2 h | 0 h | Completed | PR #211 follow-up recorded; PR #217 queue GA3: appearance judge; PR #220 derived closing 2026-12-16 |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-038.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-038-T01: PR #139 plan; PR #148 mesh-generation.md decision draft for owner approval; PR #211 decision recorded · F-038-T02: PR #139 plan; PR #159 owner check became agent work; PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #240 DINOv3 access: convnext accepted, vitl16 open; PR #254 the wait made readable (hold) · F-038-T03: PR #139 plan; PR #211 queue GA2: runner and deterministic grader; PR #220 derived closing 2026-12-16 · F-038-T04: PR #139 plan; PR #211 queue GA2: cases; PR #220 derived closing 2026-12-16 · F-038-T05: PR #139 plan · F-038-T06: PR #139 plan · F-038-T07: PR #171 added at the 13.1.1 reconcile from the record's Decision cue · F-038-T08: PR #211 follow-up recorded; PR #217 queue GA3: appearance judge; PR #220 derived closing 2026-12-16. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="f-041"></a>[✨ F-041](#top)
+
+**Evaluate FreeHand, a minimal agent harness, against Claude Code**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟣 Blocked | ◻️ P3 | 🟡 Medium | 3.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-041-T02 — Isolate FreeHand for the evaluation: a throwaway container that reaches only the local model (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-09 in a 𖣂 NERV session, on [FreeHand](https://microsoft.github.io/FreeHand/) (Microsoft Research, MIT, alpha, December 2026): "Gauntlet evaluation ok". FreeHand gives a model one bash tool, a prompt of about 200 words and control of its own context; its paper ([arXiv 2612.02442](https://arxiv.org/abs/2612.02442)) reports that it beats first-party harnesses with frontier models but not with weaker ones. No Gauntlet run compares harnesses today, only models. |
+| **Reproduce** | The Gauntlet ledger has no entry that runs the same case under two harnesses. |
+| **Check** | F-041-T01: the same 3 to 5 Gauntlet cases run under FreeHand and Claude Code, with one hosted and one local model, in disposable folders; results in the ledger and a short report in docs/ that also says what EvalOpt and SkillOpt offer Gauntlet's judging and 🦺 Harness skills (proposals only). |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-041-t02"></a>F-041-T02 — Isolate FreeHand for the evaluation: a throwaway container that reaches only the local model | 1.5 h | 0 h | 1.5 h | Planned | — | [F-041-T01](#f-041-t01) | runner-and-tools | PR #236 recorded; PR #254 the wait made readable (hold) |
+| 🟡 Medium | <a id="f-041-t01"></a>F-041-T01 — Evaluate FreeHand against Claude Code on Gauntlet cases, and read EvalOpt and SkillOpt | 2 h | 0 h | 2 h | Planned | [F-041-T02](#f-041-t02) | — | runner-and-tools | PR #165 recorded; PR #205 queue G: reading part; runs pending; PR #231 owner answers 2026-12-21; PR #236 isolation first: F-041-T02 |
+| 🟡 Medium | **Total** | 3.5 h | 0 h (0 of 2 steps recorded) | 3.5 h | 0 of 2 completed | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-041.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-041-T01: PR #165 recorded; PR #205 queue G: reading part; runs pending; PR #231 owner answers 2026-12-21; PR #236 isolation first: F-041-T02 · F-041-T02: PR #236 recorded; PR #254 the wait made readable (hold). — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-09 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
 
 </details>
 
