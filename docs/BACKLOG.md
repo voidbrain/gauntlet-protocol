@@ -4,7 +4,7 @@ Current work ledger, reviewed 22 December 2026 against main `f6d4073`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 10.75 h agent + 1.75 h owner across 17 open steps of 8 features and 2 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 11 h agent + 1.75 h owner across 18 open steps of 8 features and 3 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -133,6 +133,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-017-T01: PR #251 recorded; PR #253 the queue job's failing test, then the fix. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="b-018"></a>[🐞 B-018](#top)
+
+**README lists every pack and names no outdated version**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-018-T01 — README lists every pack and names no outdated version (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | README.md opens with version 0.11.0 (package.json: 0.13.0) and project-harness 4.8.0, calls six packs 1.0.0 although two are 2.1.0, gives cad-3d 10 cases (it has 18), and misses the aero-design and search-memory packs. docs/areas.json describes finished packs as to come and names an archived roadmap. |
+| **Reproduce** | Read README.md beside the code, npm and the step records on origin/main (2026-12-23); compare with docs/test-index.md and examples/*.json. |
+| **Check** | README links CHANGELOG.md, the pack index and .harness.json instead of numbers and describes every pack in docs/test-index.md; the packs scope in docs/areas.json matches, words only. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-018-t01"></a>B-018-T01 — README lists every pack and names no outdated version | — | 0 h | 0.25 h | Implemented; verification pending | packs | PR #257 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-018.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-018-T01: PR #257 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
