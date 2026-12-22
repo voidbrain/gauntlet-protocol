@@ -8,7 +8,8 @@
   "acceptance": [
     "Owner 2026-12-21 in a 𖣂 NERV chat (relayed by the coordinator): \"do a full-pack run later\" (on F-037-T03's ledger write, which an --only report cannot make)",
     "In a night plan (docs/NIGHTS.md), local models only, the same profiles as F-037-T03: the whole cad-3d pack, not --only; each report validates for the ledger",
-    "The reviewed reports go to the consumer's ledger through its own procedure (the ledger is the consumer's); the run and its per-model table are recorded on F-037, then F-037-T03 closes"
+    "The reviewed reports go to the consumer's ledger through its own procedure (the ledger is the consumer's); the run and its per-model table are recorded on F-037, then F-037-T03 closes",
+    "2026-12-22 (closing sweep): not run: the launcher chose the aero-only plan (Docker down), and that night did not run either (F-036-T09). The next night needs Docker up for OpenSCAD"
   ],
   "dependsOn": [
     "F-037-T02"
@@ -50,6 +51,10 @@
     {
       "pr": 231,
       "note": "recorded from the owner's answer"
+    },
+    {
+      "pr": 247,
+      "note": "closing sweep 2026-12-22"
     }
   ]
 }
