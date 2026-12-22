@@ -266,3 +266,7 @@ Merge train #239: #234, #236, merged together from main and tested by one CI run
 Closing sweep #247, records only: #226 to #240 merged on green CI (trains #233, #238 and #239 included); no step closed; F-036-T09 back to ready because the night of 2026-12-22 did not run.
 
 Kept implemented: F-037-T03 (its ledger write waits on the full-pack night F-037-T07). F-039-T05 and F-037-T07 stay ready: no report exists from that night. #233, #238 and #239 are merge trains: their PRs' steps name them. Open job PRs: #241, #243, #244 and #245 all implement B-014-T01, one is to be chosen and the others closed; #242 (B-015-T01) fails its format, lint and tooling step. No audit due; Harness 14.11.0 is out, not reconciled in this records PR.
+
+## 2026-12-22 — Archive entries B-010 and F-035 whole again (#252)
+
+Records only: a merge of two entries added at the same place had moved the closing lines of B-010 into F-035 (project-harness B-219). Both are back as they were, B-010 from ac3b792afde1 and F-035 from 47f8a319d5b0, with every line main had since kept.
