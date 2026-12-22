@@ -69,7 +69,7 @@
       "note": "DINOv3 access: convnext accepted, vitl16 open"
     },
     {
-      "pr": 253,
+      "pr": 254,
       "note": "the wait made readable (hold)"
     }
   ],

@@ -273,6 +273,6 @@ Records only: a merge of two entries added at the same place had moved the closi
 
 ## 2026-12-22 — main `f6d4073`
 
-Closing sweep #253, with the fix of B-015-T03: B-014 and B-016 closed and archived, B-015-T01 and B-015-T02 closed, B-015-T03 recorded and implemented; five waits written only in text made readable. CI green on #242, #244, #246 to #248 and #250 to #252, and on main.
+Closing sweep #254, with the fix of B-015-T03: B-014 and B-016 closed and archived, B-015-T01 and B-015-T02 closed, B-015-T03 recorded and implemented; five waits written only in text made readable. CI green on #242, #244, #246 to #248 and #250 to #252, and on main.
 
 A live scout run (public metadata, no model) verified B-014 and B-015: every weighted Ollama entry has a size; four of the six wrong Hugging Face sizes are right, the last two are fixed by B-015-T03 (`gguf.total` describes one file of the repo). Waits: F-038 (40 GB free, the owner's HF_TOKEN) and F-041 (a running container engine) are on hold; F-036-T09, the owner's reading of the morning summary, now depends on the night run F-039-T05, itself on hold (F-039) until the owner's go for a new night; F-037-T07 is back to planned and comes after F-039-T05. Kept: F-037-T03 (waits on F-037-T07), F-037-T06 (blueprints:F-001-T10 still planned). F-089-T01 is left to the Harness 14.12.0 reconcile. No audit due: the last full one is of 2026-12-20.
