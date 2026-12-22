@@ -507,6 +507,67 @@ test("B-015-T01: a GGUF repo whose metadata is far below the name's parameter co
   assert.equal(ok.sizeBytes, Math.round(9 * 0.65 * GIB));
 });
 
+// B-015-T02: `safetensors` as the live listing gave it on 2026-12-22, one row per packed format, invented names.
+const packedRows: [string, Record<string, number>, number][] = [
+  ['lab/Coder-int4-AutoRound', { I32: 10_243_186_176, BF16: 623_832_320, F16: 635_236_352 }, 43_539_075_047],
+  ['lab/Coder-W4A16', { I32: 4_235_493_120, BF16: 1_485_903_216, F16: 262_666_240 }, 20_461_828_243],
+  ['lab/Coder-30B-MLX-4bit', { U32: 30_531_911_680, BF16: 210_944 }, 17_174_900_266],
+  ['lab/Small-27B-mlx-1bit', { U32: 840_417_280, F16: 883_584_240 }, 5_129_115_752],
+  ['lab/Light-30B-A3B-mlx-8bit', { U32: 31_569_076_224, BF16: 8_861_120, F32: 2_944 }, 32_573_459_715],
+  ['lab/Model-14B-bnb-4bit', { BF16: 2_358_410_240, F32: 831_152, U8: 12_797_799_708 }, 11_119_426_817],
+  ['lab/Flash-MXFP8', { F32: 9_984, BF16: 8_295_282_688, F8_E4M3: 40_990_801_920, U8: 1_280_962_560 }, 58_874_520_967],
+  // nothing in the name says it is packed
+  ['lab/open-20b', { BF16: 1_804_459_584, U8: 19_110_297_600 }, 13_761_353_259],
+];
+
+test('B-015-T02: packed weights are sized from totalFileSize, whatever the build is called', () => {
+  const rows = packedRows.map(([id, parameters, totalFileSize]) =>
+    hfRow(id, { safetensors: { parameters, totalFileSize } }),
+  );
+  assert.deepEqual(
+    parseHuggingFaceModels(rows).map((r) => [r.name, r.sizeBytes, r.sizeBasis]),
+    packedRows.map(([id, , totalFileSize]) => [id, totalFileSize, 'exact']),
+  );
+});
+
+test('B-015-T02: a plain build keeps its Q4 estimate, also with a few integer buffers', () => {
+  const [plain] = parseHuggingFaceModels([
+    hfRow('lab/Plain-35B', {
+      safetensors: { parameters: { BF16: 56_823_261_808, I64: 35 }, totalFileSize: 113_646_872_640 },
+    }),
+  ]);
+  assert.equal(plain.sizeBasis, 'estimated-q4');
+  assert.equal(Math.round(plain.sizeBytes! / GIB), Math.round(56.8 * 0.65));
+});
+
+test('B-015-T02: a packed build without a file size it can trust reads size unknown', () => {
+  const parameters = { U32: 4_000_000_000, BF16: 1_000_000 };
+  const rows = parseHuggingFaceModels([
+    hfRow('lab/None-4bit', { safetensors: { parameters } }),
+    // more bytes than its weights can hold: the total covers a second set of files
+    hfRow('lab/Two-sets-4bit', { safetensors: { parameters, totalFileSize: 32_100_000_000 } }),
+    // a GGUF listing's file size is that of one of its files, whichever it is
+    hfRow('lab/Model-24B-AWQ-GGUF', { gguf: { total: 23_572_403_200, totalFileSize: 8_114_050_016 } }),
+  ]);
+  assert.deepEqual(
+    rows.map((r) => [r.sizeBytes, r.sizeBasis]),
+    rows.map(() => [null, 'unknown']),
+  );
+});
+
+test('B-015-T02: the scout does not offer a 43.5 GB int4 build to a 36 GB machine', async () => {
+  const [id, parameters, totalFileSize] = packedRows[0];
+  const row = hfRow(id, { safetensors: { parameters, totalFileSize } });
+  const report = await scoutCandidates({
+    machines: [mac36],
+    sources: ['huggingface'],
+    nowMs: Date.parse('2026-12-22T00:00:00.000Z'),
+    fetch: (async () => new Response(JSON.stringify([row]), { status: 200 })) as typeof fetch,
+  });
+  assert.equal(report.candidates.length, 0);
+  assert.equal(report.skipped.tooLarge, 1);
+});
+
 // B-010-T02: the Hugging Face list endpoint answers `full=true` with file names only (no sizes) and the parameter counts
 // only when asked for with `expand[]`. This fake answers the way the live endpoint does.
 function liveShapedHuggingFace(url: string): unknown[] {
