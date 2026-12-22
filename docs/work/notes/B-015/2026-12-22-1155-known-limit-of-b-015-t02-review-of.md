@@ -1,0 +1,1 @@
+Known limit of B-015-T02 (review of #250): the listing's total can leave out companion files. RedHatAI/Qwen3.6-35B-A3B-NVFP4 shows 22.5 GB for 25.0 GB of weight files, because model_mtp.safetensors (1.7 GB) and model_visual.safetensors (0.9 GB) are not in it (read file by file on 2026-12-22). The gap is too small for the lower limit to catch.
