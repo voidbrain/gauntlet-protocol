@@ -2,13 +2,15 @@
   "version": 1,
   "id": "B-014-T01",
   "parent": "B-014",
-  "status": "planned",
+  "status": "implemented",
   "title": "Scout reads the current Ollama library markup: size tags, update date and downloads",
   "goal": "Ollama candidates can fit a machine and rank among the Hugging Face ones",
   "acceptance": [
     "F-040-T03 live run 2026-12-21 (docs/evaluations/2026-12-21-scout-mac-36gb.md): every Ollama entry is size unknown with no date, so none fits and all rank last; the page (https://ollama.com/search) has no x-test-size or x-test-updated spans any more: the date is in a title attribute (\"Updated December 15, 2026\"), downloads in a title (\"601,891 downloads\"), sizes only in the description or the model page",
     "Failing test first: a recorded fragment of the current markup (one entry, neutral) parsed by parseOllamaLibraryHtml gives the date and downloads; the size comes from the listing or one bounded model-page request per entry, or stays unknown with the reason in the report",
-    "The old-markup fixture keeps passing or is retired with the reason; a live rerun for the 36 GB profile lists sized Ollama entries, recorded on B-014"
+    "The old-markup fixture keeps passing or is retired with the reason; a live rerun for the 36 GB profile lists sized Ollama entries, recorded on B-014",
+    "2026-12-22, implemented: the listing carries no size, so the scout reads each unsized model's own page once (20 a run at most, four at a time) and lists its main tags with their published size; a size it cannot read stays unknown with the reason in the report. The old-markup fixture keeps passing. Live rerun 2026-12-22 13:11 UTC for the 36 GB profile, --sources=ollama --limit=100: 21 candidates, 17 with a size and all of those fit, 4 cloud-only models with no weights, 5 builds too large, no source error",
+    "2026-12-22, from the review of #251 (failing tests first): only the page's own model's tags are read, a size of 0 is no size, a model whose tags all end in cloud (1t-cloud) reads cloud only; one real page, saved and trimmed to its links, is a fixture"
   ],
   "dependsOn": [],
   "resources": [
@@ -34,7 +36,7 @@
     "estimate": "1 h agent",
     "basis": "Estimated 2026-12-21 from the F-040-T03 run. Not a measurement.",
     "reviewed": "2026-12-21",
-    "agentHours": 1,
+    "agentHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1,
     "ownerHours": 0
@@ -51,6 +53,10 @@
     {
       "pr": 244,
       "note": "opened by NERV"
+    },
+    {
+      "pr": 251,
+      "note": "implemented: sizes from the model pages"
     }
   ]
 }
