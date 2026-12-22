@@ -152,6 +152,27 @@ test('F-040-T01: parsers extract size, licence, release date and source URLs fro
   assert.equal(ollama[0].releasedAt, '2026-11-30T00:00:00.000Z');
 });
 
+// B-014-T01: neutral fragment of the current library markup: the date and downloads sit in title attributes.
+const currentOllamaHtml = `
+<li x-test-model>
+  <a href="/library/inkling2-mini" class="group">
+    <h2>inkling2-mini</h2>
+    <p>Compact reasoning model</p>
+    <span title="601,891 downloads">601.9K Pulls</span>
+    <span title="Updated December 15, 2026">1 week ago</span>
+  </a>
+</li>
+`;
+
+test('B-014-T01: the current Ollama markup gives the date and downloads from title attributes', () => {
+  const [entry, ...rest] = parseOllamaLibraryHtml(currentOllamaHtml, Date.parse('2026-12-22T00:00:00.000Z'));
+  assert.equal(rest.length, 0);
+  assert.equal(entry.name, 'inkling2-mini');
+  assert.equal(entry.releasedAt, '2026-12-15T00:00:00.000Z');
+  assert.equal(entry.downloads, 601_891);
+  assert.equal(entry.sizeBasis, 'unknown');
+});
+
 test('B-011-T01: the Ollama library parser stays fast on hostile HTML and leaves no angle bracket in notes', () => {
   const hostile = [
     '<a ' + 'href="/library/-"'.repeat(20000),
