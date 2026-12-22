@@ -4,13 +4,15 @@
   "parent": "F-036",
   "title": "Owner approves a first real night plan and reviews the morning report",
   "goal": "First real night run, owner-reviewed",
-  "status": "implemented",
+  "status": "ready",
   "acceptance": [
     "Owner request 2026-11-26 in the consumer session (𖣂 nerv): \"maybe useful to suggest, planning for nights run\"; nerv runs campaigns through tools/gauntlet.mjs and is the first consumer.",
     "The owner runs night-plan, approves the queue, lets the runner go overnight and reviews the morning summary; the agent then records the evidence and merges the reviewed reports into the ledger",
     "Recorded: planned against actual minutes per stage, to calibrate the estimate",
     "Owner 2026-12-21 in a 𖣂 NERV chat (relayed by the coordinator): \"Gauntlet F-036-T09 ok\": approval of the first real night plan. The agent drafts tonight's plan with night-plan (local models only, within the queues' disk and night rules), records it here and starts it per docs/NIGHTS.md; the owner reviews the morning summary",
-    "2026-12-21 (#236): plan drafted and started for the night of 2026-12-22 (F-036 notes): aero first, cad-3d only if at least 40 GB free and Docker up; what remains is the owner reading the morning summary and the agent recording planned against actual minutes"
+    "2026-12-21 (#236): plan drafted and started for the night of 2026-12-22 (F-036 notes): aero first, cad-3d only if at least 40 GB free and Docker up; what remains is the owner reading the morning summary and the agent recording planned against actual minutes",
+    "2026-12-22 (closing sweep), back to ready: the first real night did not run. launch.log has only its start line (01:21 CET, plan aero, Docker down) and exit=0 in the same second; there is no out/ folder and no report, and the worktree it runs from (gauntlet-protocol.worktrees/night) is gone, so its cd most likely failed. exit=0 proves nothing: the launcher printed $? after a $(date) in the same line, which resets it. There is no morning summary to review. Next, agent: with the owner's go for a new night, create the night worktree again and keep it until the morning, log the cd error and the runner's own exit code, and check for a report after the first stage",
+    "2026-12-22 (#248, B-016): start the next night with the launcher in docs/guides/night-runs.md section 2, not a hand-written one: it makes its own worktree at 01:00 and logs the real exit code"
   ],
   "dependsOn": [
     "F-036-T08"
@@ -49,6 +51,14 @@
     {
       "pr": 236,
       "note": "night plan 2026-12-22 / F-038-T02 owner prerequisite"
+    },
+    {
+      "pr": 247,
+      "note": "closing sweep 2026-12-22"
+    },
+    {
+      "pr": 248,
+      "note": "launcher (B-016)"
     }
   ],
   "ownerLink": "docs/guides/night-runs.md#3-read-the-morning-summary-and-merge-reviewed-reports",

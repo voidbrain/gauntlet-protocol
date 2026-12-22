@@ -274,6 +274,38 @@ test('F-036-T08: end-to-end join across night-plan CLI, runner on fake runtimes/
   }
 });
 
+test('B-016-T02: night-run exits 1 when every stage was skipped, and still writes its record', () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-skipped-'));
+  try {
+    const write = (name: string, value: unknown) => {
+      writeFileSync(join(root, name), JSON.stringify(value));
+      return join(root, name);
+    };
+    const planPath = join(root, 'plan.json');
+    const planCli = cli(
+      'night-plan',
+      `--ledger=${write('ledger.json', emptyLedger())}`,
+      `--packs=${write('pack.json', makePack('coding-v1', ['c1']))}`,
+      `--profiles=${write('profile.json', makeProfile('gemma4-12b', 'gemma4:12b'))}`,
+      `--limits=${write('limits.json', { ...defaults, repeat: 1 })}`,
+      '--window=01:00-07:00',
+      '--now=2026-12-01T22:00:00.000Z',
+      `--out=${planPath}`,
+    );
+    assert.equal(planCli.status, 0, planCli.stderr);
+    const plan = validateNightPlan(JSON.parse(readFileSync(planPath, 'utf8')));
+    write('plan.json', { ...plan, approved: true });
+
+    // That window is over, so the end-time guard skips the only stage before any model is asked.
+    const run = cli('night-run', `--plan=${planPath}`, `--out-dir=${join(root, 'out')}`, '--execute');
+    assert.match(run.stdout, /0 passed, 0 failed, 1 skipped/);
+    assert.equal(existsSync(join(root, 'out/night-run.json')), true);
+    assert.equal(run.status, 1);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('F-036: validation and runtime adapter error branches reject malformed inputs safely', async () => {
   assert.throws(() => validateNightPriorities(null), /expected object/);
   assert.throws(() => validateNightPriorities({ schemaVersion: 2 }), /schemaVersion/);

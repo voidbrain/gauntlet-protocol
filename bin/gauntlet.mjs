@@ -449,7 +449,9 @@ try {
     });
     if (options.json) console.log(JSON.stringify(runRecord, null, 2));
     else console.log(formatNightSummary(summarizeNightRun(runRecord)));
-    if (runRecord.stages.some((s) => s.status === 'failed')) process.exitCode = 1;
+    // B-016-T02: a night where nothing passed (every stage skipped) is not a success either.
+    const has = (status) => runRecord.stages.some((s) => s.status === status);
+    if (has('failed') || !has('passed')) process.exitCode = 1;
   } else if (command === 'night-summary') {
     const summary = summarizeNightRun(load('run'), {
       ...(options.ledger ? { ledgerPath: options.ledger } : {}),
