@@ -19,6 +19,16 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      # F-089 (project-harness:F-164-T01): before any step that writes a file. An empty output (main, a train, a plan that
+      # fails) runs every step. main's copy decides, so a change to the planner cannot skip its own tests.
+      - name: Records only, or everything?
+        id: plan
+        if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'train/')
+        continue-on-error: true
+        run: |
+          git show origin/main:tools/verification.mjs > "$RUNNER_TEMP/verification.mjs"
+          node "$RUNNER_TEMP/verification.mjs" --github-output
+
       - run: npm ci --ignore-scripts --no-audit --no-fund
       # Known vulnerabilities in production dependencies: warn by default, `audit.dependencies` in .harness.json (F-106).
       - run: npm run deps:audit
@@ -59,7 +69,15 @@ jobs:
               echo "::warning title=Harness template::Could not clone $repo: template release check skipped."
           fi
       - run: npm run format:check && npm run lint && npm run check:tooling
-      - run: npm run typecheck && npm run build && npm run test:coverage && npm run check:index
+      - name: Build and test index (always)
+        # the index check, the checks below and the packaged CLI read dist/
+        run: npm run build && npm run check:index
+      - name: Type check
+        if: steps.plan.outputs.records_only != 'true'
+        run: npm run typecheck
+      - name: Tests, with coverage
+        if: steps.plan.outputs.records_only != 'true'
+        run: npm run test:coverage
       - name: Upload coverage summary (baseline source, F-027-T03)
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -68,6 +86,7 @@ jobs:
           path: coverage/coverage-summary.json
           if-no-files-found: ignore
       - name: Code coverage table (F-027)
+        if: steps.plan.outputs.records_only != 'true'
         run: node tools/coverage-table.mjs --check --github
       - name: Harness and record checks
         env:
