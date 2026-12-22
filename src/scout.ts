@@ -142,39 +142,48 @@ function parseRelativeDate(text: string, nowMs: number): string | null {
   return new Date(nowMs - n * unitMs[unit]).toISOString();
 }
 
-// The largest parameter count in a model's name, in billions, or 0.
-function namedBillions(id: string): number {
-  return Math.max(0, ...[...id.matchAll(/(?:^|[-_/.])(\d+(?:\.\d+)?)b(?=[-_.]|$)/gi)].map((m) => Number(m[1])));
+// The parameter counts in a model's name, in billions.
+function namedBillions(id: string): number[] {
+  return [...id.matchAll(/(?:^|[-_/.])(\d+(?:\.\d+)?)b(?=[-_.]|$)/gi)].map((m) => Number(m[1]));
 }
 
 // Files of a GGUF repo that are not the model: vision projector, adapter, draft and prediction heads, calibration data.
-const GGUF_COMPANION = /(?:^|[-_/.])(?:mmproj|lora|draft|dflash\d*|eagle\d*|mtp|imatrix)(?=[-_/.]|$)/i;
+const GGUF_COMPANION = /^(?:mmproj|lora|draft|dflash\d*|eagle\d*|mtp|imatrix)$/;
 
-// B-015-T03: the size of a GGUF repo's model from its file list: the Q4 build, else the smallest one, split files summed.
+// B-015-T03: the size of a GGUF repo's model from its file list: the largest Q4 build, not a small
+// model beside it, else the smallest build; split files are summed.
 function ggufModelSize(list: unknown, repo: string): { sizeBytes: number } | { sizeUnknown: string } {
   const files = (Array.isArray(list) ? (list as ({ path?: unknown; size?: unknown } | null)[]) : []).filter(
     (f): f is { path: string; size: number } =>
       typeof f?.path === 'string' && typeof f.size === 'number' && Number.isFinite(f.size) && f.size > 0,
   );
+  const words = (name: string) => name.toLowerCase().split(/[-_/.]/);
+  // A word the repo's own name has does not tell a companion.
+  const isCompanion = (path: string) =>
+    words(path).some((word) => GGUF_COMPANION.test(word) && !words(repo).includes(word));
   const builds = new Map<string, { bytes: number; missing: number }>();
   for (const { path, size } of files) {
-    if (!/\.gguf$/i.test(path) || GGUF_COMPANION.test(path)) continue;
+    if (!/\.gguf$/i.test(path) || isCompanion(path)) continue;
     const part = /-\d{5}-of-(\d{5})\.gguf$/i.exec(path);
     const name = part ? path.slice(0, part.index) : path;
     const build = builds.get(name) ?? { bytes: 0, missing: part ? Number(part[1]) : 1 };
     builds.set(name, { bytes: build.bytes + size, missing: build.missing - 1 });
   }
   const largest = Math.max(0, ...[...builds.values()].map((b) => b.bytes));
-  // A file under 1 bit for each parameter in the repo's name, or 40 times smaller than the largest build, is a
-  // companion its name does not tell.
-  const least = Math.max(largest / 40, (namedBillions(repo) * 1e9) / 8);
+  // A file under 1 bit for each parameter in the repo's name (the lowest count there: a teacher's may be another), or
+  // 40 times smaller than the largest build, is a companion its name does not tell.
+  const named = namedBillions(repo);
+  const least = Math.max(largest / 40, named.length ? (Math.min(...named) * 1e9) / 8 : 0);
   const whole = [...builds]
     .filter(([, b]) => b.missing === 0 && b.bytes >= least)
     .sort((a, b) => a[1].bytes - b[1].bytes);
   if (!whole.length) return { sizeUnknown: 'no whole GGUF model file listed' };
   if (files.some((f) => !/\.(?:gguf|safetensors|bin|pth?|onnx)$/i.test(f.path) && f.size > largest))
     return { sizeUnknown: 'the model is not in the GGUF files of the repo' };
-  const chosen = whole.find(([name]) => /q4_k_m/i.test(name)) ?? whole.find(([name]) => /q4/i.test(name)) ?? whole[0];
+  const chosen =
+    whole.findLast(([name]) => /q4_k_m/i.test(name)) ?? whole.findLast(([name]) => /q4/i.test(name)) ?? whole[0];
+  // F32 is under 8 times a Q4 build: with a wider gap the chosen file may be another, smaller model.
+  if (chosen[1].bytes < largest / 8) return { sizeUnknown: 'the GGUF files differ too much in size to tell the model' };
   return { sizeBytes: chosen[1].bytes };
 }
 
@@ -242,7 +251,7 @@ export function parseHuggingFaceModels(payload: unknown): RawScoutEntry[] {
         packedCount > perType * 0.01 ||
         /(?:^|[-_/.])(?:fp8|nvfp4|awq|gptq)(?:[-_.]|$)/i.test(id) ||
         tags.some((t) => /^(?:awq|gptq)$/i.test(t));
-      const named = namedBillions(id);
+      const named = Math.max(0, ...namedBillions(id));
       if (prequantized) {
         if (fileSize !== undefined && plausible(fileSize)) {
           sizeBytes = fileSize;
@@ -403,6 +412,7 @@ async function sizedOllamaEntries(
 // B-015-T03: `gguf.total` describes one file of a repo, so each GGUF repo's own file list is read, once.
 async function sizedGgufEntries(
   payload: unknown,
+  wanted: (entry: RawScoutEntry) => boolean,
   readPage: (url: string) => Promise<string>,
 ): Promise<RawScoutEntry[]> {
   const entries = parseHuggingFaceModels(payload);
@@ -413,7 +423,7 @@ async function sizedGgufEntries(
   );
   let lists = 0;
   const sized = async (entry: RawScoutEntry): Promise<RawScoutEntry> => {
-    if (!ggufOnly.has(entry.name) || entry.sizeBasis === 'exact') return entry;
+    if (!ggufOnly.has(entry.name) || entry.sizeBasis === 'exact' || !wanted(entry)) return entry;
     const unknown = (sizeUnknown: string): RawScoutEntry => ({
       ...entry,
       sizeBytes: null,
@@ -515,6 +525,29 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
   const allowUnknownLicence = options.allowUnknownLicence;
   const fetcher = options.fetch ?? fetch;
 
+  const coverage = ledgerCoverageByModel(options.ledger, options.profiles ?? [], options.knownModels ?? []);
+  // Why an entry is not offered, whatever its size; null when it may be.
+  const dropReason = (entry: RawScoutEntry): 'notTextGeneration' | 'tooOld' | 'licenceExcluded' | null => {
+    // B-010-T01: only text-generation models answer "what model fits"
+    if (entry.task && entry.task !== 'text-generation') return 'notTextGeneration';
+    const releasedMs = entry.releasedAt ? Date.parse(entry.releasedAt) : NaN;
+    if (options.sinceDays !== undefined && nowMs - releasedMs > options.sinceDays * 86_400_000) return 'tooOld';
+    const licence = normalizeLicence(entry.licence);
+    // B-010-T02: a Hugging Face model with no licence tag is not offered unless asked for; the Ollama page carries
+    // no licence at all, so its entries stay listed, marked "check card"
+    const allowed =
+      licence === 'unknown' ? (allowUnknownLicence ?? entry.source === 'ollama') : allowedLicences.has(licence);
+    return allowed ? null : 'licenceExcluded';
+  };
+  // New, updated since its ledger entry, or null when the ledger covers it.
+  const ledgerStatus = (entry: RawScoutEntry): 'new' | 'updated' | null => {
+    const coveredAt = coverage.get(normalizeModelKey(entry.name));
+    if (coveredAt === undefined) return 'new';
+    return entry.releasedAt && Date.parse(entry.releasedAt) > coveredAt ? 'updated' : null;
+  };
+  // B-015-T03: only these are worth a request for their file list.
+  const wanted = (entry: RawScoutEntry) => dropReason(entry) === null && ledgerStatus(entry) !== null;
+
   const rawEntries: RawScoutEntry[] = [];
   const sourceErrors: { source: ScoutSource; message: string }[] = [];
 
@@ -548,7 +581,7 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
             timeoutMs,
           );
           rawEntries.push(
-            ...(await sizedGgufEntries(JSON.parse(text) as unknown, (url) =>
+            ...(await sizedGgufEntries(JSON.parse(text) as unknown, wanted, (url) =>
               boundedTextFetch(url, fetcher, timeoutMs),
             )),
           );
@@ -571,7 +604,6 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
     }
   }
 
-  const coverage = ledgerCoverageByModel(options.ledger, options.profiles ?? [], options.knownModels ?? []);
   const skipped = { notTextGeneration: 0, alreadyInLedger: 0, tooLarge: 0, licenceExcluded: 0, tooOld: 0 };
   const candidates: ScoutCandidate[] = [];
   const seenIds = new Set<string>();
@@ -582,32 +614,9 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
     if (seenIds.has(id)) continue;
     seenIds.add(id);
 
-    // B-010-T01: only text-generation models answer "what model fits"
-    if (entry.task && entry.task !== 'text-generation') {
-      skipped.notTextGeneration++;
-      continue;
-    }
-
-    // Recency check
-    const releasedMs = entry.releasedAt ? Date.parse(entry.releasedAt) : NaN;
-    if (options.sinceDays !== undefined && Number.isFinite(releasedMs)) {
-      if (nowMs - releasedMs > options.sinceDays * 86_400_000) {
-        skipped.tooOld++;
-        continue;
-      }
-    }
-
-    // Licence check
-    const licence = normalizeLicence(entry.licence);
-    const isUnknown = licence === 'unknown';
-    // B-010-T02: a Hugging Face model with no licence tag is not offered unless asked for; the Ollama page carries
-    // no licence at all, so its entries stay listed, marked "check card"
-    if (isUnknown && !(allowUnknownLicence ?? entry.source === 'ollama')) {
-      skipped.licenceExcluded++;
-      continue;
-    }
-    if (!isUnknown && !allowedLicences.has(licence)) {
-      skipped.licenceExcluded++;
+    const dropped = dropReason(entry);
+    if (dropped) {
+      skipped[dropped]++;
       continue;
     }
 
@@ -621,23 +630,19 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
       continue;
     }
 
-    // Ledger coverage check (new vs updated vs already covered)
-    const coveredAt = coverage.get(normalized);
-    let status: 'new' | 'updated' = 'new';
-    if (coveredAt !== undefined) {
-      if (Number.isFinite(releasedMs) && releasedMs > coveredAt) status = 'updated';
-      else {
-        skipped.alreadyInLedger++;
-        continue;
-      }
+    const status = ledgerStatus(entry);
+    if (status === null) {
+      skipped.alreadyInLedger++;
+      continue;
     }
 
+    const licence = normalizeLicence(entry.licence);
     candidates.push({
       ...entry,
       id,
       status,
       licence,
-      licenceStatus: isUnknown ? 'unverified' : 'allowed',
+      licenceStatus: licence === 'unknown' ? 'unverified' : 'allowed',
       fitsMachines,
     });
   }
