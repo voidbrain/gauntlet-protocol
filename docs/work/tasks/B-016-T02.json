@@ -4,9 +4,10 @@
   "parent": "B-016",
   "title": "night-run exits non-zero when no stage ran, failing test first",
   "goal": "A night where every stage was skipped does not read as a success",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "bin/gauntlet.mjs night-run sets exit code 1 only when a stage failed: a night whose stages were all skipped (Ollama down, window over) exits 0. It exits non-zero when no stage passed, with a failing test first; a night with at least one passed stage and none failed still exits 0"
+    "bin/gauntlet.mjs night-run sets exit code 1 only when a stage failed: a night whose stages were all skipped (Ollama down, window over) exits 0. It exits non-zero when no stage passed, with a failing test first; a night with at least one passed stage and none failed still exits 0",
+    "2026-12-22, implemented: failing test first (test/night-join.test.ts: a plan whose window is over, run through the CLI, exited 0); night-run now exits 1 when a stage failed or none passed. Not run through the CLI: a night with one passed and one skipped stage, which needs a model runtime"
   ],
   "dependsOn": [],
   "resources": [
@@ -25,16 +26,21 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
+    "estimate": "0 h left: implemented 2026-12-22",
     "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
     "reviewed": "2026-12-22",
-    "agentHours": 0.5
+    "agentHours": 0,
+    "estimateAgentHours": 0.5
   },
   "category": "code",
   "prs": [
     {
       "pr": 248,
       "note": "recorded"
+    },
+    {
+      "pr": 249,
+      "note": "implemented"
     }
   ],
   "areas": [

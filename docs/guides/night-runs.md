@@ -82,6 +82,7 @@ What `night-run` enforces automatically:
 - Chains stages on real exit status and validated stage report files (never log scraping).
 - Unloads Ollama (`keep_alive: 0`) or frees ComfyUI (`/free`) after every stage, including on failure.
 - Stops cleanly on a failed stage and marks remaining stages skipped.
+- Exits 1 when a stage failed or when no stage passed (for example, every stage was skipped).
 - Writes one report per stage plus `./night-out/night-run.json`; **never modifies `ledger.json`**.
 
 ---
