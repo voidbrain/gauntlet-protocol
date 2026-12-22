@@ -200,7 +200,12 @@ export function parseHuggingFaceModels(payload: unknown): RawScoutEntry[] {
       const packedCount = types.reduce((sum, [type, n]) => sum + (PLAIN_TYPES.has(type) ? 0 : n), 0);
       // The most bytes one set of files can hold; a total far above it covers a second set.
       const maxBytes = types.reduce((sum, [type, n]) => sum + n * (TYPE_BYTES[type] ?? 1), 0);
-      const oneSet = maxBytes === 0 || (fileSize ?? 0) <= maxBytes * 1.5;
+      // The fewest: plain elements at full width, packed ones at 1 bit; a total below it leaves weights out.
+      const minBytes = types.reduce(
+        (sum, [type, n]) => sum + n * (PLAIN_TYPES.has(type) ? (TYPE_BYTES[type] ?? 1) : 1 / 8),
+        0,
+      );
+      const plausible = (bytes: number) => bytes >= minBytes && (maxBytes === 0 || bytes <= maxBytes * 1.5);
       const params = [perType, field(item.safetensors, 'total'), field(item.gguf, 'total')].find(positive);
       const prequantized =
         packedCount > perType * 0.01 ||
@@ -211,7 +216,7 @@ export function parseHuggingFaceModels(payload: unknown): RawScoutEntry[] {
         ...[...id.matchAll(/(?:^|[-_/.])(\d+(?:\.\d+)?)b(?=[-_.]|$)/gi)].map((m) => Number(m[1])),
       );
       if (prequantized) {
-        if (fileSize !== undefined && oneSet) {
+        if (fileSize !== undefined && plausible(fileSize)) {
           sizeBytes = fileSize;
           sizeBasis = 'exact';
         }
