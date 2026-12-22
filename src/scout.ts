@@ -22,6 +22,8 @@ export interface RawScoutEntry {
   base?: string | null;
   downloads?: number | null;
   likes?: number | null;
+  // B-014-T01: why an Ollama model's size is unknown
+  sizeUnknown?: string;
 }
 
 export interface ScoutCandidate extends RawScoutEntry {
@@ -87,6 +89,7 @@ export const DEFAULT_ALLOWED_LICENCES = [
 ];
 
 const ALLOWED_HOSTS = new Set(['huggingface.co', 'ollama.com']);
+const MAX_MODEL_PAGES = 20; // B-014-T01: Ollama model pages one run reads, four at a time
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
 const BYTES_PER_B_PARAM_Q4 = 0.65 * 1024 ** 3; // ~0.65 GiB per billion params at Q4_K_M
 
@@ -305,6 +308,61 @@ export function parseOllamaLibraryHtml(html: string, nowMs = Date.now()): RawSco
   return out;
 }
 
+const UNIT_BYTES: Record<string, number> = { K: 1e3, M: 1e6, G: 1e9, T: 1e12 };
+
+// B-014-T01: the main tags of an Ollama model page with their published, rounded download size. A tag's builds
+// (`4b-q8_0` beside `4b`) and `latest`, when another tag has its size, are the same model again and are left out.
+export function parseOllamaModelHtml(html: string): { tag: string; sizeBytes: number }[] {
+  if (typeof html !== 'string') throw Error('Invalid Ollama model response');
+  const sizes = new Map<string, number>();
+  for (const [, attributes, inner] of html.matchAll(/<a\b([^<>]{0,2000})>([\s\S]{0,20000}?)<\/a>/g)) {
+    const tag = /\bhref="\/library\/[a-zA-Z0-9._-]{1,200}:([a-zA-Z0-9._-]{1,200})"/.exec(attributes)?.[1];
+    // "4.5GB ·", or "232GB - 234GB ·" when the tag has a build for each runtime: the larger one has to fit
+    const size = /(?:>|- )\s{0,50}(\d{1,5}(?:\.\d{1,3})?)([KMGT])B\s{0,20}·/.exec(inner);
+    if (tag && size && !sizes.has(tag)) sizes.set(tag, Math.round(Number(size[1]) * UNIT_BYTES[size[2]]));
+  }
+  const tags = [...sizes.keys()];
+  return tags
+    .filter((tag) => !tags.some((other) => tag.startsWith(`${other}-`)))
+    .filter((tag) => tag !== 'latest' || !tags.some((other) => other !== tag && sizes.get(other) === sizes.get(tag)))
+    .map((tag) => ({ tag, sizeBytes: sizes.get(tag)! }));
+}
+
+// B-014-T01: the library page no longer gives sizes, so each unsized model's own page is read, once.
+async function sizedOllamaEntries(
+  entries: RawScoutEntry[],
+  readPage: (url: string) => Promise<string>,
+): Promise<RawScoutEntry[]> {
+  let pages = 0;
+  const sized = async (entry: RawScoutEntry): Promise<RawScoutEntry[]> => {
+    if (entry.sizeBytes !== null) return [entry];
+    if (++pages > MAX_MODEL_PAGES)
+      return [{ ...entry, sizeUnknown: `model page not read: ${MAX_MODEL_PAGES} a run at most` }];
+    try {
+      const html = await readPage(entry.url);
+      const tags = parseOllamaModelHtml(html);
+      if (tags.length)
+        return tags.map(({ tag, sizeBytes }) => ({
+          ...entry,
+          name: tag === 'latest' ? entry.name : `${entry.name}:${tag.toLowerCase()}`,
+          base: entry.name,
+          sizeBytes,
+          sizeBasis: 'exact',
+        }));
+      const cloud = html.includes(`href="/library/${entry.name}:cloud"`);
+      return [{ ...entry, sizeUnknown: cloud ? 'cloud only, no weights to download' : 'no size on the model page' }];
+    } catch (error) {
+      return [
+        { ...entry, sizeUnknown: `model page not read: ${error instanceof Error ? error.message : String(error)}` },
+      ];
+    }
+  };
+  const out: RawScoutEntry[] = [];
+  for (let i = 0; i < entries.length; i += 4)
+    out.push(...(await Promise.all(entries.slice(i, i + 4).map(sized))).flat());
+  return out;
+}
+
 async function boundedTextFetch(urlString: string, fetcher: typeof fetch, timeoutMs: number): Promise<string> {
   const url = new URL(urlString);
   if (url.protocol !== 'https:' || !ALLOWED_HOSTS.has(url.hostname))
@@ -422,7 +480,11 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
           const params = new URLSearchParams({ o: 'newest' });
           if (query) params.set('q', query);
           const text = await boundedTextFetch(`https://ollama.com/search?${params.toString()}`, fetcher, timeoutMs);
-          rawEntries.push(...parseOllamaLibraryHtml(text, nowMs));
+          rawEntries.push(
+            ...(await sizedOllamaEntries(parseOllamaLibraryHtml(text, nowMs), (url) =>
+              boundedTextFetch(url, fetcher, timeoutMs),
+            )),
+          );
         }
       } catch (error) {
         sourceErrors.push({
@@ -573,7 +635,7 @@ export function formatScoutReport(report: ScoutReport): string {
       .map((c) => {
         const lic = c.licenceStatus === 'unverified' ? `${c.licence} (check card)` : c.licence;
         const rel = c.releasedAt ? c.releasedAt.slice(0, 10) : 'unknown';
-        return `[\`${c.name}\`](${c.url}) (${c.source}, ${c.status}, ${formatSize(c.sizeBytes, c.sizeBasis)}, ${lic}, ${rel})`;
+        return `[\`${c.name}\`](${c.url}) (${c.source}, ${c.status}, ${c.sizeUnknown ? `size unknown: ${c.sizeUnknown}` : formatSize(c.sizeBytes, c.sizeBasis)}, ${lic}, ${rel})`;
       })
       .join('<br>');
     const fits = g.fitsMachines.length ? g.fitsMachines.join(', ') : 'size unknown';
