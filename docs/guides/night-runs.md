@@ -60,6 +60,19 @@ caffeinate -dimsu -- gauntlet night-run \
   --allow-models
 ```
 
+To start it at 01:00 unattended, generate the launcher from the checkout's root; never write one by hand (B-016):
+
+```bash
+export NIGHT_DIR="$PWD/night-out"
+npm run -s new -- night --name gauntlet --repo "$PWD" --start 01:00 --deadline 06:00 \
+  --cleanup true --log "$NIGHT_DIR/launch.log" --stage night-run --minutes 240 \
+  --run 'npm ci --prefer-offline && npm run build && node bin/gauntlet.mjs night-run --plan "$NIGHT_DIR/night-plan.json" --out-dir "$NIGHT_DIR" --execute --allow-models' \
+  > "$NIGHT_DIR/launch.sh"
+nohup bash "$NIGHT_DIR/launch.sh" > /dev/null 2>&1 &
+```
+
+It keeps the Mac awake and makes its own worktree from `origin/main` when the night starts, so no earlier cleanup can remove it. In the morning `launch.log` must end `end night-run: exit 0`; any other code is a failed night, and `stop: no fresh worktree` means nothing ran.
+
 What `night-run` enforces automatically:
 
 - Refuses to start if `"approved": true` is not set or `--execute` is omitted.

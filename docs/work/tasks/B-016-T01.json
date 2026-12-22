@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "B-016-T01",
+  "parent": "B-016",
+  "title": "The guide's night launcher reports a missing checkout and a failed stage, failing test first",
+  "goal": "The guide's night launcher reports a missing checkout and a failed stage, failing test first",
+  "status": "implemented",
+  "acceptance": [
+    "The launcher the guide gives, run with its checkout gone, exits 1 and logs the reason; with a failing stage it logs that stage's exit code (test/night-launcher.test.ts)",
+    "2026-12-22, implemented: failing test first (the guide gave no launcher), then docs/guides/night-runs.md gives the one `npm run new -- night` writes, with the night-run stage; the test runs that block with its checkout gone and with a failing stage. No launcher code is added: the generator already makes a fresh worktree at the start and logs each stage's own exit code"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/guides/night-runs.md",
+    "test/night-launcher.test.ts"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 h left: implemented 2026-12-22",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0,
+    "estimateAgentHours": 0.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 248,
+      "note": "implemented"
+    }
+  ],
+  "areas": [
+    "runner-and-tools"
+  ]
+}
