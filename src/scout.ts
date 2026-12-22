@@ -90,6 +90,7 @@ export const DEFAULT_ALLOWED_LICENCES = [
 
 const ALLOWED_HOSTS = new Set(['huggingface.co', 'ollama.com']);
 const MAX_MODEL_PAGES = 20; // B-014-T01: Ollama model pages one run reads, four at a time
+const MAX_FILE_LISTS = 40; // B-015-T03: file lists of GGUF repos one run reads, four at a time
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
 const BYTES_PER_B_PARAM_Q4 = 0.65 * 1024 ** 3; // ~0.65 GiB per billion params at Q4_K_M
 
@@ -141,6 +142,42 @@ function parseRelativeDate(text: string, nowMs: number): string | null {
   return new Date(nowMs - n * unitMs[unit]).toISOString();
 }
 
+// The largest parameter count in a model's name, in billions, or 0.
+function namedBillions(id: string): number {
+  return Math.max(0, ...[...id.matchAll(/(?:^|[-_/.])(\d+(?:\.\d+)?)b(?=[-_.]|$)/gi)].map((m) => Number(m[1])));
+}
+
+// Files of a GGUF repo that are not the model: vision projector, adapter, draft and prediction heads, calibration data.
+const GGUF_COMPANION = /(?:^|[-_/.])(?:mmproj|lora|draft|dflash\d*|eagle\d*|mtp|imatrix)(?=[-_/.]|$)/i;
+
+// B-015-T03: the size of a GGUF repo's model from its file list: the Q4 build, else the smallest one, split files summed.
+function ggufModelSize(list: unknown, repo: string): { sizeBytes: number } | { sizeUnknown: string } {
+  const files = (Array.isArray(list) ? (list as ({ path?: unknown; size?: unknown } | null)[]) : []).filter(
+    (f): f is { path: string; size: number } =>
+      typeof f?.path === 'string' && typeof f.size === 'number' && Number.isFinite(f.size) && f.size > 0,
+  );
+  const builds = new Map<string, { bytes: number; missing: number }>();
+  for (const { path, size } of files) {
+    if (!/\.gguf$/i.test(path) || GGUF_COMPANION.test(path)) continue;
+    const part = /-\d{5}-of-(\d{5})\.gguf$/i.exec(path);
+    const name = part ? path.slice(0, part.index) : path;
+    const build = builds.get(name) ?? { bytes: 0, missing: part ? Number(part[1]) : 1 };
+    builds.set(name, { bytes: build.bytes + size, missing: build.missing - 1 });
+  }
+  const largest = Math.max(0, ...[...builds.values()].map((b) => b.bytes));
+  // A file under 1 bit for each parameter in the repo's name, or 40 times smaller than the largest build, is a
+  // companion its name does not tell.
+  const least = Math.max(largest / 40, (namedBillions(repo) * 1e9) / 8);
+  const whole = [...builds]
+    .filter(([, b]) => b.missing === 0 && b.bytes >= least)
+    .sort((a, b) => a[1].bytes - b[1].bytes);
+  if (!whole.length) return { sizeUnknown: 'no whole GGUF model file listed' };
+  if (files.some((f) => !/\.(?:gguf|safetensors|bin|pth?|onnx)$/i.test(f.path) && f.size > largest))
+    return { sizeUnknown: 'the model is not in the GGUF files of the repo' };
+  const chosen = whole.find(([name]) => /q4_k_m/i.test(name)) ?? whole.find(([name]) => /q4/i.test(name)) ?? whole[0];
+  return { sizeBytes: chosen[1].bytes };
+}
+
 export function parseHuggingFaceModels(payload: unknown): RawScoutEntry[] {
   if (!Array.isArray(payload)) throw Error('Invalid Hugging Face response');
   const out: RawScoutEntry[] = [];
@@ -156,19 +193,10 @@ export function parseHuggingFaceModels(payload: unknown): RawScoutEntry[] {
     let sizeBytes: number | null = null;
     let sizeBasis: ScoutSizeBasis = 'unknown';
     const siblings = Array.isArray(item.siblings) ? (item.siblings as Record<string, unknown>[]) : [];
-    const ggufs = siblings.filter(
-      (s) =>
-        s &&
-        typeof s === 'object' &&
-        typeof s.rfilename === 'string' &&
-        s.rfilename.toLowerCase().endsWith('.gguf') &&
-        typeof s.size === 'number' &&
-        Number.isFinite(s.size) &&
-        s.size > 0,
+    const gguf = ggufModelSize(
+      siblings.map((s) => ({ path: s?.rfilename, size: s?.size })),
+      id,
     );
-    const preferredGguf =
-      ggufs.find((s) => /q4_k_m|q4_0|iq4|q4/i.test(String(s.rfilename))) ??
-      ggufs.sort((a, b) => Number(a.size) - Number(b.size))[0];
     // B-010-T01: an MLX build's size is the sum of its listed weight files
     const weights = siblings.filter(
       (s) =>
@@ -181,8 +209,8 @@ export function parseHuggingFaceModels(payload: unknown): RawScoutEntry[] {
         s.size > 0,
     );
     const isMlx = tags.some((t) => t.toLowerCase() === 'mlx');
-    if (preferredGguf) {
-      sizeBytes = Number(preferredGguf.size);
+    if ('sizeBytes' in gguf) {
+      sizeBytes = gguf.sizeBytes;
       sizeBasis = 'exact';
     } else if (isMlx && weights.length) {
       sizeBytes = weights.reduce((sum, s) => sum + Number(s.size), 0);
@@ -214,10 +242,7 @@ export function parseHuggingFaceModels(payload: unknown): RawScoutEntry[] {
         packedCount > perType * 0.01 ||
         /(?:^|[-_/.])(?:fp8|nvfp4|awq|gptq)(?:[-_.]|$)/i.test(id) ||
         tags.some((t) => /^(?:awq|gptq)$/i.test(t));
-      const named = Math.max(
-        0,
-        ...[...id.matchAll(/(?:^|[-_/.])(\d+(?:\.\d+)?)b(?=[-_.]|$)/gi)].map((m) => Number(m[1])),
-      );
+      const named = namedBillions(id);
       if (prequantized) {
         if (fileSize !== undefined && plausible(fileSize)) {
           sizeBytes = fileSize;
@@ -375,6 +400,41 @@ async function sizedOllamaEntries(
   return out;
 }
 
+// B-015-T03: `gguf.total` describes one file of a repo, so each GGUF repo's own file list is read, once.
+async function sizedGgufEntries(
+  payload: unknown,
+  readPage: (url: string) => Promise<string>,
+): Promise<RawScoutEntry[]> {
+  const entries = parseHuggingFaceModels(payload);
+  const ggufOnly = new Set(
+    (payload as (Record<string, unknown> | null)[])
+      .filter((r) => r?.gguf && !r.safetensors)
+      .map((r) => String(r!.id).trim()),
+  );
+  let lists = 0;
+  const sized = async (entry: RawScoutEntry): Promise<RawScoutEntry> => {
+    if (!ggufOnly.has(entry.name) || entry.sizeBasis === 'exact') return entry;
+    const unknown = (sizeUnknown: string): RawScoutEntry => ({
+      ...entry,
+      sizeBytes: null,
+      sizeBasis: 'unknown',
+      sizeUnknown,
+    });
+    if (++lists > MAX_FILE_LISTS) return unknown(`file list not read: ${MAX_FILE_LISTS} a run at most`);
+    try {
+      const repo = entry.name.split('/').map(encodeURIComponent).join('/');
+      const text = await readPage(`https://huggingface.co/api/models/${repo}/tree/main?recursive=true`);
+      const size = ggufModelSize(JSON.parse(text), entry.name);
+      return 'sizeBytes' in size ? { ...entry, ...size, sizeBasis: 'exact' } : unknown(size.sizeUnknown);
+    } catch (error) {
+      return unknown(`file list not read: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  };
+  const out: RawScoutEntry[] = [];
+  for (let i = 0; i < entries.length; i += 4) out.push(...(await Promise.all(entries.slice(i, i + 4).map(sized))));
+  return out;
+}
+
 async function boundedTextFetch(urlString: string, fetcher: typeof fetch, timeoutMs: number): Promise<string> {
   const url = new URL(urlString);
   if (url.protocol !== 'https:' || !ALLOWED_HOSTS.has(url.hostname))
@@ -487,7 +547,11 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
             fetcher,
             timeoutMs,
           );
-          rawEntries.push(...parseHuggingFaceModels(JSON.parse(text) as unknown));
+          rawEntries.push(
+            ...(await sizedGgufEntries(JSON.parse(text) as unknown, (url) =>
+              boundedTextFetch(url, fetcher, timeoutMs),
+            )),
+          );
         } else {
           const params = new URLSearchParams({ o: 'newest' });
           if (query) params.set('q', query);
