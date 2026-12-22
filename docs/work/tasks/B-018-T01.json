@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "B-018-T01",
+  "parent": "B-018",
+  "title": "README lists every pack and names no outdated version",
+  "goal": "README lists every pack and names no outdated version",
+  "status": "implemented",
+  "acceptance": [
+    "README links CHANGELOG.md, the pack index and .harness.json instead of numbers and describes every pack in docs/test-index.md; the packs scope in docs/areas.json matches, words only.",
+    "2026-12-23, implemented: versions and case counts compared with examples/*.json; README links the changelog, the index and .harness.json, and describes aero-design and search-memory. Nothing reads the areas' scope text by exact match (searched in coordinator, NERV, project-harness and here)."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "README.md",
+    "docs/areas.json",
+    "docs/work/records/B-018.json",
+    "docs/work/records/B-018.md",
+    "docs/work/tasks/B-018-T01.json"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed: review and landing remain. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0.25
+  },
+  "category": "docs",
+  "prs": [],
+  "areas": [
+    "packs"
+  ]
+}

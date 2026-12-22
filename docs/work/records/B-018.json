@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-018",
+  "kind": "bug",
+  "title": "README lists every pack and names no outdated version",
+  "priority": "P3",
+  "opened": "2026-12-22",
+  "reviewed": "2026-12-22"
+}
