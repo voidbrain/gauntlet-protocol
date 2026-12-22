@@ -737,6 +737,15 @@ const ggufRepos: Record<string, { total: number; files: [string, number][] | 'br
       ['model.safetensors', 40 * GB],
     ],
   },
+  // a draft model whose name does not tell: too small for the 20 B of the repo's name even at 1 bit
+  'quant/Helper-20B-GGUF': {
+    total: 20 * GB,
+    files: [
+      ['helper-20b-Q4_0.gguf', 0.9 * GB],
+      ['eagle3-model-20b-Q4_K_M.gguf', 2.6 * GB],
+      ['model-20b-MXFP4.gguf', 12.1 * GB],
+    ],
+  },
   // a part is missing from the list, so the build's size is not known
   'quant/Partial-20B-GGUF': { total: 20 * GB, files: split('Partial-20B-Q4_K_M', 9, 4).slice(0, 1) },
   'quant/Plain-9B-GGUF': { total: 9 * GB, files: [['Plain-9B-Q4_K_M.gguf', 5.6 * GB]] },
@@ -781,6 +790,7 @@ test('B-015-T03: a GGUF repo is sized from its own model files, or says why it c
     'the model is not in the GGUF files of the repo',
   ]);
   assert.deepEqual(size('quant/Split-20B-GGUF'), [13 * GB, 'exact', 1, undefined]);
+  assert.deepEqual(size('quant/Helper-20B-GGUF'), [12.1 * GB, 'exact', 1, undefined]);
   assert.deepEqual(size('quant/Partial-20B-GGUF'), [null, 'unknown', 0, 'no whole GGUF model file listed']);
   assert.deepEqual(size('quant/Plain-9B-GGUF'), [5.6 * GB, 'exact', 1, undefined]);
   assert.deepEqual(size('quant/Broken-9B-GGUF'), [null, 'unknown', 0, 'file list not read: HTTP 500']);
