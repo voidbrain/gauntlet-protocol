@@ -752,17 +752,22 @@ const ggufRepos: Record<string, { total: number; files: [string, number][] | 'br
   'quant/Broken-9B-GGUF': { total: 9 * GB, files: 'broken' },
 };
 
-async function scoutGgufRepos(repos: typeof ggufRepos) {
+async function scoutGgufRepos(
+  repos: typeof ggufRepos,
+  options: { knownModels?: string[]; sinceDays?: number; nowMs?: number } = {},
+  extra: (id: string) => Record<string, unknown> = () => ({}),
+) {
   const trees: string[] = [];
   const report = await scoutCandidates({
     machines: [mac36],
     sources: ['huggingface'],
     limit: 100,
+    ...options,
     fetch: (async (input: unknown) => {
       const { pathname } = new URL(String(input));
       if (pathname === '/api/models')
         return new Response(
-          JSON.stringify(Object.entries(repos).map(([id, r]) => hfRow(id, { gguf: { total: r.total } }))),
+          JSON.stringify(Object.entries(repos).map(([id, r]) => hfRow(id, { gguf: { total: r.total }, ...extra(id) }))),
         );
       trees.push(pathname);
       const files = repos[pathname.slice('/api/models/'.length, -'/tree/main'.length)].files;
@@ -796,6 +801,85 @@ test('B-015-T03: a GGUF repo is sized from its own model files, or says why it c
   assert.deepEqual(size('quant/Broken-9B-GGUF'), [null, 'unknown', 0, 'file list not read: HTTP 500']);
   assert.equal(trees.length, Object.keys(ggufRepos).length);
   assert.deepEqual(report.sourceErrors, []);
+});
+
+test('B-015-T03: a small model beside the real one, whatever its name, is never the size', async () => {
+  const { report } = await scoutGgufRepos({
+    'quant/Huge-GGUF': {
+      total: 2 * GB,
+      files: [
+        ['small-Q4_K_M.gguf', 2 * GB],
+        ['Huge-Q4_K_M.gguf', 70 * GB],
+      ],
+    },
+    'quant/Middle-GGUF': {
+      total: GB,
+      files: [
+        ['small-Q4_0.gguf', GB],
+        ['Middle-Q4_0.gguf', 20 * GB],
+        ['Middle-F32.gguf', 140 * GB],
+      ],
+    },
+    // no Q4 build of the model itself
+    'quant/Eight-GGUF': {
+      total: GB,
+      files: [
+        ['small-Q4_K_M.gguf', GB],
+        ['Eight-Q8_0.gguf', 30 * GB],
+      ],
+    },
+    'quant/None-GGUF': {
+      total: GB,
+      files: [
+        ['small-Q8_0.gguf', GB],
+        ['None-Q8_0.gguf', 30 * GB],
+      ],
+    },
+  });
+  assert.equal(report.skipped.tooLarge, 1);
+  const unknown = 'the GGUF files differ too much in size to tell the model';
+  assert.deepEqual(report.candidates.map((c) => [c.name, c.sizeBytes, c.sizeUnknown]).sort(), [
+    ['quant/Eight-GGUF', null, unknown],
+    ['quant/Middle-GGUF', 20 * GB, undefined],
+    ['quant/None-GGUF', null, unknown],
+  ]);
+});
+
+test("B-015-T03: a companion word or a teacher's count in the repo's name does not hide the model", async () => {
+  const { report } = await scoutGgufRepos({
+    'quant/Glm-9B-MTP-GGUF': { total: 9 * GB, files: [['Glm-9B-MTP-Q4_K_M.gguf', 5.6 * GB]] },
+    'quant/Distill-671b-8B-GGUF': { total: 8 * GB, files: [['Distill-671b-8B-Q4_K_M.gguf', 5 * GB]] },
+  });
+  assert.deepEqual(report.candidates.map((c) => [c.name, c.sizeBytes]).sort(), [
+    ['quant/Distill-671b-8B-GGUF', 5 * GB],
+    ['quant/Glm-9B-MTP-GGUF', 5.6 * GB],
+  ]);
+});
+
+test('B-015-T03: no file list is read for a repo the licence, date or ledger drops', async () => {
+  const good = { total: 9 * GB, files: [['Good-9B-Q4_K_M.gguf', 5 * GB]] as [string, number][] };
+  const names = [
+    ...Array.from({ length: 45 }, (_, i) => `quant/Closed-${i}-GGUF`),
+    'quant/Known-9B-GGUF',
+    'quant/Good-9B-GGUF',
+  ];
+  const { report, trees } = await scoutGgufRepos(
+    Object.fromEntries(names.map((name) => [name, good])),
+    { knownModels: ['quant/Known-9B-GGUF'] },
+    (id) => (id.includes('Closed') ? { tags: ['license:other'] } : {}),
+  );
+  assert.deepEqual(trees, ['/api/models/quant/Good-9B-GGUF/tree/main']);
+  assert.deepEqual(
+    report.candidates.map((c) => [c.name, c.sizeBytes]),
+    [['quant/Good-9B-GGUF', 5 * GB]],
+  );
+  assert.equal(report.skipped.licenceExcluded, 45);
+  assert.equal(report.skipped.alreadyInLedger, 1);
+  const old = await scoutGgufRepos(
+    { 'quant/Good-9B-GGUF': good },
+    { sinceDays: 1, nowMs: Date.parse('2026-12-22T00:00:00.000Z') },
+  );
+  assert.deepEqual([old.trees.length, old.report.skipped.tooOld], [0, 1]);
 });
 
 test('B-015-T03: at most 40 file lists are read in a run', async () => {
