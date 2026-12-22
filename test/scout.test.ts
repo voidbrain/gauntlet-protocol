@@ -473,7 +473,7 @@ test('B-015-T01: a pre-quantized build is sized from totalFileSize, a plain one 
   assert.equal(plain.sizeBasis, 'estimated-q4');
 });
 
-test('B-015-T01: a GGUF repo whose metadata is far below the name\'s parameter count reads size unknown', () => {
+test("B-015-T01: a GGUF repo whose metadata is far below the name's parameter count reads size unknown", () => {
   const [tiny, ok] = parseHuggingFaceModels([
     hfRow('quant/Model-35B-A3B-Heretic-GGUF', {
       gguf: { total: 49_900_000, architecture: 'llama' },
