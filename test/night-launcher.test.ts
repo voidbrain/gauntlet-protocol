@@ -58,11 +58,15 @@ test("B-016: a stage that fails logs its own exit code, not the log line's", () 
         encoding: 'utf8',
       });
       assert.equal(r.status, 0, r.stderr);
+      return r.stdout.trim();
     };
     git('init', '-q', '-b', 'main', repo);
     git('-C', repo, 'commit', '-q', '--allow-empty', '-m', 'empty');
     git('-C', repo, 'remote', 'add', 'origin', repo);
     const { log } = runGuideLauncher(dir, repo);
     assert.match(log, /end night-run: exit [1-9]/);
+    // The night runs origin/main as it is at the start: the log names that commit, and the worktree to remove later.
+    assert.ok(log.includes(`commit ${git('-C', repo, 'rev-parse', 'HEAD')}`), log);
+    assert.match(log, /the worktree \S+ stays for review$/m);
   });
 });
