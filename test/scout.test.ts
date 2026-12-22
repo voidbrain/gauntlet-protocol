@@ -789,3 +789,43 @@ test('B-010-T02: an unknown Hugging Face licence is not listed by default, and i
   assert.ok(ollama.candidates.length > 0);
   assert.ok(ollama.candidates.every((c) => c.licenceStatus === 'unverified'));
 });
+
+// B-017-T01: the weights are not the whole memory; a stated context length adds an estimated context memory
+test('scout counts context memory beside the weights and says what it assumed', async () => {
+  const catalog = [
+    {
+      source: 'ollama' as const,
+      name: 'lab/fits-10g',
+      sizeBytes: 10 * 1024 ** 3,
+      sizeBasis: 'exact' as const,
+      licence: 'mit',
+      releasedAt: '2026-12-01T00:00:00.000Z',
+      url: 'https://ollama.com/lab/fits-10g',
+    },
+    {
+      source: 'ollama' as const,
+      name: 'lab/tiny-1g',
+      sizeBytes: 1024 ** 3,
+      sizeBasis: 'exact' as const,
+      licence: 'mit',
+      releasedAt: '2026-12-01T00:00:00.000Z',
+      url: 'https://ollama.com/lab/tiny-1g',
+    },
+  ];
+  const base = { machines: [small16], catalog, nowMs: Date.parse('2026-12-02T00:00:00.000Z') };
+  // 16 GiB at the default 0.7 is an 11.2 GiB budget: 10 GiB of weights fit alone
+  const without = await scoutCandidates(base);
+  assert.deepEqual(without.candidates.map((c) => c.name).sort(), ['lab/fits-10g', 'lab/tiny-1g']);
+  // a very long context cannot fit beside 10 GiB of weights, so that build is not offered as fitting
+  const long = await scoutCandidates({ ...base, contextTokens: 1_000_000 });
+  assert.equal(long.context?.tokens, 1_000_000);
+  assert.ok(long.context!.assumption.length > 0, 'the report says what it assumed');
+  assert.ok(!long.candidates.some((c) => c.name === 'lab/fits-10g'));
+  assert.ok(long.skipped.tooLarge >= 1);
+  // a short context still fits, and the candidate carries its context estimate
+  const short = await scoutCandidates({ ...base, contextTokens: 1 });
+  const row = short.candidates.find((c) => c.name === 'lab/fits-10g')!;
+  assert.deepEqual(row.fitsMachines, ['host-16g']);
+  assert.ok(row.contextBytes! > 0);
+  assert.match(formatScoutReport(short), /context/i);
+});
