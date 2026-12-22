@@ -133,6 +133,11 @@ function parseRelativeDate(text: string, nowMs: number): string | null {
   return new Date(nowMs - n * unitMs[unit]).toISOString();
 }
 
+function parseTitleDate(month: string, day: string, year: string): string | null {
+  const ms = Date.parse(`${month} ${day}, ${year} 00:00:00 UTC`);
+  return Number.isNaN(ms) ? null : new Date(ms).toISOString();
+}
+
 export function parseHuggingFaceModels(payload: unknown): RawScoutEntry[] {
   if (!Array.isArray(payload)) throw Error('Invalid Hugging Face response');
   const out: RawScoutEntry[] = [];
@@ -231,9 +236,16 @@ export function parseOllamaLibraryHtml(html: string, nowMs = Date.now()): RawSco
     const sizeMatches = [...inner.matchAll(/<span\b[^<>]{0,500}x-test-size[^<>]{0,500}>([^<]{1,200})<\/span>/gi)].map(
       (m) => m[1].trim(),
     );
-    const sizes = sizeMatches.length ? sizeMatches : [''];
     const updatedMatch = /<span\b[^<>]{0,500}x-test-updated[^<>]{0,500}>([^<]{1,200})<\/span>/i.exec(inner);
-    const releasedAt = updatedMatch ? parseRelativeDate(updatedMatch[1], nowMs) : null;
+    // B-014-T01: the current markup carries the date in a title attribute ("Updated December 15, 2026")
+    const titleDate = /\btitle="Updated ([A-Za-z]{3,9}) (\d{1,2}), (\d{4})"/.exec(inner);
+    const releasedAt = updatedMatch
+      ? parseRelativeDate(updatedMatch[1], nowMs)
+      : titleDate
+        ? parseTitleDate(titleDate[1], titleDate[2], titleDate[3])
+        : null;
+    const downloadsMatch = /\btitle="(\d{1,3}(?:,\d{3}){0,6}) downloads"/.exec(inner);
+    const downloads = downloadsMatch ? Number(downloadsMatch[1].replace(/,/g, '')) : null;
     const descMatch = /<p\b[^<>]{0,500}>([\s\S]{0,5000}?)<\/p>/i.exec(inner);
     const notes = descMatch
       ? descMatch[1]
@@ -242,6 +254,9 @@ export function parseOllamaLibraryHtml(html: string, nowMs = Date.now()): RawSco
           .replace(/\s+/g, ' ')
           .trim()
       : undefined;
+    // sizes: the old span markup, else parameter tags named in the description (the page has no size span any more)
+    const described = [...(notes ?? '').matchAll(/(?<![\w.])\d{1,4}(?:\.\d{1,2})?[bm](?![\w.])/gi)].map((m) => m[0]);
+    const sizes = sizeMatches.length ? sizeMatches : described.length ? [...new Set(described)] : [''];
     for (const tag of sizes) {
       const name = tag ? `${slug}:${tag.toLowerCase()}` : slug;
       const est = tag ? parseParamTagToBytes(tag) : null;
@@ -254,6 +269,7 @@ export function parseOllamaLibraryHtml(html: string, nowMs = Date.now()): RawSco
         releasedAt,
         url: `https://ollama.com/library/${slug}`,
         ...(notes ? { notes } : {}),
+        ...(downloads !== null ? { downloads } : {}),
       });
     }
   }
