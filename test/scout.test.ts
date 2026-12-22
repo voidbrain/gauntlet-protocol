@@ -703,9 +703,207 @@ test('B-015-T02: the scout does not offer a 43.5 GB int4 build to a 36 GB machin
   assert.equal(report.skipped.tooLarge, 1);
 });
 
+// B-015-T03: `gguf.total` describes one file of a repo, so a GGUF repo is sized from its own file list. File lists
+// shaped like the live ones of 2026-12-22, invented names.
+const GB = 1_000_000_000;
+const split = (name: string, ...sizes: number[]): [string, number][] =>
+  sizes.map((size, i) => [`${name}-0000${i + 1}-of-0000${sizes.length}.gguf`, size * GB]);
+const ggufRepos: Record<string, { total: number; files: [string, number][] | 'broken' }> = {
+  // the count is a draft model's, and no parameter count in the name gives it away
+  'quant/Flash-Maya-GGUF': {
+    total: 1_171_080_448,
+    files: [
+      ['DFlash2/Flash-DFlash2-Q4_K_M.gguf', 0.7 * GB],
+      ...split('XS/Flash-Maya-XS-IQ1_S', 47.6, 25.8),
+      ...split('L/Flash-Maya-L-IQ3_S', 47.7, 48, 60.6),
+      ['vision/mmproj-Flash-F16.gguf', 1.1 * GB],
+    ],
+  },
+  // the GGUF files are a companion part, the model itself is in another format
+  'engine/Model-35B-A3B-Strata': {
+    total: 20_480_395_008,
+    files: [
+      ['Model-35B-PLE-Q4.gguf', 11.5 * GB],
+      ['Model-35B-PLE-Q8_0.gguf', 21.8 * GB],
+      ['Model-35B-Ultra.strata', 28.1 * GB],
+    ],
+  },
+  'quant/Split-20B-GGUF': {
+    total: 20 * GB,
+    files: [
+      ['lora/Split-20B-LoRA-Q4_K_M.gguf', 0.2 * GB],
+      ['Split-20B-Q2_K.gguf', 8 * GB],
+      ...split('Split-20B-Q4_K_M', 9, 4),
+      ['model.safetensors', 40 * GB],
+    ],
+  },
+  // a draft model whose name does not tell: too small for the 20 B of the repo's name even at 1 bit
+  'quant/Helper-20B-GGUF': {
+    total: 20 * GB,
+    files: [
+      ['helper-20b-Q4_0.gguf', 0.9 * GB],
+      ['eagle3-model-20b-Q4_K_M.gguf', 2.6 * GB],
+      ['model-20b-MXFP4.gguf', 12.1 * GB],
+    ],
+  },
+  // a part is missing from the list, so the build's size is not known
+  'quant/Partial-20B-GGUF': { total: 20 * GB, files: split('Partial-20B-Q4_K_M', 9, 4).slice(0, 1) },
+  'quant/Plain-9B-GGUF': { total: 9 * GB, files: [['Plain-9B-Q4_K_M.gguf', 5.6 * GB]] },
+  'quant/Broken-9B-GGUF': { total: 9 * GB, files: 'broken' },
+};
+
+async function scoutGgufRepos(
+  repos: typeof ggufRepos,
+  options: { knownModels?: string[]; sinceDays?: number; nowMs?: number } = {},
+  extra: (id: string) => Record<string, unknown> = () => ({}),
+) {
+  const trees: string[] = [];
+  const report = await scoutCandidates({
+    machines: [mac36],
+    sources: ['huggingface'],
+    limit: 100,
+    ...options,
+    fetch: (async (input: unknown) => {
+      const { pathname } = new URL(String(input));
+      if (pathname === '/api/models')
+        return new Response(
+          JSON.stringify(Object.entries(repos).map(([id, r]) => hfRow(id, { gguf: { total: r.total }, ...extra(id) }))),
+        );
+      trees.push(pathname);
+      const files = repos[pathname.slice('/api/models/'.length, -'/tree/main'.length)].files;
+      if (files === 'broken') return new Response('', { status: 500 });
+      return new Response(JSON.stringify(files.map(([path, size]) => ({ type: 'file', path, size }))));
+    }) as typeof fetch,
+  });
+  return { report, trees };
+}
+
+test('B-015-T03: a GGUF repo is sized from its own model files, or says why it cannot', async () => {
+  const { report, trees } = await scoutGgufRepos(ggufRepos);
+  const byName = new Map(report.candidates.map((c) => [c.name, c]));
+  // the smallest build is 73.4 GB: no 36 GB machine is offered it
+  assert.equal(byName.has('quant/Flash-Maya-GGUF'), false);
+  assert.equal(report.skipped.tooLarge, 1);
+  const size = (name: string) => {
+    const c = byName.get(name);
+    return [c?.sizeBytes, c?.sizeBasis, c?.fitsMachines.length, c?.sizeUnknown];
+  };
+  assert.deepEqual(size('engine/Model-35B-A3B-Strata'), [
+    null,
+    'unknown',
+    0,
+    'the model is not in the GGUF files of the repo',
+  ]);
+  assert.deepEqual(size('quant/Split-20B-GGUF'), [13 * GB, 'exact', 1, undefined]);
+  assert.deepEqual(size('quant/Helper-20B-GGUF'), [12.1 * GB, 'exact', 1, undefined]);
+  assert.deepEqual(size('quant/Partial-20B-GGUF'), [null, 'unknown', 0, 'no whole GGUF model file listed']);
+  assert.deepEqual(size('quant/Plain-9B-GGUF'), [5.6 * GB, 'exact', 1, undefined]);
+  assert.deepEqual(size('quant/Broken-9B-GGUF'), [null, 'unknown', 0, 'file list not read: HTTP 500']);
+  assert.equal(trees.length, Object.keys(ggufRepos).length);
+  assert.deepEqual(report.sourceErrors, []);
+});
+
+test('B-015-T03: a small model beside the real one, whatever its name, is never the size', async () => {
+  const { report } = await scoutGgufRepos({
+    'quant/Huge-GGUF': {
+      total: 2 * GB,
+      files: [
+        ['small-Q4_K_M.gguf', 2 * GB],
+        ['Huge-Q4_K_M.gguf', 70 * GB],
+      ],
+    },
+    'quant/Middle-GGUF': {
+      total: GB,
+      files: [
+        ['small-Q4_0.gguf', GB],
+        ['Middle-Q4_0.gguf', 20 * GB],
+        ['Middle-F32.gguf', 140 * GB],
+      ],
+    },
+    // no Q4 build of the model itself
+    'quant/Eight-GGUF': {
+      total: GB,
+      files: [
+        ['small-Q4_K_M.gguf', GB],
+        ['Eight-Q8_0.gguf', 30 * GB],
+      ],
+    },
+    'quant/None-GGUF': {
+      total: GB,
+      files: [
+        ['small-Q8_0.gguf', GB],
+        ['None-Q8_0.gguf', 30 * GB],
+      ],
+    },
+  });
+  assert.equal(report.skipped.tooLarge, 1);
+  const unknown = 'the GGUF files differ too much in size to tell the model';
+  assert.deepEqual(report.candidates.map((c) => [c.name, c.sizeBytes, c.sizeUnknown]).sort(), [
+    ['quant/Eight-GGUF', null, unknown],
+    ['quant/Middle-GGUF', 20 * GB, undefined],
+    ['quant/None-GGUF', null, unknown],
+  ]);
+});
+
+test("B-015-T03: a companion word or a teacher's count in the repo's name does not hide the model", async () => {
+  const { report } = await scoutGgufRepos({
+    'quant/Glm-9B-MTP-GGUF': { total: 9 * GB, files: [['Glm-9B-MTP-Q4_K_M.gguf', 5.6 * GB]] },
+    'quant/Distill-671b-8B-GGUF': { total: 8 * GB, files: [['Distill-671b-8B-Q4_K_M.gguf', 5 * GB]] },
+  });
+  assert.deepEqual(report.candidates.map((c) => [c.name, c.sizeBytes]).sort(), [
+    ['quant/Distill-671b-8B-GGUF', 5 * GB],
+    ['quant/Glm-9B-MTP-GGUF', 5.6 * GB],
+  ]);
+});
+
+test('B-015-T03: no file list is read for a repo the licence, date or ledger drops', async () => {
+  const good = { total: 9 * GB, files: [['Good-9B-Q4_K_M.gguf', 5 * GB]] as [string, number][] };
+  const names = [
+    ...Array.from({ length: 45 }, (_, i) => `quant/Closed-${i}-GGUF`),
+    'quant/Known-9B-GGUF',
+    'quant/Good-9B-GGUF',
+  ];
+  const { report, trees } = await scoutGgufRepos(
+    Object.fromEntries(names.map((name) => [name, good])),
+    { knownModels: ['quant/Known-9B-GGUF'] },
+    (id) => (id.includes('Closed') ? { tags: ['license:other'] } : {}),
+  );
+  assert.deepEqual(trees, ['/api/models/quant/Good-9B-GGUF/tree/main']);
+  assert.deepEqual(
+    report.candidates.map((c) => [c.name, c.sizeBytes]),
+    [['quant/Good-9B-GGUF', 5 * GB]],
+  );
+  assert.equal(report.skipped.licenceExcluded, 45);
+  assert.equal(report.skipped.alreadyInLedger, 1);
+  const old = await scoutGgufRepos(
+    { 'quant/Good-9B-GGUF': good },
+    { sinceDays: 1, nowMs: Date.parse('2026-12-22T00:00:00.000Z') },
+  );
+  assert.deepEqual([old.trees.length, old.report.skipped.tooOld], [0, 1]);
+});
+
+test('B-015-T03: at most 40 file lists are read in a run', async () => {
+  const { report, trees } = await scoutGgufRepos(
+    Object.fromEntries(
+      Array.from({ length: 42 }, (_, i) => [
+        `quant/Many-${i}-GGUF`,
+        { total: 9 * GB, files: [['Many-Q4_K_M.gguf', 5 * GB]] as [string, number][] },
+      ]),
+    ),
+  );
+  assert.equal(trees.length, 40);
+  assert.deepEqual(
+    report.candidates.filter((c) => c.sizeBytes === null).map((c) => c.sizeUnknown),
+    Array(2).fill('file list not read: 40 a run at most'),
+  );
+});
+
 // B-010-T02: the Hugging Face list endpoint answers `full=true` with file names only (no sizes) and the parameter counts
 // only when asked for with `expand[]`. This fake answers the way the live endpoint does.
 function liveShapedHuggingFace(url: string): unknown[] {
+  // B-015-T03: the file list of the one GGUF repo below
+  if (new URL(url).pathname.endsWith('/tree/main'))
+    return [{ type: 'file', path: 'alpha-14b-Q4_K_M.gguf', size: 9_000_000_000 }];
   const params = new URL(url).searchParams;
   const expand = params.getAll('expand[]');
   const rows = [
@@ -758,7 +956,7 @@ test('B-010-T02: a live-shaped listing is asked for parameter counts and yields 
     report.candidates.map((c) => [c.name, c.sizeBasis, c.fitsMachines]),
     [
       ['lab/alpha-14b-instruct', 'estimated-q4', ['mac-m3-36g']],
-      ['quant/alpha-14b-GGUF', 'estimated-q4', ['mac-m3-36g']],
+      ['quant/alpha-14b-GGUF', 'exact', ['mac-m3-36g']], // from its file list since B-015-T03
     ],
   );
 });

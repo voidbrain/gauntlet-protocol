@@ -9,7 +9,8 @@
     "Owner 2026-12-21 \"Gauntlet F-041-T01 ok\" with the condition that FreeHand has no access to tokens, ~/.nerv* folders or primary checkouts; found 2026-12-21 that only real isolation meets it",
     "Reuse the coding-sandbox boundary of docs/decisions/domain-packs.md (option A, OCI container): FreeHand and the chosen cases in a throwaway container from a pinned image, non-root user, cap-drop ALL, no-new-privileges, read-only root with a tmpfs workspace, memory and pids limits, no host mounts except the case folder copied in; network only to the host's Ollama on loopback (host.docker.internal:11434), nothing else",
     "A check, recorded with its output: from inside the container, reading $HOME, ~/.nerv*, a primary checkout path and an outside URL all fail, and a request to the local Ollama succeeds; the container is removed after the run",
-    "No owner secret enters the container; the hosted run (F-041-T01) passes its key only as an env var at run time, never in an image, file or commit"
+    "No owner secret enters the container; the hosted run (F-041-T01) passes its key only as an env var at run time, never in an image, file or commit",
+    "2026-12-22: needs a running container engine, which this step's escalation leaves to the owner (Docker was down in the night of 2026-12-22). The wait stood only in this text, so queues offered the step; F-041 now carries a hold. Lift it when Docker is up for this step, or when the owner picks the sandbox-exec profile"
   ],
   "dependsOn": [],
   "resources": [
@@ -46,6 +47,10 @@
     {
       "pr": 236,
       "note": "recorded"
+    },
+    {
+      "pr": 254,
+      "note": "the wait made readable (hold)"
     }
   ]
 }

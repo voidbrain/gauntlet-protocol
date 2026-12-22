@@ -2,7 +2,7 @@
   "version": 1,
   "id": "B-014-T01",
   "parent": "B-014",
-  "status": "implemented",
+  "status": "closed",
   "title": "Scout reads the current Ollama library markup: size tags, update date and downloads",
   "goal": "Ollama candidates can fit a machine and rank among the Hugging Face ones",
   "acceptance": [
@@ -10,7 +10,8 @@
     "Failing test first: a recorded fragment of the current markup (one entry, neutral) parsed by parseOllamaLibraryHtml gives the date and downloads; the size comes from the listing or one bounded model-page request per entry, or stays unknown with the reason in the report",
     "The old-markup fixture keeps passing or is retired with the reason; a live rerun for the 36 GB profile lists sized Ollama entries, recorded on B-014",
     "2026-12-22, implemented: the listing carries no size, so the scout reads each unsized model's own page once (20 a run at most, four at a time) and lists its main tags with their published size; a size it cannot read stays unknown with the reason in the report. The old-markup fixture keeps passing. Live rerun 2026-12-22 13:11 UTC for the 36 GB profile, --sources=ollama --limit=100: 21 candidates, 17 with a size and all of those fit, 4 cloud-only models with no weights, 5 builds too large, no source error",
-    "2026-12-22, from the review of #251 (failing tests first): only the page's own model's tags are read, a size of 0 is no size, a model whose tags all end in cloud (1t-cloud) reads cloud only; one real page, saved and trimmed to its links, is a fixture"
+    "2026-12-22, from the review of #251 (failing tests first): only the page's own model's tags are read, a size of 0 is no size, a model whose tags all end in cloud (1t-cloud) reads cloud only; one real page, saved and trimmed to its links, is a fixture",
+    "2026-12-22, closed: #244 and #251 merged, CI green on both and on main f6d4073; the failing tests are their own commits (3863a05, 638d28b) and test/scout.test.ts passes on main; review of #251 APPROVE at its head 05e25d3. Second live run 16:36 UTC, 36 GB profile, --limit=100: 21 Ollama entries, 17 sized and fitting, 4 cloud only with that reason, no source error"
   ],
   "dependsOn": [],
   "resources": [
@@ -33,9 +34,9 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "Estimated 2026-12-21 from the F-040-T03 run. Not a measurement.",
-    "reviewed": "2026-12-21",
+    "estimate": "0 h left: closed 2026-12-22",
+    "basis": "Estimated 2026-12-21 from the F-040-T03 run. Not a measurement. No actual: the closing sweep of 2026-12-22 cannot tell when the work started.",
+    "reviewed": "2026-12-22",
     "agentHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1,
@@ -57,6 +58,10 @@
     {
       "pr": 251,
       "note": "implemented: sizes from the model pages"
+    },
+    {
+      "pr": 254,
+      "note": "closing sweep 2026-12-22"
     }
   ]
 }

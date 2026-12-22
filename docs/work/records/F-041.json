@@ -5,5 +5,9 @@
   "title": "Evaluate FreeHand, a minimal agent harness, against Claude Code",
   "priority": "P3",
   "opened": "2026-12-09",
-  "reviewed": "2026-12-09"
+  "reviewed": "2026-12-22",
+  "hold": {
+    "state": "Blocked",
+    "why": "F-041-T02 needs a running container engine (Docker), or the owner's choice of a sandbox-exec profile instead; F-041-T01 comes after it"
+  }
 }
