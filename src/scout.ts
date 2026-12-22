@@ -312,7 +312,17 @@ const UNIT_BYTES: Record<string, number> = { K: 1e3, M: 1e6, G: 1e9, T: 1e12 };
 
 // B-014-T01: the main tags of an Ollama model page with their published, rounded download size. A tag's builds
 // (`4b-q8_0` beside `4b`) and `latest`, when another tag has its size, are the same model again and are left out.
-export function parseOllamaModelHtml(html: string): { tag: string; sizeBytes: number }[] {
+export function parseOllamaModelHtml(html: string, model: string): { tag: string; sizeBytes: number }[] {
+  const sizes = ollamaTagSizes(html, model);
+  const tags = [...sizes.keys()].filter((tag) => sizes.get(tag));
+  return tags
+    .filter((tag) => !tags.some((other) => tag.startsWith(`${other}-`)))
+    .filter((tag) => tag !== 'latest' || !tags.some((other) => other !== tag && sizes.get(other) === sizes.get(tag)))
+    .map((tag) => ({ tag, sizeBytes: sizes.get(tag)! }));
+}
+
+// Every tag of `model` its page links to, with its size, or 0 when the page gives none. A page may link other models.
+function ollamaTagSizes(html: string, model: string): Map<string, number> {
   if (typeof html !== 'string') throw Error('Invalid Ollama model response');
   const sizes = new Map<string, number>();
   // One pass over the links, so a hostile page stays linear (B-011).
@@ -320,16 +330,13 @@ export function parseOllamaModelHtml(html: string): { tag: string; sizeBytes: nu
     const end = link.indexOf('>');
     const attributes = link.slice(0, Math.min(Math.max(end, 0), 2000));
     const inner = link.slice(end, end + 20_000).split('</a>')[0];
-    const tag = /\bhref="\/library\/[a-zA-Z0-9._-]{1,200}:([a-zA-Z0-9._-]{1,200})"/.exec(attributes)?.[1];
+    const [, name, tag] = /\bhref="\/library\/([a-zA-Z0-9._-]{1,200}):([a-zA-Z0-9._-]{1,200})"/.exec(attributes) ?? [];
+    if (name !== model || !tag) continue;
     // "4.5GB ·", or "232GB - 234GB ·" when the tag has a build for each runtime: the larger one has to fit
     const size = /(?:>|- )\s{0,50}(\d{1,5}(?:\.\d{1,3})?)([KMGT])B\s{0,20}·/.exec(inner);
-    if (tag && size && !sizes.has(tag)) sizes.set(tag, Math.round(Number(size[1]) * UNIT_BYTES[size[2]]));
+    if (!sizes.get(tag)) sizes.set(tag, size ? Math.round(Number(size[1]) * UNIT_BYTES[size[2]]) : 0);
   }
-  const tags = [...sizes.keys()];
-  return tags
-    .filter((tag) => !tags.some((other) => tag.startsWith(`${other}-`)))
-    .filter((tag) => tag !== 'latest' || !tags.some((other) => other !== tag && sizes.get(other) === sizes.get(tag)))
-    .map((tag) => ({ tag, sizeBytes: sizes.get(tag)! }));
+  return sizes;
 }
 
 // B-014-T01: the library page no longer gives sizes, so each unsized model's own page is read, once.
@@ -344,7 +351,7 @@ async function sizedOllamaEntries(
       return [{ ...entry, sizeUnknown: `model page not read: ${MAX_MODEL_PAGES} a run at most` }];
     try {
       const html = await readPage(entry.url);
-      const tags = parseOllamaModelHtml(html);
+      const tags = parseOllamaModelHtml(html, entry.name);
       if (tags.length)
         return tags.map(({ tag, sizeBytes }) => ({
           ...entry,
@@ -353,7 +360,8 @@ async function sizedOllamaEntries(
           sizeBytes,
           sizeBasis: 'exact',
         }));
-      const cloud = html.includes(`href="/library/${entry.name}:cloud"`);
+      const all = [...ollamaTagSizes(html, entry.name).keys()];
+      const cloud = all.length > 0 && all.every((tag) => /(?:^|-)cloud$/.test(tag));
       return [{ ...entry, sizeUnknown: cloud ? 'cloud only, no weights to download' : 'no size on the model page' }];
     } catch (error) {
       return [
