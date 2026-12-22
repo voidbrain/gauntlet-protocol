@@ -123,6 +123,7 @@ try {
       'profiles',
       'query',
       'since-days',
+      'context',
       'allow-licences',
       'allow-unknown-licence',
       'sources',
@@ -327,6 +328,8 @@ try {
     if (days !== undefined && !/^\d+$/.test(days)) throw Error('Invalid --since-days');
     const limit = options.limit;
     if (limit !== undefined && !/^\d+$/.test(limit)) throw Error('Invalid --limit');
+    const context = options.context;
+    if (context !== undefined && !/^\d+$/.test(context)) throw Error('Invalid --context');
     const sources = options.sources ? options.sources.split(',') : undefined;
     const allowedLicences = options['allow-licences'] ? options['allow-licences'].split(',') : undefined;
     const catalogEntries = options.catalog ? readJSON(resolve(options.catalog)) : undefined;
@@ -337,6 +340,7 @@ try {
       ...(options.query ? { query: options.query } : {}),
       ...(days !== undefined ? { sinceDays: Number(days) } : {}),
       ...(limit !== undefined ? { limit: Number(limit) } : {}),
+      ...(context !== undefined ? { contextTokens: Number(context) } : {}),
       ...(sources ? { sources } : {}),
       ...(allowedLicences ? { allowedLicences } : {}),
       ...(options['allow-unknown-licence'] ? { allowUnknownLicence: true } : {}),

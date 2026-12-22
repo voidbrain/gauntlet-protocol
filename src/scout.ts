@@ -31,6 +31,8 @@ export interface ScoutCandidate extends RawScoutEntry {
   status: 'new' | 'updated';
   licenceStatus: 'allowed' | 'unverified';
   fitsMachines: string[];
+  // B-017-T01: the estimated context memory counted beside the weights; null when the size is unknown
+  contextBytes: number | null;
 }
 
 export interface ScoutReport {
@@ -40,6 +42,8 @@ export interface ScoutReport {
   sources: ScoutSource[];
   query: string | null;
   machines: { id: string; memoryBytes: number; budgetBytes: number }[];
+  // B-017-T01: the context length every fit counts, and how its memory was estimated
+  context: { tokens: number; assumption: string };
   candidates: ScoutCandidate[];
   // B-010-T01: one row per base model, its builds (candidate ids) in rank order
   groups: { base: string; fitsMachines: string[]; builds: string[] }[];
@@ -64,6 +68,7 @@ export interface ScoutOptions {
   allowedLicences?: string[];
   allowUnknownLicence?: boolean;
   maxMemoryFraction?: number;
+  contextTokens?: number;
   limit?: number;
   nowMs?: number;
   timeoutMs?: number;
@@ -93,6 +98,13 @@ const MAX_MODEL_PAGES = 20; // B-014-T01: Ollama model pages one run reads, four
 const MAX_FILE_LISTS = 40; // B-015-T03: file lists of GGUF repos one run reads, four at a time
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
 const BYTES_PER_B_PARAM_Q4 = 0.65 * 1024 ** 3; // ~0.65 GiB per billion params at Q4_K_M
+const DEFAULT_CONTEXT_TOKENS = 4096; // B-017-T01: counted when no length is given
+
+// B-017-T01: listings carry no layer or head counts, so the context memory (16-bit KV cache) is estimated from the
+// weights read as Q4: 128 KiB a token at 8 B parameters (Llama 3.1 8B), growing with the square root of the count.
+function contextMemory(weightBytes: number, tokens: number): number {
+  return Math.round(tokens * 128 * 1024 * Math.sqrt(weightBytes / BYTES_PER_B_PARAM_Q4 / 8));
+}
 
 // B-015-T02: element types of plain weights and index buffers; any other type holds quantized, packed values.
 const PLAIN_TYPES = new Set(['F64', 'F32', 'F16', 'BF16', 'I64', 'BOOL']);
@@ -506,6 +518,16 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
   const maxMemoryFraction = options.maxMemoryFraction ?? 0.7;
   if (!Number.isFinite(maxMemoryFraction) || maxMemoryFraction <= 0 || maxMemoryFraction > 1)
     throw Error('Invalid maxMemoryFraction');
+  const contextTokens = options.contextTokens ?? DEFAULT_CONTEXT_TOKENS;
+  if (!Number.isSafeInteger(contextTokens) || contextTokens < 1 || contextTokens > 100_000_000)
+    throw Error('Invalid contextTokens');
+  const context = {
+    tokens: contextTokens,
+    assumption:
+      (options.contextTokens === undefined ? 'no context length given, so a short one is assumed; ' : '') +
+      'context memory estimated from the weights (16-bit cache, 128 KiB a token at 8 B parameters); ' +
+      `${Math.round((1 - maxMemoryFraction) * 100)} % of the memory is left for the system and other programs`,
+  };
   const machines = options.machines.map((m) => {
     const valid = validateMachineProfile(m);
     return {
@@ -620,11 +642,12 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
       continue;
     }
 
-    // Machine memory fit check
+    // Machine memory fit check: the weights and their context (B-017-T01)
+    const contextBytes = entry.sizeBytes === null ? null : contextMemory(entry.sizeBytes, contextTokens);
     const fitsMachines =
       entry.sizeBytes === null
         ? [] // B-010-T01: a model of unknown size is never said to fit
-        : machines.filter((m) => entry.sizeBytes! <= m.budgetBytes).map((m) => m.id);
+        : machines.filter((m) => entry.sizeBytes! + contextBytes! <= m.budgetBytes).map((m) => m.id);
     if (entry.sizeBytes !== null && fitsMachines.length === 0) {
       skipped.tooLarge++;
       continue;
@@ -644,6 +667,7 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
       licence,
       licenceStatus: licence === 'unknown' ? 'unverified' : 'allowed',
       fitsMachines,
+      contextBytes,
     });
   }
 
@@ -673,6 +697,7 @@ export async function scoutCandidates(options: ScoutOptions): Promise<ScoutRepor
     sources,
     query,
     machines,
+    context,
     candidates: listed,
     groups,
     skipped,
@@ -695,6 +720,7 @@ export function formatScoutReport(report: ScoutReport): string {
     `- Generated: ${report.generatedAt}`,
     `- Sources: ${report.sources.join(', ')}${report.query ? ` (query: \`${report.query}\`)` : ''}`,
     `- Machines: ${report.machines.map((m) => `${m.id} (budget ${(m.budgetBytes / 1024 ** 3).toFixed(1)} / ${(m.memoryBytes / 1024 ** 3).toFixed(1)} GiB)`).join(', ')}`,
+    `- Context: ${report.context.tokens} tokens counted beside the weights (${report.context.assumption})`,
     `- Skipped: ${report.skipped.notTextGeneration} not text generation, ${report.skipped.alreadyInLedger} in ledger, ${report.skipped.tooLarge} too large, ${report.skipped.licenceExcluded} licence excluded, ${report.skipped.tooOld} older than window`,
     '',
   ];
