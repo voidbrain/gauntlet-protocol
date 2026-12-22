@@ -555,6 +555,19 @@ test('B-015-T02: a packed build without a file size it can trust reads size unkn
   );
 });
 
+test('B-015-T02: a file size too small for the packed weights reads size unknown', () => {
+  const parameters = { U8: 30_000_000_000, BF16: 1_000_000_000 };
+  // the least one set can be: 2 bytes per BF16 element and 1 bit per packed one, 5.75 GB
+  const [tiny, below, least] = parseHuggingFaceModels(
+    [100_000_000, 5_749_999_999, 5_750_000_000].map((totalFileSize, i) =>
+      hfRow(`lab/Model-30B-4bit-${i}`, { safetensors: { parameters, totalFileSize } }),
+    ),
+  );
+  assert.deepEqual([tiny.sizeBytes, tiny.sizeBasis], [null, 'unknown']);
+  assert.deepEqual([below.sizeBytes, below.sizeBasis], [null, 'unknown']);
+  assert.deepEqual([least.sizeBytes, least.sizeBasis], [5_750_000_000, 'exact']);
+});
+
 test('B-015-T02: the scout does not offer a 43.5 GB int4 build to a 36 GB machine', async () => {
   const [id, parameters, totalFileSize] = packedRows[0];
   const row = hfRow(id, { safetensors: { parameters, totalFileSize } });
