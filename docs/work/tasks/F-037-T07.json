@@ -4,15 +4,17 @@
   "parent": "F-037",
   "title": "Full-pack night run of the cad-3d pack on local models, for the ledger",
   "goal": "The drone-part results reach the ledger through a full-pack report",
-  "status": "ready",
+  "status": "planned",
   "acceptance": [
     "Owner 2026-12-21 in a 𖣂 NERV chat (relayed by the coordinator): \"do a full-pack run later\" (on F-037-T03's ledger write, which an --only report cannot make)",
     "In a night plan (docs/NIGHTS.md), local models only, the same profiles as F-037-T03: the whole cad-3d pack, not --only; each report validates for the ledger",
     "The reviewed reports go to the consumer's ledger through its own procedure (the ledger is the consumer's); the run and its per-model table are recorded on F-037, then F-037-T03 closes",
-    "2026-12-22 (closing sweep): not run: the launcher chose the aero-only plan (Docker down), and that night did not run either (F-036-T09). The next night needs Docker up for OpenSCAD"
+    "2026-12-22 (closing sweep): not run: the launcher chose the aero-only plan (Docker down), and that night did not run either (F-036-T09). The next night needs Docker up for OpenSCAD",
+    "2026-12-22: back to planned, after F-039-T05 as in the night plan (aero first, then cad-3d), so it is locked until the owner approves a night. It also needs Docker up for OpenSCAD: set it ready only then. No hold on F-037: it would also block F-037-T04, which does not wait on this"
   ],
   "dependsOn": [
-    "F-037-T02"
+    "F-037-T02",
+    "F-039-T05"
   ],
   "resources": [
     "examples/**",
@@ -55,6 +57,10 @@
     {
       "pr": 247,
       "note": "closing sweep 2026-12-22"
+    },
+    {
+      "pr": 253,
+      "note": "after F-039-T05; planned until Docker is up"
     }
   ]
 }

@@ -4,13 +4,14 @@
   "parent": "F-039",
   "title": "Night run of the aero pack on local models",
   "goal": "Each local model has a result on the aero pack",
-  "status": "ready",
+  "status": "planned",
   "acceptance": [
     "In a night plan (docs/NIGHTS.md), local models only; validating reports go into the ledger in a reviewed PR the next morning",
     "2026-12-21: F-039-T04 closed (owner: \"realistic\"); this night run goes into the owner-approved night plan (F-036-T09, \"ok\" 2026-12-21)",
     "2026-12-21 (#236): planned for the night of 2026-12-22 on gemma4:12b, qwen3-coder:30b, gemma4:26b and inkling-2-mini (owner: \"no inkling? no gemma4?\"), all already installed; estimated 01:00 to about 02:05 CET",
     "2026-12-22 (closing sweep): the night of 2026-12-22 did not run (F-036-T09): no aero report exists. The step stays ready for the next night",
-    "2026-12-22, moved from F-036-T09: with the owner's go for a new night, the agent starts it with the launcher in docs/guides/night-runs.md section 2 and records planned against actual minutes per stage on F-036"
+    "2026-12-22, moved from F-036-T09: with the owner's go for a new night, the agent starts it with the launcher in docs/guides/night-runs.md section 2 and records planned against actual minutes per stage on F-036",
+    "2026-12-22: planned, and F-039 on hold, until the owner's go for a new night. Then lift the hold and set this step ready"
   ],
   "dependsOn": [
     "F-039-T04"
