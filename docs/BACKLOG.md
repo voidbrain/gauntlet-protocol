@@ -4,7 +4,7 @@ Current work ledger, reviewed 22 December 2026 against main `1a93da7`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 11.75 h agent + 1.75 h owner across 19 open steps of 7 features and 3 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 12.75 h agent + 1.75 h owner across 20 open steps of 7 features and 4 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -17,9 +17,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-014-T01 — Scout reads the current Ollama library markup: size tags, update date and downloads (Planned).
+💻 **→** Next: B-014-T01 — Scout reads the current Ollama library markup: size tags, update date and downloads (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -31,17 +31,17 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-014-t01"></a>B-014-T01 — Scout reads the current Ollama library markup: size tags, update date and downloads | 1 h | 0 h | 1 h | Planned | runner-and-tools | PR #229 recorded from the F-040-T03 live scout run; PR #244 opened by NERV |
-| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="b-014-t01"></a>B-014-T01 — Scout reads the current Ollama library markup: size tags, update date and downloads | 1 h | 0 h | 0 h | Implemented; verification pending | runner-and-tools | PR #229 recorded from the F-040-T03 live scout run; PR #244 opened by NERV; PR #251 implemented: sizes from the model pages |
+| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/B-014.md)
+[Full notes & evidence](work/records/B-014.md) · [Notes](work/notes/B-014/)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-014-T01: PR #229 recorded from the F-040-T03 live scout run; PR #244 opened by NERV. — |
+| PR / evidence | Steps: B-014-T01: PR #229 recorded from the F-040-T03 live scout run; PR #244 opened by NERV; PR #251 implemented: sizes from the model pages. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-21 |
@@ -223,6 +223,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: F-089-T01: PR #246 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="b-017"></a>[🐞 B-017](#top)
+
+**`gauntlet scout` says a model fits without counting its context memory**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-017-T01 — Failing test first: the scout counts context memory beside the weights when it says a model fits (Planned).
+
+| | |
+|---|---|
+| **Issue** | The fit rule is the weights' size against 70 % of the machine's memory (maxMemoryFraction in src/scout.ts). The memory a model needs for its context is not counted, and neither is the machine's other load: a 27 GB model "fits" a 36 GiB Mac, which leaves about 11.6 GB for the context, the system and every other program. |
+| **Reproduce** | Read the scout's fitsMachines for a 27 GB build on a 36 GiB machine profile: the budget is 25.2 GiB (27.1 GB), so it fits. |
+| **Check** | The scout counts an estimate of the context memory for a stated context length beside the weights, says what it assumed, and a build that fits only without its context is not offered as fitting. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-017-t01"></a>B-017-T01 — Failing test first: the scout counts context memory beside the weights when it says a model fits | — | 0 h | 2 h | Planned | runner-and-tools | PR #251 recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-017.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-017-T01: PR #251 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |

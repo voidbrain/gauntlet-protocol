@@ -2018,6 +2018,7 @@ export {
   DEFAULT_ALLOWED_LICENCES,
   parseHuggingFaceModels,
   parseOllamaLibraryHtml,
+  parseOllamaModelHtml,
   scoutCandidates,
   formatScoutReport,
 } from './scout.ts';

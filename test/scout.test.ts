@@ -12,6 +12,7 @@ import {
   hash,
   parseHuggingFaceModels,
   parseOllamaLibraryHtml,
+  parseOllamaModelHtml,
   scoutCandidates,
   type Ledger,
   type MachineProfile,
@@ -171,6 +172,127 @@ test('B-014-T01: the current Ollama markup gives the date and downloads from tit
   assert.equal(entry.releasedAt, '2026-12-15T00:00:00.000Z');
   assert.equal(entry.downloads, 601_891);
   assert.equal(entry.sizeBasis, 'unknown');
+});
+
+// B-014-T01: neutral fragment of a current model page: a tag's row links to it and carries its size, context and date;
+// each tag is linked a second time without a size, and a cloud tag has none.
+const tagRow = (slug: string, tag: string, size: string) => `
+<a href="/library/${slug}:${tag}" class="flex">
+  <span class="flex"><p class="block">${slug}:${tag}</p><span class="ml-2">latest</span></span>
+  <p class="flex text-neutral-500">${size} · 16K context window · Text · 2 weeks ago</p>
+</a>
+<a href="/library/${slug}:${tag}" class="group">${slug}:${tag}</a>`;
+
+test('B-014-T01: a model page gives the size of each main tag, once', () => {
+  assert.deepEqual(
+    parseOllamaModelHtml(
+      [
+        tagRow('tiny', 'latest', '4.5GB'),
+        tagRow('tiny', '4b', '4.5GB'),
+        tagRow('tiny', '4b-q8_0', '7.9GB'),
+        tagRow('tiny', '40b', '22GB - 24GB'),
+        tagRow('tiny', '270m', '292MB'),
+        tagRow('tiny', 'cloud', '-'),
+      ].join('\n'),
+      'tiny',
+    ),
+    [
+      { tag: '4b', sizeBytes: 4_500_000_000 },
+      // a range is one tag built for several runtimes: the larger one has to fit
+      { tag: '40b', sizeBytes: 24_000_000_000 },
+      { tag: '270m', sizeBytes: 292_000_000 },
+    ],
+  );
+  assert.deepEqual(parseOllamaModelHtml(tagRow('solo', 'latest', '12GB'), 'solo'), [
+    { tag: 'latest', sizeBytes: 12_000_000_000 },
+  ]);
+  assert.deepEqual(parseOllamaModelHtml(tagRow('far', 'cloud', '-'), 'far'), []);
+  for (const html of ['<a href="/library/a:b">'.repeat(20000), '<p '.repeat(40000), '1GB - '.repeat(40000)]) {
+    const started = Date.now();
+    assert.deepEqual(parseOllamaModelHtml(html, 'a'), []);
+    assert.ok(Date.now() - started < 1000, 'parse took ' + (Date.now() - started) + ' ms');
+  }
+});
+
+test('B-014-T01: a page gives only its own model, and a size of 0 is no size', () => {
+  const page = [
+    tagRow('friend', '70b', '1GB'),
+    tagRow('tiny-friend', '2b', '1GB'),
+    tagRow('tiny', '4b', '4.5GB'),
+    tagRow('tiny', '1b', '0GB'),
+    tagRow('tiny', '2b', '0.0MB'),
+  ].join('\n');
+  assert.deepEqual(parseOllamaModelHtml(page, 'tiny'), [{ tag: '4b', sizeBytes: 4_500_000_000 }]);
+  assert.deepEqual(parseOllamaModelHtml(tagRow('tinyx1', '4b', '1GB'), 'tiny.1'), []);
+});
+
+test('B-014-T01: a real model page, saved and trimmed, gives its tags and sizes', () => {
+  const page = readFileSync(new URL('./fixtures/ollama/model-page.html', import.meta.url), 'utf8');
+  assert.deepEqual(parseOllamaModelHtml(page, 'molmo3'), [
+    { tag: '4b', sizeBytes: 4_500_000_000 },
+    { tag: '8b', sizeBytes: 7_400_000_000 },
+  ]);
+});
+
+test('B-014-T01: the scout sizes Ollama models from their pages, or says why it cannot', async () => {
+  const listed = [
+    'tiny',
+    'far',
+    'huge',
+    'mixed',
+    'broken',
+    'plain',
+    ...Array.from({ length: 20 }, (_, i) => `more-${i}`),
+  ];
+  const pages: Record<string, string> = {
+    tiny: tagRow('tiny', '4b', '4.5GB') + tagRow('tiny', '40b', '30GB'),
+    far: tagRow('far', 'cloud', '-'),
+    huge: tagRow('huge', '1t-cloud', '-') + tagRow('friend', '4b', '1GB'),
+    mixed: tagRow('mixed', '1t-cloud', '-') + tagRow('mixed', '4b', '-'),
+    plain: '<p>No tags here</p>',
+  };
+  const asked: string[] = [];
+  const report = await scoutCandidates({
+    machines: [mac36],
+    sources: ['ollama'],
+    limit: 100,
+    fetch: (async (input: unknown) => {
+      const { pathname } = new URL(String(input));
+      asked.push(pathname);
+      if (pathname === '/search')
+        return new Response(
+          listed
+            .map((slug) => `<a href="/library/${slug}"><span title="Updated December 15, 2026">1w</span></a>`)
+            .join('\n'),
+        );
+      const slug = pathname.replace('/library/', '');
+      if (slug === 'broken') return new Response('', { status: 500 });
+      return new Response(pages[slug] ?? tagRow(slug, 'latest', '2GB'));
+    }) as typeof fetch,
+  });
+  const byName = new Map(report.candidates.map((c) => [c.name, c]));
+  const tiny = byName.get('tiny:4b');
+  assert.equal(tiny?.sizeBytes, 4_500_000_000);
+  assert.equal(tiny?.sizeBasis, 'exact');
+  assert.deepEqual(tiny?.fitsMachines, [mac36.id]);
+  assert.equal(tiny?.releasedAt, '2026-12-15T00:00:00.000Z');
+  assert.equal(byName.has('tiny:40b'), false);
+  assert.equal(report.skipped.tooLarge, 1);
+  // a model with no other tag keeps its plain name, the one a pull and a profile use
+  assert.equal(byName.get('more-0')?.sizeBytes, 2_000_000_000);
+  assert.equal(byName.get('far')?.sizeUnknown, 'cloud only, no weights to download');
+  assert.equal(byName.get('huge')?.sizeUnknown, 'cloud only, no weights to download');
+  assert.equal(byName.get('mixed')?.sizeUnknown, 'no size on the model page');
+  assert.equal(byName.get('broken')?.sizeUnknown, 'model page not read: HTTP 500');
+  assert.equal(byName.get('plain')?.sizeUnknown, 'no size on the model page');
+  // one page for each model, 20 at most
+  assert.equal(asked.length, 21);
+  assert.equal(new Set(asked).size, 21);
+  assert.equal(byName.get('more-19')?.sizeUnknown, 'model page not read: 20 a run at most');
+  assert.deepEqual(report.sourceErrors, []);
+  const text = formatScoutReport(report);
+  assert.match(text, /`tiny:4b`\]\([^)]+\) \(ollama, new, 4\.2 GiB,/);
+  assert.match(text, /`far`\]\([^)]+\) \(ollama, new, size unknown: cloud only, no weights to download,/);
 });
 
 test('B-011-T01: the Ollama library parser stays fast on hostile HTML and leaves no angle bracket in notes', () => {

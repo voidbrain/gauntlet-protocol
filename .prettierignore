@@ -11,3 +11,5 @@ tools/
 *.json
 *.yml
 *.yaml
+# A saved page keeps its own formatting: the scout reads it as the site sends it.
+test/fixtures/ollama/
