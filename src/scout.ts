@@ -315,7 +315,11 @@ const UNIT_BYTES: Record<string, number> = { K: 1e3, M: 1e6, G: 1e9, T: 1e12 };
 export function parseOllamaModelHtml(html: string): { tag: string; sizeBytes: number }[] {
   if (typeof html !== 'string') throw Error('Invalid Ollama model response');
   const sizes = new Map<string, number>();
-  for (const [, attributes, inner] of html.matchAll(/<a\b([^<>]{0,2000})>([\s\S]{0,20000}?)<\/a>/g)) {
+  // One pass over the links, so a hostile page stays linear (B-011).
+  for (const link of html.split(/<a\s/).slice(1)) {
+    const end = link.indexOf('>');
+    const attributes = link.slice(0, Math.min(Math.max(end, 0), 2000));
+    const inner = link.slice(end, end + 20_000).split('</a>')[0];
     const tag = /\bhref="\/library\/[a-zA-Z0-9._-]{1,200}:([a-zA-Z0-9._-]{1,200})"/.exec(attributes)?.[1];
     // "4.5GB ·", or "232GB - 234GB ·" when the tag has a build for each runtime: the larger one has to fit
     const size = /(?:>|- )\s{0,50}(\d{1,5}(?:\.\d{1,3})?)([KMGT])B\s{0,20}·/.exec(inner);
