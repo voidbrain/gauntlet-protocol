@@ -180,12 +180,30 @@ export function parseHuggingFaceModels(payload: unknown): RawScoutEntry[] {
       sizeBytes = weights.reduce((sum, s) => sum + Number(s.size), 0);
       sizeBasis = 'exact';
     } else {
-      // B-010-T02: the listing's parameter count (safetensors, else gguf) gives a Q4 estimate
-      const counts = [item.safetensors, item.gguf].map((o) =>
-        o && typeof o === 'object' ? (o as Record<string, unknown>).total : undefined,
+      // B-010-T02: the listing's parameter count (safetensors, else gguf) gives a Q4 estimate.
+      // B-015-T01: the per-type counts beat a disagreeing total; a pre-quantized build packs weights, so its count is
+      // not trusted: it is sized from its file size, else unknown; a GGUF count far below the name's is one file's.
+      const field = (o: unknown, key: string): unknown =>
+        o && typeof o === 'object' ? (o as Record<string, unknown>)[key] : undefined;
+      const positive = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n > 0;
+      const perType = Object.values((field(item.safetensors, 'parameters') as object | undefined) ?? {})
+        .filter(positive)
+        .reduce((sum, n) => sum + n, 0);
+      const sizes = [item.totalFileSize, field(item.safetensors, 'totalFileSize'), field(item.gguf, 'totalFileSize')];
+      const fileSize = sizes.find(positive);
+      const params = [perType, field(item.safetensors, 'total'), field(item.gguf, 'total')].find(positive);
+      const prequantized =
+        /(?:^|[-_/.])(?:fp8|nvfp4|awq|gptq)(?:[-_.]|$)/i.test(id) || tags.some((t) => /^(?:awq|gptq)$/i.test(t));
+      const named = Math.max(
+        0,
+        ...[...id.matchAll(/(?:^|[-_/.])(\d+(?:\.\d+)?)b(?=[-_.]|$)/gi)].map((m) => Number(m[1])),
       );
-      const params = counts.find((n): n is number => typeof n === 'number' && Number.isFinite(n) && n > 0);
-      if (params !== undefined) {
+      if (prequantized) {
+        if (fileSize !== undefined) {
+          sizeBytes = fileSize;
+          sizeBasis = 'exact';
+        }
+      } else if (params !== undefined && !(item.safetensors === undefined && named > 0 && params / 1e9 < named / 4)) {
         sizeBytes = Math.round((params / 1e9) * BYTES_PER_B_PARAM_Q4);
         sizeBasis = 'estimated-q4';
       }
@@ -233,7 +251,16 @@ export function parseOllamaLibraryHtml(html: string, nowMs = Date.now()): RawSco
     );
     const sizes = sizeMatches.length ? sizeMatches : [''];
     const updatedMatch = /<span\b[^<>]{0,500}x-test-updated[^<>]{0,500}>([^<]{1,200})<\/span>/i.exec(inner);
-    const releasedAt = updatedMatch ? parseRelativeDate(updatedMatch[1], nowMs) : null;
+    // Current markup (B-014-T01): title="Updated December 15, 2026" and title="601,891 downloads".
+    const titleDate = /\btitle="Updated ([A-Za-z]{3,9} \d{1,2}, \d{4})"/.exec(inner)?.[1];
+    const titleMs = titleDate ? Date.parse(`${titleDate} UTC`) : Number.NaN;
+    const releasedAt = updatedMatch
+      ? parseRelativeDate(updatedMatch[1], nowMs)
+      : Number.isNaN(titleMs)
+        ? null
+        : new Date(titleMs).toISOString();
+    const downloadsText = /\btitle="(\d{1,3}(?:,\d{3}){0,5}|\d{1,15}) downloads"/.exec(inner)?.[1];
+    const downloads = downloadsText ? Number(downloadsText.replace(/,/g, '')) : null;
     const descMatch = /<p\b[^<>]{0,500}>([\s\S]{0,5000}?)<\/p>/i.exec(inner);
     const notes = descMatch
       ? descMatch[1]
@@ -252,6 +279,7 @@ export function parseOllamaLibraryHtml(html: string, nowMs = Date.now()): RawSco
         sizeBasis: est !== null ? 'estimated-q4' : 'unknown',
         licence: 'unknown',
         releasedAt,
+        ...(downloads !== null ? { downloads } : {}),
         url: `https://ollama.com/library/${slug}`,
         ...(notes ? { notes } : {}),
       });
