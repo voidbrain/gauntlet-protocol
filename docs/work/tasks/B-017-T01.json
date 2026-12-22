@@ -3,14 +3,19 @@
   "id": "B-017-T01",
   "parent": "B-017",
   "title": "Failing test first: the scout counts context memory beside the weights when it says a model fits",
-  "goal": "Failing test first: the scout counts context memory beside the weights when it says a model fits",
-  "status": "planned",
+  "goal": "A model the scout offers as fitting has room for its weights and its context",
+  "status": "implemented",
   "acceptance": [
-    "The scout counts an estimate of the context memory for a stated context length beside the weights, says what it assumed, and a build that fits only without its context is not offered as fitting."
+    "The scout counts an estimate of the context memory for a stated context length beside the weights, says what it assumed, and a build that fits only without its context is not offered as fitting.",
+    "2026-12-22, implemented on the queue job's branch, on top of its failing test (829b11f, unchanged): more failing tests first (known context sizes, the record's 27 GB example, no length given, the CLI), then the fix. `contextTokens` (CLI `--context`), `context` in the report, `contextBytes` on each candidate; docs/PROTOCOL.md, \"Context memory\"",
+    "Decided 2026-12-22 (agent; cheap to undo): with no length given, 4,096 tokens are counted and the report says so; a fit never leaves the context out. Not the model's own full length: a listing often lacks it, and it would rule out most current models. The machine's other load is not measured: the 30 % of memory outside the budget is what is left for it, and the report says so"
   ],
   "dependsOn": [],
   "resources": [
-    "AGENTS.md"
+    "src/scout.ts",
+    "bin/gauntlet.mjs",
+    "test/scout.test.ts",
+    "docs/PROTOCOL.md"
   ],
   "capabilities": [
     "bounded-edit"
@@ -24,16 +29,21 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h agent",
+    "estimate": "0.25 h left: review and merge",
     "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
     "reviewed": "2026-12-22",
-    "agentHours": 2
+    "agentHours": 0.25,
+    "estimateAgentHours": 2
   },
   "category": "code",
   "prs": [
     {
       "pr": 251,
       "note": "recorded"
+    },
+    {
+      "pr": 253,
+      "note": "the queue job's failing test, then the fix"
     }
   ],
   "areas": [
