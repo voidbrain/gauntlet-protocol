@@ -194,6 +194,7 @@ test('B-014-T01: a model page gives the size of each main tag, once', () => {
         tagRow('tiny', '270m', '292MB'),
         tagRow('tiny', 'cloud', '-'),
       ].join('\n'),
+      'tiny',
     ),
     [
       { tag: '4b', sizeBytes: 4_500_000_000 },
@@ -202,22 +203,52 @@ test('B-014-T01: a model page gives the size of each main tag, once', () => {
       { tag: '270m', sizeBytes: 292_000_000 },
     ],
   );
-  assert.deepEqual(parseOllamaModelHtml(tagRow('solo', 'latest', '12GB')), [
+  assert.deepEqual(parseOllamaModelHtml(tagRow('solo', 'latest', '12GB'), 'solo'), [
     { tag: 'latest', sizeBytes: 12_000_000_000 },
   ]);
-  assert.deepEqual(parseOllamaModelHtml(tagRow('far', 'cloud', '-')), []);
+  assert.deepEqual(parseOllamaModelHtml(tagRow('far', 'cloud', '-'), 'far'), []);
   for (const html of ['<a href="/library/a:b">'.repeat(20000), '<p '.repeat(40000), '1GB - '.repeat(40000)]) {
     const started = Date.now();
-    assert.deepEqual(parseOllamaModelHtml(html), []);
+    assert.deepEqual(parseOllamaModelHtml(html, 'a'), []);
     assert.ok(Date.now() - started < 1000, 'parse took ' + (Date.now() - started) + ' ms');
   }
 });
 
+test('B-014-T01: a page gives only its own model, and a size of 0 is no size', () => {
+  const page = [
+    tagRow('friend', '70b', '1GB'),
+    tagRow('tiny-friend', '2b', '1GB'),
+    tagRow('tiny', '4b', '4.5GB'),
+    tagRow('tiny', '1b', '0GB'),
+    tagRow('tiny', '2b', '0.0MB'),
+  ].join('\n');
+  assert.deepEqual(parseOllamaModelHtml(page, 'tiny'), [{ tag: '4b', sizeBytes: 4_500_000_000 }]);
+  assert.deepEqual(parseOllamaModelHtml(tagRow('tinyx1', '4b', '1GB'), 'tiny.1'), []);
+});
+
+test('B-014-T01: a real model page, saved and trimmed, gives its tags and sizes', () => {
+  const page = readFileSync(new URL('./fixtures/ollama/model-page.html', import.meta.url), 'utf8');
+  assert.deepEqual(parseOllamaModelHtml(page, 'molmo3'), [
+    { tag: '4b', sizeBytes: 4_500_000_000 },
+    { tag: '8b', sizeBytes: 7_400_000_000 },
+  ]);
+});
+
 test('B-014-T01: the scout sizes Ollama models from their pages, or says why it cannot', async () => {
-  const listed = ['tiny', 'far', 'broken', 'plain', ...Array.from({ length: 20 }, (_, i) => `more-${i}`)];
+  const listed = [
+    'tiny',
+    'far',
+    'huge',
+    'mixed',
+    'broken',
+    'plain',
+    ...Array.from({ length: 20 }, (_, i) => `more-${i}`),
+  ];
   const pages: Record<string, string> = {
     tiny: tagRow('tiny', '4b', '4.5GB') + tagRow('tiny', '40b', '30GB'),
     far: tagRow('far', 'cloud', '-'),
+    huge: tagRow('huge', '1t-cloud', '-') + tagRow('friend', '4b', '1GB'),
+    mixed: tagRow('mixed', '1t-cloud', '-') + tagRow('mixed', '4b', '-'),
     plain: '<p>No tags here</p>',
   };
   const asked: string[] = [];
@@ -250,6 +281,8 @@ test('B-014-T01: the scout sizes Ollama models from their pages, or says why it 
   // a model with no other tag keeps its plain name, the one a pull and a profile use
   assert.equal(byName.get('more-0')?.sizeBytes, 2_000_000_000);
   assert.equal(byName.get('far')?.sizeUnknown, 'cloud only, no weights to download');
+  assert.equal(byName.get('huge')?.sizeUnknown, 'cloud only, no weights to download');
+  assert.equal(byName.get('mixed')?.sizeUnknown, 'no size on the model page');
   assert.equal(byName.get('broken')?.sizeUnknown, 'model page not read: HTTP 500');
   assert.equal(byName.get('plain')?.sizeUnknown, 'no size on the model page');
   // one page for each model, 20 at most
