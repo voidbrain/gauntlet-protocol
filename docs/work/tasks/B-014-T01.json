@@ -2,7 +2,7 @@
   "version": 1,
   "id": "B-014-T01",
   "parent": "B-014",
-  "status": "planned",
+  "status": "implemented",
   "title": "Scout reads the current Ollama library markup: size tags, update date and downloads",
   "goal": "Ollama candidates can fit a machine and rank among the Hugging Face ones",
   "acceptance": [
