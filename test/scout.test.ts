@@ -829,3 +829,85 @@ test('scout counts context memory beside the weights and says what it assumed', 
   assert.ok(row.contextBytes! > 0);
   assert.match(formatScoutReport(short), /context/i);
 });
+
+const oneBuild = (name: string, sizeBytes: number | null) => ({
+  source: 'ollama' as const,
+  name,
+  sizeBytes,
+  sizeBasis: 'exact' as const,
+  licence: 'mit',
+  releasedAt: '2026-12-01T00:00:00.000Z',
+  url: `https://ollama.com/lab/${name}`,
+});
+
+test('B-017-T01: the context estimate is near the published layout of known models', async () => {
+  // KV cache at 16 bits: 2 (key, value) x layers x KV heads x head size x 2 bytes, for each token
+  const known: [string, number, number][] = [
+    ['llama-3.1-8b', 8, 2 * 32 * 8 * 128 * 2],
+    ['qwen3-14b', 14.8, 2 * 40 * 8 * 128 * 2],
+    ['qwen3-32b', 32.8, 2 * 64 * 8 * 128 * 2],
+    ['llama-3.3-70b', 70.6, 2 * 80 * 8 * 128 * 2],
+  ];
+  const huge: MachineProfile = { ...mac36, id: 'huge', memoryBytes: 1024 * GIB };
+  const report = await scoutCandidates({
+    machines: [huge],
+    contextTokens: 8192,
+    catalog: known.map(([name, billions]) => oneBuild(name, Math.round(billions * 0.65 * GIB))),
+  });
+  for (const [name, , bytesPerToken] of known) {
+    const ratio = report.candidates.find((c) => c.name === name)!.contextBytes! / (bytesPerToken * 8192);
+    assert.ok(ratio > 0.95 && ratio < 1.25, `${name}: ${ratio}`);
+  }
+  // Llama 3.1 8B at 8,192 tokens: 1 GiB
+  assert.equal(Math.round(report.candidates.find((c) => c.name === 'llama-3.1-8b')!.contextBytes! / 1024 ** 2), 1024);
+});
+
+test('B-017-T01: with no context length given one is assumed and counted, never left out', async () => {
+  // the record's example: 27 GB of weights are within 70 % of 36 GiB, but not with any context
+  const report = await scoutCandidates({
+    machines: [mac36],
+    catalog: [oneBuild('big-27g', 27_000_000_000), oneBuild('mid-18g', 18_000_000_000), oneBuild('unsized', null)],
+  });
+  assert.deepEqual(report.candidates.map((c) => c.name).sort(), ['mid-18g', 'unsized']);
+  assert.equal(report.skipped.tooLarge, 1);
+  assert.equal(report.context.tokens, 4096);
+  assert.match(report.context.assumption, /no context length given/);
+  assert.match(report.context.assumption, /30 % of the memory/);
+  assert.equal(report.candidates.find((c) => c.name === 'unsized')!.contextBytes, null);
+  assert.match(formatScoutReport(report), /4096 tokens/);
+});
+
+test('B-017-T01: a context length that is not a positive whole number is refused', async () => {
+  for (const contextTokens of [0, -1, 1.5, Number.NaN, 100_000_001])
+    await assert.rejects(scoutCandidates({ machines: [mac36], catalog: [], contextTokens }), /Invalid contextTokens/);
+});
+
+test('B-017-T01: the CLI takes --context and refuses a wrong one', () => {
+  const dir = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-context-'));
+  try {
+    writeFileSync(join(dir, 'm.json'), JSON.stringify(mac36));
+    writeFileSync(join(dir, 'c.json'), JSON.stringify([oneBuild('mid-18g', 18_000_000_000)]));
+    const run = (context: string) =>
+      spawnSync(
+        process.execPath,
+        [
+          'bin/gauntlet.mjs',
+          'scout',
+          `--machines=${join(dir, 'm.json')}`,
+          `--catalog=${join(dir, 'c.json')}`,
+          `--context=${context}`,
+          '--json',
+        ],
+        { encoding: 'utf8' },
+      );
+    const small = JSON.parse(run('8192').stdout);
+    assert.equal(small.context.tokens, 8192);
+    assert.equal(small.candidates.length, 1);
+    assert.equal(JSON.parse(run('131072').stdout).candidates.length, 0);
+    const wrong = run('8k');
+    assert.equal(wrong.status, 1);
+    assert.match(wrong.stderr, /Invalid --context/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
