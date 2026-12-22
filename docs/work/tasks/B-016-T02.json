@@ -4,10 +4,11 @@
   "parent": "B-016",
   "title": "night-run exits non-zero when no stage ran, failing test first",
   "goal": "A night where every stage was skipped does not read as a success",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "bin/gauntlet.mjs night-run sets exit code 1 only when a stage failed: a night whose stages were all skipped (Ollama down, window over) exits 0. It exits non-zero when no stage passed, with a failing test first; a night with at least one passed stage and none failed still exits 0",
-    "2026-12-22, implemented: failing test first (test/night-join.test.ts: a plan whose window is over, run through the CLI, exited 0); night-run now exits 1 when a stage failed or none passed. Not run through the CLI: a night with one passed and one skipped stage, which needs a model runtime"
+    "2026-12-22, implemented: failing test first (test/night-join.test.ts: a plan whose window is over, run through the CLI, exited 0); night-run now exits 1 when a stage failed or none passed. Not run through the CLI: a night with one passed and one skipped stage, which needs a model runtime",
+    "2026-12-22, closed: merged in #248 (#249 closed into it), CI green; failing test first (79202f4), then 50a9d90; test/night-join.test.ts passes on main"
   ],
   "dependsOn": [],
   "resources": [
@@ -26,17 +27,22 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0 h left: implemented 2026-12-22",
-    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "estimate": "0 h left: closed 2026-12-22",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement. No actual: the closing sweep of 2026-12-22 cannot tell when the work started.",
     "reviewed": "2026-12-22",
     "agentHours": 0,
-    "estimateAgentHours": 0.5
+    "estimateAgentHours": 0.5,
+    "ownerHours": 0
   },
   "category": "code",
   "prs": [
     {
       "pr": 248,
       "note": "implemented"
+    },
+    {
+      "pr": 253,
+      "note": "closing sweep 2026-12-22"
     }
   ],
   "areas": [

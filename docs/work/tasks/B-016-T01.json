@@ -4,11 +4,12 @@
   "parent": "B-016",
   "title": "The guide's night launcher reports a missing checkout and a failed stage, failing test first",
   "goal": "The guide's night launcher reports a missing checkout and a failed stage, failing test first",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The launcher the guide gives, run with its checkout gone, exits 1 and logs the reason; with a failing stage it logs that stage's exit code (test/night-launcher.test.ts)",
     "2026-12-22, implemented: failing test first (the guide gave no launcher), then docs/guides/night-runs.md gives the one `npm run new -- night` writes, with the night-run stage; the test runs that block with its checkout gone and with a failing stage. No launcher code is added: the generator already makes a fresh worktree at the start and logs each stage's own exit code",
-    "2026-12-22, review CHANGES on #248 at 9de7551 fixed: B-016-T02 is in the same PR, so exit 0 means a stage passed; launch.log names the commit the night runs on (failing test first); the guide says when and how to remove the worktree"
+    "2026-12-22, review CHANGES on #248 at 9de7551 fixed: B-016-T02 is in the same PR, so exit 0 means a stage passed; launch.log names the commit the night runs on (failing test first); the guide says when and how to remove the worktree",
+    "2026-12-22, closed: #248 merged, CI green there and on main f6d4073; review CHANGES at 9de7551, then APPROVE at 44ff15b (only a merge of main after it); test/night-launcher.test.ts passes on main. No night has used the launcher yet: F-036-T09 does"
   ],
   "dependsOn": [],
   "resources": [
@@ -27,17 +28,22 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0 h left: implemented 2026-12-22",
-    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "estimate": "0 h left: closed 2026-12-22",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement. No actual: the closing sweep of 2026-12-22 cannot tell when the work started.",
     "reviewed": "2026-12-22",
     "agentHours": 0,
-    "estimateAgentHours": 0.5
+    "estimateAgentHours": 0.5,
+    "ownerHours": 0
   },
   "category": "code",
   "prs": [
     {
       "pr": 248,
       "note": "implemented"
+    },
+    {
+      "pr": 253,
+      "note": "closing sweep 2026-12-22"
     }
   ],
   "areas": [

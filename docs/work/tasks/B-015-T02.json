@@ -4,11 +4,12 @@
   "parent": "B-015",
   "title": "Scout uses totalFileSize whenever the weights are packed, failing test first",
   "goal": "A packed build outside the named formats gets its real size",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Found by the review of #242 (2026-12-22): formats outside FP8, NVFP4, AWQ and GPTQ are still sized from a parameter count that packing makes too small: an AutoRound int4 build reads 8.0 GB, not 43.5; an MLX 4-bit 30B reads 3.4, not 17.8. Also affected: MLX 8-bit, W4A16, bnb-4bit and MXFP8. The scout takes totalFileSize as the exact size whenever the weights are packed, told from the listing and not from a list of names; a failing test first with one live-shaped row per format, and a plain BF16 build keeps its Q4 estimate",
     "2026-12-22, implemented: weights are packed when more than 1 % of safetensors.parameters is in a type other than F64, F32, F16, BF16, I64 or BOOL; such a build takes safetensors.totalFileSize as its exact size. It reads size unknown without one, or when the total is over 1.5 times the bytes its types can hold (a second set of files). gguf.totalFileSize is one file of the repo and is no longer read",
-    "2026-12-22, from the review of #250: a file size below the plain types' bytes plus 1 bit per packed element also reads size unknown (failing test first); none of the 116 live rows sized from the listing falls below it"
+    "2026-12-22, from the review of #250: a file size below the plain types' bytes plus 1 bit per packed element also reads size unknown (failing test first); none of the 116 live rows sized from the listing falls below it",
+    "2026-12-22, closed: #250 merged, CI green there and on main f6d4073; failing tests first (4ca7715, ea4033f); review APPROVE at its head 4feeb7a. Live rerun 16:36 UTC: 12 Hugging Face builds sized exact from the listing, MLX 1-bit and 2-bit, AWQ, FP8 and NVFP4 among them"
   ],
   "dependsOn": [
     "B-015-T01"
@@ -30,12 +31,13 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "estimate": "0 h left: closed 2026-12-22",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement. No actual: the closing sweep of 2026-12-22 cannot tell when the work started.",
     "reviewed": "2026-12-22",
     "agentHours": 0,
     "baselineAgentHours": 1,
-    "estimateAgentHours": 1
+    "estimateAgentHours": 1,
+    "ownerHours": 0
   },
   "category": "code",
   "prs": [
@@ -46,6 +48,10 @@
     {
       "pr": 250,
       "note": "implemented"
+    },
+    {
+      "pr": 253,
+      "note": "closing sweep 2026-12-22"
     }
   ],
   "areas": [

@@ -2,13 +2,14 @@
   "version": 1,
   "id": "B-015-T01",
   "parent": "B-015",
-  "status": "implemented",
+  "status": "closed",
   "title": "Scout sizes Hugging Face builds from per-type parameters and file sizes, not a wrong total",
   "goal": "A scout size within reach of the real download for GGUF repos and pre-quantized builds",
   "acceptance": [
     "F-040-T03 live run 2026-12-21 (docs/evaluations/2026-12-21-scout-mac-36gb.md): six of 40 sizes read wrong against the Hugging Face model API: GGUF repos whose gguf.total is one small file (~0.0 GiB for a 35B), a safetensors.total of 664,944 next to BF16 35.1 G, and NVFP4 builds whose packed U8 weights halve the count (12.1 GiB against a 23.4 GB download)",
     "Failing test first, with the recorded live-shaped rows: the parameter count is the sum of safetensors.parameters when the total disagrees; a pre-quantized build (FP8, NVFP4, AWQ, GPTQ) is sized from totalFileSize; a GGUF repo whose gguf metadata is far below the parameter count in its name reads size unknown or uses the file size, never fits on a near-zero size",
-    "Each rule has a pass and a fail fixture; docs/PROTOCOL.md says which size basis each kind of build gets; a live rerun recorded on B-015"
+    "Each rule has a pass and a fail fixture; docs/PROTOCOL.md says which size basis each kind of build gets; a live rerun recorded on B-015",
+    "2026-12-22, closed: #242 merged, CI green there and on main f6d4073; failing tests first (e2b41ba), then aacda3f; docs/PROTOCOL.md, \"Size basis of a Hugging Face build\", names the basis of each kind; the live rerun is recorded on B-015: four of the six wrong rows now read right. The other two are outside this step's rule (no count in the name, or a count above a quarter of it) and go to B-015-T03"
   ],
   "dependsOn": [],
   "resources": [
@@ -32,10 +33,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "Estimated 2026-12-21 from the F-040-T03 run. Not a measurement.",
-    "reviewed": "2026-12-21",
-    "agentHours": 1,
+    "estimate": "0 h left: closed 2026-12-22",
+    "basis": "Estimated 2026-12-21 from the F-040-T03 run. Not a measurement. No actual: the closing sweep of 2026-12-22 cannot tell when the work started.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1,
     "ownerHours": 0
@@ -52,6 +53,10 @@
     {
       "pr": 242,
       "note": "opened by NERV"
+    },
+    {
+      "pr": 253,
+      "note": "closing sweep 2026-12-22"
     }
   ]
 }

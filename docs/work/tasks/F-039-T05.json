@@ -9,7 +9,8 @@
     "In a night plan (docs/NIGHTS.md), local models only; validating reports go into the ledger in a reviewed PR the next morning",
     "2026-12-21: F-039-T04 closed (owner: \"realistic\"); this night run goes into the owner-approved night plan (F-036-T09, \"ok\" 2026-12-21)",
     "2026-12-21 (#236): planned for the night of 2026-12-22 on gemma4:12b, qwen3-coder:30b, gemma4:26b and inkling-2-mini (owner: \"no inkling? no gemma4?\"), all already installed; estimated 01:00 to about 02:05 CET",
-    "2026-12-22 (closing sweep): the night of 2026-12-22 did not run (F-036-T09): no aero report exists. The step stays ready for the next night"
+    "2026-12-22 (closing sweep): the night of 2026-12-22 did not run (F-036-T09): no aero report exists. The step stays ready for the next night",
+    "2026-12-22, moved from F-036-T09: with the owner's go for a new night, the agent starts it with the launcher in docs/guides/night-runs.md section 2 and records planned against actual minutes per stage on F-036"
   ],
   "dependsOn": [
     "F-039-T04"
@@ -35,12 +36,12 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.75 h agent",
-    "basis": "Estimated 2026-11-28 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-28",
-    "agentHours": 0.75,
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-11-28 at agent speed. Not a measurement. 2026-12-22: 0.25 h moved here from F-036-T09 (start the night, record its minutes).",
+    "reviewed": "2026-12-22",
+    "agentHours": 1,
     "baselineAgentHours": 0.75,
-    "estimateAgentHours": 0.75
+    "estimateAgentHours": 1
   },
   "category": "night-run",
   "prs": [
@@ -59,6 +60,10 @@
     {
       "pr": 247,
       "note": "closing sweep 2026-12-22"
+    },
+    {
+      "pr": 253,
+      "note": "starting and timing the night moved here"
     }
   ],
   "areas": [
