@@ -1455,6 +1455,8 @@ export async function run(
           }
         } catch (error) {
           r.status = 'error';
+          // Any HTTP answer shows that the server does not hang.
+          if (error instanceof Error && /HTTP status \d+$/.test(error.message)) timeoutsInARow = 0;
           const images = c.messages?.some((m) => m.images);
           if (c.tools && error instanceof Error && /HTTP status (400|501)$/.test(error.message))
             r.reason = 'Runtime does not support tool calling';

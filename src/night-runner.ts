@@ -19,7 +19,7 @@ export interface NightRuntimeCheckResult {
 export interface NightRuntimeAdapter {
   checkReady(stage: NightStage): Promise<NightRuntimeCheckResult>;
   /** F-093: one short model call, asked only after a stage on the same server ended on a timeout. */
-  checkAnswers?(stage: NightStage): Promise<NightRuntimeCheckResult>;
+  checkAnswers?(stage: NightStage, coldStartMs: number): Promise<NightRuntimeCheckResult>;
   unload(stage: NightStage): Promise<NightRuntimeCheckResult>;
 }
 
@@ -135,7 +135,7 @@ function loopbackUrl(endpoint: string, pathname: string): string {
 
 /** Status and unload calls answer at once on a healthy server. */
 const CHECK_MS = 30000;
-/** The short model call may first have to load the model. */
+/** The short model call may first have to load the model; a longer cold-start allowance of the plan counts instead. */
 const ANSWER_MS = 120000;
 
 export function createDefaultRuntimeAdapter(
@@ -151,8 +151,7 @@ export function createDefaultRuntimeAdapter(
     (ms: number) =>
     (url: string, init: RequestInit = {}) =>
       (options.fetch ?? fetch)(url, { ...init, signal: AbortSignal.timeout(ms) });
-  const fetcher = within(options.checkMs ?? CHECK_MS),
-    asking = within(options.answerMs ?? ANSWER_MS);
+  const fetcher = within(options.checkMs ?? CHECK_MS);
   return {
     async checkReady(stage: NightStage): Promise<NightRuntimeCheckResult> {
       try {
@@ -180,8 +179,9 @@ export function createDefaultRuntimeAdapter(
         };
       }
     },
-    async checkAnswers(stage: NightStage): Promise<NightRuntimeCheckResult> {
+    async checkAnswers(stage: NightStage, coldStartMs: number): Promise<NightRuntimeCheckResult> {
       if (stage.runtime === 'comfyui') return { ok: true };
+      const asking = within(Math.max(options.answerMs ?? ANSWER_MS, coldStartMs));
       const ollama = stage.runtime === 'ollama';
       try {
         const res = await asking(loopbackUrl(stage.endpoint, ollama ? '/api/generate' : '/v1/chat/completions'), {
@@ -333,9 +333,14 @@ export async function runNightPlan(
     }
 
     const changed = packChanged(stage);
-    const server = new URL(stage.endpoint).origin;
-    let ready: NightRuntimeCheckResult = changed ? { ok: false, reason: changed } : await runtime.checkReady(stage);
-    if (ready.ok && suspects.has(server) && runtime.checkAnswers) ready = await runtime.checkAnswers(stage);
+    const server = URL.parse(stage.endpoint)?.origin;
+    let ready: NightRuntimeCheckResult = changed
+      ? { ok: false, reason: changed }
+      : server
+        ? await runtime.checkReady(stage)
+        : { ok: false, reason: `The endpoint of profile ${stage.profile} is not a URL` };
+    if (ready.ok && suspects.has(server!) && runtime.checkAnswers)
+      ready = await runtime.checkAnswers(stage, plan.coldStartAllowanceMs);
     if (!ready.ok) {
       stageRecords.push({
         id: stage.id,
@@ -393,8 +398,8 @@ export async function runNightPlan(
       }
     }
 
-    if (report && endedOnTimeout(report)) suspects.add(server);
-    else if (report) suspects.delete(server);
+    if (report && endedOnTimeout(report)) suspects.add(server!);
+    else if (report) suspects.delete(server!);
 
     let status: NightStageStatus = 'failed';
     let reason: string | null = null;

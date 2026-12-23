@@ -10,7 +10,10 @@
   ],
   "dependsOn": [],
   "resources": [
-    "AGENTS.md"
+    "src/evidence.ts",
+    "src/telemetry.ts",
+    "src/night-runner.ts",
+    "test/evidence-tools.test.ts"
   ],
   "capabilities": [
     "bounded-edit"

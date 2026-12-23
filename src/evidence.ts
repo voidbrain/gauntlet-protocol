@@ -411,11 +411,8 @@ export async function executeWithEvidence(
     report.started = resume?.started ?? campaignStarted;
     const serverAfter =
       directModel && profile
-        ? await serverProcessAsync(
-            new URL(profile.endpoint).port || '80',
-            controller.signal,
-            Math.max(1, deadline - Date.now()),
-          )
+        ? // Its own time limit: a run that ended at its deadline is still compared with the server it began on.
+          await serverProcessAsync(new URL(profile.endpoint).port || '80')
         : null;
     if (hash(options.environment ?? null) !== environmentBefore) {
       report.sourceStable = false;
