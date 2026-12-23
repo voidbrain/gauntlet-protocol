@@ -258,6 +258,7 @@ for (const [what, after, stable, kept] of [
   ['answers late once', 'if [ ! -e "$D/late" ]; then : > "$D/late"; exec sleep 20; fi; echo 4242', true, true],
   ['never answers', 'exec sleep 20', true, false],
   ['cannot start', 'exit 0', true, false],
+  ['cannot start, the first one too', 'exit 0', true, false],
   ['names another process', 'echo 4343', false, false],
   ['finds nothing listening', 'exit 1', false, false],
 ] as const)
@@ -271,7 +272,8 @@ for (const [what, after, stable, kept] of [
         writeFileSync(join(bin, name), `#!/bin/sh\nD='${root}'\n${body}\n`, { mode: 0o755 });
       script('lsof', `if [ ! -e "$D/asked" ]; then echo 4242; exit; fi\n${after}`);
       script('ps', "echo 'Mon Jan  5 10:00:00 2026'");
-      process.env.PATH = `${bin}:${path}`;
+      const first = what === 'cannot start, the first one too';
+      process.env.PATH = first ? join(root, 'none') : `${bin}:${path}`;
       const f = fake();
       const fetcher: typeof fetch = async (...args) => {
         if (new URL(String(args[0])).pathname === '/api/chat') {
@@ -291,7 +293,13 @@ for (const [what, after, stable, kept] of [
       assert.equal(result.report.sourceStable, stable);
       assert.equal(result.report.passed, stable);
       assert.equal(existsSync(join(root, 'cache')), kept, 'only a run on one known server process is reused');
-      if (stable && !kept) assert.match(result.reason, /server process could not be read in time/);
+      const unread = !stable || kept ? undefined : first ? 'before' : 'after';
+      assert.equal(result.report.serverUnread, unread);
+      assert.equal(readEvidence(join(root, 'out.json')).serverUnread, unread, 'the report on disk says so too');
+      if (unread) {
+        assert.match(result.reason, new RegExp(`could not be read ${unread} the run`));
+        assert.throws(() => validateReport({ ...result.report, serverUnread: 'later' }), /report/i);
+      }
       if (!stable) assert.match(result.reason, /server process changed/);
     } finally {
       process.env.PATH = path;

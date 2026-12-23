@@ -723,8 +723,8 @@ test("F-093: the short call asks the stage's own model for one token, and a hung
       return new Response('{}');
     }) as typeof fetch,
   });
-  assert.equal((await answering.checkAnswers!(stage, 0)).ok, true);
-  assert.equal((await answering.checkAnswers!({ ...stage, runtime: 'llama.cpp' }, 0)).ok, true);
+  assert.equal((await answering.checkAnswers!(stage, 0, 60000)).ok, true);
+  assert.equal((await answering.checkAnswers!({ ...stage, runtime: 'llama.cpp' }, 0, 60000)).ok, true);
   assert.deepEqual(
     bodies.map(([path, body]) => [path, body.model]),
     [
@@ -748,7 +748,7 @@ test("F-093: the short call asks the stage's own model for one token, and a hung
       })) as typeof fetch,
   });
   for (const check of ['checkReady', 'checkAnswers', 'unload'] as const) {
-    const { ok, reason } = await hung[check]!(stage, 0);
+    const { ok, reason } = await hung[check]!(stage, 0, 60000);
     assert.equal(ok, false, check);
     assert.match(reason!, /timeout|timed out/i, check);
   }
@@ -786,6 +786,72 @@ test('F-093: the short call waits as long as a cold start may take', async () =>
         });
       })) as typeof fetch,
   });
-  assert.equal((await late.checkAnswers!(plan.stages[0]!, 0)).ok, false);
-  assert.equal((await late.checkAnswers!(plan.stages[0]!, 5000)).ok, true);
+  assert.equal((await late.checkAnswers!(plan.stages[0]!, 0, 60000)).ok, false);
+  assert.equal((await late.checkAnswers!(plan.stages[0]!, 5000, 60000)).ok, true);
+  assert.equal((await late.checkAnswers!(plan.stages[0]!, 5000, 20)).ok, false, 'never longer than the window');
+});
+
+for (const ok of [true, false])
+  test(`F-093: a short call that ${ok ? 'answers' : 'gives up'} when the window is over skips the stage, with the window as the reason`, async () => {
+    const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-late-'));
+    try {
+      const { plan, report } = threeStages(root);
+      const end = Date.parse(plan.window.end);
+      let now = end - 3600000;
+      const ran: string[] = [],
+        left: number[] = [];
+      const record = await runNightPlan(plan, {
+        outDir: join(root, 'out'),
+        clock: () => now,
+        runtime: {
+          checkReady: async () => ({ ok: true }),
+          checkAnswers: async (_stage, _coldStartMs, windowLeftMs) => {
+            left.push(windowLeftMs);
+            now = end + 60000;
+            return ok ? { ok } : { ok, reason: 'no answer to a short call' };
+          },
+          unload: async () => ({ ok: true }),
+        },
+        executeStage: async ({ stage, reportPath }) => {
+          ran.push(stage.pack);
+          const result = cutShort(report(stage), 1);
+          result.results[1]!.reason = 'Timed out; counted at its full reserved reply';
+          writeFileSync(reportPath, JSON.stringify(result));
+          return { exitCode: 1 };
+        },
+      });
+      assert.deepEqual(ran, ['pack-a']);
+      assert.deepEqual(left, [3600000]);
+      assert.equal(record.stages[1]!.status, 'skipped');
+      assert.match(record.stages[1]!.reason!, /exceeds window end/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+test('B-022: a stage whose server was not known says so in the night record and the summary', async () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-unread-'));
+  try {
+    const { night, report } = threeStages(root);
+    const record = await night((stage, path) => {
+      const result =
+        stage.pack === 'pack-a'
+          ? { ...report(stage), serverUnread: 'before' }
+          : stage.pack === 'pack-b'
+            ? { ...cutShort(report(stage), 1), serverUnread: 'after' }
+            : report(stage);
+      writeFileSync(path, JSON.stringify(result));
+      return { exitCode: result.passed ? 0 : 1 };
+    });
+    assert.deepEqual(
+      record.stages.map((s) => s.status),
+      ['passed', 'measured', 'passed'],
+    );
+    assert.match(record.stages[0]!.reason!, /could not be read before the run/);
+    assert.match(record.stages[1]!.reason!, /not graded; .*could not be read after the run/);
+    assert.equal(record.stages[2]!.reason, null);
+    assert.match(formatNightSummary(summarizeNightRun(record)), /\[passed\] pack-a.*could not be read before the run/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
