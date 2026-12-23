@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-23T06:14:33.473Z",
+  "reviewed": "2026-12-23T08:24:10.102Z",
   "policy": "4060dedaa8bb433aadf2fac72caad0be62f50ed1a90367c82b8dcf591d6b0a76",
   "inputs": {
     "AGENTS.md": "c135448bc890643344673d2184050d8895c1d79aeeae37e48efc85f1ff220317",
     "docs/BACKLOG-RULES.md": "3d2236ccce0a03b901b4235d076bf15cd2b786ada91353d68ec570bd3142412d",
     "docs/agents/architecture-review.md": "85b25c304497685212f58599b92df3d85bf0d947ec231736feab00ae63610fb6",
-    "docs/agents/areas.md": "171636323e1cd991b33d5b723329d14dd51919a24fd78778b33d8a2a17dde539",
+    "docs/agents/areas.md": "0a760e82fbac3679b7ea35435a515e2cf55a833fb4c70b442b6f0e2de31fe966",
     "docs/agents/audit-outputs.md": "2d760d4cef06075adf7dfccf05bd25316c367f839deeafa458c1d203e8ed8089",
     "docs/agents/audit.md": "1580298b4adbb8d0a9462b8bf0a2533c8dffea75a167e6fd7677fa9c020e61f5",
     "docs/agents/change-impact.md": "c6b7748bac2022ee9f860e6282f5039fe14ff5e1a82e97383221a703d3ff712b",
@@ -105,6 +105,12 @@
       "disposition": "implemented",
       "target": "tools/worktree-sweep.mjs",
       "evidence": "F-090-T02: Harness 14.13.0 -> 14.14.0. 10 copied files byte for byte from the tag (sweep and lander keep a worktree whose own log alone names a commit; the lander writes landings into the steps); 5 adapted pages reconciled; no project rule changes."
+    },
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "docs/agents/areas.md",
+      "evidence": "F-092-T01: the Protocol area note says to read PROTOCOL.md's new section list and the section a change concerns, not the whole page. No requirement removed; no other rule or tool input changed."
     }
   ]
 }
