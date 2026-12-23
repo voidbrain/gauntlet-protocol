@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "B-019-T01",
+  "parent": "B-019",
+  "title": "Failing test first: a stage with wrong answers does not stop the night",
+  "goal": "A night measures every planned model, not only the first",
+  "status": "ready",
+  "acceptance": [
+    "A stage whose report is valid counts as run whatever its answers, and the next stage starts; a report cut short by a timed-out case is shown as incomplete and does not stop the other stages, except one that depends on it",
+    "A crash, or a missing or invalid report, still stops the night: the F-036-T06 test stays unchanged",
+    "The morning summary shows passed, failed and not-run cases per stage; docs/decisions/night-plan.md (point 6) and docs/guides/night-runs.md say which is which"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/night-runner.ts",
+    "bin/gauntlet.mjs",
+    "test/night-runner.test.ts",
+    "test/night-join.test.ts",
+    "docs/decisions/night-plan.md",
+    "docs/guides/night-runs.md",
+    "docs/work/records/B-019.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 260,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "runner-and-tools"
+  ]
+}

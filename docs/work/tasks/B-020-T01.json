@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "B-020-T01",
+  "parent": "B-020",
+  "title": "Failing test first: night-run executes only the cases its plan names",
+  "goal": "A night spends its time only on missing results",
+  "status": "ready",
+  "acceptance": [
+    "night-run executes exactly the cases its plan names; the others are `not-run` / `skipped-current`, as in `run --pending`; the report still validates for the ledger, and the ledger is only read. A test covers plan, runner and report together."
+  ],
+  "dependsOn": [
+    "B-019-T01"
+  ],
+  "resources": [
+    "src/night-plan.ts",
+    "src/night-runner.ts",
+    "bin/gauntlet.mjs",
+    "test/night-join.test.ts",
+    "docs/guides/night-runs.md",
+    "docs/work/records/B-020.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 260,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "runner-and-tools"
+  ]
+}

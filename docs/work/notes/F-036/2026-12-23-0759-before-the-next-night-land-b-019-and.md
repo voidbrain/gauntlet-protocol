@@ -1,0 +1,1 @@
+Before the next night, land B-019 and B-020 (found by the 2026-12-23 design review): night-run stops at the first stage with a wrong answer, so the four-model plan of 2026-12-22 would most likely have measured gemma4:12b only, and it reruns cases the plan left out. New F-036-T10: after the first real night the owner keeps one night runner.
