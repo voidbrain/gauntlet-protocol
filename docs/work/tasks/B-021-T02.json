@@ -4,10 +4,11 @@
   "parent": "B-021",
   "title": "AGENTS.md says format:check covers the whole repository",
   "goal": "The command list matches the script",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The comment on npm run format:check in AGENTS.md says it checks the whole repository (prettier --check .), not only src/, bin/ and test/",
-    "2026-12-23, implemented: the comment says the whole repository, as the script does (prettier --check .)"
+    "2026-12-23, implemented: the comment says the whole repository, as the script does (prettier --check .)",
+    "2026-12-24, closed (derived closing, F-034-T02): #261 merged 2026-12-23, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -28,7 +29,7 @@
     "estimate": "0.25 h agent",
     "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
     "reviewed": "2026-12-23",
-    "agentHours": 0.25
+    "agentHours": 0
   },
   "category": "docs",
   "prs": [
