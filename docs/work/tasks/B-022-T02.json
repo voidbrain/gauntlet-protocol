@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "B-022-T02",
+  "parent": "B-022",
+  "title": "Failing test first: a resumed run keeps that the model server was not known",
+  "goal": "A report resumed from one with `serverUnread` still says it",
+  "status": "planned",
+  "acceptance": [
+    "Found reading src/evidence.ts on 2026-12-23, after #261: `run --resume` takes the passed and failed results and the start of the earlier report, but not its `serverUnread`. When the resumed run reads the server both times, its report says nothing, and a complete pass can be stored for reuse although some results come from a server that was not known",
+    "A report resumed from one with `serverUnread` has it too, its reason says so, and it is not stored for reuse",
+    "The checkpoints written during a run do not have the field, which is set only at the end: a run that is killed after a first look that could not be read, and then resumed, keeps it as well"
+  ],
+  "dependsOn": [
+    "B-022-T01"
+  ],
+  "resources": [
+    "src/evidence.ts",
+    "src/index.ts",
+    "docs/PROTOCOL.md",
+    "test/evidence-tools.test.ts"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 262,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "runner-and-tools"
+  ]
+}
