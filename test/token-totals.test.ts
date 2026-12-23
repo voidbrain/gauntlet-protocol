@@ -1,5 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import {
   assess,
   defaults,
@@ -320,3 +324,110 @@ test('F-093: a cancelled run does not go on', async () => {
     ['error', 'not-run'],
   );
 });
+
+/** A direct call per case, `replies` in turn: a hung server, Node's own header limit, a cut-off reply or an answer. */
+async function runReplies(
+  replies: ('hangs' | 'header-limit' | 'cut-off' | 'answers')[],
+  server: Pick<Profile, 'backend' | 'runtimeManifest'> = {},
+) {
+  const pack: Pack = {
+    ...twoCasePack,
+    cases: replies.map((_, i) => ({ ...twoCasePack.cases[1], id: `case-${i + 1}` })),
+  };
+  let asked = 0;
+  const fetcher = (async (input: unknown, init?: RequestInit) => {
+    const path = new URL(String(input)).pathname;
+    if (path === '/v1/models') return new Response(JSON.stringify({ data: [{ id: profile.model }] }));
+    if (path === '/props')
+      return new Response(
+        JSON.stringify({
+          default_generation_settings: { n_ctx: 8192, params: { seed: 42 } },
+          model_path: 'neutral.weights',
+          chat_template: 'fixture',
+        }),
+      );
+    if (path !== '/api/chat' && path !== '/v1/chat/completions') return answers(input as string, init);
+    const reply = replies[asked++];
+    if (reply === 'hangs')
+      return new Promise<Response>((_, reject) => {
+        const signal = init!.signal!;
+        const wait = setTimeout(() => {}, 10000);
+        signal.addEventListener('abort', () => {
+          clearTimeout(wait);
+          reject(signal.reason);
+        });
+      });
+    if (reply === 'header-limit')
+      throw Object.assign(new TypeError('fetch failed'), {
+        cause: Object.assign(Error('Headers Timeout Error'), { code: 'UND_ERR_HEADERS_TIMEOUT' }),
+      });
+    const cut = reply === 'cut-off';
+    const message = { content: cut ? '{"st' : '{"step":2}' };
+    const finish = cut ? 'length' : 'stop';
+    return new Response(
+      JSON.stringify(
+        !server.backend
+          ? { model: profile.model, message, done: true, eval_count: 8, done_reason: finish }
+          : {
+              model: profile.model,
+              system_fingerprint: 'fixture-fingerprint',
+              choices: [{ message, finish_reason: finish }],
+              usage: { prompt_tokens: 5, completion_tokens: 8 },
+            },
+      ),
+    );
+  }) as typeof fetch;
+  const report = await run(
+    pack,
+    { ...profile, ...server },
+    { ...defaults, caseMs: 300 },
+    { execute: true, allowModels: true, fetch: fetcher },
+  );
+  assert.doesNotThrow(() => validateReport(report));
+  return { asked, statuses: report.results.map((r) => r.status), reasons: report.results.map((r) => r.reason) };
+}
+
+test('F-093: three timeouts in a row end the run, and the other cases say why they were not asked', async () => {
+  const { asked, statuses, reasons } = await runReplies(['hangs', 'hangs', 'hangs', 'answers', 'answers']);
+  assert.equal(asked, 3);
+  assert.deepEqual(statuses, ['error', 'error', 'error', 'not-run', 'not-run']);
+  for (const reason of reasons.slice(3)) assert.match(reason!, /3 timeouts in a row/);
+});
+
+for (const reply of ['answers', 'cut-off'] as const)
+  test(`F-093: a case that ${reply === 'answers' ? 'gets an answer' : 'is cut off'} starts the count of timeouts again`, async () => {
+    const { asked, statuses } = await runReplies(['hangs', 'hangs', reply, 'hangs', 'hangs', 'answers']);
+    assert.equal(asked, 6);
+    assert.equal(statuses[5], 'passed');
+  });
+
+test("F-093: the header limit of Node's own fetch counts as a timeout", async () => {
+  const { statuses, reasons } = await runReplies(['header-limit', 'answers']);
+  assert.deepEqual(statuses, ['error', 'passed']);
+  assert.match(reasons[0]!, /^Timed out/);
+});
+
+for (const backend of ['llama.cpp', 'mlx-lm'] as const)
+  test(`F-093: after a reply cut off by ${backend} the next case is asked`, async () => {
+    const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-cut-off-'));
+    try {
+      const path = join(root, 'neutral.weights');
+      writeFileSync(path, 'neutral');
+      const sha256 = createHash('sha256').update('neutral').digest('hex');
+      const { statuses, reasons } = await runReplies(['cut-off', 'answers'], {
+        backend,
+        runtimeManifest: {
+          version: 'fixture-build',
+          modelDigest: sha256,
+          context: 8192,
+          artifacts: [{ path, sha256 }],
+          serverFingerprint: 'fixture-fingerprint',
+          supportsThinking: false,
+        },
+      });
+      assert.deepEqual(statuses, ['error', 'passed']);
+      assert.match(reasons[0]!, /^Reply cut off/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });

@@ -647,3 +647,107 @@ test('B-020: a stage names at most maxCases cases, and a plan that names more, o
       /Invalid night stage cases/,
     );
 });
+
+// F-093: a stage whose last question timed out may leave a hung server behind.
+for (const answers of [false, true])
+  test(`F-093: after a stage that ended on a timeout, a server that ${answers ? 'answers a short call gets the next stage' : 'does not answer a short call gets no further stage'}`, async () => {
+    const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-hung-'));
+    try {
+      const { plan, report } = threeStages(root);
+      const asked: string[] = [],
+        ran: string[] = [];
+      const record = await runNightPlan(plan, {
+        outDir: join(root, 'out'),
+        clock: () => Date.parse(plan.window.start),
+        runtime: {
+          checkReady: async () => ({ ok: true }),
+          checkAnswers: async (stage) => {
+            asked.push(stage.pack);
+            return answers ? { ok: true } : { ok: false, reason: 'no answer to a short call' };
+          },
+          unload: async () => ({ ok: true }),
+        },
+        executeStage: async ({ stage, reportPath }) => {
+          ran.push(stage.pack);
+          const whole = report(stage);
+          const result = stage.pack === 'pack-a' ? cutShort(whole, 1) : whole;
+          if (stage.pack === 'pack-a') result.results[1]!.reason = 'Timed out; counted at its full reserved reply';
+          writeFileSync(reportPath, JSON.stringify(result));
+          return { exitCode: result.passed ? 0 : 1 };
+        },
+      });
+      assert.deepEqual(asked, answers ? ['pack-b'] : ['pack-b', 'pack-c']);
+      assert.deepEqual(ran, answers ? ['pack-a', 'pack-b', 'pack-c'] : ['pack-a']);
+      if (!answers)
+        for (const s of record.stages.slice(1)) {
+          assert.equal(s.status, 'skipped');
+          assert.match(s.reason!, /no answer to a short call/);
+        }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+test('F-093: a stage is given the time left in the window', async () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-window-'));
+  try {
+    const { plan, report } = threeStages(root);
+    const left: number[] = [];
+    let now = Date.parse(plan.window.end) - 3600000;
+    await runNightPlan(plan, {
+      outDir: join(root, 'out'),
+      clock: () => now,
+      runtime: { checkReady: async () => ({ ok: true }), unload: async () => ({ ok: true }) },
+      executeStage: async ({ stage, reportPath, windowLeftMs }) => {
+        left.push(windowLeftMs);
+        now += 600000;
+        writeFileSync(reportPath, JSON.stringify(report(stage)));
+        return { exitCode: 0 };
+      },
+    });
+    assert.deepEqual(left, [3600000, 3000000, 2400000]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("F-093: the short call asks the stage's own model for one token, and a hung server ends every check", async () => {
+  const { plan } = threeStages('unused');
+  const stage = plan.stages[0]!;
+  const bodies: Array<[string, Record<string, unknown>]> = [];
+  const answering = createDefaultRuntimeAdapter({
+    fetch: (async (url: unknown, init?: RequestInit) => {
+      bodies.push([new URL(String(url)).pathname, JSON.parse(String(init!.body))]);
+      return new Response('{}');
+    }) as typeof fetch,
+  });
+  assert.equal((await answering.checkAnswers!(stage)).ok, true);
+  assert.equal((await answering.checkAnswers!({ ...stage, runtime: 'llama.cpp' })).ok, true);
+  assert.deepEqual(
+    bodies.map(([path, body]) => [path, body.model]),
+    [
+      ['/api/generate', stage.model],
+      ['/v1/chat/completions', stage.model],
+    ],
+  );
+  assert.deepEqual(bodies[0]![1].options, { num_predict: 1 });
+  assert.equal(bodies[1]![1].max_tokens, 1);
+
+  const hung = createDefaultRuntimeAdapter({
+    checkMs: 30,
+    answerMs: 30,
+    fetch: ((_url: unknown, init?: RequestInit) =>
+      new Promise((_, reject) => {
+        const wait = setTimeout(() => reject(Error('the check has no time limit')), 2000);
+        init?.signal?.addEventListener('abort', () => {
+          clearTimeout(wait);
+          reject(init.signal!.reason);
+        });
+      })) as typeof fetch,
+  });
+  for (const check of ['checkReady', 'checkAnswers', 'unload'] as const) {
+    const { ok, reason } = await hung[check]!(stage);
+    assert.equal(ok, false, check);
+    assert.match(reason!, /timeout|timed out/i, check);
+  }
+});

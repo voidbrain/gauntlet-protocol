@@ -438,7 +438,7 @@ test('B-019, B-020: night-run asks only the planned cases, goes on after a wrong
       `--ledger=${ledgerPath}`,
       `--packs=${packPath}`,
       `--profiles=${profiles.map((p, i) => write(`profile${i + 1}.json`, p)).join(',')}`,
-      `--limits=${write('limits.json', { ...defaults, repeat: 1, maxCases: 2, outputTokens: 20480 })}`,
+      `--limits=${write('limits.json', { ...defaults, repeat: 1, maxCases: 2, outputTokens: 20480, suiteMs: 3600000 })}`,
       '--window=01:00-07:00',
       '--now=2026-12-01T22:00:00.000Z',
       `--out=${planPath}`,
@@ -459,7 +459,7 @@ test('B-019, B-020: night-run asks only the planned cases, goes on after a wrong
       window: {
         ...plan.window,
         start: new Date(now - 60000).toISOString(),
-        end: new Date(now + 7200000).toISOString(),
+        end: new Date(now + 1800000).toISOString(),
       },
     });
     const child = spawn(
@@ -484,6 +484,9 @@ test('B-019, B-020: night-run asks only the planned cases, goes on after a wrong
     assert.match(output, /\[passed\] growing__p2: .*\(cases: 2 passed, 1 already current\)/);
 
     const record = validateNightRunRecord(JSON.parse(readFileSync(join(root, 'out/night-run.json'), 'utf8')));
+    // F-093: a stage may run until the window ends, not for the whole suite limit.
+    const { suiteMs } = JSON.parse(readFileSync(join(root, 'out', `${record.stages[0]!.id}.limits.json`), 'utf8'));
+    assert.ok(suiteMs <= 1800000, String(suiteMs));
     const report = validateReport(JSON.parse(readFileSync(record.stages[0]!.reportPath!, 'utf8')));
     assert.deepEqual(
       report.results.map((r) => [r.id, r.status, r.status === 'not-run' ? r.reason : null]),
