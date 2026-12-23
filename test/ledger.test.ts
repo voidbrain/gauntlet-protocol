@@ -18,6 +18,7 @@ import {
   type Profile,
   type Report,
 } from '../src/index.ts';
+import { executeWithEvidence } from '../src/evidence.ts';
 
 const profile: Profile = {
   schemaVersion: 1,
@@ -379,4 +380,19 @@ test('ledger: run --pending executes pending cases and neutrally lists current c
       ['new', 'passed', null],
     ],
   );
+});
+
+test('B-020: a list of cases to run is refused with unknown, duplicate or no cases, or beside a ledger', async () => {
+  const listed = pack('listed', modelCase('a'), modelCase('b'));
+  const go = (onlyCases: string[], extra = {}) =>
+    executeWithEvidence(listed, profile, defaults, {
+      execute: true,
+      allowModels: true,
+      output: join(tmpdir(), 'gauntlet-never-written.json'),
+      cacheDirectory: join(tmpdir(), 'gauntlet-never-written'),
+      onlyCases,
+      ...extra,
+    });
+  for (const ids of [['c'], ['a', 'a'], []]) await assert.rejects(go(ids), /Unknown, duplicate or missing case/);
+  await assert.rejects(go(['a'], { pendingLedger: emptyLedger() }), /by ledger or by list, not both/);
 });

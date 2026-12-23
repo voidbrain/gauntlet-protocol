@@ -626,6 +626,10 @@ export function profileHostFit(profile: Profile | null, environment: ExecutionEn
         reason: `Profile requires ${profile.minimumMemoryBytes} bytes and host declares ${available} bytes`,
       };
 }
+/** The case ran out of time or reply length: its use is unknown or cut, but never more than the reserved reply. */
+const replyLimitReached = (error: unknown): error is Error =>
+  error instanceof Error &&
+  (error.name === 'TimeoutError' || ['Execution deadline exhausted', 'Output truncated'].includes(error.message));
 async function boundedJSON(response: Response, maxBytes: number): Promise<unknown> {
   if (!response.ok) throw Error('Adapter HTTP status ' + response.status);
   const reader = response.body?.getReader();
@@ -1097,6 +1101,7 @@ export async function run(
           continue;
         }
         const begin = performance.now(),
+          tokensBefore = tokens,
           r: Result = {
             id: c.id,
             iteration,
@@ -1445,7 +1450,13 @@ export async function run(
             /^Image (hash mismatch|is not a bounded PNG)$/.test(error.message)
           )
             r.reason = error.message;
-          else {
+          else if (!c.runner && !cancellation.signal.aborted && replyLimitReached(error)) {
+            // F-093: a direct call cannot use more than the reply it reserved, so charge all of it and go on.
+            tokens = tokensBefore + profile!.maxOutputTokens;
+            r.reason =
+              (error.message === 'Output truncated' ? 'Reply cut off' : 'Timed out') +
+              '; counted at its full reserved reply';
+          } else {
             r.reason = 'Adapter failed or violated identity/budget contract';
             if (c.layer !== 'system') known = false;
           }

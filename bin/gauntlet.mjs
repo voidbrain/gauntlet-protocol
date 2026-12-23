@@ -101,6 +101,7 @@ try {
       'ledger',
       'max-age-days',
       'resume',
+      'cases',
     ],
     compare: ['reports'],
     ledger: ['ledger', 'report', 'pack', 'source-key'],
@@ -420,11 +421,15 @@ try {
         if (!ctx.stage.packPath || !ctx.stage.profilePath)
           return { exitCode: 1, error: `Stage ${ctx.stage.id} is missing packPath or profilePath` };
         const stageLimitsPath = join(outDir, `${ctx.stage.id}.limits.json`);
+        const stageCasesPath = join(outDir, `${ctx.stage.id}.cases.json`);
+        // The plan names the cases (at most the owner's maxCases), so the whole pack is in range for the report.
         const stageLimits = {
           ...ctx.plan.limits,
+          maxCases: validatePack(readJSON(ctx.stage.packPath)).cases.length,
           caseMs: Math.min(900000, ctx.firstCaseBudgetMs),
         };
         writeFileSync(stageLimitsPath, JSON.stringify(stageLimits, null, 2) + '\n', { mode: 0o600 });
+        writeFileSync(stageCasesPath, JSON.stringify(ctx.stage.pendingCases) + '\n', { mode: 0o600 });
         try {
           const childArgs = [
             cliPath,
@@ -432,6 +437,7 @@ try {
             `--pack=${ctx.stage.packPath}`,
             `--profile=${ctx.stage.profilePath}`,
             `--limits=${stageLimitsPath}`,
+            `--cases=${stageCasesPath}`,
             `--out=${ctx.reportPath}`,
             '--execute',
             ...(options['allow-models'] ? ['--allow-models'] : []),
@@ -444,18 +450,22 @@ try {
           const child = spawnSync(process.execPath, childArgs, { encoding: 'utf8' });
           return {
             exitCode: child.status ?? 1,
-            ...(child.status !== 0 && child.stderr ? { error: child.stderr.trim() } : {}),
+            // A finished run prints its result, whatever the answers; without one it crashed.
+            ...(child.status !== 0 && !child.stdout?.trim()
+              ? { error: child.stderr?.trim() || 'The run stopped without a result' }
+              : {}),
           };
         } finally {
           rmSync(stageLimitsPath, { force: true });
+          rmSync(stageCasesPath, { force: true });
         }
       },
     });
     if (options.json) console.log(JSON.stringify(runRecord, null, 2));
     else console.log(formatNightSummary(summarizeNightRun(runRecord)));
-    // B-016-T02: a night where nothing passed (every stage skipped) is not a success either.
+    // B-016-T02: a night where nothing ran (every stage skipped) is not a success either. B-019: wrong answers are one.
     const has = (status) => runRecord.stages.some((s) => s.status === status);
-    if (has('failed') || !has('passed')) process.exitCode = 1;
+    if (has('failed') || !(has('passed') || has('measured'))) process.exitCode = 1;
   } else if (command === 'night-summary') {
     const summary = summarizeNightRun(load('run'), {
       ...(options.ledger ? { ledgerPath: options.ledger } : {}),
@@ -528,6 +538,7 @@ try {
               ...(pendingDays === undefined ? {} : { pendingMaxAgeMs: Number(pendingDays) * 86400000 }),
             }
           : {}),
+        ...(options.cases ? { onlyCases: load('cases') } : {}),
         ...(options.resume ? { resume: readEvidence(resolve(options.resume)) } : {}),
       });
       console.log(

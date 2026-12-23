@@ -1,5 +1,34 @@
 # Protocol version 1
 
+Read this list and the section your change concerns.
+
+- [Ownership and evaluation layers](#ownership-and-evaluation-layers)
+- [Inputs and execution](#inputs-and-execution)
+- [Registered external runners](#registered-external-runners)
+- [Evidence and qualification](#evidence-and-qualification)
+- [Improvement cycle](#improvement-cycle)
+- [Version 0.2 additions](#version-02-additions)
+- [Version 0.3 additions](#version-03-additions)
+- [Protocol0.4 diagnostic instrumentation](#protocol04-diagnostic-instrumentation)
+- [Ollama response formats](#ollama-response-formats)
+- [Coding isolation and holdout limits](#coding-isolation-and-holdout-limits)
+- [Coding pack grader](#coding-pack-grader)
+- [Embedded sketch grader](#embedded-sketch-grader)
+- [Raspberry Pi static grader](#raspberry-pi-static-grader)
+- [Embedded pack runner](#embedded-pack-runner)
+- [Rubric grading](#rubric-grading)
+- [JSON reply with a free-text field](#json-reply-with-a-free-text-field)
+- [Defect-finding grading](#defect-finding-grading)
+- [JSON match grading](#json-match-grading)
+- [Search-memory scoring](#search-memory-scoring)
+- [Native tool calling](#native-tool-calling)
+- [Stale tool references (gauntlet validate --tools)](#stale-tool-references-gauntlet-validate---tools)
+- [Numeric tolerance grading](#numeric-tolerance-grading)
+- [OpenSCAD build-and-measure grader](#openscad-build-and-measure-grader)
+- [Image-generation runner and grader](#image-generation-runner-and-grader)
+- [Mesh-generation runner and grader](#mesh-generation-runner-and-grader)
+- [Model-candidate scout (gauntlet scout)](#model-candidate-scout-gauntlet-scout)
+
 ## Ownership and evaluation layers
 
 The library defines contracts, validates packs/profiles, supervises bounded execution and writes evidence. Consumers supply domain scenarios, registered runners, trusted graders and approval policies. NERV is one consumer; no NERV source import, deployment or acceptance gates a Gauntlet release.
@@ -18,7 +47,7 @@ Ordered model messages may represent a complete prior transcript, including assi
 
 Profile: exact model tag/quantization, loopback endpoint, context, maximum output, nullable temperature/topP/topK/seed/think, concurrency, hardware and cache description. Null sampling settings inherit runtime defaults, so runtime version/default changes require reevaluation. Candidate profiles are configuration proposals, not qualification. The baseline executor is serial; a profile requesting parallel execution fails closed until a suitable scheduling adapter is supplied.
 
-Limits: per-case milliseconds, whole-suite milliseconds, maximum selected cases, repeats, aggregate output-token ceiling and per-response/log bytes. Each direct call reserves its maximum output before execution; unmeasured or over-budget model execution stops later model calls. Specifically, when any `model`, `coding`, or `end-to-end` case ends in `error` (timeout, adapter failure, truncation, identity breach, or budget breach), the suite's token usage becomes unverified: every subsequent non-system case in that run is recorded as `not-run` with reason `Prior model execution has unverified consumption`, the report's `usage.outputTokens` is `null`, and `complete` is `false`. To evaluate the remaining `not-run` cases after such an error, an operator reruns them in a fresh or resumed run (for example a night follow-up run after a per-case timeout). Timeouts cancel HTTP requests or kill external process groups. A client cancellation cannot independently prove an uncooperative server stopped compute. SIGINT/SIGTERM cancels the active request or owned process group and marks later cases not-run. Signal handlers are removed when the suite finishes. SIGKILL, abrupt machine loss or a separately detached descendant cannot be cleaned up by JavaScript; deployment supervisors and adapter contracts own those limits. No automatic retries. Truncation is an error; skipped or omitted work is not a pass. Separate expensive/model opt-ins are required, in addition to explicit execution.
+Limits: per-case milliseconds, whole-suite milliseconds, maximum selected cases, repeats, aggregate output-token ceiling and per-response/log bytes. Each direct call reserves its maximum output before execution; unmeasured or over-budget model execution stops later model calls, with one exception (owner decision, F-093, 2026-12-23): a direct call that times out or whose reply is cut off is an `error` charged at its full reserved reply, and the run goes on while the token ceiling has room for another reserved reply. After any other `error` of a `model`, `coding` or `end-to-end` case (adapter failure, any error of a registered runner, identity breach, budget breach), every later non-system case of that run is `not-run` with reason `Prior model execution has unverified consumption`. A model or runtime that changed after a timeout is found at the next reply and stops the run the same way. In every one of these cases the report's `usage.outputTokens` is `null` and `complete` is `false`, so the report can qualify nothing; the ledger still accepts its graded cases. To evaluate the `error` and `not-run` cases after such a run, an operator reruns them in a fresh or resumed run (for example a night follow-up run after a per-case timeout). Timeouts cancel HTTP requests or kill external process groups. A client cancellation cannot independently prove an uncooperative server stopped compute. SIGINT/SIGTERM cancels the active request or owned process group and marks later cases not-run. Signal handlers are removed when the suite finishes. SIGKILL, abrupt machine loss or a separately detached descendant cannot be cleaned up by JavaScript; deployment supervisors and adapter contracts own those limits. No automatic retries. Truncation is an error; skipped or omitted work is not a pass. Separate expensive/model opt-ins are required, in addition to explicit execution.
 
 Legacy/default calls unload after each response (`keep_alive: 0`); suite-resident profiles keep warm state between cases. See [performance measurement](PERFORMANCE.md). Durations therefore include cold-loading effects and are not steady-state throughput measurements. Provider input tokens and sampled memory/device counters are retained when telemetry is enabled. Energy and human repair/review time are not measured; do not report them as zero or infer them from output tokens. No server-wide configuration is changed.
 
@@ -44,7 +73,7 @@ Statuses: passed, failed, error, not-run. Empty/zero-check/incomplete evidence c
 
 Reports include pack/profile/registry hashes, declared case count, model digest, runtime identity, selection results, iterations, layer/capability tags, timing, response or adapter hashes, token measurements, complete/pass/source-stability flags and `promotion: false`. Source/profile mutation invalidates acceptance. Responses/prompts and raw process logs are not copied into reports. Existing evidence is never overwritten.
 
-A pending-only run preserves the full pack hash and result shape. Cases proven current by the supplied ledger are `not-run` with reason `skipped-current`; this one explicit reason is neutral for report completeness and pass/fail calculation. Other skipped, unauthorized, cancelled or omitted work remains incomplete and cannot pass. Pending-only execution bypasses automatic full-report cache reuse so every case classified pending is actually executed. See [run ledger and pending cases](LEDGER.md).
+A pending-only run preserves the full pack hash and result shape. Cases proven current by the supplied ledger are `not-run` with reason `skipped-current`; this one explicit reason is neutral for report completeness and pass/fail calculation. Other skipped, unauthorized, cancelled or omitted work remains incomplete and cannot pass. Pending-only execution bypasses automatic full-report cache reuse so every case classified pending is actually executed. `gauntlet run --cases=<file>` takes the cases from a JSON list of IDs instead: `night-run` passes the ones its approved plan names, and the plan, made from the ledger, is what says that the others are current. Do not pass a hand-made list to hide cases. See [run ledger and pending cases](LEDGER.md).
 
 Execution atomically checkpoints the private output report after each case. A resumed campaign admits only graded results from a matching checkpoint; interrupted errors and unrun cases execute again. Source, full pack and case metadata, evaluator/protocol, limits, registry, profile, scenario and available runtime/model identity must match before any result is carried forward. Resume writes a new report and does not weaken model, cost or scenario admission. See [evidence checkpoints and reuse](EVIDENCE.md).
 

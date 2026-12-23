@@ -10,6 +10,7 @@ import {
   evidenceProfile,
   buildNightPlan,
   runNightPlan,
+  validateNightPlan,
   summarizeNightRun,
   formatNightSummary,
   estimateDurationHistory,
@@ -499,6 +500,7 @@ const cutShort = (report: Report, graded: number): Report => ({
           ...r,
           status: i === graded ? 'error' : 'not-run',
           tokens: null,
+          performance: undefined,
           reason: i === graded ? 'Adapter failed' : 'Prior model execution has unverified consumption',
         },
   ),
@@ -564,6 +566,7 @@ test('B-019: a crash, a missing or unusable report still stops the night', async
     ['crash after a partial report', (r) => ({ write: cutShort(r, 1), result: { exitCode: 1, error: 'crashed' } })],
     ['no report', () => ({ write: undefined, result: { exitCode: 1 } })],
     ['invalid report', () => ({ write: { pack: 'x' }, result: { exitCode: 0 } })],
+    ['nonzero exit beside a passing report', (r) => ({ write: r, result: { exitCode: 1 } })],
     ['source changed', (r) => ({ write: { ...r, sourceStable: false, passed: false }, result: { exitCode: 1 } })],
   ];
   for (const [name, make] of cases) {
@@ -624,4 +627,23 @@ test('B-020: a stage whose pack changed since the plan is skipped, not half run'
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test('B-020: a stage names at most maxCases cases, and a plan that names more, or none, is refused', () => {
+  const pack = makePack('pack-a', ['one', 'two', 'three']);
+  const plan = buildNightPlan({
+    packs: [pack],
+    profiles: [makeProfile('gemma-12b', 'gemma4:12b')],
+    ledger: emptyLedger(),
+    limits: { ...defaults, maxCases: 2 },
+    now: Date.parse('2026-12-01T22:00:00.000Z'),
+  });
+  assert.deepEqual(plan.stages[0]!.pendingCases, ['one', 'two']);
+  assert.match(plan.stages[0]!.reason, /^2 of 3 pending case\(s\)/);
+  assert.doesNotThrow(() => validateNightPlan(plan));
+  for (const pendingCases of [['one', 'two', 'three'], [], undefined])
+    assert.throws(
+      () => validateNightPlan({ ...plan, stages: [{ ...plan.stages[0]!, pendingCases }] }),
+      /Invalid night stage cases/,
+    );
 });

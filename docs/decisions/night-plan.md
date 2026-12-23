@@ -137,12 +137,13 @@ Every lesson recorded in [F-036](../work/records/F-036.md) from the first hand-q
    - **Ollama**: `POST <endpoint>/api/generate` with `{ "model": "<model>", "keep_alive": 0 }` (and/or `POST /api/chat` with `keep_alive: 0`) so weights leave memory immediately.
    - **ComfyUI**: `POST <endpoint>/free` with `{ "unload_models": true, "free_memory": true }`.
    - Unload runs in a `finally` path even when a stage fails, before the runner stops cleanly.
-6. **Clean stop on stage failure.** If a stage exits non-zero, fails to write a valid report, or throws an execution error, the runner records the failure, runs the runtime unload step, marks remaining stages as `skipped` with a reason naming the failed stage, and exits without touching the ledger.
+6. **Clean stop on stage failure, not on wrong answers.** A stage that wrote a valid report has measured, whatever its answers: it is `passed` or `measured` and the next stage starts (B-019). A report with timed-out cases is marked incomplete; it stops only the stages that depend on it, and a stage that graded no case is `failed` without stopping the others. If a stage crashes, fails to write a valid report, or its pack, profile or evaluator changed while it ran, the runner records the failure, runs the runtime unload step, marks remaining stages as `skipped` with a reason naming the failed stage, and exits without touching the ledger.
+7. **Only the planned cases.** A stage runs exactly the cases its plan names, at most `maxCases`; the others are `not-run` with reason `skipped-current`, which the ledger accepts (B-020). A stage whose pack file changed since the plan is skipped.
 
 ## Morning summary and feedback loop
 
 `gauntlet night-summary` reads the night-run record and stage reports and prints:
 
-- Each stage's status (`passed`, `failed`, `skipped`), actual minutes against estimated minutes, and skip/failure reason.
+- Each stage's status (`passed`, `measured`, `failed`, `skipped`), its cases by result, actual minutes against estimated minutes, and skip/failure reason.
 - Exact copy-paste `gauntlet ledger --ledger=<path> --report=<stage-report> --pack=<pack-path>` commands for every executed stage report so the owner reviews and merges intentionally.
 - Updated per-stage actual timing data (and stage reports) that feed directly back into `estimateDurationHistory` (`F-036-T02`) so the next night's plan calibrates automatically.

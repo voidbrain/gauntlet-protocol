@@ -73,7 +73,7 @@ nohup bash "$NIGHT_DIR/launch.sh" > /dev/null 2>&1 &
 
 It keeps the Mac awake and makes its own worktree from `origin/main` when the night starts, so no earlier cleanup can remove it. That can be a newer commit than the one the plan was made on: `launch.log` names it (`commit <hash>`).
 
-In the morning `launch.log` must have the line `end night-run: exit 0`: at least one stage passed and none failed. Stages can still have been skipped, so read the summary too (section 3). Any other code is a failed night, and `stop: no fresh worktree` means nothing ran.
+In the morning `launch.log` must have the line `end night-run: exit 0`: at least one stage ran and none failed. Answers can still be wrong and stages skipped, so read the summary too (section 3). Any other code is a failed night, and `stop: no fresh worktree` means nothing ran.
 
 The night leaves its worktree behind. Once the summary is read (the reports are in `night-out`, not in the worktree), remove it from the checkout's root; git refuses if it holds changes:
 
@@ -86,11 +86,16 @@ What `night-run` enforces automatically:
 - Refuses to start if `"approved": true` is not set or `--execute` is omitted.
 - Checks the runtime readiness probe before every stage (Ollama `/api/tags`; ComfyUI venv Python + `/system_stats`) and skips the stage with a named reason if unavailable.
 - Enforces the `07:00` (window end) guard before every stage.
+- Runs exactly the cases the plan names (at most the `maxCases` of the limits file; the next plan names the rest). The others are listed as already current. Skips a stage whose pack changed since the plan: make a new plan.
 - Passes the cold-start budget allowance for the first case of each pack.
 - Chains stages on real exit status and validated stage report files (never log scraping).
 - Unloads Ollama (`keep_alive: 0`) or frees ComfyUI (`/free`) after every stage, including on failure.
-- Stops cleanly on a failed stage and marks remaining stages skipped.
-- Exits 1 when a stage failed or when no stage passed (for example, every stage was skipped).
+- Gives every stage one status:
+  - `passed`: every planned case passed.
+  - `measured`: the stage ran, and some answers were wrong or some cases timed out. The next stage starts. With timed-out cases the stage is marked incomplete, and a stage that depends on it is skipped.
+  - `failed`: a crash, or a missing or invalid report, stops the night and the remaining stages are skipped. A stage that graded no case is also `failed`, but the next one still starts.
+  - `skipped`: it did not start; the reason is named.
+- Exits 1 when a stage failed or when none ran (for example, every stage was skipped). Wrong answers alone exit 0.
 - Writes one report per stage plus `./night-out/night-run.json`; **never modifies `ledger.json`**.
 
 ---
@@ -107,11 +112,14 @@ Expected output:
 
 ```text
 Morning summary for night-2026-12-02 (2026-12-02T01:00:00.000Z -> 2026-12-02T01:29:00.000Z, window 01:00-07:00)
-Results: 2 passed, 0 failed, 0 skipped | Ledger: untouched
+Results: 1 passed, 0 failed, 0 skipped, 1 measured (some answers wrong or missing) | Ledger: untouched
 
 Stages:
-  - [passed] italian-quality-v1__gemma4-12b-q4-8192: 13.8m vs est 14.5m (-0.7m)
-  - [passed] coding-v1__gemma4-12b-q4-8192: 11.2m vs est 12m (-0.8m)
+  - [passed] italian-quality-v1__gemma4-12b-q4-8192: 13.8m vs est 14.5m (-0.7m) (cases: 6 passed)
+  - [measured] coding-v1__gemma4-12b-q4-8192: 11.2m vs est 12m (-0.8m) (cases: 3 passed, 1 failed, 4 already current)
+
+Failed cases:
+  - coding-v1 fix-parser: Adapter checks failed: tests
 
 Merge reviewed reports into the ledger:
   gauntlet ledger --ledger=./ledger.json --report=./night-out/italian-quality-v1__gemma4-12b-q4-8192.report.json --pack=examples/italian-quality-v1.json

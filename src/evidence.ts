@@ -44,6 +44,8 @@ export interface EvidenceOptions {
   environmentKey?: string;
   pendingLedger?: unknown;
   pendingMaxAgeMs?: number;
+  /** Run only these cases; the caller (an approved night plan) vouches that the others are current. */
+  onlyCases?: string[];
   resume?: Report;
 }
 export interface EvidenceResult {
@@ -137,8 +139,20 @@ export async function executeWithEvidence(
   )
     throw Error('Invalid telemetry interval');
   const selected = pack.cases.slice(0, limits.maxCases);
+  const { onlyCases } = options;
+  if (onlyCases !== undefined) {
+    if (options.pendingLedger !== undefined) throw Error('Choose the cases by ledger or by list, not both');
+    if (
+      !Array.isArray(onlyCases) ||
+      !onlyCases.length ||
+      new Set(onlyCases).size !== onlyCases.length ||
+      onlyCases.some((caseId) => !selected.some((c) => c.id === caseId))
+    )
+      throw Error('Unknown, duplicate or missing case in the list of cases to run');
+  }
+  const partial = options.pendingLedger !== undefined || onlyCases !== undefined;
   for (const c of selected) {
-    if (options.pendingLedger === undefined) {
+    if (!partial) {
       if (c.expensive && !options.allowExpensive) throw Error('Selected expensive case requires explicit opt-in');
       if (c.layer !== 'system' && !options.allowModels)
         throw Error('Selected model/agent case requires explicit opt-in');
@@ -146,8 +160,7 @@ export async function executeWithEvidence(
     if (c.runner) {
       const runner = options.registry?.runners[c.runner];
       if (!runner || !runner.layers.includes(c.layer)) throw Error('Selected runner not registered for layer');
-      if (options.pendingLedger === undefined && runner.allowModels && !options.allowModels)
-        throw Error('Selected runner requires model opt-in');
+      if (!partial && runner.allowModels && !options.allowModels) throw Error('Selected runner requires model opt-in');
     }
   }
   const directModel = !!profile && selected.some((c) => !c.runner && c.layer === 'model');
@@ -231,10 +244,10 @@ export async function executeWithEvidence(
             scenarioHash: scenarioHash(executionEnvironment),
             ...(options.sourceKey === undefined ? {} : { sourceKey: options.sourceKey }),
           });
-    const pendingIds = pending ? new Set(pending.map((entry) => entry.case)) : null;
+    const pendingIds = partial ? new Set(onlyCases ?? pending!.map((entry) => entry.case)) : null;
     const skipCurrent = pendingIds ? selected.filter((c) => !pendingIds.has(c.id)).map((c) => c.id) : [];
     const executing = pendingIds ? selected.filter((c) => pendingIds.has(c.id)) : selected;
-    if (options.pendingLedger !== undefined)
+    if (partial)
       for (const c of executing) {
         if (c.expensive && !options.allowExpensive) throw Error('Selected expensive case requires explicit opt-in');
         if (c.layer !== 'system' && !options.allowModels)
@@ -321,7 +334,7 @@ export async function executeWithEvidence(
       telemetry: options.telemetry ?? false,
       sampleMs: options.sampleMs ?? 500,
     });
-    if (!options.forceFresh && options.pendingLedger === undefined && environment && existsSync(directory)) {
+    if (!options.forceFresh && !partial && environment && existsSync(directory)) {
       const files = readdirSync(directory)
         .filter((n) => /^evidence-[a-f0-9-]+\.json$/.test(n))
         .sort()

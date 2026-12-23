@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { readJSON, validateReport, type Report } from './index.ts';
+import { hash, readJSON, validateReport, type Report, type Status } from './index.ts';
 import {
   estimateDurationHistory,
   validateNightPlan,
@@ -34,7 +34,10 @@ export interface NightStageExecutionResult {
   error?: string;
 }
 
-export type NightStageStatus = 'passed' | 'failed' | 'skipped';
+/** `measured`: the stage ran and graded cases, but some answers were wrong or missing. `failed`: it did not measure. */
+export type NightStageStatus = 'passed' | 'measured' | 'failed' | 'skipped';
+
+export type NightCaseCounts = Record<Status | 'current', number>;
 
 export interface NightStageRecord {
   id: string;
@@ -73,6 +76,8 @@ export interface NightSummaryStage {
   actualMinutes: number;
   deltaMinutes: number;
   reportPath: string | null;
+  /** Results per status; `current` cases were not planned because the ledger already covers them. */
+  cases: NightCaseCounts | null;
   reason: string | null;
 }
 
@@ -85,6 +90,7 @@ export interface NightRunSummary {
   ledgerUntouched: true;
   counts: {
     passed: number;
+    measured: number;
     failed: number;
     skipped: number;
   };
@@ -92,6 +98,24 @@ export interface NightRunSummary {
   ledgerCommands: string[];
   reports: Report[];
   durationHistory: DurationHistory;
+}
+
+const countCases = (report: Report): NightCaseCounts => {
+  const counts: NightCaseCounts = { passed: 0, failed: 0, error: 0, 'not-run': 0, current: 0 };
+  for (const r of report.results)
+    counts[r.status === 'not-run' && r.reason === 'skipped-current' ? 'current' : r.status] += 1;
+  return counts;
+};
+
+/** The reason not to start the stage when its pack file is no longer the planned one. */
+function packChanged(stage: NightStage): string | null {
+  if (!stage.packHash || !stage.packPath || !existsSync(stage.packPath)) return null;
+  try {
+    if (hash(readJSON(stage.packPath)) === stage.packHash) return null;
+  } catch {
+    // An unreadable pack is a changed one.
+  }
+  return `Pack ${stage.pack} changed since the plan; make a new plan`;
 }
 
 const formatClock = (ms: number): string => new Date(ms).toISOString().slice(11, 16);
@@ -197,7 +221,7 @@ export async function runNightPlan(
   }
 
   const stageRecords: NightStageRecord[] = [];
-  const passedIds = new Set<string>();
+  const completeIds = new Set<string>();
   let failedStageId: string | null = null;
 
   for (const stage of plan.stages) {
@@ -221,7 +245,7 @@ export async function runNightPlan(
       continue;
     }
 
-    const failedDep = stage.dependsOn.find((d) => !passedIds.has(d));
+    const failedDep = stage.dependsOn.find((d) => !completeIds.has(d));
     if (failedDep) {
       stageRecords.push({
         id: stage.id,
@@ -264,7 +288,8 @@ export async function runNightPlan(
       continue;
     }
 
-    const ready = await runtime.checkReady(stage);
+    const changed = packChanged(stage);
+    const ready = changed ? { ok: false, reason: changed } : await runtime.checkReady(stage);
     if (!ready.ok) {
       stageRecords.push({
         id: stage.id,
@@ -311,30 +336,35 @@ export async function runNightPlan(
 
     const stageEndMs = clock();
     const hasReport = existsSync(reportPath);
-    let reportValid = false;
-    let reportPassed = false;
+    let report: Report | null = null;
     let reportError: string | null = null;
     if (hasReport) {
       try {
-        const parsed = validateReport(readJSON(reportPath));
-        reportValid = true;
-        reportPassed = parsed.passed;
+        report = validateReport(readJSON(reportPath));
       } catch (error) {
         reportError = error instanceof Error ? error.message : String(error);
       }
     }
 
-    const ok = execResult.exitCode === 0 && reportValid && reportPassed;
-    let failureReason: string | null = null;
-    if (!ok) {
-      if (execResult.error) failureReason = execResult.error;
-      else if (execResult.exitCode !== 0) failureReason = `Stage exited with code ${execResult.exitCode}`;
-      else if (!hasReport) failureReason = 'Stage exited 0 without writing its report file';
-      else if (!reportValid) failureReason = `Invalid stage report: ${reportError ?? 'validation failed'}`;
-      else failureReason = 'Stage report recorded failed or incomplete cases';
-      failedStageId = stage.id;
-    } else {
-      passedIds.add(stage.id);
+    let status: NightStageStatus = 'failed';
+    let reason: string | null = null;
+    // B-019: only a stage that did not measure stops the night; wrong answers and timed-out cases are its result.
+    if (execResult.error) reason = execResult.error;
+    else if (!hasReport)
+      reason = execResult.exitCode
+        ? `Stage exited with code ${execResult.exitCode}`
+        : 'Stage exited 0 without writing its report file';
+    else if (!report) reason = `Invalid stage report: ${reportError ?? 'validation failed'}`;
+    else if (!report.sourceStable) reason = 'The pack, profile or evaluator changed during the stage';
+    else if (execResult.exitCode && report.passed) reason = `Stage exited with code ${execResult.exitCode}`;
+    if (reason !== null) failedStageId = stage.id;
+    else if (report) {
+      const cases = countCases(report);
+      if (report.complete) completeIds.add(stage.id);
+      else reason = 'Incomplete: some cases were not graded';
+      if (report.passed) status = 'passed';
+      else if (cases.passed + cases.failed > 0) status = 'measured';
+      else reason = 'Incomplete: no case was graded';
     }
 
     stageRecords.push({
@@ -343,7 +373,7 @@ export async function runNightPlan(
       packPath: stage.packPath,
       profile: stage.profile,
       runtime: stage.runtime,
-      status: ok ? 'passed' : 'failed',
+      status,
       estimatedMinutes: stage.estimatedMinutes,
       actualMinutes: roundMinutes(stageEndMs - stageStartMs),
       started: new Date(stageStartMs).toISOString(),
@@ -351,7 +381,7 @@ export async function runNightPlan(
       reportPath: hasReport ? reportPath : null,
       exitCode: execResult.exitCode,
       unloaded,
-      reason: failureReason,
+      reason,
     });
   }
 
@@ -387,7 +417,7 @@ export function validateNightRunRecord(input: unknown): NightRunRecord {
 export function summarizeNightRun(runInput: unknown, options: { ledgerPath?: string } = {}): NightRunSummary {
   const runRecord = validateNightRunRecord(runInput);
   const ledgerPath = options.ledgerPath ?? 'ledger.json';
-  const counts = { passed: 0, failed: 0, skipped: 0 };
+  const counts = { passed: 0, measured: 0, failed: 0, skipped: 0 };
   const stages: NightSummaryStage[] = [];
   const ledgerCommands: string[] = [];
   const reports: Report[] = [];
@@ -395,7 +425,7 @@ export function summarizeNightRun(runInput: unknown, options: { ledgerPath?: str
   for (const s of runRecord.stages) {
     counts[s.status] += 1;
     const deltaMinutes = Math.round((s.actualMinutes - s.estimatedMinutes) * 100) / 100;
-    stages.push({
+    const summaryStage: NightSummaryStage = {
       id: s.id,
       pack: s.pack,
       profile: s.profile,
@@ -404,12 +434,15 @@ export function summarizeNightRun(runInput: unknown, options: { ledgerPath?: str
       actualMinutes: s.actualMinutes,
       deltaMinutes,
       reportPath: s.reportPath,
+      cases: null,
       reason: s.reason,
-    });
+    };
+    stages.push(summaryStage);
     if (s.reportPath && existsSync(s.reportPath)) {
       try {
         const rep = validateReport(readJSON(s.reportPath));
         reports.push(rep);
+        summaryStage.cases = countCases(rep);
         const packArg = s.packPath ?? `<path-to-${s.pack}.json>`;
         ledgerCommands.push(`gauntlet ledger --ledger=${ledgerPath} --report=${s.reportPath} --pack=${packArg}`);
       } catch {
@@ -433,13 +466,24 @@ export function summarizeNightRun(runInput: unknown, options: { ledgerPath?: str
   };
 }
 
+const caseLabels: [keyof NightCaseCounts, string][] = [
+  ['passed', 'passed'],
+  ['failed', 'failed'],
+  ['error', 'error'],
+  ['not-run', 'not run'],
+  ['current', 'already current'],
+];
+
 export function formatNightSummary(summary: NightRunSummary): string {
   const lines: string[] = [];
   lines.push(
     `Morning summary for ${summary.planId} (${summary.started} -> ${summary.finished}, window ${summary.window.spec})`,
   );
+  const measured = summary.counts.measured
+    ? `, ${summary.counts.measured} measured (some answers wrong or missing)`
+    : '';
   lines.push(
-    `Results: ${summary.counts.passed} passed, ${summary.counts.failed} failed, ${summary.counts.skipped} skipped | Ledger: untouched`,
+    `Results: ${summary.counts.passed} passed, ${summary.counts.failed} failed, ${summary.counts.skipped} skipped${measured} | Ledger: untouched`,
   );
   lines.push('');
   lines.push('Stages:');
@@ -450,7 +494,11 @@ export function formatNightSummary(summary: NightRunSummary): string {
         ? `est ${s.estimatedMinutes}m`
         : `${s.actualMinutes}m vs est ${s.estimatedMinutes}m (${sign}${s.deltaMinutes}m)`;
     const tail = s.reason ? ` — ${s.reason}` : '';
-    lines.push(`  - [${s.status}] ${s.id}: ${timing}${tail}`);
+    const parts = s.cases
+      ? caseLabels.flatMap(([key, label]) => (s.cases![key] ? [`${s.cases![key]} ${label}`] : []))
+      : [];
+    const cases = parts.length ? ` (cases: ${parts.join(', ')})` : '';
+    lines.push(`  - [${s.status}] ${s.id}: ${timing}${cases}${tail}`);
   }
   const failed = summary.reports.flatMap((r) =>
     r.results.filter((x) => x.status === 'failed').map((x) => `  - ${r.pack} ${x.id}: ${x.reason ?? 'no reason'}`),
