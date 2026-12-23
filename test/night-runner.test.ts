@@ -10,6 +10,7 @@ import {
   evidenceProfile,
   buildNightPlan,
   runNightPlan,
+  validateNightPlan,
   summarizeNightRun,
   formatNightSummary,
   estimateDurationHistory,
@@ -456,6 +457,400 @@ test('F-036-T07: morning summary reports passed/failed/skipped stages, exact gau
     // F-083: the morning summary names why each failed case failed.
     assert.match(text, /Failed cases:\n {2}- coding-v1 c1: mismatch/);
     assert.doesNotMatch(text, /italian-quality-v1 it1/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+const threeStages = (root: string) => {
+  const packs = ['pack-a', 'pack-b', 'pack-c'].map((id) => makePack(id, ['one', 'two', 'three']));
+  const profile = makeProfile('gemma-12b', 'gemma4:12b', 'http://127.0.0.1:11434', 'neutral', 'ollama');
+  const plan = buildNightPlan({
+    packs,
+    profiles: [profile],
+    ledger: emptyLedger(),
+    limits: { ...defaults, repeat: 1 },
+    priorities: { schemaVersion: 1, packs: packs.map((p) => p.id) },
+    now: Date.parse('2026-12-01T22:00:00.000Z'),
+  });
+  plan.approved = true;
+  const night = (executeStage: (stage: NightStage, reportPath: string) => NightStageExecutionResult) =>
+    runNightPlan(plan, {
+      outDir: join(root, 'out'),
+      clock: () => Date.parse(plan.window.start),
+      runtime: { checkReady: async () => ({ ok: true }), unload: async () => ({ ok: true }) },
+      executeStage: async (ctx) => executeStage(ctx.stage, ctx.reportPath),
+    });
+  const report = (stage: NightStage, passed = true) =>
+    makeStageReport(
+      packs.find((p) => p.id === stage.pack)!,
+      profile,
+      1000,
+      passed,
+    );
+  return { plan, night, report };
+};
+// The first case timed out, so its tokens are unknown and the run asked the model nothing more.
+const cutShort = (report: Report, graded: number): Report => ({
+  ...report,
+  results: report.results.map((r, i) =>
+    i < graded
+      ? r
+      : {
+          ...r,
+          status: i === graded ? 'error' : 'not-run',
+          tokens: null,
+          performance: undefined,
+          reason: i === graded ? 'Adapter failed' : 'Prior model execution has unverified consumption',
+        },
+  ),
+  passed: false,
+  complete: false,
+  usage: { outputTokens: null },
+});
+
+test('B-019: wrong answers or a timed-out case do not stop the night, and the summary counts the cases', async () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-wrong-'));
+  try {
+    const { night, report } = threeStages(root);
+    const record = await night((stage, path) => {
+      const result =
+        stage.pack === 'pack-a'
+          ? report(stage, false)
+          : stage.pack === 'pack-b'
+            ? cutShort(report(stage), 1)
+            : report(stage);
+      writeFileSync(path, JSON.stringify(result));
+      return { exitCode: result.passed ? 0 : 1 };
+    });
+    assert.deepEqual(
+      record.stages.map((s) => [s.pack, s.status, s.reason]),
+      [
+        ['pack-a', 'measured', null],
+        ['pack-b', 'measured', 'Incomplete: some cases were not graded'],
+        ['pack-c', 'passed', null],
+      ],
+    );
+    const summary = summarizeNightRun(record);
+    assert.deepEqual(summary.counts, { passed: 1, measured: 2, failed: 0, skipped: 0 });
+    const text = formatNightSummary(summary);
+    assert.match(text, /1 passed, 0 failed, 0 skipped, 2 measured \(some answers wrong or missing\)/);
+    assert.match(text, /\[measured\] pack-a__gemma-12b: .*\(cases: 3 failed\)/);
+    assert.match(text, /\[measured\] pack-b__gemma-12b: .*\(cases: 1 passed, 1 error, 1 not run\)/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('B-019: a stage that graded no case is failed, but the next stage still starts', async () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-none-'));
+  try {
+    const { night, report } = threeStages(root);
+    const record = await night((stage, path) => {
+      const result = stage.pack === 'pack-a' ? cutShort(report(stage), 0) : report(stage);
+      writeFileSync(path, JSON.stringify(result));
+      return { exitCode: result.passed ? 0 : 1 };
+    });
+    assert.deepEqual(
+      record.stages.map((s) => s.status),
+      ['failed', 'passed', 'passed'],
+    );
+    assert.match(record.stages[0]!.reason ?? '', /no case was graded/i);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('B-019: a crash, a missing or unusable report still stops the night', async () => {
+  const cases: Array<[string, (report: Report) => { write: unknown; result: NightStageExecutionResult }]> = [
+    ['crash after a partial report', (r) => ({ write: cutShort(r, 1), result: { exitCode: 1, error: 'crashed' } })],
+    ['no report', () => ({ write: undefined, result: { exitCode: 1 } })],
+    ['invalid report', () => ({ write: { pack: 'x' }, result: { exitCode: 0 } })],
+    ['nonzero exit beside a passing report', (r) => ({ write: r, result: { exitCode: 1 } })],
+    ['source changed', (r) => ({ write: { ...r, sourceStable: false, passed: false }, result: { exitCode: 1 } })],
+  ];
+  for (const [name, make] of cases) {
+    const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-stop-'));
+    try {
+      const { night, report } = threeStages(root);
+      const record = await night((stage, path) => {
+        const { write, result } = make(report(stage));
+        if (write !== undefined) writeFileSync(path, JSON.stringify(write));
+        return result;
+      });
+      assert.deepEqual(
+        record.stages.map((s) => s.status),
+        ['failed', 'skipped', 'skipped'],
+        name,
+      );
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+});
+
+test('B-019: a stage that depends on an incomplete one is skipped; the others run', async () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-dep-'));
+  try {
+    const { plan, night, report } = threeStages(root);
+    plan.stages[1]!.dependsOn = [plan.stages[0]!.id];
+    const record = await night((stage, path) => {
+      const result = stage.pack === 'pack-a' ? cutShort(report(stage), 1) : report(stage);
+      writeFileSync(path, JSON.stringify(result));
+      return { exitCode: result.passed ? 0 : 1 };
+    });
+    assert.deepEqual(
+      record.stages.map((s) => s.status),
+      ['measured', 'skipped', 'passed'],
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('B-020: a stage whose pack changed since the plan is skipped, not half run', async () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-changed-'));
+  try {
+    const { plan, night, report } = threeStages(root);
+    const path = join(root, 'pack-a.json');
+    plan.stages[0]!.packPath = path;
+    writeFileSync(path, JSON.stringify(makePack('pack-a', ['one', 'two', 'three', 'four'])));
+    const record = await night((stage, reportPath) => {
+      writeFileSync(reportPath, JSON.stringify(report(stage)));
+      return { exitCode: 0 };
+    });
+    assert.deepEqual(
+      record.stages.map((s) => s.status),
+      ['skipped', 'passed', 'passed'],
+    );
+    assert.match(record.stages[0]!.reason ?? '', /changed since the plan/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('B-020: a stage names at most maxCases cases, and a plan that names more, or none, is refused', () => {
+  const pack = makePack('pack-a', ['one', 'two', 'three']);
+  const plan = buildNightPlan({
+    packs: [pack],
+    profiles: [makeProfile('gemma-12b', 'gemma4:12b')],
+    ledger: emptyLedger(),
+    limits: { ...defaults, maxCases: 2 },
+    now: Date.parse('2026-12-01T22:00:00.000Z'),
+  });
+  assert.deepEqual(plan.stages[0]!.pendingCases, ['one', 'two']);
+  assert.match(plan.stages[0]!.reason, /^2 of 3 pending case\(s\)/);
+  assert.doesNotThrow(() => validateNightPlan(plan));
+  for (const pendingCases of [['one', 'two', 'three'], [], undefined])
+    assert.throws(
+      () => validateNightPlan({ ...plan, stages: [{ ...plan.stages[0]!, pendingCases }] }),
+      /Invalid night stage cases/,
+    );
+});
+
+// F-093: a stage whose last question timed out may leave a hung server behind.
+for (const answers of [false, true])
+  test(`F-093: after a stage that ended on a timeout, a server that ${answers ? 'answers a short call gets the next stage' : 'does not answer a short call gets no further stage'}`, async () => {
+    const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-hung-'));
+    try {
+      const { plan, report } = threeStages(root);
+      plan.coldStartAllowanceMs = 240000;
+      const asked: string[] = [],
+        ran: string[] = [];
+      const record = await runNightPlan(plan, {
+        outDir: join(root, 'out'),
+        clock: () => Date.parse(plan.window.start),
+        runtime: {
+          checkReady: async () => ({ ok: true }),
+          checkAnswers: async (stage, coldStartMs) => {
+            assert.equal(coldStartMs, 240000);
+            asked.push(stage.pack);
+            return answers ? { ok: true } : { ok: false, reason: 'no answer to a short call' };
+          },
+          unload: async () => ({ ok: true }),
+        },
+        executeStage: async ({ stage, reportPath }) => {
+          ran.push(stage.pack);
+          const whole = report(stage);
+          const result = stage.pack === 'pack-a' ? cutShort(whole, 1) : whole;
+          if (stage.pack === 'pack-a') result.results[1]!.reason = 'Timed out; counted at its full reserved reply';
+          writeFileSync(reportPath, JSON.stringify(result));
+          return { exitCode: result.passed ? 0 : 1 };
+        },
+      });
+      assert.deepEqual(asked, answers ? ['pack-b'] : ['pack-b', 'pack-c']);
+      assert.deepEqual(ran, answers ? ['pack-a', 'pack-b', 'pack-c'] : ['pack-a']);
+      if (!answers)
+        for (const s of record.stages.slice(1)) {
+          assert.equal(s.status, 'skipped');
+          assert.match(s.reason!, /no answer to a short call/);
+        }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+test('F-093: a stage is given the time left in the window', async () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-window-'));
+  try {
+    const { plan, report } = threeStages(root);
+    const left: number[] = [];
+    let now = Date.parse(plan.window.end) - 3600000;
+    await runNightPlan(plan, {
+      outDir: join(root, 'out'),
+      clock: () => now,
+      runtime: { checkReady: async () => ({ ok: true }), unload: async () => ({ ok: true }) },
+      executeStage: async ({ stage, reportPath, windowLeftMs }) => {
+        left.push(windowLeftMs);
+        now += 600000;
+        writeFileSync(reportPath, JSON.stringify(report(stage)));
+        return { exitCode: 0 };
+      },
+    });
+    assert.deepEqual(left, [3600000, 3000000, 2400000]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("F-093: the short call asks the stage's own model for one token, and a hung server ends every check", async () => {
+  const { plan } = threeStages('unused');
+  const stage = plan.stages[0]!;
+  const bodies: Array<[string, Record<string, unknown>]> = [];
+  const answering = createDefaultRuntimeAdapter({
+    fetch: (async (url: unknown, init?: RequestInit) => {
+      bodies.push([new URL(String(url)).pathname, JSON.parse(String(init!.body))]);
+      return new Response('{}');
+    }) as typeof fetch,
+  });
+  assert.equal((await answering.checkAnswers!(stage, 0, 60000)).ok, true);
+  assert.equal((await answering.checkAnswers!({ ...stage, runtime: 'llama.cpp' }, 0, 60000)).ok, true);
+  assert.deepEqual(
+    bodies.map(([path, body]) => [path, body.model]),
+    [
+      ['/api/generate', stage.model],
+      ['/v1/chat/completions', stage.model],
+    ],
+  );
+  assert.deepEqual(bodies[0]![1].options, { num_predict: 1 });
+  assert.equal(bodies[1]![1].max_tokens, 1);
+
+  const hung = createDefaultRuntimeAdapter({
+    checkMs: 30,
+    answerMs: 30,
+    fetch: ((_url: unknown, init?: RequestInit) =>
+      new Promise((_, reject) => {
+        const wait = setTimeout(() => reject(Error('the check has no time limit')), 2000);
+        init?.signal?.addEventListener('abort', () => {
+          clearTimeout(wait);
+          reject(init.signal!.reason);
+        });
+      })) as typeof fetch,
+  });
+  for (const check of ['checkReady', 'checkAnswers', 'unload'] as const) {
+    const { ok, reason } = await hung[check]!(stage, 0, 60000);
+    assert.equal(ok, false, check);
+    assert.match(reason!, /timeout|timed out/i, check);
+  }
+});
+
+test('F-093: a stage with an unusable endpoint is skipped with its reason, and the night goes on', async () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-endpoint-'));
+  try {
+    const { plan, night, report } = threeStages(root);
+    plan.stages[0]!.endpoint = '';
+    const record = await night((stage, path) => {
+      writeFileSync(path, JSON.stringify(report(stage)));
+      return { exitCode: 0 };
+    });
+    assert.deepEqual(
+      record.stages.map((s) => s.status),
+      ['skipped', 'passed', 'passed'],
+    );
+    assert.match(record.stages[0]!.reason!, /endpoint/i);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('F-093: the short call waits as long as a cold start may take', async () => {
+  const { plan } = threeStages('unused');
+  const late = createDefaultRuntimeAdapter({
+    answerMs: 20,
+    fetch: ((_url: unknown, init?: RequestInit) =>
+      new Promise((resolve, reject) => {
+        const wait = setTimeout(() => resolve(new Response('{}')), 300);
+        init?.signal?.addEventListener('abort', () => {
+          clearTimeout(wait);
+          reject(init.signal!.reason);
+        });
+      })) as typeof fetch,
+  });
+  assert.equal((await late.checkAnswers!(plan.stages[0]!, 0, 60000)).ok, false);
+  assert.equal((await late.checkAnswers!(plan.stages[0]!, 5000, 60000)).ok, true);
+  assert.equal((await late.checkAnswers!(plan.stages[0]!, 5000, 20)).ok, false, 'never longer than the window');
+});
+
+for (const ok of [true, false])
+  test(`F-093: a short call that ${ok ? 'answers' : 'gives up'} when the window is over skips the stage, with the window as the reason`, async () => {
+    const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-late-'));
+    try {
+      const { plan, report } = threeStages(root);
+      const end = Date.parse(plan.window.end);
+      let now = end - 3600000;
+      const ran: string[] = [],
+        left: number[] = [];
+      const record = await runNightPlan(plan, {
+        outDir: join(root, 'out'),
+        clock: () => now,
+        runtime: {
+          checkReady: async () => ({ ok: true }),
+          checkAnswers: async (_stage, _coldStartMs, windowLeftMs) => {
+            left.push(windowLeftMs);
+            now = end + 60000;
+            return ok ? { ok } : { ok, reason: 'no answer to a short call' };
+          },
+          unload: async () => ({ ok: true }),
+        },
+        executeStage: async ({ stage, reportPath }) => {
+          ran.push(stage.pack);
+          const result = cutShort(report(stage), 1);
+          result.results[1]!.reason = 'Timed out; counted at its full reserved reply';
+          writeFileSync(reportPath, JSON.stringify(result));
+          return { exitCode: 1 };
+        },
+      });
+      assert.deepEqual(ran, ['pack-a']);
+      assert.deepEqual(left, [3600000]);
+      assert.equal(record.stages[1]!.status, 'skipped');
+      assert.match(record.stages[1]!.reason!, /exceeds window end/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+test('B-022: a stage whose server was not known says so in the night record and the summary', async () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-unread-'));
+  try {
+    const { night, report } = threeStages(root);
+    const record = await night((stage, path) => {
+      const result =
+        stage.pack === 'pack-a'
+          ? { ...report(stage), serverUnread: 'before' }
+          : stage.pack === 'pack-b'
+            ? { ...cutShort(report(stage), 1), serverUnread: 'after' }
+            : report(stage);
+      writeFileSync(path, JSON.stringify(result));
+      return { exitCode: result.passed ? 0 : 1 };
+    });
+    assert.deepEqual(
+      record.stages.map((s) => s.status),
+      ['passed', 'measured', 'passed'],
+    );
+    assert.match(record.stages[0]!.reason!, /could not be read before the run/);
+    assert.match(record.stages[1]!.reason!, /not graded; .*could not be read after the run/);
+    assert.equal(record.stages[2]!.reason, null);
+    assert.match(formatNightSummary(summarizeNightRun(record)), /\[passed\] pack-a.*could not be read before the run/);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

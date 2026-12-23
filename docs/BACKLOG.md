@@ -4,12 +4,53 @@ Current work ledger, reviewed 23 December 2026 against main `c2f5608`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 14.25 h agent + 2.25 h owner across 20 open steps of 9 features and 3 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 17.5 h agent + 2 h owner across 22 open steps of 9 features and 4 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
 
 Bugs (B-) and features (F-) in one list, most urgent first.
+
+### <a id="b-022"></a>[🐞 B-022](#top)
+
+**A busy machine makes a finished stage count as changed and stops the night**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔺 P1 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-022-T01 — Failing test first: a server process that cannot be read in time is asked again, not taken as changed (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | After a run, src/evidence.ts looks up the server's process again (serverProcessAsync in src/telemetry.ts: lsof, then ps, each at most 500 ms). When a call takes longer, the answer is null, which differs from the first look, so the report is marked sourceStable false. night-run then ends the night with "The pack, profile or evaluator changed during the stage", although nothing changed. Seen on 2026-12-23 with a load near 55: over four runs of a night-run test, 5 of 16 looks at a live server came back empty, and one of them ended a good stage with that reason. (The later failures of that test had another cause, a deleted file it read; #261 fixed that.) A second way to the same result: a run whose time ended in the middle of a case left 1 ms for the look, so it always came back empty. #261 fixes that one (F-093-T02): the look has a time limit of its own. |
+| **Reproduce** | Run test/night-join.test.ts (B-019, B-020) on a machine with a load above 50, or make lsof answer after more than 500 ms: the second stage is failed with that reason. |
+| **Check** | A look that times out is repeated within a fixed bound; only a process that was read and differs counts as changed, and a process that stays unreadable is named as such. The reason names what differed. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-022-t01"></a>B-022-T01 — Failing test first: a server process that cannot be read in time is asked again, not taken as changed | — | 0 h | 1 h | Implemented; verification pending | runner-and-tools | PR #261 With F-093-T02: the night tests failed on it under load |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-022.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-022-T01: PR #261 With F-093-T02: the night tests failed on it under load. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
 
 ### <a id="b-019"></a>[🐞 B-019](#top)
 
@@ -17,9 +58,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | [B-020-T01](#b-020-t01) | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 1 h | — | [B-020-T01](#b-020-t01) | 🤖 | — | — |
 
-💻 **→** Next: B-019-T01 — Failing test first: a stage with wrong answers does not stop the night (Ready).
+💻 **→** Next: B-019-T01 — Failing test first: a stage with wrong answers does not stop the night (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -31,7 +72,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — Failing test first: a stage with wrong answers does not stop the night | — | 0 h | 1 h | Ready | — | [B-020-T01](#b-020-t01) | runner-and-tools | PR #260 recorded |
+| 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — Failing test first: a stage with wrong answers does not stop the night | — | 0 h | 1 h | Implemented; verification pending | — | [B-020-T01](#b-020-t01) | runner-and-tools | PR #260 recorded; PR #261 recorded |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | | | |
 
 <details>
@@ -41,7 +82,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-019-T01: PR #260 recorded. — |
+| PR / evidence | Steps: B-019-T01: PR #260 recorded; PR #261 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
@@ -58,9 +99,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | [B-019-T01](#b-019-t01) | — | ⏳ | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 1.5 h | [B-019-T01](#b-019-t01) | — | 🤖 | — | — |
 
-💻 **→** Next: B-020-T01 — Failing test first: night-run executes only the cases its plan names (Ready).
+💻 **→** Next: B-020-T01 — Failing test first: night-run executes only the cases its plan names (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -72,7 +113,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-020-t01"></a>B-020-T01 — Failing test first: night-run executes only the cases its plan names | — | 0 h | 1.5 h | Ready | [B-019-T01](#b-019-t01) | — | runner-and-tools | PR #260 recorded |
+| 🟡 Medium | <a id="b-020-t01"></a>B-020-T01 — Failing test first: night-run executes only the cases its plan names | — | 0 h | 1.5 h | Implemented; verification pending | [B-019-T01](#b-019-t01) | — | runner-and-tools | PR #260 recorded; PR #261 recorded |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | | | |
 
 <details>
@@ -82,7 +123,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-020-T01: PR #260 recorded. — |
+| PR / evidence | Steps: B-020-T01: PR #260 recorded; PR #261 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
@@ -99,9 +140,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.25 h owner | — | — | — | — | 🤔 |
+| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
 
-🧑 **→** Next: [🤔](reviews/architecture/2026-12-23.md#decision-a-one-timed-out-case) F-093-T01 — Owner: choose whether a run goes on after one timed-out case (Ready).
+💻 **→** Next: F-093-T02 — Failing test first: a run goes on after a timed-out or cut-off reply (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -113,17 +154,25 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
 |---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-093-t01"></a>F-093-T01 — Owner: choose whether a run goes on after one timed-out case | 0 h | 0 h | 0 h agent + 0.25 h owner | Ready | runner-and-tools | [🤔](reviews/architecture/2026-12-23.md#decision-a-one-timed-out-case) | PR #260 recorded |
-| 🟢 Small | **Total** | 0 h | 0 h (0 of 1 steps recorded) | 0.25 h owner | 0 of 1 completed | | | |
+| 🟡 Medium | <a id="f-093-t02"></a>F-093-T02 — Failing test first: a run goes on after a timed-out or cut-off reply | — | 0 h | 2 h | Implemented; verification pending | runner-and-tools | 🤖 | PR #261 recorded |
+| 🟡 Medium | **Total** | 0 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 2 h | 1 of 2 completed | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-093-t01"></a>F-093-T01 — Owner: choose whether a run goes on after one timed-out case | 0 h | 0 h | Completed | PR #260 recorded |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-093.md)
+[Full notes & evidence](work/records/F-093.md) · [Notes](work/notes/F-093/)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-093-T01: PR #260 recorded. — |
+| PR / evidence | Steps: F-093-T01: PR #260 recorded · F-093-T02: PR #261 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
@@ -140,9 +189,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.75 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-021-T01 — Correct the tag form, the tools check and the pin in the project pack guide (Ready).
+💻 **→** Next: B-021-T01 — Correct the tag form, the tools check and the pin in the project pack guide (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -154,8 +203,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-021-t01"></a>B-021-T01 — Correct the tag form, the tools check and the pin in the project pack guide | — | 0 h | 0.5 h | Ready | packs | PR #260 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="b-021-t01"></a>B-021-T01 — Correct the tag form, the tools check and the pin in the project pack guide | — | 0 h | 0.5 h | Implemented; verification pending | packs | PR #260 recorded; PR #261 recorded |
+| 🟢 Small | <a id="b-021-t02"></a>B-021-T02 — AGENTS.md says format:check covers the whole repository | — | 0 h | 0.25 h | Implemented; verification pending | packs | PR #261 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0.75 h | 0 of 2 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -164,7 +214,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-021-T01: PR #260 recorded. — |
+| PR / evidence | Steps: B-021-T01: PR #260 recorded; PR #261 recorded · B-021-T02: PR #261 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
@@ -291,9 +341,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-092-T01 — Add the section list and the area note (Ready).
+💻 **→** Next: F-092-T01 — Add the section list and the area note (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -305,7 +355,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-092-t01"></a>F-092-T01 — Add the section list and the area note | — | 0 h | 0.5 h | Ready | runner-and-tools | PR #260 recorded |
+| 🟢 Small | <a id="f-092-t01"></a>F-092-T01 — Add the section list and the area note | — | 0 h | 0.5 h | Implemented; verification pending | runner-and-tools | PR #260 recorded; PR #261 recorded |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
 
 <details>
@@ -315,7 +365,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-092-T01: PR #260 recorded. — |
+| PR / evidence | Steps: F-092-T01: PR #260 recorded; PR #261 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |

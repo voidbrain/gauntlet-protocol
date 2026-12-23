@@ -175,6 +175,8 @@ export interface Report {
   started: string;
   finished: string;
   sourceStable: boolean;
+  /** B-022: when the model server's process could not be read; whether it changed is then not known. */
+  serverUnread?: 'before' | 'after';
   sourceKey?: string;
   limits: Limits;
   results: Result[];
@@ -626,6 +628,21 @@ export function profileHostFit(profile: Profile | null, environment: ExecutionEn
         reason: `Profile requires ${profile.minimumMemoryBytes} bytes and host declares ${available} bytes`,
       };
 }
+/** The case ran out of time or reply length: its use is unknown or cut, but never more than the reserved reply. */
+const replyLimitReached = (error: unknown): error is Error =>
+  error instanceof Error &&
+  (error.name === 'TimeoutError' ||
+    ['Execution deadline exhausted', 'Output truncated'].includes(error.message) ||
+    // Node's own fetch gives up on a silent server after about 300 s, whatever the case's limit.
+    ['UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT'].includes(
+      String((error.cause as { code?: unknown } | undefined)?.code),
+    ));
+/** F-093: a server that hangs would cost every case its whole limit; after this many timeouts in a row the run ends. */
+const MAX_TIMEOUTS_IN_A_ROW = 3;
+const TIMED_OUT = 'Timed out';
+/** The last question the run asked got no answer in time, so its server may hang. */
+export const endedOnTimeout = (report: Report): boolean =>
+  !!report.results.findLast((r) => r.layer !== 'system' && r.status !== 'not-run')?.reason?.startsWith(TIMED_OUT + ';');
 async function boundedJSON(response: Response, maxBytes: number): Promise<unknown> {
   if (!response.ok) throw Error('Adapter HTTP status ' + response.status);
   const reader = response.body?.getReader();
@@ -964,6 +981,7 @@ export async function run(
       return true;
     };
     let caseDeadline = 0;
+    let timeoutsInARow = 0;
     const report = (): Report => {
       const sourceStable =
           environmentBefore === hash(options.environment ?? null) &&
@@ -1097,6 +1115,7 @@ export async function run(
           continue;
         }
         const begin = performance.now(),
+          tokensBefore = tokens,
           r: Result = {
             id: c.id,
             iteration,
@@ -1122,6 +1141,10 @@ export async function run(
         const timeout = Math.min(limits.caseMs, deadline - Date.now());
         if (c.layer !== 'system' && !known) {
           r.reason = 'Prior model execution has unverified consumption';
+          continue;
+        }
+        if (c.layer !== 'system' && timeoutsInARow >= MAX_TIMEOUTS_IN_A_ROW) {
+          r.reason = `Stopped after ${MAX_TIMEOUTS_IN_A_ROW} timeouts in a row; the model server may hang`;
           continue;
         }
         if (timeout <= 0) {
@@ -1302,7 +1325,7 @@ export async function run(
               response = {
                 model: raw.model,
                 message: choices[0].message,
-                done: choices[0].finish_reason === 'stop',
+                done: ['stop', 'length'].includes(String(choices[0].finish_reason)),
                 done_reason: choices[0].finish_reason,
                 eval_count: usage.completion_tokens,
                 prompt_eval_count: usage.prompt_tokens,
@@ -1434,6 +1457,8 @@ export async function run(
           }
         } catch (error) {
           r.status = 'error';
+          // Any HTTP answer shows that the server does not hang.
+          if (error instanceof Error && /HTTP status \d+$/.test(error.message)) timeoutsInARow = 0;
           const images = c.messages?.some((m) => m.images);
           if (c.tools && error instanceof Error && /HTTP status (400|501)$/.test(error.message))
             r.reason = 'Runtime does not support tool calling';
@@ -1445,11 +1470,18 @@ export async function run(
             /^Image (hash mismatch|is not a bounded PNG)$/.test(error.message)
           )
             r.reason = error.message;
-          else {
+          else if (!c.runner && !cancellation.signal.aborted && replyLimitReached(error)) {
+            // F-093: a direct call cannot use more than the reply it reserved, so charge all of it and go on.
+            tokens = tokensBefore + profile!.maxOutputTokens;
+            const cut = error.message === 'Output truncated';
+            timeoutsInARow = cut ? 0 : timeoutsInARow + 1;
+            r.reason = (cut ? 'Reply cut off' : TIMED_OUT) + '; counted at its full reserved reply';
+          } else {
             r.reason = 'Adapter failed or violated identity/budget contract';
             if (c.layer !== 'system') known = false;
           }
         } finally {
+          if (c.layer !== 'system' && ['passed', 'failed'].includes(r.status)) timeoutsInARow = 0;
           r.durationMs = Math.round(performance.now() - begin);
           if (monitor) await monitor.sample();
           options.checkpoint?.(report());
@@ -1626,6 +1658,9 @@ export function compare(reports: Report[]) {
     };
   });
 }
+/** What a report with `serverUnread` tells its reader. */
+export const serverUnreadNote = (when: 'before' | 'after'): string =>
+  `Model server not known: its process could not be read ${when} the run, so this result is not reused`;
 /** Structural checks detect malformed or internally inconsistent evidence; they do not authenticate its author. */
 export function validateReport(input: unknown): Report {
   const v = record(input);
@@ -1650,6 +1685,7 @@ export function validateReport(input: unknown): Report {
     'started',
     'finished',
     'sourceStable',
+    'serverUnread',
     'sourceKey',
     'limits',
     'results',
@@ -1675,6 +1711,8 @@ export function validateReport(input: unknown): Report {
     v.promotion !== false
   )
     throw Error('Invalid report identity');
+  if (v.serverUnread !== undefined && v.serverUnread !== 'before' && v.serverUnread !== 'after')
+    throw Error('Invalid report server look');
   if (v.residencyCleanup !== undefined) {
     const cleanup = record(v.residencyCleanup);
     fields(cleanup, ['attempted', 'status']);

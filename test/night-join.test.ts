@@ -3,16 +3,21 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, writeFileSync, readFileSync, existsSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { createServer } from 'node:http';
+import { once } from 'node:events';
+import type { AddressInfo } from 'node:net';
 import {
   defaults,
   emptyLedger,
   hash,
   evidenceProfile,
+  recordRun,
   runNightPlan,
   validateNightPlan,
   validateNightPriorities,
   validateNightRunRecord,
+  validateReport,
   parseNightWindow,
   preflightNightInputs,
   createDefaultRuntimeAdapter,
@@ -378,3 +383,229 @@ test('F-036: validation and runtime adapter error branches reject malformed inpu
   assert.equal((await adapter500.unload({ ...baseStage, runtime: 'llama.cpp' })).ok, true);
   assert.equal((await adapter500.checkReady({ ...baseStage, endpoint: 'https://example.com' })).ok, false);
 });
+
+// B-019 and B-020 together: the real CLI from plan to ledger, against a fake Ollama on loopback (no model).
+test('B-019, B-020: night-run asks only the planned cases, goes on after a wrong answer, and its reports merge', async () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-planned-'));
+  const asked: string[] = [];
+  const models = ['first:1b', 'second:1b'];
+  const server = createServer(async (req, res) => {
+    let body = '';
+    for await (const chunk of req) body += chunk;
+    const input = body ? JSON.parse(body) : {};
+    const answer = (value: unknown) => res.end(JSON.stringify(value));
+    if (req.url === '/api/version') answer({ version: '0.0.1' });
+    else if (req.url === '/api/show') answer({ details: { quantization_level: 'Q4_K_M' }, capabilities: [] });
+    else if (req.url === '/api/tags')
+      answer({ models: models.map((name, i) => ({ name, size: 1, digest: String(i + 1).repeat(64) })) });
+    else if (req.url === '/api/ps') answer({ models: [] });
+    else if (req.url === '/api/chat') {
+      const content = input.messages.at(-1).content;
+      asked.push(`${input.model} ${content}`);
+      const ok = !(input.model === 'first:1b' && content === 'Case b');
+      answer({
+        model: input.model,
+        message: { role: 'assistant', content: JSON.stringify({ ok }) },
+        done: true,
+        done_reason: 'stop',
+        prompt_eval_count: 5,
+        eval_count: 5,
+      });
+    } else answer({ done: true, done_reason: 'unload' });
+  });
+  try {
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    const endpoint = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    const write = (name: string, value: unknown) => {
+      writeFileSync(join(root, name), JSON.stringify(value));
+      return join(root, name);
+    };
+    const profiles = models.map((model, i) => makeProfile(`p${i + 1}`, model, endpoint));
+    const pack = makePack('growing', ['a', 'b', 'c']);
+    // Case a already has a result under both profiles, from when it was the only case of the pack.
+    const before = makePack('growing', ['a']);
+    const ledger = profiles.reduce(
+      (l, profile) => recordRun(l, makeReport(before, profile, 1000), before),
+      emptyLedger(),
+    );
+    const ledgerPath = write('ledger.json', ledger);
+    const packPath = write('pack.json', pack);
+    const planPath = join(root, 'plan.json');
+    // Two cases a stage: the planned ones are the second and third of the pack.
+    const planCli = cli(
+      'night-plan',
+      `--ledger=${ledgerPath}`,
+      `--packs=${packPath}`,
+      `--profiles=${profiles.map((p, i) => write(`profile${i + 1}.json`, p)).join(',')}`,
+      `--limits=${write('limits.json', { ...defaults, repeat: 1, maxCases: 2, outputTokens: 20480, suiteMs: 3600000 })}`,
+      '--window=01:00-07:00',
+      '--now=2026-12-01T22:00:00.000Z',
+      `--out=${planPath}`,
+    );
+    assert.equal(planCli.status, 0, planCli.stderr);
+    const plan = validateNightPlan(JSON.parse(readFileSync(planPath, 'utf8')));
+    assert.deepEqual(
+      plan.stages.map((s) => s.pendingCases),
+      [
+        ['b', 'c'],
+        ['b', 'c'],
+      ],
+    );
+    const now = Date.now();
+    write('plan.json', {
+      ...plan,
+      approved: true,
+      window: {
+        ...plan.window,
+        start: new Date(now - 60000).toISOString(),
+        end: new Date(now + 1800000).toISOString(),
+      },
+    });
+    const child = spawn(
+      process.execPath,
+      [
+        'bin/gauntlet.mjs',
+        'night-run',
+        `--plan=${planPath}`,
+        `--out-dir=${join(root, 'out')}`,
+        '--execute',
+        '--allow-models',
+      ],
+      { env: { ...process.env, HOME: root } },
+    );
+    let output = '';
+    child.stdout.on('data', (d) => (output += d));
+    child.stderr.on('data', (d) => (output += d));
+    const [code] = await once(child, 'exit');
+    assert.deepEqual(asked, ['first:1b Case b', 'first:1b Case c', 'second:1b Case b', 'second:1b Case c'], output);
+    assert.equal(code, 0, output);
+    assert.match(output, /\[measured\] growing__p1: .*\(cases: 1 passed, 1 failed, 1 already current\)/);
+    assert.match(output, /\[passed\] growing__p2: .*\(cases: 2 passed, 1 already current\)/);
+
+    const record = validateNightRunRecord(JSON.parse(readFileSync(join(root, 'out/night-run.json'), 'utf8')));
+    const report = validateReport(JSON.parse(readFileSync(record.stages[0]!.reportPath!, 'utf8')));
+    // F-093: a stage may run until the window ends, not for the whole suite limit.
+    assert.ok(report.limits.suiteMs <= 1800000, String(report.limits.suiteMs));
+    assert.deepEqual(
+      report.results.map((r) => [r.id, r.status, r.status === 'not-run' ? r.reason : null]),
+      [
+        ['a', 'not-run', 'skipped-current'],
+        ['b', 'failed', null],
+        ['c', 'passed', null],
+      ],
+    );
+    assert.equal(report.complete, true);
+    assert.deepEqual(JSON.parse(readFileSync(ledgerPath, 'utf8')), ledger);
+    const merge = cli(
+      'ledger',
+      `--ledger=${ledgerPath}`,
+      `--report=${record.stages[0]!.reportPath!}`,
+      `--pack=${packPath}`,
+    );
+    assert.equal(merge.status, 0, merge.stderr);
+    assert.equal(JSON.parse(readFileSync(ledgerPath, 'utf8')).entries.length, 4);
+  } finally {
+    server.closeAllConnections();
+    server.close();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+for (const known of [true, false])
+  test(`F-093, B-022: a stage whose time ends in the middle of a case is measured, and the next stage runs${known ? '' : '; both say that the server was not known'}`, async () => {
+    const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-cut-'));
+    const models = ['first:1b', 'second:1b'];
+    const server = createServer(async (req, res) => {
+      let body = '';
+      for await (const chunk of req) body += chunk;
+      const input = body ? JSON.parse(body) : {};
+      const answer = (value: unknown) => res.end(JSON.stringify(value));
+      if (req.url === '/api/version') answer({ version: '0.0.1' });
+      else if (req.url === '/api/show') answer({ details: { quantization_level: 'Q4_K_M' }, capabilities: [] });
+      else if (req.url === '/api/tags')
+        answer({ models: models.map((name, i) => ({ name, size: 1, digest: String(i + 1).repeat(64) })) });
+      else if (req.url === '/api/ps') answer({ models: [] });
+      else if (req.url !== '/api/chat') answer({ done: true, done_reason: 'unload' });
+      // The first model is slow at its second case; the server stays healthy.
+      else if (input.model !== 'first:1b' || input.messages.at(-1).content !== 'Case b')
+        answer({
+          model: input.model,
+          message: { role: 'assistant', content: '{"ok":true}' },
+          done: true,
+          done_reason: 'stop',
+          prompt_eval_count: 5,
+          eval_count: 5,
+        });
+    });
+    try {
+      server.listen(0, '127.0.0.1');
+      await once(server, 'listening');
+      const endpoint = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+      const write = (name: string, value: unknown) => {
+        writeFileSync(join(root, name), JSON.stringify(value));
+        return join(root, name);
+      };
+      const profiles = models.map((model, i) => makeProfile(`p${i + 1}`, model, endpoint));
+      const planPath = join(root, 'plan.json');
+      const planCli = cli(
+        'night-plan',
+        `--ledger=${write('ledger.json', emptyLedger())}`,
+        `--packs=${write('pack.json', makePack('growing', ['a', 'b']))}`,
+        `--profiles=${profiles.map((p, i) => write(`profile${i + 1}.json`, p)).join(',')}`,
+        `--limits=${write('limits.json', { ...defaults, repeat: 1, outputTokens: 20480, suiteMs: 8000 })}`,
+        '--window=01:00-07:00',
+        '--now=2026-12-01T22:00:00.000Z',
+        `--out=${planPath}`,
+      );
+      assert.equal(planCli.status, 0, planCli.stderr);
+      const plan = validateNightPlan(JSON.parse(readFileSync(planPath, 'utf8')));
+      const now = Date.now();
+      write('plan.json', {
+        ...plan,
+        approved: true,
+        window: {
+          ...plan.window,
+          start: new Date(now - 60000).toISOString(),
+          end: new Date(now + 1800000).toISOString(),
+        },
+      });
+      const child = spawn(
+        process.execPath,
+        [
+          'bin/gauntlet.mjs',
+          'night-run',
+          `--plan=${planPath}`,
+          `--out-dir=${join(root, 'out')}`,
+          '--execute',
+          '--allow-models',
+        ],
+        // Without lsof on the PATH nobody can say which process serves the model.
+        { env: { ...process.env, HOME: root, ...(known ? {} : { PATH: join(root, 'none') }) } },
+      );
+      let output = '';
+      child.stdout.on('data', (d) => (output += d));
+      child.stderr.on('data', (d) => (output += d));
+      await once(child, 'exit');
+      const record = validateNightRunRecord(JSON.parse(readFileSync(join(root, 'out/night-run.json'), 'utf8')));
+      assert.deepEqual(
+        record.stages.map((s) => s.status),
+        ['measured', 'passed'],
+        output,
+      );
+      const cut = validateReport(JSON.parse(readFileSync(record.stages[0]!.reportPath!, 'utf8')));
+      assert.equal(cut.sourceStable, true);
+      assert.deepEqual(
+        cut.results.map((r) => r.status),
+        ['passed', 'error'],
+      );
+      assert.equal(cut.serverUnread, known ? undefined : 'before');
+      for (const s of record.stages)
+        assert.equal(/could not be read before the run/.test(s.reason ?? ''), !known, String(s.reason));
+      assert.equal(output.match(/could not be read before the run/g)?.length ?? 0, known ? 0 : 2, output);
+    } finally {
+      server.closeAllConnections();
+      server.close();
+      rmSync(root, { recursive: true, force: true });
+    }
+  });

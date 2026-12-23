@@ -2,6 +2,8 @@
 
 ## Protocol
 
+In [PROTOCOL](../PROTOCOL.md) read the section list and the section your change concerns, not the whole page.
+
 Use strict TypeScript and `unknown` at input boundaries. Reports preserve failed, error and not-run states. Unknown usage never means zero. System fixtures cannot qualify model judgment. A review receipt is an owner attestation, not authenticated identity or production permission.
 
 ## Adapters
