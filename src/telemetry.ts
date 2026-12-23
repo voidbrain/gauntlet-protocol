@@ -188,20 +188,45 @@ export async function monitorResources(options: {
     },
   };
 }
-export async function serverProcessAsync(
-  port: string,
-  signal?: AbortSignal,
-  maxMs = 1000,
-): Promise<{
+export interface ServerProcess {
   pid: number;
   started: string;
-} | null> {
+}
+/** One quick look, for a sample: null when no process was read. */
+export async function serverProcessAsync(port: string): Promise<ServerProcess | null> {
+  const seen = await lookAtServer(port, 500);
+  return seen === 'unread' ? null : seen;
+}
+/**
+ * B-022: the process that listens on the port, null when there is none. On a busy machine lsof can need more than
+ * 500 ms, so a look that times out is repeated with more time (at most 5 s a call for the longest); one that never
+ * answers, cannot start or was cancelled is 'unread': nothing is known, so it is not a change.
+ */
+export async function readServerProcess(
+  port: string,
+  signal?: AbortSignal,
+  maxMs = Infinity,
+): Promise<ServerProcess | null | 'unread'> {
+  const end = Date.now() + maxMs;
+  for (const limit of [500, 1500, 5000]) {
+    const left = end - Date.now();
+    if (left <= 0 || signal?.aborted) break;
+    const seen = await lookAtServer(port, Math.min(limit, left), signal);
+    if (seen !== 'unread') return seen;
+  }
+  return 'unread';
+}
+async function lookAtServer(
+  port: string,
+  maxMs: number,
+  signal?: AbortSignal,
+): Promise<ServerProcess | null | 'unread'> {
   const execute = (name: string, args: string[]) =>
     new Promise<string>((done, fail) =>
       execFile(
         name,
         args,
-        { encoding: 'utf8', timeout: Math.max(1, Math.min(500, maxMs)), maxBuffer: 65536, signal },
+        { encoding: 'utf8', timeout: Math.max(1, Math.ceil(maxMs)), maxBuffer: 65536, signal },
         (error, stdout) => (error ? fail(error) : done(stdout)),
       ),
     );
@@ -211,7 +236,8 @@ export async function serverProcessAsync(
     const pid = Number(ids[0]),
       started = (await execute('ps', ['-p', String(pid), '-o', 'lstart='])).trim();
     return started ? { pid, started } : null;
-  } catch {
-    return null;
+  } catch (error) {
+    // An exit status is an answer (nothing listens, or the process is gone); a time limit or a failed start is none.
+    return typeof (error as { code?: unknown }).code === 'number' ? null : 'unread';
   }
 }

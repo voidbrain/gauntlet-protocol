@@ -23,7 +23,7 @@ import {
 } from './index.ts';
 import { inspectRuntime, boundedJSON, type RuntimeIdentity } from './runtimes.ts';
 import { pendingCases, runtimeHash, scenarioHash } from './ledger.ts';
-import { serverProcessAsync } from './telemetry.ts';
+import { readServerProcess } from './telemetry.ts';
 export interface EvidenceOptions {
   execute: boolean;
   environment?: ExecutionEnvironment;
@@ -298,10 +298,11 @@ export async function executeWithEvidence(
       )
         throw Error('Resume report does not match the current source, pack or identity');
     }
-    const server =
+    const serverBefore =
       directModel && profile
-        ? await serverProcessAsync(new URL(profile.endpoint).port || '80', controller.signal, remaining())
+        ? await readServerProcess(new URL(profile.endpoint).port || '80', controller.signal, remaining())
         : null;
+    const server = serverBefore === 'unread' ? null : serverBefore;
     remaining();
     if (hash(options.environment ?? null) !== environmentBefore) throw Error('Environment changed during preflight');
     const canReuse = !profile || directModel;
@@ -409,16 +410,14 @@ export async function executeWithEvidence(
     });
     // Preflight identity must survive actual execution before evidence enters the cache.
     report.started = resume?.started ?? campaignStarted;
-    const serverAfter =
-      directModel && profile
-        ? // Its own time limit: a run that ended at its deadline is still compared with the server it began on.
-          await serverProcessAsync(new URL(profile.endpoint).port || '80')
-        : null;
+    // Its own time limit: a run that ended at its deadline is still compared with the server it began on.
+    const serverAfter = server && profile ? await readServerProcess(new URL(profile.endpoint).port || '80') : null;
+    const serverChanged = !!server && serverAfter !== 'unread' && hash(server) !== hash(serverAfter);
     if (hash(options.environment ?? null) !== environmentBefore) {
       report.sourceStable = false;
       report.passed = false;
     }
-    if (server && hash(server) !== hash(serverAfter)) {
+    if (serverChanged) {
       report.sourceStable = false;
       report.passed = false;
     }
@@ -433,6 +432,7 @@ export async function executeWithEvidence(
       report.complete &&
       report.results.every((result) => result.status === 'passed') &&
       environment &&
+      serverAfter !== 'unread' &&
       !options.captureFailures
     ) {
       mkdirSync(directory, { recursive: true, mode: 0o700 });
@@ -448,11 +448,15 @@ export async function executeWithEvidence(
       report,
       reportHash: hash(report),
       evidenceFile: output,
-      reason: options.forceFresh
-        ? 'Explicit fresh run'
-        : environment
-          ? 'No valid matching evidence'
-          : 'Daemon identity unavailable; automatic reuse disabled',
+      reason: serverChanged
+        ? 'The model server process changed during the run'
+        : serverAfter === 'unread'
+          ? 'The model server process could not be read in time after the run; the result counts, but is not reused'
+          : options.forceFresh
+            ? 'Explicit fresh run'
+            : environment
+              ? 'No valid matching evidence'
+              : 'Daemon identity unavailable; automatic reuse disabled',
       performanceMeasuredNow: !!report.resources,
     };
   } finally {

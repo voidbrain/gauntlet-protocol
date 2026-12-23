@@ -4,15 +4,17 @@
   "parent": "B-022",
   "title": "Failing test first: a server process that cannot be read in time is asked again, not taken as changed",
   "goal": "Failing test first: a server process that cannot be read in time is asked again, not taken as changed",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "A look that times out is repeated within a fixed bound; only a process that was read and differs counts as changed, and a process that stays unreadable is named as such. The reason names what differed."
+    "A look at the server process that times out is repeated within a fixed bound (three looks, 0.5, 1.5 and 5 s a call); one that stays unreadable is not a change and is named in the run's reason, and that run is not reused",
+    "Only a server process that was read and differs, or a port nothing listens on, counts as changed; the run's reason names the server, and night-run's reason lists it among what can have changed"
   ],
   "dependsOn": [],
   "resources": [
-    "src/evidence.ts",
     "src/telemetry.ts",
+    "src/evidence.ts",
     "src/night-runner.ts",
+    "docs/guides/night-runs.md",
     "test/evidence-tools.test.ts"
   ],
   "capabilities": [
@@ -33,7 +35,12 @@
     "agentHours": 1
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 261,
+      "note": "With F-093-T02: the night tests failed on it under load"
+    }
+  ],
   "areas": [
     "runner-and-tools"
   ]

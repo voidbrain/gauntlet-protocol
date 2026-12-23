@@ -170,6 +170,7 @@ const record = await runNightPlan(approvedPlan, {
   outDir,
   consumerUnload: () => unloadNervResidentModel(),
   runtime: createDefaultRuntimeAdapter(),
+  // End the stage with the window: its time budget is at most ctx.windowLeftMs.
   executeStage: (ctx) => runNervStage(ctx),
 });
 ```

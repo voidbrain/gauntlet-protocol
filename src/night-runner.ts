@@ -410,7 +410,7 @@ export async function runNightPlan(
         ? `Stage exited with code ${execResult.exitCode}`
         : 'Stage exited 0 without writing its report file';
     else if (!report) reason = `Invalid stage report: ${reportError ?? 'validation failed'}`;
-    else if (!report.sourceStable) reason = 'The pack, profile or evaluator changed during the stage';
+    else if (!report.sourceStable) reason = 'The pack, profile, evaluator or model server changed during the stage';
     else if (execResult.exitCode && report.passed) reason = `Stage exited with code ${execResult.exitCode}`;
     if (reason !== null) failedStageId = stage.id;
     else if (report) {

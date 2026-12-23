@@ -257,6 +257,7 @@ test('exact fresh evidence skips generation; changed runtime, profile, pack, age
 for (const [what, after, stable, kept] of [
   ['answers late once', 'if [ ! -e "$D/late" ]; then : > "$D/late"; exec sleep 20; fi; echo 4242', true, true],
   ['never answers', 'exec sleep 20', true, false],
+  ['cannot start', 'exit 0', true, false],
   ['names another process', 'echo 4343', false, false],
   ['finds nothing listening', 'exit 1', false, false],
 ] as const)
@@ -273,7 +274,10 @@ for (const [what, after, stable, kept] of [
       process.env.PATH = `${bin}:${path}`;
       const f = fake();
       const fetcher: typeof fetch = async (...args) => {
-        if (new URL(String(args[0])).pathname === '/api/chat') writeFileSync(join(root, 'asked'), '');
+        if (new URL(String(args[0])).pathname === '/api/chat') {
+          writeFileSync(join(root, 'asked'), '');
+          if (what === 'cannot start') process.env.PATH = join(root, 'none');
+        }
         return f.fetcher(...args);
       };
       const result = await executeWithEvidence(pack, profile, defaults, {
