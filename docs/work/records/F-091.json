@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-091",
+  "kind": "feature",
+  "title": "A project's own pack can carry its own images",
+  "priority": "P3",
+  "opened": "2026-12-23",
+  "reviewed": "2026-12-23"
+}

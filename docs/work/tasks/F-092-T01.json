@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "F-092-T01",
+  "parent": "F-092",
+  "title": "Add the section list and the area note",
+  "goal": "A protocol change costs a section of reading, not the page",
+  "status": "ready",
+  "acceptance": [
+    "The page opens with a list of its sections; the Protocol area note says to read the list and the section concerned. No contract text is removed and every anchor stays valid."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/PROTOCOL.md",
+    "docs/agents/areas.md",
+    "docs/work/records/F-092.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 0.5
+  },
+  "category": "docs",
+  "prs": [],
+  "areas": [
+    "runner-and-tools"
+  ]
+}
