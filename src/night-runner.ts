@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { hash, readJSON, validateReport, type Report, type Status } from './index.ts';
+import { endedOnTimeout, hash, readJSON, validateReport, type Report, type Status } from './index.ts';
 import {
   estimateDurationHistory,
   validateNightPlan,
@@ -18,6 +18,8 @@ export interface NightRuntimeCheckResult {
 
 export interface NightRuntimeAdapter {
   checkReady(stage: NightStage): Promise<NightRuntimeCheckResult>;
+  /** F-093: one short model call, asked only after a stage on the same server ended on a timeout. */
+  checkAnswers?(stage: NightStage): Promise<NightRuntimeCheckResult>;
   unload(stage: NightStage): Promise<NightRuntimeCheckResult>;
 }
 
@@ -27,6 +29,8 @@ export interface NightStageExecutionContext {
   reportPath: string;
   firstCaseBudgetMs: number;
   judgeColdStartAllowanceMs: number;
+  /** The time left in the window as the stage starts; the stage must end within it. */
+  windowLeftMs: number;
 }
 
 export interface NightStageExecutionResult {
@@ -129,13 +133,26 @@ function loopbackUrl(endpoint: string, pathname: string): string {
   return `${u.origin}${pathname}`;
 }
 
+/** Status and unload calls answer at once on a healthy server. */
+const CHECK_MS = 30000;
+/** The short model call may first have to load the model. */
+const ANSWER_MS = 120000;
+
 export function createDefaultRuntimeAdapter(
   options: {
     fetch?: typeof fetch;
+    checkMs?: number;
+    answerMs?: number;
     comfyPythonCheck?: () => Promise<NightRuntimeCheckResult> | NightRuntimeCheckResult;
   } = {},
 ): NightRuntimeAdapter {
-  const fetcher = options.fetch ?? fetch;
+  // A server that hangs must not hold the night: every call has a time limit.
+  const within =
+    (ms: number) =>
+    (url: string, init: RequestInit = {}) =>
+      (options.fetch ?? fetch)(url, { ...init, signal: AbortSignal.timeout(ms) });
+  const fetcher = within(options.checkMs ?? CHECK_MS),
+    asking = within(options.answerMs ?? ANSWER_MS);
   return {
     async checkReady(stage: NightStage): Promise<NightRuntimeCheckResult> {
       try {
@@ -160,6 +177,31 @@ export function createDefaultRuntimeAdapter(
         return {
           ok: false,
           reason: `${stage.runtime} start check failed: ${error instanceof Error ? error.message : String(error)}`,
+        };
+      }
+    },
+    async checkAnswers(stage: NightStage): Promise<NightRuntimeCheckResult> {
+      if (stage.runtime === 'comfyui') return { ok: true };
+      const ollama = stage.runtime === 'ollama';
+      try {
+        const res = await asking(loopbackUrl(stage.endpoint, ollama ? '/api/generate' : '/v1/chat/completions'), {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            model: stage.model,
+            stream: false,
+            ...(ollama
+              ? { prompt: 'Hi', keep_alive: 0, options: { num_predict: 1 } }
+              : { messages: [{ role: 'user', content: 'Hi' }], max_tokens: 1 }),
+          }),
+        });
+        await res.body?.cancel();
+        if (!res.ok) return { ok: false, reason: `${stage.runtime} answered a short call with HTTP ${res.status}` };
+        return { ok: true };
+      } catch (error) {
+        return {
+          ok: false,
+          reason: `${stage.runtime} did not answer a short call after a stage ended on a timeout: ${error instanceof Error ? error.message : String(error)}`,
         };
       }
     },
@@ -223,6 +265,8 @@ export async function runNightPlan(
   const stageRecords: NightStageRecord[] = [];
   const completeIds = new Set<string>();
   let failedStageId: string | null = null;
+  /** Servers whose last stage ended on a timeout; the next stage there needs an answer first. */
+  const suspects = new Set<string>();
 
   for (const stage of plan.stages) {
     if (failedStageId !== null) {
@@ -289,7 +333,9 @@ export async function runNightPlan(
     }
 
     const changed = packChanged(stage);
-    const ready = changed ? { ok: false, reason: changed } : await runtime.checkReady(stage);
+    const server = new URL(stage.endpoint).origin;
+    let ready: NightRuntimeCheckResult = changed ? { ok: false, reason: changed } : await runtime.checkReady(stage);
+    if (ready.ok && suspects.has(server) && runtime.checkAnswers) ready = await runtime.checkAnswers(stage);
     if (!ready.ok) {
       stageRecords.push({
         id: stage.id,
@@ -323,6 +369,7 @@ export async function runNightPlan(
         reportPath,
         firstCaseBudgetMs,
         judgeColdStartAllowanceMs: plan.judgeColdStartAllowanceMs,
+        windowLeftMs: windowEndMs - stageStartMs,
       });
     } catch (error) {
       execResult = {
@@ -345,6 +392,9 @@ export async function runNightPlan(
         reportError = error instanceof Error ? error.message : String(error);
       }
     }
+
+    if (report && endedOnTimeout(report)) suspects.add(server);
+    else if (report) suspects.delete(server);
 
     let status: NightStageStatus = 'failed';
     let reason: string | null = null;

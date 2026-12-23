@@ -84,8 +84,9 @@ git worktree remove "$(sed -n 's/.*; the worktree \(.*\) stays for review$/\1/p'
 What `night-run` enforces automatically:
 
 - Refuses to start if `"approved": true` is not set or `--execute` is omitted.
-- Checks the runtime readiness probe before every stage (Ollama `/api/tags`; ComfyUI venv Python + `/system_stats`) and skips the stage with a named reason if unavailable.
-- Enforces the `07:00` (window end) guard before every stage.
+- Checks the runtime readiness probe before every stage (Ollama `/api/tags`; ComfyUI venv Python + `/system_stats`) and skips the stage with a named reason if unavailable. Each of these calls has a time limit.
+- After a stage whose last question timed out, asks the next stage's model on the same server for one token first (at most 2 minutes, model load included). Without an answer it skips the stage, and checks again before the next one.
+- Enforces the `07:00` (window end) guard before every stage, and ends a running stage when the window ends.
 - Runs exactly the cases the plan names (at most the `maxCases` of the limits file; the next plan names the rest). The others are listed as already current. Skips a stage whose pack changed since the plan: make a new plan.
 - Passes the cold-start budget allowance for the first case of each pack.
 - Chains stages on real exit status and validated stage report files (never log scraping).

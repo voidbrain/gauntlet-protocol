@@ -427,6 +427,8 @@ try {
           ...ctx.plan.limits,
           maxCases: validatePack(readJSON(ctx.stage.packPath)).cases.length,
           caseMs: Math.min(900000, ctx.firstCaseBudgetMs),
+          // The stage ends with the window, whatever is left of its cases.
+          suiteMs: Math.max(10, Math.min(ctx.plan.limits.suiteMs, ctx.windowLeftMs)),
         };
         writeFileSync(stageLimitsPath, JSON.stringify(stageLimits, null, 2) + '\n', { mode: 0o600 });
         writeFileSync(stageCasesPath, JSON.stringify(ctx.stage.pendingCases) + '\n', { mode: 0o600 });
