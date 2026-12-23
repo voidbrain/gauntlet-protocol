@@ -4,7 +4,7 @@ Current work ledger, reviewed 23 December 2026 against main `c2f5608`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 17.5 h agent + 2 h owner across 22 open steps of 9 features and 4 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 18.25 h agent + 2 h owner across 24 open steps of 9 features and 4 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -17,7 +17,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔺 P1 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔺 P1 | 🟡 Medium | 1.75 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: B-022-T01 — Failing test first: a server process that cannot be read in time is asked again, not taken as changed (Implemented; verification pending).
 
@@ -29,10 +29,12 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-022-t01"></a>B-022-T01 — Failing test first: a server process that cannot be read in time is asked again, not taken as changed | — | 0 h | 1 h | Implemented; verification pending | runner-and-tools | PR #261 With F-093-T02: the night tests failed on it under load |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-022-t01"></a>B-022-T01 — Failing test first: a server process that cannot be read in time is asked again, not taken as changed | — | 0 h | 1 h | Implemented; verification pending | — | [B-022-T02](#b-022-t02), [B-022-T03](#b-022-t03) | runner-and-tools | PR #261 With F-093-T02: the night tests failed on it under load |
+| 🟢 Small | <a id="b-022-t02"></a>B-022-T02 — Failing test first: a resumed run keeps that the model server was not known | — | 0 h | 0.5 h | Planned | [B-022-T01](#b-022-t01) | — | runner-and-tools | PR #262 recorded |
+| 🟢 Small | <a id="b-022-t03"></a>B-022-T03 — The changelog of the next release says that readers need it for reports with serverUnread | — | 0 h | 0.25 h | Planned | [B-022-T01](#b-022-t01) | — | runner-and-tools | PR #262 recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 3 steps recorded) | 1.75 h | 0 of 3 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -41,7 +43,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-022-T01: PR #261 With F-093-T02: the night tests failed on it under load. — |
+| PR / evidence | Steps: B-022-T01: PR #261 With F-093-T02: the night tests failed on it under load · B-022-T02: PR #262 recorded · B-022-T03: PR #262 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
