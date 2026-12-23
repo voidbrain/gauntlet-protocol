@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, realpathSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
@@ -254,6 +254,46 @@ test('exact fresh evidence skips generation; changed runtime, profile, pack, age
     rmSync(root, { recursive: true, force: true });
   }
 });
+for (const [what, after, stable, kept] of [
+  ['answers late once', 'if [ ! -e "$D/late" ]; then : > "$D/late"; exec sleep 20; fi; echo 4242', true, true],
+  ['never answers', 'exec sleep 20', true, false],
+  ['names another process', 'echo 4343', false, false],
+  ['finds nothing listening', 'exit 1', false, false],
+] as const)
+  test(`B-022-T01: after the run, a look at the server process that ${what}`, async () => {
+    const root = mkdtempSync(join(realpathSync(tmpdir()), 'evidence-server-'));
+    const path = process.env.PATH;
+    try {
+      const bin = join(root, 'bin');
+      mkdirSync(bin);
+      const script = (name: string, body: string) =>
+        writeFileSync(join(bin, name), `#!/bin/sh\nD='${root}'\n${body}\n`, { mode: 0o755 });
+      script('lsof', `if [ ! -e "$D/asked" ]; then echo 4242; exit; fi\n${after}`);
+      script('ps', "echo 'Mon Jan  5 10:00:00 2026'");
+      process.env.PATH = `${bin}:${path}`;
+      const f = fake();
+      const fetcher: typeof fetch = async (...args) => {
+        if (new URL(String(args[0])).pathname === '/api/chat') writeFileSync(join(root, 'asked'), '');
+        return f.fetcher(...args);
+      };
+      const result = await executeWithEvidence(pack, profile, defaults, {
+        execute: true,
+        allowModels: true,
+        fetch: fetcher,
+        cacheDirectory: join(root, 'cache'),
+        output: join(root, 'out.json'),
+      });
+      assert.equal(f.calls, 1);
+      assert.equal(result.report.sourceStable, stable);
+      assert.equal(result.report.passed, stable);
+      assert.equal(existsSync(join(root, 'cache')), kept, 'only a run on one known server process is reused');
+      if (stable && !kept) assert.match(result.reason, /server process could not be read in time/);
+      if (!stable) assert.match(result.reason, /server process changed/);
+    } finally {
+      process.env.PATH = path;
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 test('system cache needs current source identity and changes invalidate previous passes', async () => {
   const root = mkdtempSync(join(realpathSync(tmpdir()), 'system-cache-'));
   try {
