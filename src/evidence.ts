@@ -15,6 +15,7 @@ import {
   readJSON,
   writeEvidence,
   validateReport,
+  serverUnreadNote,
   type Pack,
   type Profile,
   type Limits,
@@ -23,7 +24,7 @@ import {
 } from './index.ts';
 import { inspectRuntime, boundedJSON, type RuntimeIdentity } from './runtimes.ts';
 import { pendingCases, runtimeHash, scenarioHash } from './ledger.ts';
-import { serverProcessAsync } from './telemetry.ts';
+import { readServerProcess } from './telemetry.ts';
 export interface EvidenceOptions {
   execute: boolean;
   environment?: ExecutionEnvironment;
@@ -44,6 +45,8 @@ export interface EvidenceOptions {
   environmentKey?: string;
   pendingLedger?: unknown;
   pendingMaxAgeMs?: number;
+  /** Run only these cases; the caller (an approved night plan) vouches that the others are current. */
+  onlyCases?: string[];
   resume?: Report;
 }
 export interface EvidenceResult {
@@ -137,8 +140,20 @@ export async function executeWithEvidence(
   )
     throw Error('Invalid telemetry interval');
   const selected = pack.cases.slice(0, limits.maxCases);
+  const { onlyCases } = options;
+  if (onlyCases !== undefined) {
+    if (options.pendingLedger !== undefined) throw Error('Choose the cases by ledger or by list, not both');
+    if (
+      !Array.isArray(onlyCases) ||
+      !onlyCases.length ||
+      new Set(onlyCases).size !== onlyCases.length ||
+      onlyCases.some((caseId) => !selected.some((c) => c.id === caseId))
+    )
+      throw Error('Unknown, duplicate or missing case in the list of cases to run');
+  }
+  const partial = options.pendingLedger !== undefined || onlyCases !== undefined;
   for (const c of selected) {
-    if (options.pendingLedger === undefined) {
+    if (!partial) {
       if (c.expensive && !options.allowExpensive) throw Error('Selected expensive case requires explicit opt-in');
       if (c.layer !== 'system' && !options.allowModels)
         throw Error('Selected model/agent case requires explicit opt-in');
@@ -146,8 +161,7 @@ export async function executeWithEvidence(
     if (c.runner) {
       const runner = options.registry?.runners[c.runner];
       if (!runner || !runner.layers.includes(c.layer)) throw Error('Selected runner not registered for layer');
-      if (options.pendingLedger === undefined && runner.allowModels && !options.allowModels)
-        throw Error('Selected runner requires model opt-in');
+      if (!partial && runner.allowModels && !options.allowModels) throw Error('Selected runner requires model opt-in');
     }
   }
   const directModel = !!profile && selected.some((c) => !c.runner && c.layer === 'model');
@@ -231,10 +245,10 @@ export async function executeWithEvidence(
             scenarioHash: scenarioHash(executionEnvironment),
             ...(options.sourceKey === undefined ? {} : { sourceKey: options.sourceKey }),
           });
-    const pendingIds = pending ? new Set(pending.map((entry) => entry.case)) : null;
+    const pendingIds = partial ? new Set(onlyCases ?? pending!.map((entry) => entry.case)) : null;
     const skipCurrent = pendingIds ? selected.filter((c) => !pendingIds.has(c.id)).map((c) => c.id) : [];
     const executing = pendingIds ? selected.filter((c) => pendingIds.has(c.id)) : selected;
-    if (options.pendingLedger !== undefined)
+    if (partial)
       for (const c of executing) {
         if (c.expensive && !options.allowExpensive) throw Error('Selected expensive case requires explicit opt-in');
         if (c.layer !== 'system' && !options.allowModels)
@@ -285,10 +299,11 @@ export async function executeWithEvidence(
       )
         throw Error('Resume report does not match the current source, pack or identity');
     }
-    const server =
+    const serverBefore =
       directModel && profile
-        ? await serverProcessAsync(new URL(profile.endpoint).port || '80', controller.signal, remaining())
+        ? await readServerProcess(new URL(profile.endpoint).port || '80', controller.signal, remaining())
         : null;
+    const server = serverBefore === 'unread' ? null : serverBefore;
     remaining();
     if (hash(options.environment ?? null) !== environmentBefore) throw Error('Environment changed during preflight');
     const canReuse = !profile || directModel;
@@ -321,7 +336,7 @@ export async function executeWithEvidence(
       telemetry: options.telemetry ?? false,
       sampleMs: options.sampleMs ?? 500,
     });
-    if (!options.forceFresh && options.pendingLedger === undefined && environment && existsSync(directory)) {
+    if (!options.forceFresh && !partial && environment && existsSync(directory)) {
       const files = readdirSync(directory)
         .filter((n) => /^evidence-[a-f0-9-]+\.json$/.test(n))
         .sort()
@@ -396,19 +411,16 @@ export async function executeWithEvidence(
     });
     // Preflight identity must survive actual execution before evidence enters the cache.
     report.started = resume?.started ?? campaignStarted;
-    const serverAfter =
-      directModel && profile
-        ? await serverProcessAsync(
-            new URL(profile.endpoint).port || '80',
-            controller.signal,
-            Math.max(1, deadline - Date.now()),
-          )
-        : null;
+    // Its own time limit: a run that ended at its deadline is still compared with the server it began on.
+    const serverAfter = server && profile ? await readServerProcess(new URL(profile.endpoint).port || '80') : null;
+    const serverChanged = !!server && serverAfter !== 'unread' && hash(server) !== hash(serverAfter);
     if (hash(options.environment ?? null) !== environmentBefore) {
       report.sourceStable = false;
       report.passed = false;
     }
-    if (server && hash(server) !== hash(serverAfter)) {
+    if (serverBefore === 'unread') report.serverUnread = 'before';
+    else if (serverAfter === 'unread') report.serverUnread = 'after';
+    if (serverChanged) {
       report.sourceStable = false;
       report.passed = false;
     }
@@ -423,6 +435,7 @@ export async function executeWithEvidence(
       report.complete &&
       report.results.every((result) => result.status === 'passed') &&
       environment &&
+      !report.serverUnread &&
       !options.captureFailures
     ) {
       mkdirSync(directory, { recursive: true, mode: 0o700 });
@@ -438,11 +451,15 @@ export async function executeWithEvidence(
       report,
       reportHash: hash(report),
       evidenceFile: output,
-      reason: options.forceFresh
-        ? 'Explicit fresh run'
-        : environment
-          ? 'No valid matching evidence'
-          : 'Daemon identity unavailable; automatic reuse disabled',
+      reason: serverChanged
+        ? 'The model server process changed during the run'
+        : report.serverUnread
+          ? serverUnreadNote(report.serverUnread)
+          : options.forceFresh
+            ? 'Explicit fresh run'
+            : environment
+              ? 'No valid matching evidence'
+              : 'Daemon identity unavailable; automatic reuse disabled',
       performanceMeasuredNow: !!report.resources,
     };
   } finally {

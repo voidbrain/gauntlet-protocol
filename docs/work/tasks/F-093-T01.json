@@ -4,10 +4,11 @@
   "parent": "F-093",
   "title": "Owner: choose whether a run goes on after one timed-out case",
   "goal": "The owner decides what one failed case costs a run",
-  "status": "ready",
+  "status": "closed",
   "acceptance": [
     "The owner answers A (keep: the run stops asking the model) or B (go on, counting the failed case at its full reserved reply); the answer and its date are recorded here",
-    "With B, a build step is added: failing test first, about 2 h agent; with A, the record closes"
+    "With B, a build step is added: failing test first, about 2 h agent; with A, the record closes",
+    "2026-12-23, answered B by the owner in chat on 2026-12-23; build step F-093-T02"
   ],
   "dependsOn": [],
   "resources": [
@@ -26,13 +27,13 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h owner",
-    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Decided by the owner in chat 2026-12-23 (option B); initial estimate 0.25 h owner retained in Git.",
     "reviewed": "2026-12-23",
     "agentHours": 0,
     "baselineAgentHours": 0,
     "estimateAgentHours": 0,
-    "ownerHours": 0.25,
+    "ownerHours": 0,
     "ownerKind": "decision"
   },
   "category": "owner-check",

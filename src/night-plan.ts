@@ -88,6 +88,8 @@ export interface NightStage {
   id: string;
   pack: string;
   packPath: string | null;
+  /** The pack as planned; a stage whose file differs at run time is skipped. Absent in older plans. */
+  packHash?: string;
   profile: string;
   profilePath: string | null;
   runtime: NightRuntimeKind;
@@ -621,13 +623,14 @@ export function buildNightPlan(
   let cursorMs = Math.max(window.startMs, nowMs);
 
   for (const candidate of ordered) {
+    const planned = candidate.pendingCases.slice(0, limits.maxCases);
     const estimate = estimateStageDuration({
       pack: candidate.pack,
       profile: candidate.profile,
       limits,
       history,
       modelDigest: input.modelDigest,
-      pendingCaseIds: candidate.pendingCases,
+      pendingCaseIds: planned,
       defaultCaseMs: input.defaultCaseMs,
       defaultLoadMs: input.defaultLoadMs,
       defaultColdStartMs: input.defaultColdStartMs,
@@ -677,14 +680,15 @@ export function buildNightPlan(
       id: candidate.id,
       pack: candidate.pack.id,
       packPath: candidate.packPath ?? null,
+      packHash: hash(candidate.pack),
       profile: candidate.profile.id,
       profilePath: candidate.profilePath ?? null,
       runtime: inferStageRuntime(candidate.profile),
       model: candidate.profile.model,
       endpoint: candidate.profile.endpoint,
       dependsOn: candidate.dependsOn,
-      reason: `${candidate.pendingCases.length} pending case(s): ${candidate.reasons.join(', ')}${prioritySuffix}`,
-      pendingCases: candidate.pendingCases,
+      reason: `${planned.length < candidate.pendingCases.length ? `${planned.length} of ` : ''}${candidate.pendingCases.length} pending case(s): ${candidate.reasons.join(', ')}${prioritySuffix}`,
+      pendingCases: planned,
       estimatedMinutes: estimate.estimatedMinutes,
       estimate,
       plannedStart: new Date(startMs).toISOString(),
@@ -730,7 +734,7 @@ export function validateNightPlan(input: unknown): NightPlan {
     Number.isNaN(Date.parse(win.end))
   )
     throw Error('Invalid night plan window');
-  validateLimits(v.limits);
+  const { maxCases } = validateLimits(v.limits);
   if (!Array.isArray(v.stages) || !Array.isArray(v.skipped)) throw Error('Invalid night plan stages');
   const seen = new Set<string>();
   for (const s of v.stages) {
@@ -746,6 +750,9 @@ export function validateNightPlan(input: unknown): NightPlan {
       typeof st.endpoint !== 'string'
     )
       throw Error('Invalid night stage');
+    const cases = st.pendingCases;
+    if (!Array.isArray(cases) || !cases.length || cases.length > maxCases || cases.some((c) => typeof c !== 'string'))
+      throw Error('Invalid night stage cases');
     seen.add(st.id);
   }
   return v as unknown as NightPlan;
