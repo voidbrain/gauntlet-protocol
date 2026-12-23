@@ -1,10 +1,10 @@
 # Gauntlet Protocol backlog
 
-Current work ledger, reviewed 22 December 2026 against main `f6d4073`. Closing sweep #254, with the fix of B-015-T03: B-014 and B-016 closed and archived, B-015-T01 and B-015-T02 closed, B-015-T03 recorded and implemented; five waits written only in text made readable. CI green on #242, #244, #246 to #248 and #250 to #252, and on main.
+Current work ledger, reviewed 23 December 2026 against main `c2f5608`. Closing sweep #259, records only: PRs #253, #254 and #256–#258 merged on green CI. Closed B-015, B-017, B-018 and F-090. The derived-closing PR #255's three steps were already closed by #254.
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 17 h agent + 2.25 h owner across 26 open steps of 11 features and 6 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 14.25 h agent + 2.25 h owner across 20 open steps of 9 features and 3 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -129,180 +129,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-23 |
 | Verification | Pending |
 | Reviewed | 2026-12-23 |
-
-</details>
-
----
-
-### <a id="f-090"></a>[✨ F-090](#top)
-
-**Reconcile 🦺 Harness 14.9.0 to 14.13.0**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | [F-089-T01](#f-089-t01) | 🤖 | — | — |
-
-💻 **→** Next: F-090-T01 — Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | 🦺 Harness 14.13.0 is out: a safer lander and sweep, claims recovered before they expire, records-only PRs that skip the heavy CI steps. Gauntlet is on 14.9.0. |
-| **Reproduce** | npm run check:freshness lists the template files changed since v14.9.0. |
-| **Check** | check-harness --strict matches v14.13.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-090-t01"></a>F-090-T01 — Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp | — | 0 h | 0.5 h | Implemented; verification pending | — | [F-089-T01](#f-089-t01) | maintenance | PR #256 recorded |
-| 🟢 Small | <a id="f-090-t02"></a>F-090-T02 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit | — | 0 h | 0.5 h | Implemented; verification pending | — | — | maintenance | PR #258 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 1 h | 0 of 2 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-090.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-090-T01: PR #256 recorded · F-090-T02: PR #258 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="b-015"></a>[🐞 B-015](#top)
-
-**`gauntlet scout` misreads the size of GGUF repos and pre-quantized Hugging Face builds**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-015-T03 — Scout sizes a GGUF repo from its own model files, failing test first (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | The live scout for the 36 GB Mac on 2026-12-21 (F-040-T03) sized six of 40 Hugging Face rows wrongly against the public model API: GGUF repos whose `gguf.total` describes one small file (~0.0 GiB for a 35B model), a `safetensors.total` far below its per-type parameter counts, and NVFP4 builds whose 4-bit weights packed in U8 halve the count (~12.1 GiB against a 23.4 GB download). Those rows "fit" a machine they may not fit. |
-| **Reproduce** | `gauntlet scout --machines=<36 GB darwin arm64 profile> --limit=40 --json` on 2026-12-21, then `https://huggingface.co/api/models/<id>?expand[]=safetensors&expand[]=gguf` for the rows in the [evaluation page](evaluations/2026-12-21-scout-mac-36gb.md). |
-| **Check** | B-015-T01: recorded live-shaped rows as failing tests; pre-quantized builds sized from their file size, a wrong total replaced by the per-type sum, a near-zero GGUF size never fits; a live rerun recorded. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-015-t03"></a>B-015-T03 — Scout sizes a GGUF repo from its own model files, failing test first | 1.5 h | 0 h | 0.25 h | Implemented; verification pending | runner-and-tools | PR #254 recorded and implemented |
-| 🟢 Small | **Total** | 3.5 h | 0 h (0 of 3 steps recorded) | 0.25 h | 2 of 3 completed | | |
-
-<details><summary>Done steps (2)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-015-t01"></a>B-015-T01 — Scout sizes Hugging Face builds from per-type parameters and file sizes, not a wrong total | 1 h | 0 h | Completed | PR #229 recorded from the F-040-T03 live scout run; PR #242 opened by NERV; PR #254 closing sweep 2026-12-22 |
-| — | <a id="b-015-t02"></a>B-015-T02 — Scout uses totalFileSize whenever the weights are packed, failing test first | 1 h | 0 h | Completed | PR #248 recorded (review of #242); PR #250 implemented; PR #254 closing sweep 2026-12-22 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-015.md) · [Notes](work/notes/B-015/)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-015-T01: PR #229 recorded from the F-040-T03 live scout run; PR #242 opened by NERV; PR #254 closing sweep 2026-12-22 · B-015-T02: PR #248 recorded (review of #242); PR #250 implemented; PR #254 closing sweep 2026-12-22 · B-015-T03: PR #254 recorded and implemented. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-21 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="b-017"></a>[🐞 B-017](#top)
-
-**`gauntlet scout` says a model fits without counting its context memory**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-017-T01 — Failing test first: the scout counts context memory beside the weights when it says a model fits (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | The fit rule is the weights' size against 70 % of the machine's memory (maxMemoryFraction in src/scout.ts). The memory a model needs for its context is not counted, and neither is the machine's other load: a 27 GB model "fits" a 36 GiB Mac, which leaves about 11.6 GB for the context, the system and every other program. |
-| **Reproduce** | Read the scout's fitsMachines for a 27 GB build on a 36 GiB machine profile: the budget is 25.2 GiB (27.1 GB), so it fits. |
-| **Check** | The scout counts an estimate of the context memory for a stated context length beside the weights, says what it assumed, and a build that fits only without its context is not offered as fitting. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-017-t01"></a>B-017-T01 — Failing test first: the scout counts context memory beside the weights when it says a model fits | 2 h | 0 h | 0.25 h | Implemented; verification pending | runner-and-tools | PR #251 recorded; PR #253 the queue job's failing test, then the fix |
-| 🟢 Small | **Total** | 2 h | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-017.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-017-T01: PR #251 recorded; PR #253 the queue job's failing test, then the fix. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="b-018"></a>[🐞 B-018](#top)
-
-**README lists every pack and names no outdated version**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-018-T01 — README lists every pack and names no outdated version (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | README.md opens with version 0.11.0 (package.json: 0.13.0) and project-harness 4.8.0, calls six packs 1.0.0 although two are 2.1.0, gives cad-3d 10 cases (it has 18), and misses the aero-design and search-memory packs. docs/areas.json describes finished packs as to come and names an archived roadmap. |
-| **Reproduce** | Read README.md beside the code, npm and the step records on origin/main (2026-12-23); compare with docs/test-index.md and examples/*.json. |
-| **Check** | README links CHANGELOG.md, the pack index and .harness.json instead of numbers and describes every pack in docs/test-index.md; the packs scope in docs/areas.json matches, words only. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-018-t01"></a>B-018-T01 — README lists every pack and names no outdated version | — | 0 h | 0.25 h | Implemented; verification pending | packs | PR #257 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-018.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-018-T01: PR #257 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
 
 </details>
 
@@ -452,47 +278,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="f-089"></a>[✨ F-089](#top)
-
-**A PR that changes only records skips the heavy CI steps**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | [F-090-T01](#f-090-t01), `project-harness:F-164-T01` | — | 🤖 | — | — |
-
-💻 **→** Next: F-089-T01 — A PR that changes only records skips the heavy CI steps (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | CI runs every step on every PR (1.4 min, 1 job, median of eight runs on 2026-12-22), also when only records changed: the verification planner is off here. Owner 2026-12-22 in chat, about running only the tests a change needs: "shouldnt have been already ??", then "on on all". |
-| **Reproduce** | Open a PR that changes only docs/work/**: every test step runs. |
-| **Check** | A records-only PR skips the heavy steps, says so in the job summary and still reports every check under its own name; any other change, a train, a push to main and a failed plan run everything. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-089-t01"></a>F-089-T01 — A PR that changes only records skips the heavy CI steps | — | 0 h | 1 h | Implemented; verification pending | `project-harness:F-164-T01`, [F-090-T01](#f-090-t01) | — | maintenance | PR #246 recorded; PR #256 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-089.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-089-T01: PR #246 recorded; PR #256 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
 

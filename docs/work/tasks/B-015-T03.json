@@ -4,13 +4,14 @@
   "parent": "B-015",
   "title": "Scout sizes a GGUF repo from its own model files, failing test first",
   "goal": "A GGUF repo whose metadata describes another, smaller file never reads as fitting",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Found by the live rerun of 2026-12-22 (B-015 notes): gguf.total describes one file of the repo, not the model. peasantsmith/GLM-5.3-Flash-Maya-GGUF reads 0.8 GB and fits a 36 GB Mac; its model builds are 73 to 156 GB (the 1.2 G count is a draft model's, architecture dflash) and its name carries no parameter count, so the B-015-T01 rule cannot see it. strata-engine/Qwen4-35B-A3B-Strata reads 14.3 GB from a count of 20.5 G, above the rule's quarter of 35; its main builds are 11.5 to 28.1 GB",
     "Failing test first with invented rows of both shapes. A GGUF size comes from the repo's own model files (split files summed per build, draft, projector and LoRA files left out) or reads size unknown with the reason; the number of extra requests is bounded and the 2 MiB budget kept; a plain single-model GGUF repo keeps a size",
     "docs/PROTOCOL.md says the new basis; a live rerun for the 36 GB profile is recorded on B-015, with both repos no longer offered at the wrong size",
     "2026-12-22, implemented: failing tests first (5126948 and the draft-model one after it), then the fix; docs/PROTOCOL.md, \"Size of a GGUF repo\". One extra request for each GGUF repo, 40 a run at most, four at a time, each within the 2 MiB budget. The B-010-T02 test's fake now answers a file list and its GGUF row expects an exact size: that requirement changed here. Live rerun 16:54 UTC, 36 GB profile, --limit=100, no model run: Strata size unknown, GLM-5.3-Flash-Maya too large, 19 other GGUF repos sized from their files. A first live run sized two gpt-oss repos from a draft model (0.9 and 1.6 GB): now 12.1 GB and too large",
-    "2026-12-22, from the code review at 5a987ef (CHANGES; failing tests first): the largest Q4 build is taken, not the smallest, so a small model with an ordinary name is not the size; a gap of over 8 times reads size unknown; file lists are read only for repos the licence, date and ledger filters keep; a companion word or a teacher's count in the repo's own name no longer hides the model. Limit, in docs/PROTOCOL.md: without a Q4 build, a small model less than 8 times smaller than the largest file is still taken"
+    "2026-12-22, from the code review at 5a987ef (CHANGES; failing tests first): the largest Q4 build is taken, not the smallest, so a small model with an ordinary name is not the size; a gap of over 8 times reads size unknown; file lists are read only for repos the licence, date and ledger filters keep; a companion word or a teacher's count in the repo's own name no longer hides the model. Limit, in docs/PROTOCOL.md: without a Q4 build, a small model less than 8 times smaller than the largest file is still taken",
+    "2026-12-23, closed (closing sweep): #254 merged on green CI after review (APPROVE); tests failing first; the live rerun is recorded on B-015"
   ],
   "dependsOn": [
     "B-015-T02"
@@ -32,10 +33,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "0.25 h left: review and merge",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
     "reviewed": "2026-12-22",
-    "agentHours": 0.25,
+    "agentHours": 0,
     "estimateAgentHours": 1.5
   },
   "category": "code",
@@ -43,6 +44,10 @@
     {
       "pr": 254,
       "note": "recorded and implemented"
+    },
+    {
+      "pr": 259,
+      "note": "closing sweep 2026-12-23"
     }
   ],
   "areas": [

@@ -7,7 +7,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 4 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 4 | 7 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 22 | 4 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 2 | 2 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 11 | 4 |
@@ -2399,6 +2399,188 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 | Decisions | — |
 | Opened | 2026-12-22 |
 | Verification | failing tests first, on main; CI green on the PRs and on main f6d4073; no real night has used the launcher yet (F-039-T05) |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+## Closed 2026-12-23
+
+### B-015
+
+**`gauntlet scout` misreads the size of GGUF repos and pre-quantized Hugging Face builds**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: #254 merged on green CI, live rerun recorded.
+
+| | |
+|---|---|
+| **Issue** | The live scout for the 36 GB Mac on 2026-12-21 (F-040-T03) sized six of 40 Hugging Face rows wrongly against the public model API: GGUF repos whose `gguf.total` describes one small file (~0.0 GiB for a 35B model), a `safetensors.total` far below its per-type parameter counts, and NVFP4 builds whose 4-bit weights packed in U8 halve the count (~12.1 GiB against a 23.4 GB download). Those rows "fit" a machine they may not fit. |
+| **Reproduce** | `gauntlet scout --machines=<36 GB darwin arm64 profile> --limit=40 --json` on 2026-12-21, then `https://huggingface.co/api/models/<id>?expand[]=safetensors&expand[]=gguf` for the rows in the [evaluation page](../evaluations/2026-12-21-scout-mac-36gb.md). |
+| **Check** | B-015-T01: recorded live-shaped rows as failing tests; pre-quantized builds sized from their file size, a wrong total replaced by the per-type sum, a near-zero GGUF size never fits; a live rerun recorded. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: #254 merged on green CI, live rerun recorded. 2026-12-22 ([#254](https://github.com/voidbrain/gauntlet-protocol/pull/254)): B-015-T01 and B-015-T02 closed. Live rerun at 16:36 UTC on main f6d4073 (36 GB profile, --limit=100, public metadata only): 90 candidates, no source error. The six rows of the [first run](../evaluations/2026-12-21-scout-mac-36gb.md): OS-Software Qwen4-35B size unknown, no longer fitting; Ornith-1.0-35B 24.5 GB (was ~0); nvidia Qwen3.6-35B NVFP4 23.4 GB and Gemma-4-26B NVFP4 18.8 GB, both exact. Two still read wrong: GLM-5.3-Flash-Maya 0.8 GB (its builds are 73 to 156 GB) and Strata 14.3 GB (its main builds are 11.5 to 28.1 GB), because `gguf.total` describes one file of the repo. B-015-T03, implemented in the same PR, reads each GGUF repo's file list: at 16:54 UTC Strata is size unknown and GLM-5.3-Flash-Maya is skipped as too large. Next: close B-015-T03 after the merge. The two open assumptions of the note below are settled: the listing carries `safetensors.totalFileSize`, and `gguf.totalFileSize` is not used (#250). 2026-12-22: Known limit of B-015-T02 (review of #250): the listing's total can leave out companion files. RedHatAI/Qwen3.6-35B-A3B-NVFP4 shows 22.5 GB for 25.0 GB of weight files, because model_mtp.safetensors (1.7 GB) and model_visual.safetensors (0.9 GB) are not in it (read file by file on 2026-12-22). The gap is too small for the lower limit to catch. 2026-12-22: B-015-T02 implemented (#250). Checked with the new parser on eight live listings read without a token on 2026-12-22: of 164 rows with safetensors, 116 packed or named rows take the listing's file size, 48 plain rows keep the Q4 estimate, none reads unknown. In four repositories read file by file, the listing's total was one set of files, also where the repository holds a second one, so the size-unknown rule for two sets is a guard no live row has needed. A native FP8 model now reads its real size too. 2026-12-22: Correction to the B-015-T01 note of 2026-12-21 (#242): the list request already returns `safetensors.totalFileSize`, so a pre-quantized build on its format list does get an exact size (92 to 98 of 100 rows on live listings, review of #242). Still wrong, unchanged by #242: packed formats outside that list. Next: B-015-T02. 2026-12-21: recorded from F-040-T03. Next: B-015-T01. 2026-12-21: B-015-T01 implemented on branch queue/q1-b225 (failing-test commit e2b41ba, then the fix; not pushed by the agent, NERV pushes). Rules in `parseHuggingFaceModels` and docs/PROTOCOL.md. Still open: the live rerun (needs network, not run in a job) and two assumptions it must check: where the listing carries `totalFileSize` (read from the top level, else `safetensors`/`gguf`; the list request does not ask for it yet, so pre-quantized rows read "size unknown" until it does) and the "under a quarter of the name's count" threshold for GGUF repos. `npm run format:check` and `check:fast` could not run here (no node_modules). PR / evidence: Recorded in [#229](https://github.com/voidbrain/gauntlet-protocol/pull/229)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-21 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-017
+
+**`gauntlet scout` says a model fits without counting its context memory**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: #253 merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | The fit rule is the weights' size against 70 % of the machine's memory (maxMemoryFraction in src/scout.ts). The memory a model needs for its context is not counted, and neither is the machine's other load: a 27 GB model "fits" a 36 GiB Mac, which leaves about 11.6 GB for the context, the system and every other program. |
+| **Reproduce** | Read the scout's fitsMachines for a 27 GB build on a 36 GiB machine profile: the budget is 25.2 GiB (27.1 GB), so it fits. |
+| **Check** | The scout counts an estimate of the context memory for a stated context length beside the weights, says what it assumed, and a build that fits only without its context is not offered as fitting. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: #253 merged on green CI. 2026-12-22 ([#253](https://github.com/voidbrain/gauntlet-protocol/pull/253)): B-017-T01 implemented. The queue job left only the failing test; the fix was added on its branch. The 27 GB build no longer fits 36 GiB: 25.1 GiB of weights leave 0.05 GiB of the budget. Next: close B-017-T01 after the merge. 2026-12-22: opened; first step B-017-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-018
+
+**README lists every pack and names no outdated version**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: #257 merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | README.md opens with version 0.11.0 (package.json: 0.13.0) and project-harness 4.8.0, calls six packs 1.0.0 although two are 2.1.0, gives cad-3d 10 cases (it has 18), and misses the aero-design and search-memory packs. docs/areas.json describes finished packs as to come and names an archived roadmap. |
+| **Reproduce** | Read README.md beside the code, npm and the step records on origin/main (2026-12-23); compare with docs/test-index.md and examples/*.json. |
+| **Check** | README links CHANGELOG.md, the pack index and .harness.json instead of numbers and describes every pack in docs/test-index.md; the packs scope in docs/areas.json matches, words only. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: #257 merged on green CI. 2026-12-22: opened; first step B-018-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### F-090
+
+**Reconcile 🦺 Harness 14.9.0 to 14.13.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: #256 and #258 merged on green CI, check-harness --strict matched.
+
+| | |
+|---|---|
+| **Issue** | 🦺 Harness 14.13.0 is out: a safer lander and sweep, claims recovered before they expire, records-only PRs that skip the heavy CI steps. Gauntlet is on 14.9.0. |
+| **Reproduce** | npm run check:freshness lists the template files changed since v14.9.0. |
+| **Check** | check-harness --strict matches v14.13.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: #256 and #258 merged on green CI, check-harness --strict matched. 2026-12-22: opened; first step F-090-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### F-089
+
+**A PR that changes only records skips the heavy CI steps**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: records-only CI run 51282907474 (#259) skipped the heavy steps with every check name reported; code PR #256 ran them all.
+
+| | |
+|---|---|
+| **Issue** | CI runs every step on every PR (1.4 min, 1 job, median of eight runs on 2026-12-22), also when only records changed: the verification planner is off here. Owner 2026-12-22 in chat, about running only the tests a change needs: "shouldnt have been already ??", then "on on all". |
+| **Reproduce** | Open a PR that changes only docs/work/**: every test step runs. |
+| **Check** | A records-only PR skips the heavy steps, says so in the job summary and still reports every check under its own name; any other change, a train, a push to main and a failed plan run everything. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: records-only CI run 51282907474 (#259) skipped the heavy steps with every check name reported; code PR #256 ran them all. 2026-12-22: opened; first step F-089-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
 | Reviewed | 2026-12-22 |
 
 </details>
