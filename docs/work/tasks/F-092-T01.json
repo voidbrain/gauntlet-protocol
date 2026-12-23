@@ -4,10 +4,11 @@
   "parent": "F-092",
   "title": "Add the section list and the area note",
   "goal": "A protocol change costs a section of reading, not the page",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The page opens with a list of its sections; the Protocol area note says to read the list and the section concerned. No contract text is removed and every anchor stays valid.",
-    "2026-12-23, done: 26 links at the top of docs/PROTOCOL.md; docs/agents/areas.md says to read the list and the section concerned"
+    "2026-12-23, done: 26 links at the top of docs/PROTOCOL.md; docs/agents/areas.md says to read the list and the section concerned",
+    "2026-12-24, closed (derived closing, F-034-T02): #260 merged 2026-12-23 and #261 merged 2026-12-23, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -31,7 +32,7 @@
     "estimate": "0.5 h agent",
     "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
     "reviewed": "2026-12-23",
-    "agentHours": 0.5
+    "agentHours": 0
   },
   "category": "docs",
   "prs": [
@@ -42,6 +43,10 @@
     {
       "pr": 261,
       "note": "recorded"
+    },
+    {
+      "pr": 263,
+      "note": "derived closing 2026-12-24"
     }
   ],
   "areas": [
