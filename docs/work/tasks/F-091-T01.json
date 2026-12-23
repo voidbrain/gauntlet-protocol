@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-091-T01",
+  "parent": "F-091",
+  "title": "Failing test first: a pack outside the repository reads images from its own folder",
+  "goal": "A project tests image questions with its own pictures",
+  "status": "planned",
+  "acceptance": [
+    "A pack outside this repository names images beside itself and runs them; an absolute path, .., a link, a changed hash or an oversized file is still refused before any model call; the vision pack's case hashes do not change."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/index.ts",
+    "src/runtimes.ts",
+    "test/vision-cases.test.ts",
+    "docs/decisions/vision-pack.md",
+    "docs/PROTOCOL.md",
+    "docs/work/records/F-091.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 260,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "runner-and-tools"
+  ]
+}

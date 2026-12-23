@@ -4,12 +4,135 @@ Current work ledger, reviewed 22 December 2026 against main `f6d4073`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 11.5 h agent + 1.75 h owner across 19 open steps of 8 features and 3 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 17 h agent + 2.25 h owner across 26 open steps of 11 features and 6 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
 
 Bugs (B-) and features (F-) in one list, most urgent first.
+
+### <a id="b-019"></a>[🐞 B-019](#top)
+
+**A night run stops at the first model that gets one answer wrong**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | [B-020-T01](#b-020-t01) | 🤖 | — | — |
+
+💻 **→** Next: B-019-T01 — Failing test first: a stage with wrong answers does not stop the night (Ready).
+
+| | |
+|---|---|
+| **Issue** | runNightPlan (src/night-runner.ts) counts a stage as failed unless every case passed, and `gauntlet run` exits 1 on any wrong answer; every later stage is then skipped. A wrong answer is a result, not a broken stage. In NERV's ledger (2026-12-20) 43 of 68 pack and model pairs have a failed case, so a night of several models would mostly measure the first. Tests missed it: their only failed stage is a crash with no report. |
+| **Reproduce** | No model needed: give runNightPlan an approved four-stage plan, a fake clock and runtime, and an executeStage that writes a complete report with 3 of 8 cases passed and returns exit code 1. Stage 1 is failed, stages 2 to 4 are skipped with "Stopped after failed stage" (2026-12-23, c2f5608). |
+| **Check** | A night with several models runs every planned stage although some answers are wrong or one case timed out; a crash, or a missing or invalid report, still stops it. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — Failing test first: a stage with wrong answers does not stop the night | — | 0 h | 1 h | Ready | — | [B-020-T01](#b-020-t01) | runner-and-tools | PR #260 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-019.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-019-T01: PR #260 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### <a id="b-020"></a>[🐞 B-020](#top)
+
+**A night run repeats cases the plan left out as already run**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | [B-019-T01](#b-019-t01) | — | ⏳ | — | — |
+
+💻 **→** Next: B-020-T01 — Failing test first: night-run executes only the cases its plan names (Ready).
+
+| | |
+|---|---|
+| **Issue** | night-plan picks and times only the cases the ledger lacks, but night-run starts `gauntlet run` without `--pending`, so the whole pack runs again. The plan for 2026-12-22 had 8 and 12 pending cad-3d cases for two models; the run would have done 18 each, 36 instead of 20. The time estimate is short by the same amount, so the end-time guard is wrong too. |
+| **Reproduce** | Compare `pendingCases` and `estimate.cases` of a stage in a night plan with the arguments bin/gauntlet.mjs gives its child in night-run: no `--pending` and no `--ledger`. |
+| **Check** | night-run executes exactly the cases its plan names; the others are `not-run` / `skipped-current`, as in `run --pending`; the report still validates for the ledger, and the ledger is only read. A test covers plan, runner and report together. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-020-t01"></a>B-020-T01 — Failing test first: night-run executes only the cases its plan names | — | 0 h | 1.5 h | Ready | [B-019-T01](#b-019-t01) | — | runner-and-tools | PR #260 recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-020.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-020-T01: PR #260 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### <a id="f-093"></a>[✨ F-093](#top)
+
+**One timed-out case no longer costs the rest of a pack**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 0.25 h owner | — | — | — | — | 🤔 |
+
+🧑 **→** Next: [🤔](reviews/architecture/2026-12-23.md#decision-a-one-timed-out-case) F-093-T01 — Owner: choose whether a run goes on after one timed-out case (Ready).
+
+| | |
+|---|---|
+| **Issue** | When one model case ends in an error (time limit, cut-off reply), every later model case of that run is not run, because the tokens it used are unknown (B-007-T03, kept as intended on 2026-12-06). On 2026-11-27 this lost 9 cad-3d cases after one cut-off reply and, in two more packs, 5 cases each after a slow first case (the time limits were raised since). B-007 named the alternative and left it to the owner: count the failed case at the most it could have used and go on. |
+| **Reproduce** | docs/PROTOCOL.md, "Inputs and execution": `Prior model execution has unverified consumption`; src/index.ts, `known = false`. |
+| **Check** | The owner's choice is recorded. If it is to go on: the failed case is charged its full reserved reply, the token ceiling still holds, a changed model or runtime still stops the run, and the report stays incomplete with unknown usage, so it can qualify nothing. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
+|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-093-t01"></a>F-093-T01 — Owner: choose whether a run goes on after one timed-out case | 0 h | 0 h | 0 h agent + 0.25 h owner | Ready | runner-and-tools | [🤔](reviews/architecture/2026-12-23.md#decision-a-one-timed-out-case) | PR #260 recorded |
+| 🟢 Small | **Total** | 0 h | 0 h (0 of 1 steps recorded) | 0.25 h owner | 0 of 1 completed | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-093.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-093-T01: PR #260 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
 
 ### <a id="f-090"></a>[✨ F-090](#top)
 
@@ -185,6 +308,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
+### <a id="b-021"></a>[🐞 B-021](#top)
+
+**The project pack guide names a tag form and a waiting feature that are out of date**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-021-T01 — Correct the tag form, the tools check and the pin in the project pack guide (Ready).
+
+| | |
+|---|---|
+| **Issue** | docs/guides/project-packs.md tells a project to tag `v0.1.0`, while NERV, the consumer, accepts only a tag naming the pack and its version (`grover-v1-1.3.0`, nerv:F-120-T11). It says `validate --tools` comes once F-033 lands; F-033 landed on 2026-12-14 and is in 0.12.0. Its example pins 0.11.1, which lacks it. On 2026-12-23 none of five project packs is checked with `--tools`. |
+| **Reproduce** | Read sections 1, 4 and 6 of the guide. |
+| **Check** | The guide shows the `<pack id>-<pack version>` tag, gives `--tools` as available from 0.12.0 with how to make the snapshot, and its pin example is a release that has it. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-021-t01"></a>B-021-T01 — Correct the tag form, the tools check and the pin in the project pack guide | — | 0 h | 0.5 h | Ready | packs | PR #260 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-021.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-021-T01: PR #260 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
 ### <a id="f-039"></a>[✨ F-039](#top)
 
 **aero-design-v1: fixed-wing and solar UAV design calculations**
@@ -244,7 +408,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h owner | [F-039-T05](#f-039-t05) | — | — | ⏳ 🧑‍🔧 | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.75 h owner | [F-039-T05](#f-039-t05) | — | — | ⏳ 🧑‍🔧 | ⏳ 🤔 |
 
 💻 **→** Next: F-036-T09 — Owner approves a first real night plan and reviews the morning report (Planned).
 
@@ -258,8 +422,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-036-t09"></a>F-036-T09 — Owner approves a first real night plan and reviews the morning report | 0.5 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-039-T05](#f-039-t05) | — | runner-and-tools | ⏳ 🧑‍🔧 | PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #247 closing sweep 2026-12-22; PR #248 launcher (B-016); PR #254 waits for the night run |
-| 🟢 Small | **Total** | 8.5 h | 0 h (0 of 9 steps recorded) | 0.5 h owner | 8 of 9 completed | | | | | |
+| 🟢 Small | <a id="f-036-t09"></a>F-036-T09 — Owner approves a first real night plan and reviews the morning report | 0.5 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-039-T05](#f-039-t05) | [F-036-T10](#f-036-t10) | runner-and-tools | ⏳ 🧑‍🔧 | PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #247 closing sweep 2026-12-22; PR #248 launcher (B-016); PR #254 waits for the night run |
+| 🟢 Small | <a id="f-036-t10"></a>F-036-T10 — Owner: keep one night runner, Gauntlet's or NERV's | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-036-T09](#f-036-t09) | — | runner-and-tools | ⏳ 🤔 | PR #260 recorded |
+| 🟢 Small | **Total** | 8.5 h | 0 h (0 of 10 steps recorded) | 0.75 h owner | 8 of 10 completed | | | | | |
 
 <details><summary>Done steps (8)</summary>
 
@@ -279,11 +444,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-036.md)
+[Full notes & evidence](work/records/F-036.md) · [Notes](work/notes/F-036/)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-036-T01: PR #133 night lessons; PR #147 implemented and verified · F-036-T02: PR #147 implemented and verified · F-036-T03: PR #147 implemented and verified · F-036-T04: PR #147 implemented and verified · F-036-T05: PR #147 implemented and verified · F-036-T06: PR #133 night lessons; PR #147 implemented and verified · F-036-T07: PR #147 implemented and verified · F-036-T08: PR #147 implemented and verified · F-036-T09: PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #247 closing sweep 2026-12-22; PR #248 launcher (B-016); PR #254 waits for the night run. — |
+| PR / evidence | Steps: F-036-T01: PR #133 night lessons; PR #147 implemented and verified · F-036-T02: PR #147 implemented and verified · F-036-T03: PR #147 implemented and verified · F-036-T04: PR #147 implemented and verified · F-036-T05: PR #147 implemented and verified · F-036-T06: PR #133 night lessons; PR #147 implemented and verified · F-036-T07: PR #147 implemented and verified · F-036-T08: PR #147 implemented and verified · F-036-T09: PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #247 closing sweep 2026-12-22; PR #248 launcher (B-016); PR #254 waits for the night run · F-036-T10: PR #260 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -335,6 +500,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
+### <a id="f-092"></a>[✨ F-092](#top)
+
+**Agents read one section of PROTOCOL.md, not the whole page**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-092-T01 — Add the section list and the area note (Ready).
+
+| | |
+|---|---|
+| **Issue** | docs/PROTOCOL.md is 58,000 characters, about 14,500 tokens: five times what AGENTS.md costs, and 49 commits touched it between 2026-11-22 and 2026-12-23. It has 26 headings but no list of them, and no rule says to read only the section a change needs. |
+| **Reproduce** | wc -c docs/PROTOCOL.md; docs/agents/areas.md names no way to read it. |
+| **Check** | The page opens with a list of its sections; the Protocol area note says to read the list and the section concerned. No contract text is removed and every anchor stays valid. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-092-t01"></a>F-092-T01 — Add the section list and the area note | — | 0 h | 0.5 h | Ready | runner-and-tools | PR #260 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-092.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-092-T01: PR #260 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
 ### <a id="f-037"></a>[✨ F-037](#top)
 
 **cad-3d: small-drone component cases with exact dimensions**
@@ -374,7 +580,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-037.md)
+[Full notes & evidence](work/records/F-037.md) · [Notes](work/notes/F-037/)
 
 | Field | Value |
 |---|---|
@@ -384,6 +590,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-11-28 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="f-091"></a>[✨ F-091](#top)
+
+**A project's own pack can carry its own images**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-091-T01 — Failing test first: a pack outside the repository reads images from its own folder (Planned).
+
+| | |
+|---|---|
+| **Issue** | docs/decisions/vision-pack.md says a consumer adds its own image cases in its own repository, but the code allows only paths under vision-v1/images/ and reads them from Gauntlet's own examples folder. Only Gauntlet's pack can ask about an image. nerv:F-142-T06 plans such cases; that work is parked, so this is not urgent. |
+| **Reproduce** | Copy one case of examples/vision-v1.json into another pack and name its image my-project-v1/images/label.png: validatePack refuses it with "Invalid message image" (src/index.ts:464, src/runtimes.ts:208). |
+| **Check** | A pack outside this repository names images beside itself and runs them; an absolute path, .., a link, a changed hash or an oversized file is still refused before any model call; the vision pack's case hashes do not change. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-091-t01"></a>F-091-T01 — Failing test first: a pack outside the repository reads images from its own folder | — | 0 h | 2 h | Planned | runner-and-tools | PR #260 recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-091.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-091-T01: PR #260 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
 
 </details>
 
