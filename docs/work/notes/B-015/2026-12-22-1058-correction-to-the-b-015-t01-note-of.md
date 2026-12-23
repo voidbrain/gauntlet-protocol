@@ -1,1 +1,0 @@
-Correction to the B-015-T01 note of 2026-12-21 (#242): the list request already returns `safetensors.totalFileSize`, so a pre-quantized build on its format list does get an exact size (92 to 98 of 100 rows on live listings, review of #242). Still wrong, unchanged by #242: packed formats outside that list. Next: B-015-T02.
