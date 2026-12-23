@@ -9,7 +9,7 @@ Install `@voidbrain/gauntlet-protocol` as a pinned `devDependency` in the projec
 ```json
 {
   "devDependencies": {
-    "@voidbrain/gauntlet-protocol": "0.11.1"
+    "@voidbrain/gauntlet-protocol": "0.13.0"
   }
 }
 ```
@@ -63,11 +63,19 @@ npx gauntlet validate --pack=evals/gauntlet/<project>-v1.json
 
 `validate` checks the pack schema locally without contacting any model or downloading weights.
 
-Once `F-033` lands, also validate the pack against a committed `tools/list` snapshot so renamed tools or removed arguments fail CI instead of silently going stale:
+From 0.12.0, also validate the pack against a committed snapshot of the server's tools, so a renamed tool or a removed argument fails CI instead of silently going stale:
 
 ```bash
 npx gauntlet validate --pack=evals/gauntlet/<project>-v1.json --tools=evals/gauntlet/tools.json
 ```
+
+The snapshot is the server's answer to the MCP request `tools/list`: `{"tools": [{"name", "inputSchema"}]}` or the bare array. Save it with any MCP client, for example:
+
+```bash
+npx @modelcontextprotocol/inspector --cli <server command> --method tools/list > evals/gauntlet/tools.json
+```
+
+Make it again in the change that renames a tool or changes its arguments. What is and is not checked: [PROTOCOL](../PROTOCOL.md#stale-tool-references-gauntlet-validate---tools).
 
 ## 5. Record skips
 
@@ -75,7 +83,7 @@ If a project intentionally skips a capability, a split, or a domain pack altoget
 
 ## 6. Tagging and running from a consumer
 
-When the pack is ready or updated, tag the project repository (for example `v0.1.0`).
+When the pack is ready or updated, tag the project repository `<pack id>-<pack version>`, for example `grover-v1-1.3.0`. The tag names the pack, not a release of the project, so each pack version can be pinned on its own.
 
 A consumer runner (such as NERV) consumes the pack by pinning or checking out the project's tag, reading `evals/gauntlet/<project>-v1.json`, and running it explicitly with its own local model profile, limits and private output path:
 
