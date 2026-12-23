@@ -279,4 +279,4 @@ A live scout run (public metadata, no model) verified B-014 and B-015: every wei
 
 ## 2026-12-23 — main `c2f5608`
 
-Closing sweep, records only: PRs #253, #254 and #256–#258 merged on green CI. Closed B-015, B-017, B-018 and F-090. The derived-closing PR #255's three steps were already closed by #254.
+Closing sweep #259, records only: PRs #253, #254 and #256–#258 merged on green CI. Closed B-015, B-017, B-018 and F-090. The derived-closing PR #255's three steps were already closed by #254.

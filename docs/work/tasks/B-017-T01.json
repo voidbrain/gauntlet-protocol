@@ -45,6 +45,10 @@
     {
       "pr": 253,
       "note": "the queue job's failing test, then the fix"
+    },
+    {
+      "pr": 259,
+      "note": "closing sweep 2026-12-23"
     }
   ],
   "areas": [
