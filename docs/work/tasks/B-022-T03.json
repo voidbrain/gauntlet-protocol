@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "B-022-T03",
+  "parent": "B-022",
+  "title": "The changelog of the next release says that readers need it for reports with serverUnread",
+  "goal": "Who reads reports knows which release to take first",
+  "status": "planned",
+  "acceptance": [
+    "Checked 2026-12-23 on the tagged code: `validateReport` of 0.11.1, 0.12.0 and 0.13.0 refuses a report with `serverUnread` (\"Unknown field: serverUnread\"), so its result is lost to the reader, not read wrongly",
+    "The entry in CHANGELOG.md of the first release with the field names `serverUnread`, says that a reader needs that release before it reads reports made with it, and names the readers' versions on 2026-12-23: NERV 0.12.0, Blueprints and Clay 0.11.1. Each takes the release through its own pin, in its own repository",
+    "The sentence in docs/PROTOCOL.md, \"Evidence and qualification\", names that release by its number"
+  ],
+  "dependsOn": [
+    "B-022-T01"
+  ],
+  "resources": [
+    "CHANGELOG.md",
+    "docs/PROTOCOL.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 0.25
+  },
+  "category": "docs",
+  "prs": [],
+  "areas": [
+    "runner-and-tools"
+  ]
+}
