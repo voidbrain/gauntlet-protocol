@@ -39,7 +39,12 @@
     "agentHours": 2
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 261,
+      "note": "recorded"
+    }
+  ],
   "areas": [
     "runner-and-tools"
   ]
