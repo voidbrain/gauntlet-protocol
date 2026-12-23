@@ -460,3 +460,168 @@ test('F-036-T07: morning summary reports passed/failed/skipped stages, exact gau
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+const threeStages = (root: string) => {
+  const packs = ['pack-a', 'pack-b', 'pack-c'].map((id) => makePack(id, ['one', 'two', 'three']));
+  const profile = makeProfile('gemma-12b', 'gemma4:12b', 'http://127.0.0.1:11434', 'neutral', 'ollama');
+  const plan = buildNightPlan({
+    packs,
+    profiles: [profile],
+    ledger: emptyLedger(),
+    limits: { ...defaults, repeat: 1 },
+    priorities: { schemaVersion: 1, packs: packs.map((p) => p.id) },
+    now: Date.parse('2026-12-01T22:00:00.000Z'),
+  });
+  plan.approved = true;
+  const night = (executeStage: (stage: NightStage, reportPath: string) => NightStageExecutionResult) =>
+    runNightPlan(plan, {
+      outDir: join(root, 'out'),
+      clock: () => Date.parse(plan.window.start),
+      runtime: { checkReady: async () => ({ ok: true }), unload: async () => ({ ok: true }) },
+      executeStage: async (ctx) => executeStage(ctx.stage, ctx.reportPath),
+    });
+  const report = (stage: NightStage, passed = true) =>
+    makeStageReport(
+      packs.find((p) => p.id === stage.pack)!,
+      profile,
+      1000,
+      passed,
+    );
+  return { plan, night, report };
+};
+// The first case timed out, so its tokens are unknown and the run asked the model nothing more.
+const cutShort = (report: Report, graded: number): Report => ({
+  ...report,
+  results: report.results.map((r, i) =>
+    i < graded
+      ? r
+      : {
+          ...r,
+          status: i === graded ? 'error' : 'not-run',
+          tokens: null,
+          reason: i === graded ? 'Adapter failed' : 'Prior model execution has unverified consumption',
+        },
+  ),
+  passed: false,
+  complete: false,
+  usage: { outputTokens: null },
+});
+
+test('B-019: wrong answers or a timed-out case do not stop the night, and the summary counts the cases', async () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-wrong-'));
+  try {
+    const { night, report } = threeStages(root);
+    const record = await night((stage, path) => {
+      const result =
+        stage.pack === 'pack-a'
+          ? report(stage, false)
+          : stage.pack === 'pack-b'
+            ? cutShort(report(stage), 1)
+            : report(stage);
+      writeFileSync(path, JSON.stringify(result));
+      return { exitCode: result.passed ? 0 : 1 };
+    });
+    assert.deepEqual(
+      record.stages.map((s) => [s.pack, s.status, s.reason]),
+      [
+        ['pack-a', 'measured', null],
+        ['pack-b', 'measured', 'Incomplete: some cases were not graded'],
+        ['pack-c', 'passed', null],
+      ],
+    );
+    const summary = summarizeNightRun(record);
+    assert.deepEqual(summary.counts, { passed: 1, measured: 2, failed: 0, skipped: 0 });
+    const text = formatNightSummary(summary);
+    assert.match(text, /1 passed, 0 failed, 0 skipped, 2 measured \(some answers wrong or missing\)/);
+    assert.match(text, /\[measured\] pack-a__gemma-12b: .*\(cases: 3 failed\)/);
+    assert.match(text, /\[measured\] pack-b__gemma-12b: .*\(cases: 1 passed, 1 error, 1 not run\)/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('B-019: a stage that graded no case is failed, but the next stage still starts', async () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-none-'));
+  try {
+    const { night, report } = threeStages(root);
+    const record = await night((stage, path) => {
+      const result = stage.pack === 'pack-a' ? cutShort(report(stage), 0) : report(stage);
+      writeFileSync(path, JSON.stringify(result));
+      return { exitCode: result.passed ? 0 : 1 };
+    });
+    assert.deepEqual(
+      record.stages.map((s) => s.status),
+      ['failed', 'passed', 'passed'],
+    );
+    assert.match(record.stages[0]!.reason ?? '', /no case was graded/i);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('B-019: a crash, a missing or unusable report still stops the night', async () => {
+  const cases: Array<[string, (report: Report) => { write: unknown; result: NightStageExecutionResult }]> = [
+    ['crash after a partial report', (r) => ({ write: cutShort(r, 1), result: { exitCode: 1, error: 'crashed' } })],
+    ['no report', () => ({ write: undefined, result: { exitCode: 1 } })],
+    ['invalid report', () => ({ write: { pack: 'x' }, result: { exitCode: 0 } })],
+    ['source changed', (r) => ({ write: { ...r, sourceStable: false, passed: false }, result: { exitCode: 1 } })],
+  ];
+  for (const [name, make] of cases) {
+    const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-stop-'));
+    try {
+      const { night, report } = threeStages(root);
+      const record = await night((stage, path) => {
+        const { write, result } = make(report(stage));
+        if (write !== undefined) writeFileSync(path, JSON.stringify(write));
+        return result;
+      });
+      assert.deepEqual(
+        record.stages.map((s) => s.status),
+        ['failed', 'skipped', 'skipped'],
+        name,
+      );
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+});
+
+test('B-019: a stage that depends on an incomplete one is skipped; the others run', async () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-dep-'));
+  try {
+    const { plan, night, report } = threeStages(root);
+    plan.stages[1]!.dependsOn = [plan.stages[0]!.id];
+    const record = await night((stage, path) => {
+      const result = stage.pack === 'pack-a' ? cutShort(report(stage), 1) : report(stage);
+      writeFileSync(path, JSON.stringify(result));
+      return { exitCode: result.passed ? 0 : 1 };
+    });
+    assert.deepEqual(
+      record.stages.map((s) => s.status),
+      ['measured', 'skipped', 'passed'],
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('B-020: a stage whose pack changed since the plan is skipped, not half run', async () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-changed-'));
+  try {
+    const { plan, night, report } = threeStages(root);
+    const path = join(root, 'pack-a.json');
+    plan.stages[0]!.packPath = path;
+    writeFileSync(path, JSON.stringify(makePack('pack-a', ['one', 'two', 'three', 'four'])));
+    const record = await night((stage, reportPath) => {
+      writeFileSync(reportPath, JSON.stringify(report(stage)));
+      return { exitCode: 0 };
+    });
+    assert.deepEqual(
+      record.stages.map((s) => s.status),
+      ['skipped', 'passed', 'passed'],
+    );
+    assert.match(record.stages[0]!.reason ?? '', /changed since the plan/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

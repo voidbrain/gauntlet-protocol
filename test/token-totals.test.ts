@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  assess,
   defaults,
   hash,
   run,
@@ -165,7 +166,7 @@ test('B-007: resumed system-layer result with non-null tokens does not inflate m
   assert.doesNotThrow(() => mergeRun(emptyLedger(), report, mixedPack));
 });
 
-test('B-007: resumed error results are refused upfront, and error/truncation cascades not-run with null usage', async () => {
+test('B-007: resumed error results are refused upfront', async () => {
   const erroredResult: Result = {
     id: 'first-case',
     iteration: 1,
@@ -188,20 +189,134 @@ test('B-007: resumed error results are refused upfront, and error/truncation cas
     }),
     /Invalid resumed results/,
   );
+});
 
-  // Truncated generation errors the case with non-null tokens, sets usage null, and cascades not-run
-  const report = await run(twoCasePack, profile, defaults, {
-    execute: true,
-    allowModels: true,
-    fetch: fakeProvider([{ content: '{"step":1', tokens: 64, doneReason: 'length' }]),
+// F-093: the owner chose on 2026-12-23 that a run goes on after a timed-out or cut-off reply.
+const answers = fakeProvider([]);
+function slowThen(first: 'timeout' | 'cut-off' | 'http-error', after: { identity?: string } = {}) {
+  const asked: string[] = [];
+  const fetcher = (async (input: unknown, init?: RequestInit) => {
+    const path = new URL(String(input)).pathname;
+    if (path === '/api/version' && asked.length && after.identity)
+      return new Response(JSON.stringify({ version: after.identity }));
+    if (path !== '/api/chat') return answers(input as string, init);
+    const content: string = JSON.parse(String(init!.body)).messages[0].content;
+    asked.push(content);
+    if (asked.length === 1 && first === 'timeout')
+      return new Promise<Response>((_, reject) => {
+        const signal = init!.signal!;
+        const wait = setTimeout(() => {}, 10000);
+        signal.addEventListener('abort', () => {
+          clearTimeout(wait);
+          reject(signal.reason);
+        });
+      });
+    if (asked.length === 1 && first === 'http-error') return new Response('{}', { status: 500 });
+    const cut = asked.length === 1;
+    return new Response(
+      JSON.stringify({
+        model: profile.model,
+        message: { content: cut ? '{"st' : '{"step":2}' },
+        done: true,
+        eval_count: cut ? 20 : 8,
+        done_reason: cut ? 'length' : 'stop',
+      }),
+    );
+  }) as typeof fetch;
+  return { asked, fetcher };
+}
+const runAfter = (provider: { fetcher: typeof fetch }, outputTokens: number) =>
+  run(
+    twoCasePack,
+    profile,
+    { ...defaults, caseMs: 400, outputTokens },
+    {
+      execute: true,
+      allowModels: true,
+      fetch: provider.fetcher,
+    },
+  );
+
+for (const first of ['timeout', 'cut-off'] as const) {
+  test(`F-093: after a ${first} the next case is asked, and the report stays incomplete`, async () => {
+    const provider = slowThen(first);
+    const report = await runAfter(provider, 2 * profile.maxOutputTokens);
+    assert.deepEqual(
+      report.results.map((r) => r.status),
+      ['error', 'passed'],
+    );
+    assert.match(report.results[0].reason ?? '', /counted at its full reserved reply/);
+    assert.equal(report.usage.outputTokens, null);
+    assert.equal(report.complete, false);
+    assert.equal(report.passed, false);
+    assert.doesNotThrow(() => validateReport(report));
+    const { eligible } = assess(report, {
+      capabilities: ['structured-output'],
+      minimumCases: 1,
+      minimumHoldout: 1,
+      minimumPassRate: 0.5,
+    });
+    assert.equal(eligible, false);
+    const { ledger } = mergeRun(emptyLedger(), report, twoCasePack);
+    assert.deepEqual(
+      ledger.entries.map((e) => e.case),
+      ['second-case'],
+    );
   });
 
-  assert.equal(report.results[0].status, 'error');
-  assert.equal(report.results[0].tokens, 64);
-  assert.equal(report.results[1].status, 'not-run');
-  assert.equal(report.results[1].reason, 'Prior model execution has unverified consumption');
-  assert.equal(report.usage.outputTokens, null);
-  assert.equal(report.complete, false);
-  assert.doesNotThrow(() => validateReport(report));
-  assert.doesNotThrow(() => mergeRun(emptyLedger(), report, twoCasePack));
+  test(`F-093: a ${first} uses up its full reserved reply, so the token ceiling holds`, async () => {
+    const provider = slowThen(first);
+    const report = await runAfter(provider, 2 * profile.maxOutputTokens - 1);
+    assert.equal(provider.asked.length, 1);
+    assert.equal(report.results[1].status, 'not-run');
+    assert.equal(report.results[1].reason, 'Insufficient token budget for another bounded generation');
+  });
+}
+
+test('F-093: any other error, or a runtime that changed after the timeout, still stops the run', async () => {
+  const failing = slowThen('http-error');
+  const stopped = await runAfter(failing, 1000);
+  assert.equal(failing.asked.length, 1);
+  assert.equal(stopped.results[1].reason, 'Prior model execution has unverified consumption');
+
+  const three: Pack = {
+    ...twoCasePack,
+    cases: [...twoCasePack.cases, { ...twoCasePack.cases[1], id: 'third-case' }],
+  };
+  const changed = slowThen('timeout', { identity: 'fixture-runtime-2' });
+  const report = await run(
+    three,
+    profile,
+    { ...defaults, caseMs: 400 },
+    {
+      execute: true,
+      allowModels: true,
+      fetch: changed.fetcher,
+    },
+  );
+  assert.deepEqual(
+    report.results.map((r) => r.status),
+    ['error', 'error', 'not-run'],
+  );
+  assert.equal(report.results[2].reason, 'Prior model execution has unverified consumption');
+});
+
+test('F-093: a cancelled run does not go on', async () => {
+  const provider = slowThen('timeout');
+  const report = await run(
+    twoCasePack,
+    profile,
+    { ...defaults, caseMs: 5000 },
+    {
+      execute: true,
+      allowModels: true,
+      fetch: provider.fetcher,
+      signal: AbortSignal.timeout(100),
+    },
+  );
+  assert.equal(provider.asked.length, 1);
+  assert.deepEqual(
+    report.results.map((r) => r.status),
+    ['error', 'not-run'],
+  );
 });
