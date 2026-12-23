@@ -85,9 +85,10 @@ What `night-run` enforces automatically:
 
 - Refuses to start if `"approved": true` is not set or `--execute` is omitted.
 - Checks the runtime readiness probe before every stage (Ollama `/api/tags`; ComfyUI venv Python + `/system_stats`) and skips the stage with a named reason if unavailable. Each of these calls has a time limit.
-- After a stage whose last question timed out, asks the next stage's model on the same server for one token first (at most 2 minutes, or the plan's cold-start allowance when that is longer; model load included). Without an answer it skips the stage, and checks again before the next one.
-- Ends a run after three timed-out cases in a row. A slow but healthy server gets there too: raise `caseMs` in the limits file for a slow model.
-- Enforces the `07:00` (window end) guard before every stage, and ends a running stage when the window ends.
+- After a stage whose last question timed out, asks the next stage's model on the same server for one token first (at most 2 minutes, or the plan's cold-start allowance when that is longer; model load included), never past the window's end. Without an answer it skips the stage, and checks again before the next one. When that check leaves too little of the window, the stage is skipped for the window.
+- Ends a run after three timed-out cases in a row. A slow but healthy server gets there too: raise `caseMs` in the limits file for a slow model. Otherwise the same three slow cases at the front hold back the later ones every night.
+- Enforces the `07:00` (window end) guard before every stage, and ends a running stage when the window ends; the last look at the server and unloading the model can take some seconds more.
+- Says in the stage's reason, in `night-run.json` and in the summary, when the model server's process could not be read before or after a run (`lsof` or `ps` did not answer). Whether the server changed is then not known: the result counts, and is not reused.
 - Runs exactly the cases the plan names (at most the `maxCases` of the limits file; the next plan names the rest). The others are listed as already current. Skips a stage whose pack changed since the plan: make a new plan.
 - Passes the cold-start budget allowance for the first case of each pack.
 - Chains stages on real exit status and validated stage report files (never log scraping).

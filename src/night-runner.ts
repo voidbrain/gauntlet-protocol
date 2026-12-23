@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { endedOnTimeout, hash, readJSON, validateReport, type Report, type Status } from './index.ts';
+import { endedOnTimeout, hash, readJSON, serverUnreadNote, validateReport, type Report, type Status } from './index.ts';
 import {
   estimateDurationHistory,
   validateNightPlan,
@@ -18,8 +18,8 @@ export interface NightRuntimeCheckResult {
 
 export interface NightRuntimeAdapter {
   checkReady(stage: NightStage): Promise<NightRuntimeCheckResult>;
-  /** F-093: one short model call, asked only after a stage on the same server ended on a timeout. */
-  checkAnswers?(stage: NightStage, coldStartMs: number): Promise<NightRuntimeCheckResult>;
+  /** F-093: one short model call, asked only after a stage on the same server ended on a timeout; never past the window. */
+  checkAnswers?(stage: NightStage, coldStartMs: number, windowLeftMs: number): Promise<NightRuntimeCheckResult>;
   unload(stage: NightStage): Promise<NightRuntimeCheckResult>;
 }
 
@@ -179,9 +179,9 @@ export function createDefaultRuntimeAdapter(
         };
       }
     },
-    async checkAnswers(stage: NightStage, coldStartMs: number): Promise<NightRuntimeCheckResult> {
+    async checkAnswers(stage: NightStage, coldStartMs: number, windowLeftMs: number): Promise<NightRuntimeCheckResult> {
       if (stage.runtime === 'comfyui') return { ok: true };
-      const asking = within(Math.max(options.answerMs ?? ANSWER_MS, coldStartMs));
+      const asking = within(Math.max(1, Math.min(Math.max(options.answerMs ?? ANSWER_MS, coldStartMs), windowLeftMs)));
       const ollama = stage.runtime === 'ollama';
       try {
         const res = await asking(loopbackUrl(stage.endpoint, ollama ? '/api/generate' : '/v1/chat/completions'), {
@@ -268,6 +268,13 @@ export async function runNightPlan(
   /** Servers whose last stage ended on a timeout; the next stage there needs an answer first. */
   const suspects = new Set<string>();
 
+  /** The reason not to start a stage that would end after the window. */
+  const pastWindow = (stage: NightStage): string | null => {
+    const projectedEndMs = clock() + stage.estimate.totalMs;
+    if (projectedEndMs <= windowEndMs) return null;
+    return `End-time guard: projected end ${formatClock(projectedEndMs)} exceeds window end ${formatClock(windowEndMs)}`;
+  };
+
   for (const stage of plan.stages) {
     if (failedStageId !== null) {
       stageRecords.push({
@@ -310,9 +317,8 @@ export async function runNightPlan(
       continue;
     }
 
-    const nowMs = clock();
-    const projectedEndMs = nowMs + stage.estimate.totalMs;
-    if (projectedEndMs > windowEndMs) {
+    const late = pastWindow(stage);
+    if (late) {
       stageRecords.push({
         id: stage.id,
         pack: stage.pack,
@@ -327,7 +333,7 @@ export async function runNightPlan(
         reportPath: null,
         exitCode: null,
         unloaded: false,
-        reason: `End-time guard: projected end ${formatClock(projectedEndMs)} exceeds window end ${formatClock(windowEndMs)}`,
+        reason: late,
       });
       continue;
     }
@@ -339,8 +345,13 @@ export async function runNightPlan(
       : server
         ? await runtime.checkReady(stage)
         : { ok: false, reason: `The endpoint of profile ${stage.profile} is not a URL` };
-    if (ready.ok && suspects.has(server!) && runtime.checkAnswers)
-      ready = await runtime.checkAnswers(stage, plan.coldStartAllowanceMs);
+    if (ready.ok) {
+      if (suspects.has(server!) && runtime.checkAnswers)
+        ready = await runtime.checkAnswers(stage, plan.coldStartAllowanceMs, windowEndMs - clock());
+      // The checks took time of the window too.
+      const lateNow = pastWindow(stage);
+      if (lateNow) ready = { ok: false, reason: lateNow };
+    }
     if (!ready.ok) {
       stageRecords.push({
         id: stage.id,
@@ -421,6 +432,7 @@ export async function runNightPlan(
       else if (cases.passed + cases.failed > 0) status = 'measured';
       else reason = 'Incomplete: no case was graded';
     }
+    if (report?.serverUnread) reason = [reason, serverUnreadNote(report.serverUnread)].filter(Boolean).join('; ');
 
     stageRecords.push({
       id: stage.id,

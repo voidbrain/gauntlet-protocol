@@ -15,6 +15,7 @@ import {
   readJSON,
   writeEvidence,
   validateReport,
+  serverUnreadNote,
   type Pack,
   type Profile,
   type Limits,
@@ -417,6 +418,8 @@ export async function executeWithEvidence(
       report.sourceStable = false;
       report.passed = false;
     }
+    if (serverBefore === 'unread') report.serverUnread = 'before';
+    else if (serverAfter === 'unread') report.serverUnread = 'after';
     if (serverChanged) {
       report.sourceStable = false;
       report.passed = false;
@@ -432,7 +435,7 @@ export async function executeWithEvidence(
       report.complete &&
       report.results.every((result) => result.status === 'passed') &&
       environment &&
-      serverAfter !== 'unread' &&
+      !report.serverUnread &&
       !options.captureFailures
     ) {
       mkdirSync(directory, { recursive: true, mode: 0o700 });
@@ -450,8 +453,8 @@ export async function executeWithEvidence(
       evidenceFile: output,
       reason: serverChanged
         ? 'The model server process changed during the run'
-        : serverAfter === 'unread'
-          ? 'The model server process could not be read in time after the run; the result counts, but is not reused'
+        : report.serverUnread
+          ? serverUnreadNote(report.serverUnread)
           : options.forceFresh
             ? 'Explicit fresh run'
             : environment

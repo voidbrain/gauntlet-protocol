@@ -175,6 +175,8 @@ export interface Report {
   started: string;
   finished: string;
   sourceStable: boolean;
+  /** B-022: when the model server's process could not be read; whether it changed is then not known. */
+  serverUnread?: 'before' | 'after';
   sourceKey?: string;
   limits: Limits;
   results: Result[];
@@ -1656,6 +1658,9 @@ export function compare(reports: Report[]) {
     };
   });
 }
+/** What a report with `serverUnread` tells its reader. */
+export const serverUnreadNote = (when: 'before' | 'after'): string =>
+  `Model server not known: its process could not be read ${when} the run, so this result is not reused`;
 /** Structural checks detect malformed or internally inconsistent evidence; they do not authenticate its author. */
 export function validateReport(input: unknown): Report {
   const v = record(input);
@@ -1680,6 +1685,7 @@ export function validateReport(input: unknown): Report {
     'started',
     'finished',
     'sourceStable',
+    'serverUnread',
     'sourceKey',
     'limits',
     'results',
@@ -1705,6 +1711,8 @@ export function validateReport(input: unknown): Report {
     v.promotion !== false
   )
     throw Error('Invalid report identity');
+  if (v.serverUnread !== undefined && v.serverUnread !== 'before' && v.serverUnread !== 'after')
+    throw Error('Invalid report server look');
   if (v.residencyCleanup !== undefined) {
     const cleanup = record(v.residencyCleanup);
     fields(cleanup, ['attempted', 'status']);
