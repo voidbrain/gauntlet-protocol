@@ -325,14 +325,22 @@ test('F-093: a cancelled run does not go on', async () => {
   );
 });
 
-/** A direct call per case, `replies` in turn: a hung server, Node's own header limit, a cut-off reply or an answer. */
+/** A direct call per case, `replies` in turn: a hung server, Node's own header limit, a cut-off reply, HTTP 400 or an answer. */
 async function runReplies(
-  replies: ('hangs' | 'header-limit' | 'cut-off' | 'answers')[],
+  replies: ('hangs' | 'header-limit' | 'cut-off' | 'refused' | 'answers')[],
   server: Pick<Profile, 'backend' | 'runtimeManifest'> = {},
 ) {
   const pack: Pack = {
     ...twoCasePack,
-    cases: replies.map((_, i) => ({ ...twoCasePack.cases[1], id: `case-${i + 1}` })),
+    cases: replies.map((reply, i) => ({
+      ...twoCasePack.cases[1],
+      id: `case-${i + 1}`,
+      // A model without tools refuses such a case with HTTP 400, and the run goes on.
+      ...(reply === 'refused' && {
+        tools: [{ name: 'neutral', description: 'Neutral', parameters: { type: 'object', properties: {} } }],
+        expected: { kind: 'tool-call' as const, value: { name: 'neutral', arguments: {} } },
+      }),
+    })),
   };
   let asked = 0;
   const fetcher = (async (input: unknown, init?: RequestInit) => {
@@ -357,6 +365,7 @@ async function runReplies(
           reject(signal.reason);
         });
       });
+    if (reply === 'refused') return new Response('{}', { status: 400 });
     if (reply === 'header-limit')
       throw Object.assign(new TypeError('fetch failed'), {
         cause: Object.assign(Error('Headers Timeout Error'), { code: 'UND_ERR_HEADERS_TIMEOUT' }),
@@ -394,8 +403,8 @@ test('F-093: three timeouts in a row end the run, and the other cases say why th
   for (const reason of reasons.slice(3)) assert.match(reason!, /3 timeouts in a row/);
 });
 
-for (const reply of ['answers', 'cut-off'] as const)
-  test(`F-093: a case that ${reply === 'answers' ? 'gets an answer' : 'is cut off'} starts the count of timeouts again`, async () => {
+for (const reply of ['answers', 'cut-off', 'refused'] as const)
+  test(`F-093: a case that ${{ answers: 'gets an answer', 'cut-off': 'is cut off', refused: 'gets HTTP 400' }[reply]} starts the count of timeouts again`, async () => {
     const { asked, statuses } = await runReplies(['hangs', 'hangs', reply, 'hangs', 'hangs', 'answers']);
     assert.equal(asked, 6);
     assert.equal(statuses[5], 'passed');

@@ -654,6 +654,7 @@ for (const answers of [false, true])
     const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-hung-'));
     try {
       const { plan, report } = threeStages(root);
+      plan.coldStartAllowanceMs = 240000;
       const asked: string[] = [],
         ran: string[] = [];
       const record = await runNightPlan(plan, {
@@ -661,7 +662,8 @@ for (const answers of [false, true])
         clock: () => Date.parse(plan.window.start),
         runtime: {
           checkReady: async () => ({ ok: true }),
-          checkAnswers: async (stage) => {
+          checkAnswers: async (stage, coldStartMs) => {
+            assert.equal(coldStartMs, 240000);
             asked.push(stage.pack);
             return answers ? { ok: true } : { ok: false, reason: 'no answer to a short call' };
           },
@@ -721,8 +723,8 @@ test("F-093: the short call asks the stage's own model for one token, and a hung
       return new Response('{}');
     }) as typeof fetch,
   });
-  assert.equal((await answering.checkAnswers!(stage)).ok, true);
-  assert.equal((await answering.checkAnswers!({ ...stage, runtime: 'llama.cpp' })).ok, true);
+  assert.equal((await answering.checkAnswers!(stage, 0)).ok, true);
+  assert.equal((await answering.checkAnswers!({ ...stage, runtime: 'llama.cpp' }, 0)).ok, true);
   assert.deepEqual(
     bodies.map(([path, body]) => [path, body.model]),
     [
@@ -746,8 +748,44 @@ test("F-093: the short call asks the stage's own model for one token, and a hung
       })) as typeof fetch,
   });
   for (const check of ['checkReady', 'checkAnswers', 'unload'] as const) {
-    const { ok, reason } = await hung[check]!(stage);
+    const { ok, reason } = await hung[check]!(stage, 0);
     assert.equal(ok, false, check);
     assert.match(reason!, /timeout|timed out/i, check);
   }
+});
+
+test('F-093: a stage with an unusable endpoint is skipped with its reason, and the night goes on', async () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-endpoint-'));
+  try {
+    const { plan, night, report } = threeStages(root);
+    plan.stages[0]!.endpoint = '';
+    const record = await night((stage, path) => {
+      writeFileSync(path, JSON.stringify(report(stage)));
+      return { exitCode: 0 };
+    });
+    assert.deepEqual(
+      record.stages.map((s) => s.status),
+      ['skipped', 'passed', 'passed'],
+    );
+    assert.match(record.stages[0]!.reason!, /endpoint/i);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('F-093: the short call waits as long as a cold start may take', async () => {
+  const { plan } = threeStages('unused');
+  const late = createDefaultRuntimeAdapter({
+    answerMs: 20,
+    fetch: ((_url: unknown, init?: RequestInit) =>
+      new Promise((resolve, reject) => {
+        const wait = setTimeout(() => resolve(new Response('{}')), 300);
+        init?.signal?.addEventListener('abort', () => {
+          clearTimeout(wait);
+          reject(init.signal!.reason);
+        });
+      })) as typeof fetch,
+  });
+  assert.equal((await late.checkAnswers!(plan.stages[0]!, 0)).ok, false);
+  assert.equal((await late.checkAnswers!(plan.stages[0]!, 5000)).ok, true);
 });

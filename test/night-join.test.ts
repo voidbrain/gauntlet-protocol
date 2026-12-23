@@ -484,10 +484,9 @@ test('B-019, B-020: night-run asks only the planned cases, goes on after a wrong
     assert.match(output, /\[passed\] growing__p2: .*\(cases: 2 passed, 1 already current\)/);
 
     const record = validateNightRunRecord(JSON.parse(readFileSync(join(root, 'out/night-run.json'), 'utf8')));
-    // F-093: a stage may run until the window ends, not for the whole suite limit.
-    const { suiteMs } = JSON.parse(readFileSync(join(root, 'out', `${record.stages[0]!.id}.limits.json`), 'utf8'));
-    assert.ok(suiteMs <= 1800000, String(suiteMs));
     const report = validateReport(JSON.parse(readFileSync(record.stages[0]!.reportPath!, 'utf8')));
+    // F-093: a stage may run until the window ends, not for the whole suite limit.
+    assert.ok(report.limits.suiteMs <= 1800000, String(report.limits.suiteMs));
     assert.deepEqual(
       report.results.map((r) => [r.id, r.status, r.status === 'not-run' ? r.reason : null]),
       [
@@ -506,6 +505,98 @@ test('B-019, B-020: night-run asks only the planned cases, goes on after a wrong
     );
     assert.equal(merge.status, 0, merge.stderr);
     assert.equal(JSON.parse(readFileSync(ledgerPath, 'utf8')).entries.length, 4);
+  } finally {
+    server.closeAllConnections();
+    server.close();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('F-093, B-022: a stage whose time ends in the middle of a case is measured, and the next stage runs', async () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-night-cut-'));
+  const models = ['first:1b', 'second:1b'];
+  const server = createServer(async (req, res) => {
+    let body = '';
+    for await (const chunk of req) body += chunk;
+    const input = body ? JSON.parse(body) : {};
+    const answer = (value: unknown) => res.end(JSON.stringify(value));
+    if (req.url === '/api/version') answer({ version: '0.0.1' });
+    else if (req.url === '/api/show') answer({ details: { quantization_level: 'Q4_K_M' }, capabilities: [] });
+    else if (req.url === '/api/tags')
+      answer({ models: models.map((name, i) => ({ name, size: 1, digest: String(i + 1).repeat(64) })) });
+    else if (req.url === '/api/ps') answer({ models: [] });
+    else if (req.url !== '/api/chat') answer({ done: true, done_reason: 'unload' });
+    // The first model is slow at its second case; the server stays healthy.
+    else if (input.model !== 'first:1b' || input.messages.at(-1).content !== 'Case b')
+      answer({
+        model: input.model,
+        message: { role: 'assistant', content: '{"ok":true}' },
+        done: true,
+        done_reason: 'stop',
+        prompt_eval_count: 5,
+        eval_count: 5,
+      });
+  });
+  try {
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    const endpoint = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    const write = (name: string, value: unknown) => {
+      writeFileSync(join(root, name), JSON.stringify(value));
+      return join(root, name);
+    };
+    const profiles = models.map((model, i) => makeProfile(`p${i + 1}`, model, endpoint));
+    const planPath = join(root, 'plan.json');
+    const planCli = cli(
+      'night-plan',
+      `--ledger=${write('ledger.json', emptyLedger())}`,
+      `--packs=${write('pack.json', makePack('growing', ['a', 'b']))}`,
+      `--profiles=${profiles.map((p, i) => write(`profile${i + 1}.json`, p)).join(',')}`,
+      `--limits=${write('limits.json', { ...defaults, repeat: 1, outputTokens: 20480, suiteMs: 8000 })}`,
+      '--window=01:00-07:00',
+      '--now=2026-12-01T22:00:00.000Z',
+      `--out=${planPath}`,
+    );
+    assert.equal(planCli.status, 0, planCli.stderr);
+    const plan = validateNightPlan(JSON.parse(readFileSync(planPath, 'utf8')));
+    const now = Date.now();
+    write('plan.json', {
+      ...plan,
+      approved: true,
+      window: {
+        ...plan.window,
+        start: new Date(now - 60000).toISOString(),
+        end: new Date(now + 1800000).toISOString(),
+      },
+    });
+    const child = spawn(
+      process.execPath,
+      [
+        'bin/gauntlet.mjs',
+        'night-run',
+        `--plan=${planPath}`,
+        `--out-dir=${join(root, 'out')}`,
+        '--execute',
+        '--allow-models',
+      ],
+      { env: { ...process.env, HOME: root } },
+    );
+    let output = '';
+    child.stdout.on('data', (d) => (output += d));
+    child.stderr.on('data', (d) => (output += d));
+    await once(child, 'exit');
+    const record = validateNightRunRecord(JSON.parse(readFileSync(join(root, 'out/night-run.json'), 'utf8')));
+    assert.deepEqual(
+      record.stages.map((s) => s.status),
+      ['measured', 'passed'],
+      output,
+    );
+    const cut = validateReport(JSON.parse(readFileSync(record.stages[0]!.reportPath!, 'utf8')));
+    assert.equal(cut.sourceStable, true);
+    assert.deepEqual(
+      cut.results.map((r) => r.status),
+      ['passed', 'error'],
+    );
   } finally {
     server.closeAllConnections();
     server.close();
