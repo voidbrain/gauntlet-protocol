@@ -36,7 +36,12 @@
     "ownerKind": "decision"
   },
   "category": "owner-check",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 260,
+      "note": "recorded"
+    }
+  ],
   "areas": [
     "runner-and-tools"
   ],
