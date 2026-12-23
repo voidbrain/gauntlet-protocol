@@ -4,9 +4,10 @@
   "parent": "B-021",
   "title": "AGENTS.md says format:check covers the whole repository",
   "goal": "The command list matches the script",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "The comment on npm run format:check in AGENTS.md says it checks the whole repository (prettier --check .), not only src/, bin/ and test/"
+    "The comment on npm run format:check in AGENTS.md says it checks the whole repository (prettier --check .), not only src/, bin/ and test/",
+    "2026-12-23, implemented: the comment says the whole repository, as the script does (prettier --check .)"
   ],
   "dependsOn": [],
   "resources": [
