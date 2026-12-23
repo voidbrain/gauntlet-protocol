@@ -4,9 +4,10 @@
   "parent": "F-092",
   "title": "Add the section list and the area note",
   "goal": "A protocol change costs a section of reading, not the page",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
-    "The page opens with a list of its sections; the Protocol area note says to read the list and the section concerned. No contract text is removed and every anchor stays valid."
+    "The page opens with a list of its sections; the Protocol area note says to read the list and the section concerned. No contract text is removed and every anchor stays valid.",
+    "2026-12-23, done: 26 links at the top of docs/PROTOCOL.md; docs/agents/areas.md says to read the list and the section concerned"
   ],
   "dependsOn": [],
   "resources": [

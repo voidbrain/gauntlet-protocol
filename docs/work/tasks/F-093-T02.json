@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "F-093-T02",
+  "parent": "F-093",
+  "title": "Failing test first: a run goes on after a timed-out or cut-off reply",
+  "goal": "One slow case costs one case, not the rest of the pack",
+  "status": "implemented",
+  "acceptance": [
+    "After a direct model call times out or its reply is cut off, the run goes on; the case is an error charged at its full reserved reply, and the token ceiling holds",
+    "A cancelled run, any other error, an adapter case or a changed model or runtime still stops the run; the report stays incomplete with unknown usage and qualifies nothing",
+    "docs/PROTOCOL.md, Inputs and execution, states the rule and names the owner decision",
+    "2026-12-23, done: test/token-totals.test.ts (F-093 tests) failed before the change and pass after it. The cut-off half of the B-007 test asserted the replaced rule and was removed; the F-093 tests cover it"
+  ],
+  "dependsOn": [
+    "F-093-T01"
+  ],
+  "resources": [
+    "src/index.ts",
+    "test/token-totals.test.ts",
+    "docs/PROTOCOL.md",
+    "docs/work/records/F-093.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "runner-and-tools"
+  ]
+}

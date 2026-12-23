@@ -4,9 +4,10 @@
   "parent": "B-021",
   "title": "Correct the tag form, the tools check and the pin in the project pack guide",
   "goal": "A project that follows the guide gets a pack NERV can run",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
-    "The guide shows the `<pack id>-<pack version>` tag, gives `--tools` as available from 0.12.0 with how to make the snapshot, and its pin example is a release that has it."
+    "The guide shows the `<pack id>-<pack version>` tag, gives `--tools` as available from 0.12.0 with how to make the snapshot, and its pin example is a release that has it.",
+    "2026-12-23, done: docs/guides/project-packs.md sections 1, 4 and 6. The example MCP Inspector command was not run"
   ],
   "dependsOn": [],
   "resources": [

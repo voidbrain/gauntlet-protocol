@@ -4,11 +4,12 @@
   "parent": "B-019",
   "title": "Failing test first: a stage with wrong answers does not stop the night",
   "goal": "A night measures every planned model, not only the first",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "A stage whose report is valid counts as run whatever its answers, and the next stage starts; a report cut short by a timed-out case is shown as incomplete and does not stop the other stages, except one that depends on it",
     "A crash, or a missing or invalid report, still stops the night: the F-036-T06 test stays unchanged",
-    "The morning summary shows passed, failed and not-run cases per stage; docs/decisions/night-plan.md (point 6) and docs/guides/night-runs.md say which is which"
+    "The morning summary shows passed, failed and not-run cases per stage; docs/decisions/night-plan.md (point 6) and docs/guides/night-runs.md say which is which",
+    "2026-12-23, done: test/night-runner.test.ts and test/night-join.test.ts (B-019 tests) failed before the change and pass after it, with a fake Ollama and no model; the F-036-T06 test is unchanged. No real night has run yet"
   ],
   "dependsOn": [],
   "resources": [
