@@ -525,6 +525,7 @@ try {
         ...flags,
         scenarioConfirmed: options['confirm-scenario'] === true,
         execute: true,
+        packDirectory: dirname(resolve(options.pack)),
         registry,
         output: required('out'),
         cacheDirectory: options['cache-dir'] ?? defaultEvidenceDirectory(),

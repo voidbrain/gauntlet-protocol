@@ -5,8 +5,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { hash } from '../src/index.ts';
+import {
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { defaults, hash, run, validatePack, type Profile, type Report } from '../src/index.ts';
 import { gradeJsonMatch, validateJsonMatch } from '../src/json-match.ts';
 import { gradeChecklist, gradeOcr, validateChecklist, validateOcr } from '../src/vision-graders.ts';
 
@@ -114,6 +129,160 @@ test('prompts name every graded key but never send the expected answer', () => {
       assert.equal(normalise(text).includes(normalise(String(value.text))), false, c.id);
     }
   }
+});
+
+// F-091-T01: a project's own pack, outside this repository, reads its images from its own folder.
+const profile: Profile = {
+  schemaVersion: 1,
+  id: 'image-fixture',
+  model: 'fixture:1b',
+  quantization: 'Q4_K_M',
+  endpoint: 'http://127.0.0.1:11434',
+  context: 32768,
+  maxOutputTokens: 64,
+  temperature: 0,
+  topP: null,
+  topK: null,
+  seed: 7,
+  think: null,
+  parallel: 1,
+  hardware: 'neutral',
+  cache: 'neutral',
+};
+const source = 'examples/vision-v1/images/count-circles-regression.png';
+const sha = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
+const projectPack = (path: string, sha256 = sha(readFileSync(source))) => ({
+  schemaVersion: 1,
+  id: 'my-project',
+  version: '1.0.0',
+  cases: [
+    {
+      id: 'label',
+      layer: 'model',
+      split: 'regression',
+      capabilities: ['vision'],
+      critical: false,
+      expensive: false,
+      messages: [{ role: 'user', content: 'Which word?', images: [{ path, sha256 }] }],
+      expected: { kind: 'text', value: 'ok' },
+    },
+  ],
+});
+const fakeModel = () => {
+  const chats: { messages: { images: string[] }[] }[] = [];
+  const answer = (path: string, body: string): unknown => {
+    if (path === '/api/version') return { version: 'fixture-v1' };
+    if (path === '/api/show')
+      return { model_info: { 'general.file_type': 15 }, details: { quantization_level: 'Q4_K_M' } };
+    if (path === '/api/tags') return { models: [{ name: profile.model, size: 100, digest: 'a'.repeat(64) }] };
+    chats.push(JSON.parse(body) as (typeof chats)[number]);
+    return { model: profile.model, message: { content: 'ok' }, done: true, eval_count: 4, done_reason: 'stop' };
+  };
+  return { chats, answer };
+};
+const projectFolder = () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'gauntlet-project-'));
+  const images = join(root, 'pack', 'my-project-v1', 'images');
+  mkdirSync(images, { recursive: true });
+  copyFileSync(source, join(images, 'label.png'));
+  return { root, pack: join(root, 'pack'), images };
+};
+
+test('gauntlet run reads the images of a pack outside this repository from beside the pack', async () => {
+  const { root, pack: folder } = projectFolder();
+  const model = fakeModel();
+  const server = createServer((request, response) => {
+    let body = '';
+    request.on('data', (part: Buffer) => (body += part.toString()));
+    request.on('end', () => response.end(JSON.stringify(model.answer(request.url!, body))));
+  });
+  try {
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    const endpoint = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    writeFileSync(join(folder, 'my-project-v1.json'), JSON.stringify(projectPack('my-project-v1/images/label.png')));
+    writeFileSync(join(root, 'profile.json'), JSON.stringify({ ...profile, endpoint }));
+    const child = spawn(process.execPath, [
+      'bin/gauntlet.mjs',
+      'run',
+      '--pack=' + join(folder, 'my-project-v1.json'),
+      '--profile=' + join(root, 'profile.json'),
+      '--out=' + join(root, 'report.json'),
+      '--cache-dir=' + join(root, 'cache'),
+      '--execute',
+      '--allow-models',
+      '--fresh',
+    ]);
+    let stderr = '';
+    child.stderr.on('data', (part: Buffer) => (stderr += part.toString()));
+    const [code] = (await once(child, 'close')) as [number];
+    assert.equal(code, 0, stderr);
+    const report = JSON.parse(readFileSync(join(root, 'report.json'), 'utf8')) as Report;
+    assert.equal(report.results[0]!.status, 'passed');
+    assert.deepEqual(model.chats[0]!.messages[0]!.images, [readFileSync(source).toString('base64')]);
+  } finally {
+    server.close();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('an image path that leaves the pack folder is refused by validation', () => {
+  assert.doesNotThrow(() => validatePack(projectPack('my-project-v1/images/label.png')));
+  assert.doesNotThrow(() => validatePack(projectPack('label.png')));
+  for (const path of [
+    '/etc/label.png',
+    '../label.png',
+    'images/../../label.png',
+    './label.png',
+    'images//label.png',
+    'images\\label.png',
+    'C:/label.png',
+    'https://example.invalid/label.png',
+    'images/label.jpg',
+  ])
+    assert.throws(() => validatePack(projectPack(path)), /Invalid message image/, path);
+});
+
+test("a project's image that is a link, changed, missing or oversized is refused before any model call", async () => {
+  const { root, pack: folder, images } = projectFolder();
+  try {
+    writeFileSync(join(root, 'outside.png'), readFileSync(source));
+    symlinkSync(join(root, 'outside.png'), join(images, 'link.png'));
+    symlinkSync(root, join(folder, 'linked'));
+    const large = Buffer.concat([readFileSync(source), Buffer.alloc(524288)]);
+    writeFileSync(join(images, 'large.png'), large);
+    for (const [path, sha256, reason] of [
+      ['my-project-v1/images/label.png', undefined, null],
+      ['my-project-v1/images/link.png', undefined, 'Image hash mismatch'],
+      ['linked/outside.png', undefined, 'Image hash mismatch'],
+      ['my-project-v1/images/label.png', 'f'.repeat(64), 'Image hash mismatch'],
+      ['my-project-v1/images/missing.png', undefined, 'Image hash mismatch'],
+      ['my-project-v1/images/large.png', sha(large), 'Image is not a bounded PNG'],
+    ] as const) {
+      const model = fakeModel();
+      const report = await run(validatePack(projectPack(path, sha256)), profile, defaults, {
+        execute: true,
+        allowModels: true,
+        packDirectory: folder,
+        fetch: (async (input: unknown, init?: RequestInit) =>
+          new Response(
+            JSON.stringify(model.answer(new URL(String(input)).pathname, String(init?.body))),
+          )) as typeof fetch,
+      });
+      assert.equal(report.results[0]!.reason, reason, path);
+      assert.equal(report.results[0]!.status, reason === null ? 'passed' : 'error', path);
+      assert.equal(model.chats.length, reason === null ? 1 : 0, path);
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("the vision pack's case hashes stay as released, so its evidence is kept", () => {
+  assert.equal(
+    hash(pack.cases.map((c) => hash(c))),
+    '4fefc82ef1e2549d173f035a0c403f4bc021dbdfc508c56847c2e3dc85a36c35',
+  );
 });
 
 test('expected answers agree with what the image manifest says each image shows', () => {

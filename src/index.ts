@@ -463,7 +463,7 @@ export function validatePack(input: unknown): Pack {
                 typeof image === 'object' &&
                 image !== null &&
                 Object.keys(image).sort().join() === 'path,sha256' &&
-                /^vision-v1\/images\/[a-z0-9-]+\.png$/.test(String(image.path)) &&
+                /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.png$/.test(String(image.path)) &&
                 /^[0-9a-f]{64}$/.test(String(image.sha256)),
             ))
         )
@@ -858,6 +858,8 @@ export async function run(
   limits: Limits,
   options: {
     execute: boolean;
+    /** The folder of the pack file, which its image paths start from; without it, this package's examples/. */
+    packDirectory?: string;
     environment?: ExecutionEnvironment;
     scenarioConfirmed?: boolean;
     allowModels?: boolean;
@@ -1276,7 +1278,7 @@ export async function run(
               if (profile.residency === 'suite') suiteModelRequested = true;
               const body = {
                 model: profile.model,
-                messages: imageMessages(c.messages!, 'ollama'),
+                messages: imageMessages(c.messages!, 'ollama', options.packDirectory),
                 ...(c.responseFormat !== undefined ? { format: c.responseFormat } : {}),
                 ...(c.tools ? { tools: toolRequest(c.tools) } : {}),
                 stream: !!options.telemetry,
@@ -1304,7 +1306,7 @@ export async function run(
               const raw = record(
                 await request(
                   '/v1/chat/completions',
-                  compatibleBody(profile, imageMessages(c.messages!, 'openai'), c.tools),
+                  compatibleBody(profile, imageMessages(c.messages!, 'openai', options.packDirectory), c.tools),
                   remaining(),
                 ),
               );

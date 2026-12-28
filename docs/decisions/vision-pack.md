@@ -16,7 +16,7 @@ A user message may carry `images`, a list of at most 4 entries:
 }
 ```
 
-- `path` is relative to the pack file and must resolve under `examples/vision-v1/images/`; an absolute path, `..`, a link or any other folder is a validation error.
+- `path` is relative to the pack file and stays below its folder, so a project's own pack carries its own images (F-091; until then only `examples/vision-v1/images/` was allowed). An absolute path or `..` is a validation error; a link is refused when the file is read, before the case's model call.
 - `sha256` is the hash of the file's bytes. The runner reads the file, checks the hash before any model call and refuses the case with `error` (`Image hash mismatch`), never a `failed`, when it differs or the file is missing.
 - Only PNG, at most 1024 x 1024 pixels and 512 KiB per file; the runner checks the signature and size before sending.
 - Ollama `/api/chat` receives the bytes in the message's `images` list (base64), as Ollama documents for vision models. An OpenAI-compatible runtime receives a content array with an `image_url` part holding a `data:image/png;base64,...` URL. A runtime that rejects images (HTTP 400 or 501) gives `error` named `Runtime does not support images`, like a runtime without tool calling (PROTOCOL, "Native tool calling"); it is not counted as a failure of the model.

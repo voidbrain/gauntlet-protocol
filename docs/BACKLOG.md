@@ -4,7 +4,7 @@ Current work ledger, reviewed 23 December 2026 against main `c2f5608`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 21.25 h agent + 2.25 h owner across 28 open steps of 11 features and 6 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 19.5 h agent + 2.5 h owner across 29 open steps of 11 features and 6 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -460,6 +460,48 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
+### <a id="f-091"></a>[✨ F-091](#top)
+
+**A project's own pack can carry its own images**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h agent + 0.25 h owner | — | — | 🤖 | — | ⏳ 🤔 |
+
+💻 **→** Next: F-091-T01 — Failing test first: a pack outside the repository reads images from its own folder (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | docs/decisions/vision-pack.md says a consumer adds its own image cases in its own repository, but the code allows only paths under vision-v1/images/ and reads them from Gauntlet's own examples folder. Only Gauntlet's pack can ask about an image. nerv:F-142-T06 plans such cases; that work is parked, so this is not urgent. |
+| **Reproduce** | Copy one case of examples/vision-v1.json into another pack and name its image my-project-v1/images/label.png: validatePack refuses it with "Invalid message image" (src/index.ts:464, src/runtimes.ts:208). |
+| **Check** | A pack outside this repository names images beside itself and runs them; an absolute path, .., a link, a changed hash or an oversized file is still refused before any model call; the vision pack's case hashes do not change. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-091-t01"></a>F-091-T01 — Failing test first: a pack outside the repository reads images from its own folder | 2 h | 0 h | 0.25 h | Implemented; verification pending | — | [F-091-T02](#f-091-t02) | runner-and-tools | 🤖 | PR #260 recorded; PR #264 implemented |
+| 🟢 Small | <a id="f-091-t02"></a>F-091-T02 — Owner: review docs/decisions/vision-pack.md | — | 0 h | 0 h agent + 0.25 h owner | Planned | [F-091-T01](#f-091-t01) | — | runner-and-tools | ⏳ 🤔 | PR #264 recorded |
+| 🟢 Small | **Total** | 2 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.25 h agent + 0.25 h owner | 0 of 2 completed | | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-091.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-091-T01: PR #260 recorded; PR #264 implemented · F-091-T02: PR #264 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
 ### <a id="f-092"></a>[✨ F-092](#top)
 
 **Agents read one section of PROTOCOL.md, not the whole page**
@@ -550,47 +592,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-11-28 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="f-091"></a>[✨ F-091](#top)
-
-**A project's own pack can carry its own images**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-091-T01 — Failing test first: a pack outside the repository reads images from its own folder (Planned).
-
-| | |
-|---|---|
-| **Issue** | docs/decisions/vision-pack.md says a consumer adds its own image cases in its own repository, but the code allows only paths under vision-v1/images/ and reads them from Gauntlet's own examples folder. Only Gauntlet's pack can ask about an image. nerv:F-142-T06 plans such cases; that work is parked, so this is not urgent. |
-| **Reproduce** | Copy one case of examples/vision-v1.json into another pack and name its image my-project-v1/images/label.png: validatePack refuses it with "Invalid message image" (src/index.ts:464, src/runtimes.ts:208). |
-| **Check** | A pack outside this repository names images beside itself and runs them; an absolute path, .., a link, a changed hash or an oversized file is still refused before any model call; the vision pack's case hashes do not change. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-091-t01"></a>F-091-T01 — Failing test first: a pack outside the repository reads images from its own folder | — | 0 h | 2 h | Planned | runner-and-tools | PR #260 recorded |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-091.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-091-T01: PR #260 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-23 |
-| Verification | Pending |
-| Reviewed | 2026-12-23 |
 
 </details>
 
