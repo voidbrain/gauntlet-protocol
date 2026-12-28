@@ -1109,3 +1109,18 @@ test('B-017-T01: the CLI takes --context and refuses a wrong one', () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('B-024: a model page of 2 MiB with tens of thousands of different tags is read within 0.5 s', () => {
+  const count = 40_000;
+  const links = Array.from({ length: count }, (_, i) => `<a href="/library/m:t${i}">1.5GB ·</a>`);
+  links.push('<a href="/library/m:t5-q8_0">1.5GB ·</a>', '<a href="/library/m:latest">1.5GB ·</a>');
+  const html = links.join('\n');
+  assert.ok(html.length < 2 * 1024 * 1024);
+  const started = performance.now();
+  const tags = parseOllamaModelHtml(html, 'm');
+  assert.ok(performance.now() - started < 500);
+  // `t5-q8_0` is a build of `t5`, and `latest` has the size of other tags: both are left out.
+  assert.equal(tags.length, count);
+  assert.deepEqual(tags[0], { tag: 't0', sizeBytes: 1.5e9 });
+  assert.ok(!tags.some((entry) => entry.tag === 't5-q8_0' || entry.tag === 'latest'));
+});
