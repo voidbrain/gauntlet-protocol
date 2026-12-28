@@ -1107,7 +1107,7 @@ test('a vision case whose image changed is refused before any call; a runtime wi
   assert.equal(named.results[0]!.reason, 'Runtime does not support images');
 });
 
-test('message images are validated: user only, at most 4, a png under vision-v1/images and a sha256', () => {
+test('message images are validated: user only, at most 4, a png below the pack folder and a sha256', () => {
   const pack = JSON.parse(readFileSync('examples/vision-v1.json', 'utf8')) as Pack;
   const one = pack.cases[0]!;
   const good = one.messages![0]!.images![0]!;
@@ -1119,7 +1119,6 @@ test('message images are validated: user only, at most 4, a png under vision-v1/
     [good, good, good, good, good],
     [{ ...good, path: 'vision-v1/images/../../smoke-v1.json' }],
     [{ ...good, path: '/etc/passwd.png' }],
-    [{ ...good, path: 'cad-3d-v1/images/a.png' }],
     [{ ...good, path: 'vision-v1/images/a.jpg' }],
     [{ ...good, sha256: 'F'.repeat(64) }],
     [{ ...good, extra: 1 }],

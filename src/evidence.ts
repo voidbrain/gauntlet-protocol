@@ -27,6 +27,8 @@ import { pendingCases, runtimeHash, scenarioHash } from './ledger.ts';
 import { readServerProcess } from './telemetry.ts';
 export interface EvidenceOptions {
   execute: boolean;
+  /** The folder of the pack file, which its image paths start from; without it, this package's examples/. */
+  packDirectory?: string;
   environment?: ExecutionEnvironment;
   scenarioConfirmed?: boolean;
   allowModels?: boolean;

@@ -4,14 +4,19 @@
   "parent": "F-091",
   "title": "Failing test first: a pack outside the repository reads images from its own folder",
   "goal": "A project tests image questions with its own pictures",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "A pack outside this repository names images beside itself and runs them; an absolute path, .., a link, a changed hash or an oversized file is still refused before any model call; the vision pack's case hashes do not change."
+    "A pack outside this repository names images beside itself and runs them; an absolute path, .., a link, a changed hash or an oversized file is still refused before any model call; the vision pack's case hashes do not change.",
+    "2026-12-26, done on branch coding/f-091-t01-34e54367: the F-091 tests in test/vision-cases.test.ts failed before the change and pass after it, one of them through gauntlet run with a fake loopback Ollama. A bad path refuses the whole pack; a link, a changed hash or an oversized file refuses its own case before that case's call, as before, so an earlier valid case may already have called the model. No real model ran"
   ],
   "dependsOn": [],
   "resources": [
     "src/index.ts",
     "src/runtimes.ts",
+    "src/evidence.ts",
+    "bin/gauntlet.mjs",
+    "test/packs.test.ts",
+    "docs/guides/project-packs.md",
     "test/vision-cases.test.ts",
     "docs/decisions/vision-pack.md",
     "docs/PROTOCOL.md",
@@ -29,17 +34,23 @@
     "Material scope growth or effort increase goes to the owner before adoption"
   ],
   "effort": {
-    "size": "medium",
+    "size": "small",
     "estimate": "2 h agent",
-    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-23",
-    "agentHours": 2
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. 2026-12-26: built; the PR's CI and the merge remain.",
+    "reviewed": "2026-12-26",
+    "agentHours": 0.25,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
   },
   "category": "code",
   "prs": [
     {
       "pr": 260,
       "note": "recorded"
+    },
+    {
+      "pr": 264,
+      "note": "implemented"
     }
   ],
   "areas": [

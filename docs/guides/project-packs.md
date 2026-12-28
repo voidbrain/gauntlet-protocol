@@ -28,6 +28,7 @@ Bump the suffix (`-v2.json`) and the pack `"version"` when breaking case semanti
 
 - **Splits:** include both `"split": "regression"` and `"split": "holdout"` cases for the capabilities the project cares about. Public holdouts committed in an open repository are contamination-exposed examples, not unseen holdouts; state that explicitly in the pack or project docs.
 - **Invented data only:** every prompt, fixture, entity name, identifier, schedule or parameter must be neutral and invented. Never commit personal data, real locations/addresses tied to a person, private user stores, secrets or tokens.
+- **Images:** a case can ask about the project's own pictures, kept beside the pack, for example `evals/gauntlet/<project>-v1/images/label.png`, named in the case as `<project>-v1/images/label.png` with its sha256 ([PROTOCOL](../PROTOCOL.md#json-match-grading), "A user message may carry `images`"). This needs the first release after 0.13.0.
 - **Keep domain contracts local:** expected tool calls, schemas and domain graders stay in the owning project; do not push project-specific semantics into Gauntlet.
 
 ## 3. Languages
