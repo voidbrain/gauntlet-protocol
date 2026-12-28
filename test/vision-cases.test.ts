@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import {
+  chmodSync,
   copyFileSync,
   mkdirSync,
   mkdtempSync,
@@ -283,6 +284,8 @@ test('an image above 512 KiB is refused from its size, before it is read or hash
   const { root, pack: folder, images } = projectFolder();
   try {
     writeFileSync(join(images, 'large.png'), Buffer.concat([readFileSync(source), Buffer.alloc(524288)]));
+    // No read permission: a run that reads the file first gives another reason.
+    chmodSync(join(images, 'large.png'), 0);
     const model = fakeModel();
     const report = await run(
       validatePack(projectPack('my-project-v1/images/large.png', 'f'.repeat(64))),

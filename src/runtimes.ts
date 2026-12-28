@@ -209,19 +209,18 @@ export function imageMessages(
   return messages.map(({ images, ...message }) => {
     if (!images) return message;
     const encoded = images.map((image) => {
-      let bytes: Buffer | undefined;
-      let size: number;
+      let bytes: Buffer | null;
       try {
         const file = join(realpathSync(folder), image.path);
         // A link anywhere below the pack's folder would lead out of it.
-        if (realpathSync(file) !== file || !lstatSync(file).isFile()) throw Error('not a file');
-        size = lstatSync(file).size;
-        if (size <= 524288) bytes = readFileSync(file);
+        const stat = lstatSync(file);
+        if (realpathSync(file) !== file || !stat.isFile()) throw Error('not a file');
+        // The size is looked at before the file is read, so a huge file is never taken into memory.
+        bytes = stat.size > 524288 ? null : readFileSync(file);
       } catch {
         throw Error('Image hash mismatch');
       }
-      // The size is looked at before the file is read, so a huge file is never taken into memory.
-      if (size > 524288 || !bytes) throw Error('Image is not a bounded PNG');
+      if (!bytes) throw Error('Image is not a bounded PNG');
       if (createHash('sha256').update(bytes).digest('hex') !== image.sha256) throw Error('Image hash mismatch');
       if (
         bytes.length < 24 ||
