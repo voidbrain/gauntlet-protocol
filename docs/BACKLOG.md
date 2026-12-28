@@ -4,7 +4,7 @@ Current work ledger, reviewed 23 December 2026 against main `c2f5608`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 18.25 h agent + 2 h owner across 24 open steps of 9 features and 4 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 21.25 h agent + 2.25 h owner across 28 open steps of 11 features and 6 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -185,6 +185,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
+### <a id="f-095"></a>[✨ F-095](#top)
+
+**Owner: the merge settings of main, as in the other projects**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 0.25 h owner | — | — | — | — | 🤔 |
+
+🧑 **→** Next: [🤔](work/records/F-095.md#check) F-095-T01 — Owner: choose the merge settings of main (Planned).
+
+| | |
+|---|---|
+| **Issue** | The repository settings of main differ from most of the sibling projects: GitHub shows no rule and no required check for it (audit of 2026-12-28, finding G3). So the check that must pass before a merge holds here by the working rules alone. Settings are the owner's to change. |
+| **Reproduce** | gh api repos/voidbrain/gauntlet-protocol/rules/branches/main gives an empty list |
+| **Check** | The owner has chosen, and the choice is noted here: - A, recommended: as in the sibling projects. A merge to main needs a pull request and a passed CI check, also for admins; main cannot be deleted or rewritten. The landing queue already works that way there. - B: leave it as it is; the working rules in AGENTS.md alone hold the check. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
+|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-095-t01"></a>F-095-T01 — Owner: choose the merge settings of main | — | 0 h | 0 h agent + 0.25 h owner | Planned | maintenance | [🤔](work/records/F-095.md#check) | PR #265 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h owner | 0 of 1 completed | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-095.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-095-T01: PR #265 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
 ### <a id="b-021"></a>[🐞 B-021](#top)
 
 **The project pack guide names a tag form and a waiting feature that are out of date**
@@ -222,6 +263,88 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-23 |
 | Verification | Pending |
 | Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### <a id="b-023"></a>[🐞 B-023](#top)
+
+**An image file is read whole before its size limit is checked**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-023-T01 — Failing test first, then look at the image's size before reading it (Planned).
+
+| | |
+|---|---|
+| **Issue** | imageMessages (src/runtimes.ts) reads the whole file into memory and hashes it, and only then checks the limit of 512 KiB. The result is right, an error and no model call, but a very large file named by a pack takes the memory of its size first. Until F-091-T01 (PR #264) only this package's own pictures could be named; after it a project's pack names its own files, so the case becomes possible. |
+| **Reproduce** | Probe of the audit of 2026-12-28 (finding G1) on df6fd0ec (PR #264): an empty-content file of 1.5 GB named as a pack's image gives Image hash mismatch after 0.8 s and 1.5 GB of memory. The order is the same on 5c646a3. |
+| **Check** | A file above 512 KiB is refused from its size, before it is read, with the reason Image is not a bounded PNG; a failing test first; the other refusals keep their reasons |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-023-t01"></a>B-023-T01 — Failing test first, then look at the image's size before reading it | — | 0 h | 0.5 h | Planned | runner-and-tools | PR #265 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-023.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-023-T01: PR #265 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### <a id="b-024"></a>[🐞 B-024](#top)
+
+**Reading an Ollama model page takes time that grows with the square of its links**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-024-T01 — Failing test first, then compare the tags in one pass or read a bounded number of them (Planned).
+
+| | |
+|---|---|
+| **Issue** | parseOllamaModelHtml (src/scout.ts) compares every tag with every other tag to leave out builds of the same model. The comment above ollamaTagSizes says that a hostile page stays linear (B-011), and that is true of the link pass, not of this comparison. A real page has some tens of tags; only a broken or hostile answer within the 2 MiB limit is slow, and the time limit of a request does not cover it. |
+| **Reproduce** | Probe of the audit of 2026-12-28 (finding G2) on 5c646a3: pages with 2,000, 10,000 and 40,000 different tags (0.07, 0.36 and 1.5 MB) take 0.03, 0.6 and 8.9 s. |
+| **Check** | A page of 2 MiB is read within 0.5 s and gives the same tags as before on the fixture page; a failing test first |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-024-t01"></a>B-024-T01 — Failing test first, then compare the tags in one pass or read a bounded number of them | — | 0 h | 0.5 h | Planned | runner-and-tools | PR #265 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-024.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-024-T01: PR #265 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
 
 </details>
 
@@ -468,6 +591,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-23 |
 | Verification | Pending |
 | Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### <a id="f-094"></a>[✨ F-094](#top)
+
+**Reconcile Harness 14.16.0**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-094-T01 — Reconcile Harness 14.14.0 to 14.16.0 and do the skills review that is due (Planned).
+
+| | |
+|---|---|
+| **Issue** | check:freshness on 2026-12-28: the project is on Harness 14.14.0, the template on 14.16.0; it lists the copied files to take over and AGENTS.md to reconcile by hand. The skills review is also past its interval (2026-11-24, limit 30 days). |
+| **Reproduce** | npm run check:freshness |
+| **Check** | check:freshness names no harness release and no review that is due; CI passes |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-094-t01"></a>F-094-T01 — Reconcile Harness 14.14.0 to 14.16.0 and do the skills review that is due | — | 0 h | 2 h | Planned | maintenance | PR #265 recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-094.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-094-T01: PR #265 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
 
 </details>
 
