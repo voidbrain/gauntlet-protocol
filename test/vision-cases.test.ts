@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import {
+  chmodSync,
   copyFileSync,
   mkdirSync,
   mkdtempSync,
@@ -273,6 +274,35 @@ test("a project's image that is a link, changed, missing or oversized is refused
       assert.equal(report.results[0]!.status, reason === null ? 'passed' : 'error', path);
       assert.equal(model.chats.length, reason === null ? 1 : 0, path);
     }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+// B-023-T01: the size is looked at before the file is read, so a huge file is never taken into memory.
+test('an image above 512 KiB is refused from its size, before it is read or hashed', async () => {
+  const { root, pack: folder, images } = projectFolder();
+  try {
+    writeFileSync(join(images, 'large.png'), Buffer.concat([readFileSync(source), Buffer.alloc(524288)]));
+    // No read permission: a run that reads the file first gives another reason.
+    chmodSync(join(images, 'large.png'), 0);
+    const model = fakeModel();
+    const report = await run(
+      validatePack(projectPack('my-project-v1/images/large.png', 'f'.repeat(64))),
+      profile,
+      defaults,
+      {
+        execute: true,
+        allowModels: true,
+        packDirectory: folder,
+        fetch: (async (input: unknown, init?: RequestInit) =>
+          new Response(
+            JSON.stringify(model.answer(new URL(String(input)).pathname, String(init?.body))),
+          )) as typeof fetch,
+      },
+    );
+    assert.equal(report.results[0]!.reason, 'Image is not a bounded PNG');
+    assert.equal(model.chats.length, 0);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
