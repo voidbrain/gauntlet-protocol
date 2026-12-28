@@ -315,9 +315,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-024-T01 — Failing test first, then compare the tags in one pass or read a bounded number of them (Planned).
+💻 **→** Next: B-024-T01 — Failing test first, then compare the tags in one pass or read a bounded number of them (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -329,7 +329,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-024-t01"></a>B-024-T01 — Failing test first, then compare the tags in one pass or read a bounded number of them | — | 0 h | 0.5 h | Planned | runner-and-tools | PR #265 recorded |
+| 🟢 Small | <a id="b-024-t01"></a>B-024-T01 — Failing test first, then compare the tags in one pass or read a bounded number of them | — | 0 h | 0.5 h | Implemented; verification pending | runner-and-tools | PR #265 recorded; PR #267 opened by NERV from coding/b-024-t01-41083eb3 |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
 
 <details>
@@ -339,7 +339,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-024-T01: PR #265 recorded. — |
+| PR / evidence | Steps: B-024-T01: PR #265 recorded; PR #267 opened by NERV from coding/b-024-t01-41083eb3. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |
