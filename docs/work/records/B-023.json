@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-023",
+  "kind": "bug",
+  "title": "An image file is read whole before its size limit is checked",
+  "priority": "P3",
+  "opened": "2026-12-28",
+  "reviewed": "2026-12-28"
+}

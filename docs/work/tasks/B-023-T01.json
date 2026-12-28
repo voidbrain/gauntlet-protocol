@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "B-023-T01",
+  "parent": "B-023",
+  "title": "Failing test first, then look at the image's size before reading it",
+  "goal": "Failing test first, then look at the image's size before reading it",
+  "status": "planned",
+  "acceptance": [
+    "A file above 512 KiB is refused from its size, before it is read, with the reason Image is not a bounded PNG; a failing test first; the other refusals keep their reasons"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/runtimes.ts",
+    "test/vision-cases.test.ts",
+    "docs/work/records/B-023.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-28",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "runner-and-tools"
+  ]
+}

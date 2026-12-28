@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-28T06:47:30.000Z",
+  "baseline": "5c646a3d17d92087d501099fd80bd02b2e9badff",
+  "report": "docs/audits/2026-12-28-periodic-audit.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "`build`, `typecheck` and `check:fast` (format, lint, tooling, licences, threat map and records) pass. No TODO, FIXME, `@ts-ignore` or `@ts-nocheck` in `src/` and `bin/`. Two small defects: G1 and G2.",
+      "limits": "Read by risk: the difference and the graders, not every line."
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "Followed: a plan's case list through `night-run`, the child run and its report; the status of a stage (passed, measured, failed, skipped); a timed-out case charged at its full reserved reply, and the stop after three in a row; a server whose process cannot be read. The code does what the night guide says. A resumed run loses the note about an unread server: known, B-022-T02.",
+      "limits": "No night was run, and no model."
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "After a build, `test:coverage`: 356 tests, 349 pass, none fails, 7 are skipped because they need a container or a tool that is not here. Coverage: 96.2 % of lines, 88.1 % of branches (95.4 % and 86.0 % on 2026-12-20). The changed behaviour of the night runner, the scout and the server look has tests of its own.",
+      "limits": "Invented data only: no real model, device or container run."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "`check:index` and `check:impact` pass. The night guide's list of what `night-run` does was compared with the changed code, and PROTOCOL's part on pictures with #264: both agree. The register of audits lacked the audit of 2026-12-20; added.",
+      "limits": "The other guides were not compared again."
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "`check:rules`, `check:maintenance`, `check:rule-load`, `check:integrations` and `check:archive-recap` pass. The project is on Harness 14.14.0 and the template on 14.16.0, and the skills review of 2026-11-24 is past its 30 days (G4).",
+      "limits": "The template belongs to its own project."
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "`npm audit` finds nothing, and `check:licences` and `check:threat-map` pass. No open alert for dependencies, code or secrets. Model calls go to this machine only. The scout reads two fixed hosts over https, with limits on size, time and number of pages. Pictures in #264: a link, a folder, a missing or changed file and a path that leaves the pack's folder are refused before any model call, and the paths are refused already by `validate`; a pack folder that is itself a link works. One point: the size limit comes after the reading (G1).",
+      "limits": "Reading and probes, no penetration test. Runners outside the container have no isolation: accepted by the owner on 2026-12-14."
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "CI, CodeQL and Backlog views are green for every merge since 2026-12-22, and the daily maintenance run until 2026-12-27; since then every pull request fails at the audit check until this report lands. The newest release is 0.13.0 of 2026-12-15: the 28 merges after it are not released, and the changelog does not name them yet; B-022-T03 waits for that release. Main's merge settings differ from the sibling projects (G3).",
+      "limits": "No release was made."
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "13 active records. F-093-T01 is closed; #261 and #262 are merged with green CI, and #263 closes three steps. B-019-T01, B-020-T01, B-021-T01 and T02, B-022-T01, F-037-T03, F-092-T01 and F-093-T02 are implemented and wait for someone who did not build them. The rest waits rightly: for an owner's look, for a night, or for another project. `check:work`, `check:backlog`, `check:queue`, `check:dependencies` and `check:overlap` pass.",
+      "limits": "The owner's steps were not asked about. No step was closed here."
+    }
+  },
+  "findings": [
+    {
+      "id": "audit-2026-12-28-G1",
+      "text": "Confirmed defect. code: `src/runtimes.ts`, `imageMessages`: Probe on #264: a file of 1.5 GB named by a pack is read and hashed (0.8 s, 1.5 GB of memory) before it is refused. Low: the answer is right, the memory is wasted; the pack's own author names the file. High",
+      "evidence": "docs/work/records/B-023.md"
+    },
+    {
+      "id": "audit-2026-12-28-G2",
+      "text": "Confirmed defect. code: `src/scout.ts`, `parseOllamaModelHtml`: Probe: 2,000, 10,000 and 40,000 tags take 0.03, 0.6 and 8.9 s. Low: only a broken or hostile page is so long. High",
+      "evidence": "docs/work/records/B-024.md"
+    },
+    {
+      "id": "audit-2026-12-28-G3",
+      "text": "Owner setting (ask first). delivery: settings of `main`: `gh api`: no rule and no required check is shown, unlike the sibling projects. Medium: the working rules alone hold the check before a merge. High",
+      "evidence": "docs/work/records/F-095.md"
+    },
+    {
+      "id": "audit-2026-12-28-G4",
+      "text": "Context (harness). `.harness.json`, `docs/reviews/skills/`: `check:freshness`. Low. High",
+      "evidence": "docs/work/records/F-094.md"
+    },
+    {
+      "id": "audit-2026-12-28-G5",
+      "text": "Annotation. tests: `bin/gauntlet.mjs` needs `dist/`: Finding 1 of 2026-12-20 still holds: without a build first, the command-line tests fail. Low. By reading, not run again",
+      "evidence": "bin/gauntlet.mjs"
+    }
+  ]
+}
