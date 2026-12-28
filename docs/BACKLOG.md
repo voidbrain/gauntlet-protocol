@@ -274,9 +274,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-023-T01 — Failing test first, then look at the image's size before reading it (Planned).
+💻 **→** Next: B-023-T01 — Failing test first, then look at the image's size before reading it (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -288,7 +288,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-023-t01"></a>B-023-T01 — Failing test first, then look at the image's size before reading it | — | 0 h | 0.5 h | Planned | runner-and-tools | PR #265 recorded |
+| 🟢 Small | <a id="b-023-t01"></a>B-023-T01 — Failing test first, then look at the image's size before reading it | — | 0 h | 0.5 h | Implemented; verification pending | runner-and-tools | PR #265 recorded; PR #266 opened by NERV from coding/b-023-t01-1591d072 |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
 
 <details>
@@ -298,7 +298,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-023-T01: PR #265 recorded. — |
+| PR / evidence | Steps: B-023-T01: PR #265 recorded; PR #266 opened by NERV from coding/b-023-t01-1591d072. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |
