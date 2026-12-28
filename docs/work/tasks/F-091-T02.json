@@ -30,10 +30,18 @@
     "basis": "Added by NERV when the job ended. Not a measurement.",
     "reviewed": "2026-12-26",
     "agentHours": 0,
-    "ownerHours": 0,
+    "ownerHours": 0.25,
     "ownerKind": "decision"
   },
   "category": "owner-check",
-  "prs": [],
-  "ownerLink": "docs/decisions/vision-pack.md"
+  "prs": [
+    {
+      "pr": 264,
+      "note": "recorded"
+    }
+  ],
+  "ownerLink": "docs/decisions/vision-pack.md",
+  "areas": [
+    "runner-and-tools"
+  ]
 }
