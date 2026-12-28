@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-094-T01",
+  "parent": "F-094",
+  "title": "Reconcile Harness 14.14.0 to 14.16.0 and do the skills review that is due",
+  "goal": "Reconcile Harness 14.14.0 to 14.16.0 and do the skills review that is due",
+  "status": "planned",
+  "acceptance": [
+    "check:freshness names no harness release and no review that is due; CI passes"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md",
+    ".harness.json",
+    "tools/**",
+    "docs/agents/**",
+    "docs/reviews/skills/**",
+    "docs/work/records/F-094.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-28",
+    "agentHours": 2
+  },
+  "category": "docs",
+  "prs": [
+    {
+      "pr": 265,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "maintenance"
+  ]
+}
