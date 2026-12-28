@@ -4,7 +4,7 @@
   "parent": "B-024",
   "title": "Failing test first, then compare the tags in one pass or read a bounded number of them",
   "goal": "Failing test first, then compare the tags in one pass or read a bounded number of them",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A page of 2 MiB is read within 0.5 s and gives the same tags as before on the fixture page; a failing test first"
   ],
