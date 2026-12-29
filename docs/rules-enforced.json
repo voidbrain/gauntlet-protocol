@@ -1,28 +1,30 @@
 {
   "version": 1,
-  "open": 2,
+  "open": 0,
+  "note": "Survey of 2026-12-29: two rules were open; both now have a check and a test that shows its refusal. No rule was outdated, so none was removed.",
   "rules": {
     "2954e8fd": {
       "rule": "`src/` owns the reusable protocol; `bin/` owns the CLI. Consumer adapters and do",
-      "by": "open",
-      "step": "F-090-T04",
-      "note": "Harness check:conventions: a \"boundaries\" setting (folder, forbidden imports or calls, allowed files); src/ never imports bin/ or examples/"
+      "by": "check",
+      "check": "test/conventions.test.ts",
+      "proof": "test/conventions.test.ts",
+      "note": "Survey of 2026-12-29: src/ imports nothing from bin/ or examples/; the test scans src/ and a fixture shows it refuses a breach"
     },
     "bbffa34e": {
       "rule": "Protocol changes include contract tests, CLI examples and documentation. Real mo",
       "by": "judgement",
       "who": "the independent reviewer of the pull request"
     },
-    "2a5a1a96": {
-      "rule": "**An evaluation pack**: a failing acceptance test in `test/packs.test.ts` first;",
-      "by": "open",
-      "step": "F-090-T04",
-      "note": "a test that lists examples/*-v*.json and compares it with index:build and check:index"
-    },
     "cc4f86da": {
       "rule": "A process group is supervision, not a security sandbox. Trusted runner registrat",
       "by": "text",
       "why": "an explanation with a warning"
+    },
+    "f8774b52": {
+      "rule": "**An evaluation pack**: a failing acceptance test in `test/packs.test.ts` first;",
+      "by": "check",
+      "check": "check:index",
+      "proof": "test/pack-list.test.ts"
     }
   },
   "without": {

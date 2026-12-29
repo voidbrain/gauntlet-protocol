@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-29T14:33:33.885Z",
+  "inputs": {
+    "AGENTS.md": "1ce45069bfcf4ad27f93bf04521e3c7e5b39101fe0626b3b3b9f79075285148a"
+  },
+  "measurements": {
+    "samples": 11,
+    "latestAt": "2026-12-22T14:34:42.641Z",
+    "operations": {
+      "adoption": {
+        "samples": 0,
+        "durationMs": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "conflicts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        }
+      },
+      "reconciliation": {
+        "samples": 11,
+        "durationMs": {
+          "observed": 11,
+          "missing": 0,
+          "median": 57041
+        },
+        "conflicts": {
+          "observed": 3,
+          "missing": 8,
+          "median": 0
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 11,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 11,
+          "median": null
+        }
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "AGENTS.md",
+      "evidence": "F-090-T05: the recipe for an evaluation pack names the command that writes it and no longer asks for a path in three places, because index:build, check:index and the catalog test read the folder; test/pack-list.test.ts"
+    },
+    {
+      "kind": "tool",
+      "disposition": "implemented",
+      "target": "test/conventions.test.ts",
+      "evidence": "F-090-T04: src/ importing bin/ or examples/ is refused, with a fixture that shows the refusal; no project rule is open any more"
+    }
+  ]
+}

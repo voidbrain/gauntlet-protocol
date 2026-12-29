@@ -10,6 +10,7 @@ import {
   validatePack,
   catalog,
   catalogMarkdown,
+  listPackFiles,
   executeWithEvidence,
   readEvidence,
   reuseValid,
@@ -129,81 +130,10 @@ test('generated catalog maps cases and evidence without claiming unmeasured area
   assert.throws(() => catalog([pack, pack]));
   assert.throws(() => validatePack({ ...pack, cases: [{ ...pack.cases[0], area: 'made-up' }] }));
   const generated = readFileSync('docs/test-index.md', 'utf8');
-  const smoke = validatePack(JSON.parse(readFileSync('examples/smoke-v1.json', 'utf8'))),
-    expanded = validatePack(JSON.parse(readFileSync('examples/general-assistant-expanded-v1.json', 'utf8'))),
-    structured = validatePack(JSON.parse(readFileSync('examples/structured-output-robustness-v1.json', 'utf8'))),
-    tools = validatePack(JSON.parse(readFileSync('examples/tool-use-v1.json', 'utf8'))),
-    bilingual = validatePack(JSON.parse(readFileSync('examples/bilingual-it-en-v1.json', 'utf8'))),
-    multiStep = validatePack(JSON.parse(readFileSync('examples/multi-step-agent-v1.json', 'utf8'))),
-    refusal = validatePack(JSON.parse(readFileSync('examples/refusal-permission-v1.json', 'utf8'))),
-    longContext = validatePack(JSON.parse(readFileSync('examples/long-context-v1.json', 'utf8'))),
-    coding = validatePack(JSON.parse(readFileSync('examples/coding-v1.json', 'utf8'))),
-    logicMath = validatePack(JSON.parse(readFileSync('examples/logic-math-v1.json', 'utf8'))),
-    embedded = validatePack(JSON.parse(readFileSync('examples/embedded-v1.json', 'utf8'))),
-    cad3d = validatePack(JSON.parse(readFileSync('examples/cad-3d-v1.json', 'utf8'))),
-    italianQuality = validatePack(JSON.parse(readFileSync('examples/italian-quality-v1.json', 'utf8'))),
-    codeReview = validatePack(JSON.parse(readFileSync('examples/code-review-v1.json', 'utf8'))),
-    imageGeneration = validatePack(JSON.parse(readFileSync('examples/image-generation-v1.json', 'utf8'))),
-    aeroDesign = validatePack(JSON.parse(readFileSync('examples/aero-design-v1.json', 'utf8'))),
-    schedulingTime = validatePack(JSON.parse(readFileSync('examples/scheduling-time-v1.json', 'utf8'))),
-    estimation = validatePack(JSON.parse(readFileSync('examples/estimation-v1.json', 'utf8'))),
-    research = validatePack(JSON.parse(readFileSync('examples/research-v1.json', 'utf8'))),
-    searchMemory = validatePack(JSON.parse(readFileSync('examples/search-memory-v1.json', 'utf8'))),
-    vision = validatePack(JSON.parse(readFileSync('examples/vision-v1.json', 'utf8'))),
-    meshGeneration = validatePack(JSON.parse(readFileSync('examples/mesh-generation-v1.json', 'utf8')));
-  assert.equal(
-    generated,
-    catalogMarkdown(
-      catalog([
-        smoke,
-        expanded,
-        structured,
-        tools,
-        bilingual,
-        multiStep,
-        refusal,
-        longContext,
-        coding,
-        logicMath,
-        embedded,
-        cad3d,
-        italianQuality,
-        codeReview,
-        imageGeneration,
-        aeroDesign,
-        schedulingTime,
-        estimation,
-        research,
-        searchMemory,
-        vision,
-        meshGeneration,
-      ]),
-      {
-        'neutral-smoke': '../examples/smoke-v1.json',
-        'general-assistant-expanded': '../examples/general-assistant-expanded-v1.json',
-        'structured-output-robustness': '../examples/structured-output-robustness-v1.json',
-        'tool-use': '../examples/tool-use-v1.json',
-        'bilingual-it-en': '../examples/bilingual-it-en-v1.json',
-        'multi-step-agent': '../examples/multi-step-agent-v1.json',
-        'refusal-permission': '../examples/refusal-permission-v1.json',
-        'long-context': '../examples/long-context-v1.json',
-        coding: '../examples/coding-v1.json',
-        'logic-math': '../examples/logic-math-v1.json',
-        embedded: '../examples/embedded-v1.json',
-        'cad-3d': '../examples/cad-3d-v1.json',
-        'italian-quality': '../examples/italian-quality-v1.json',
-        'code-review': '../examples/code-review-v1.json',
-        'image-generation': '../examples/image-generation-v1.json',
-        'aero-design': '../examples/aero-design-v1.json',
-        'scheduling-time': '../examples/scheduling-time-v1.json',
-        'estimation': '../examples/estimation-v1.json',
-        'research': '../examples/research-v1.json',
-        'search-memory': '../examples/search-memory-v1.json',
-        vision: '../examples/vision-v1.json',
-        'mesh-generation': '../examples/mesh-generation-v1.json',
-      },
-    ),
-  );
+  const files = listPackFiles('examples');
+  const packs = files.map((file) => validatePack(JSON.parse(readFileSync(file, 'utf8'))));
+  const sources = Object.fromEntries(packs.map((p, i) => [p.id, '../' + files[i].replaceAll('\\', '/')]));
+  assert.equal(generated, catalogMarkdown(catalog(packs), sources));
 });
 test('exact fresh evidence skips generation; changed runtime, profile, pack, age and explicit fresh do not', async () => {
   const root = mkdtempSync(join(realpathSync(tmpdir()), 'evidence-cache-'));
