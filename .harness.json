@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "16.0.1",
+  "version": "17.0.0",
   "stacks": [
     "core"
   ],
@@ -90,7 +90,10 @@
     "tools/rules-enforced.json": "core/tools/rules-enforced.json",
     "tools/harness-files.json": "core/tools/harness-files.json",
     "tools/check-unused.mjs": "core/tools/check-unused.mjs",
-    "tools/left-processes.mjs": "core/tools/left-processes.mjs"
+    "tools/left-processes.mjs": "core/tools/left-processes.mjs",
+    "tools/tighter.mjs": "core/tools/tighter.mjs",
+    "tools/check-switches.mjs": "core/tools/check-switches.mjs",
+    "tools/shell-words.mjs": "core/tools/shell-words.mjs"
   },
   "forked": {},
   "freshness": {
@@ -260,7 +263,8 @@
     "estimation": {
       "since": "2026-11-15"
     },
-    "categoryRequired": true
+    "categoryRequired": true,
+    "derivedRepositories": "*"
   },
   "workUsage": {
     "enabled": true,
@@ -315,5 +319,29 @@
   },
   "overlap": {
     "index": "~/.coordinator-index/index.sqlite"
+  },
+  "unused": {
+    "allow": [
+      {
+        "file": "examples/coding-v1/tasks/dependency-order-holdout/starter.ts",
+        "name": "dependencyOrder",
+        "reason": "The unfinished code a graded model is given; its hidden test calls it"
+      },
+      {
+        "file": "examples/coding-v1/tasks/slugify-regression/starter.ts",
+        "name": "slugify",
+        "reason": "The unfinished code a graded model is given; its hidden test calls it"
+      },
+      {
+        "file": "examples/coding-v1/grade.mjs",
+        "name": "removeLeftoverWorkspaces",
+        "reason": "The clean-up a test calls after a killed run; the grader keeps the list it works on"
+      },
+      {
+        "file": "examples/cad-3d-v1/grade.mjs",
+        "name": "measureAsciiStl",
+        "reason": "The measuring of the grader without its container, so a test can check it alone"
+      }
+    ]
   }
 }
