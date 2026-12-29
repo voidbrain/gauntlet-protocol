@@ -35,5 +35,11 @@
     "basis": "Estimated 2026-12-29 from the count: 2 open rules, about a quarter of an hour each where one check covers several. Not a measurement.",
     "reviewed": "2026-12-29",
     "agentHours": 1
-  }
+  },
+  "prs": [
+    {
+      "pr": 268,
+      "note": "step planned"
+    }
+  ]
 }
