@@ -1938,7 +1938,7 @@ export function validateReport(input: unknown): Report {
     throw Error('Invalid runtime identity');
   return v as unknown as Report;
 }
-export { catalog, catalogMarkdown, areas } from './catalog.ts';
+export { catalog, catalogMarkdown, areas, listPackFiles } from './catalog.ts';
 export { newPack } from './new-pack.ts';
 export { scoreSearchMemory, type SearchMemoryScore } from './search-memory.ts';
 export { gradeDefects, validateDefects } from './defects.ts';

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "open": 2,
+  "open": 1,
   "rules": {
     "2954e8fd": {
       "rule": "`src/` owns the reusable protocol; `bin/` owns the CLI. Consumer adapters and do",
@@ -13,16 +13,16 @@
       "by": "judgement",
       "who": "the independent reviewer of the pull request"
     },
-    "2a5a1a96": {
-      "rule": "**An evaluation pack**: a failing acceptance test in `test/packs.test.ts` first;",
-      "by": "open",
-      "step": "F-090-T04",
-      "note": "a test that lists examples/*-v*.json and compares it with index:build and check:index"
-    },
     "cc4f86da": {
       "rule": "A process group is supervision, not a security sandbox. Trusted runner registrat",
       "by": "text",
       "why": "an explanation with a warning"
+    },
+    "f8774b52": {
+      "rule": "**An evaluation pack**: a failing acceptance test in `test/packs.test.ts` first;",
+      "by": "check",
+      "check": "check:index",
+      "proof": "test/pack-list.test.ts"
     }
   },
   "without": {

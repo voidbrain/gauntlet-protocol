@@ -19,11 +19,12 @@
   "id": "F-090-T05",
   "title": "One list of packs, and a recipe that names the command",
   "goal": "One list of packs, and a recipe that names the command",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Acceptance: a test, failing first, adds a pack file to a temporary folder and finds it in the index with no other edit; `index:build`, `check:index` and the catalog test read the packs from `examples/`; the AGENTS.md recipe starts with `gauntlet new-pack` and drops the edits that are no longer needed.",
     "Why: 14 packs in five weeks each needed the same path in three places, and the written recipe now asks for work the command already does.",
-    "Found by the review of 2026-12-29: docs/reviews/skills/2026-12-29.md"
+    "Found by the review of 2026-12-29: docs/reviews/skills/2026-12-29.md",
+    "2026-12-29, done on branch coding/f-090-t05-6ff6274b: test/pack-list.test.ts failed first (no `listPackFiles`) and passes after; `--packs=examples` in `index:build` and `check:index` and the catalog test read every pack file in `examples/` (docs/test-index.md regenerated: sorted by name, and it now also lists smoke-schema-v1.json, a pack the old list had left out); `new-pack` no longer edits a script whose list is a folder; the AGENTS.md recipe starts with `gauntlet new-pack`. The PR's CI and the merge remain."
   ],
   "resources": [
     "src/**",
@@ -35,7 +36,9 @@
     "estimate": "2 h agent",
     "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
     "reviewed": "2026-12-29",
-    "agentHours": 2
+    "agentHours": 0.25,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
   },
   "prs": []
 }
