@@ -3,7 +3,6 @@
   "src/index.ts": 2065,
   "src/night-plan.ts": 939,
   "src/scout.ts": 761,
-  "test/evidence-tools.test.ts": 661,
   "test/night-join.test.ts": 611,
   "test/night-runner.test.ts": 857,
   "test/packs.test.ts": 1143,
