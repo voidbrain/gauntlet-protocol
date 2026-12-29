@@ -4,7 +4,7 @@ Current work ledger, reviewed 23 December 2026 against main `c2f5608`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 19.5 h agent + 2.5 h owner across 29 open steps of 11 features and 6 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 18.25 h agent + 2.5 h owner across 26 open steps of 10 features and 5 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -232,9 +232,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.75 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: B-021-T01 — Correct the tag form, the tools check and the pin in the project pack guide (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -244,11 +244,18 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-021-t01"></a>B-021-T01 — Correct the tag form, the tools check and the pin in the project pack guide | — | 0 h | 0.5 h | Implemented; verification pending | packs | PR #260 recorded; PR #261 recorded |
-| 🟢 Small | <a id="b-021-t02"></a>B-021-T02 — AGENTS.md says format:check covers the whole repository | — | 0 h | 0.25 h | Implemented; verification pending | packs | PR #261 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0.75 h | 0 of 2 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | — | 0 h (0 of 2 steps recorded) | 0 h | 2 of 2 completed | |
+
+<details><summary>Done steps (2)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-021-t01"></a>B-021-T01 — Correct the tag form, the tools check and the pin in the project pack guide | — | 0 h | Completed | PR #260 recorded; PR #261 recorded; PR #263 derived closing 2026-12-24 |
+| — | <a id="b-021-t02"></a>B-021-T02 — AGENTS.md says format:check covers the whole repository | — | 0 h | Completed | PR #261 recorded; PR #263 derived closing 2026-12-24 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -257,7 +264,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-021-T01: PR #260 recorded; PR #261 recorded · B-021-T02: PR #261 recorded. — |
+| PR / evidence | Steps: B-021-T01: PR #260 recorded; PR #261 recorded; PR #263 derived closing 2026-12-24 · B-021-T02: PR #261 recorded; PR #263 derived closing 2026-12-24. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
@@ -508,9 +515,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: F-092-T01 — Add the section list and the area note (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -520,10 +527,17 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-092-t01"></a>F-092-T01 — Add the section list and the area note | — | 0 h | 0.5 h | Implemented; verification pending | runner-and-tools | PR #260 recorded; PR #261 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-092-t01"></a>F-092-T01 — Add the section list and the area note | — | 0 h | Completed | PR #260 recorded; PR #261 recorded; PR #263 derived closing 2026-12-24 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -532,7 +546,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-092-T01: PR #260 recorded; PR #261 recorded. — |
+| PR / evidence | Steps: F-092-T01: PR #260 recorded; PR #261 recorded; PR #263 derived closing 2026-12-24. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
