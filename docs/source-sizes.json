@@ -1,0 +1,12 @@
+{
+  "examples/cad-3d-v1/grade.mjs": 632,
+  "src/index.ts": 2065,
+  "src/night-plan.ts": 939,
+  "src/scout.ts": 761,
+  "test/evidence-tools.test.ts": 661,
+  "test/night-join.test.ts": 611,
+  "test/night-runner.test.ts": 857,
+  "test/packs.test.ts": 1143,
+  "test/protocol.test.ts": 671,
+  "test/scout.test.ts": 1126
+}
