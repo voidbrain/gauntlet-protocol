@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "parent": "F-090",
+  "dependsOn": [],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md; CI"
+  ],
+  "escalation": [
+    "An outdated rule is the owner's to remove"
+  ],
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "id": "F-090-T05",
+  "title": "One list of packs, and a recipe that names the command",
+  "goal": "One list of packs, and a recipe that names the command",
+  "status": "planned",
+  "acceptance": [
+    "Acceptance: a test, failing first, adds a pack file to a temporary folder and finds it in the index with no other edit; `index:build`, `check:index` and the catalog test read the packs from `examples/`; the AGENTS.md recipe starts with `gauntlet new-pack` and drops the edits that are no longer needed.",
+    "Why: 14 packs in five weeks each needed the same path in three places, and the written recipe now asks for work the command already does.",
+    "Found by the review of 2026-12-29: docs/reviews/skills/2026-12-29.md"
+  ],
+  "resources": [
+    "src/**",
+    "docs/**",
+    "test/**"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
+    "reviewed": "2026-12-29",
+    "agentHours": 2
+  },
+  "prs": []
+}
