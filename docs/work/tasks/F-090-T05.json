@@ -40,5 +40,10 @@
     "baselineAgentHours": 2,
     "estimateAgentHours": 2
   },
-  "prs": []
+  "prs": [
+    {
+      "pr": 270,
+      "note": "opened by NERV from coding/f-090-t05-6ff6274b"
+    }
+  ]
 }
