@@ -1,7 +1,7 @@
 {
   "version": 1,
   "open": 0,
-  "note": "Survey of 2026-12-29: two rules were open; both now have a check and a test that shows its refusal (test/conventions.test.ts). No rule was outdated, so none was removed.",
+  "note": "Survey of 2026-12-29: two rules were open; both now have a check and a test that shows its refusal. No rule was outdated, so none was removed.",
   "rules": {
     "2954e8fd": {
       "rule": "`src/` owns the reusable protocol; `bin/` owns the CLI. Consumer adapters and do",
@@ -15,17 +15,16 @@
       "by": "judgement",
       "who": "the independent reviewer of the pull request"
     },
-    "2a5a1a96": {
-      "rule": "**An evaluation pack**: a failing acceptance test in `test/packs.test.ts` first;",
-      "by": "check",
-      "check": "test/conventions.test.ts",
-      "proof": "test/conventions.test.ts",
-      "note": "Survey of 2026-12-29: 22 packs are in index:build and check:index; smoke-schema-v1.json is a schema example, not a pack. The test lists examples/*-v*.json against both scripts, and a fixture shows it refuses a missing pack"
-    },
     "cc4f86da": {
       "rule": "A process group is supervision, not a security sandbox. Trusted runner registrat",
       "by": "text",
       "why": "an explanation with a warning"
+    },
+    "f8774b52": {
+      "rule": "**An evaluation pack**: a failing acceptance test in `test/packs.test.ts` first;",
+      "by": "check",
+      "check": "check:index",
+      "proof": "test/pack-list.test.ts"
     }
   },
   "without": {

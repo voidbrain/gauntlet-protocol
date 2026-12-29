@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 // AGENTS.md, "Architecture": `src/` owns the reusable protocol; `bin/` owns the CLI; consumer adapters and domain
-// packs live outside it. And "Adding things": a pack is in `index:build` and `check:index`.
+// packs live outside it.
 
 const root = join(import.meta.dirname, '..');
 
@@ -29,20 +29,6 @@ export function boundaryBreaches(dir: string): string[] {
   return out;
 }
 
-/** Top-level `examples/*-v<N>.json` packs that a script of package.json does not name (a listed non-pack is skipped). */
-export function unindexedPacks(examples: string, scripts: Record<string, string>, notPacks: string[]): string[] {
-  const packs = readdirSync(examples).filter((f) => /-v\d+\.json$/.test(f) && !notPacks.includes(f));
-  return packs.flatMap((f) =>
-    ['index:build', 'check:index']
-      .filter((s) => !(scripts[s] ?? '').includes(`examples/${f}`))
-      .map((s) => `${f}: ${s}`),
-  );
-}
-
-const scripts = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).scripts as Record<string, string>;
-// a schema example, not an evaluation pack
-const NOT_PACKS = ['smoke-schema-v1.json'];
-
 test('src/ never imports bin/ or examples/', () => {
   assert.deepEqual(boundaryBreaches(join(root, 'src')), []);
 });
@@ -60,25 +46,6 @@ test('the boundary check refuses an import of bin/ or examples/ from src/', () =
         .sort(),
       ['c.ts', 'nested/a.ts'],
     );
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-test('every evaluation pack in examples/ is in index:build and check:index', () => {
-  assert.deepEqual(unindexedPacks(join(root, 'examples'), scripts, NOT_PACKS), []);
-});
-
-test('the pack check refuses a pack that a script leaves out', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'packs-'));
-  try {
-    for (const f of ['a-v1.json', 'b-v2.json', 'schema-v1.json', 'limits.json']) writeFileSync(join(dir, f), '{}');
-    const found = unindexedPacks(
-      dir,
-      { 'index:build': '--packs=examples/a-v1.json,examples/b-v2.json', 'check:index': '--packs=examples/a-v1.json' },
-      ['schema-v1.json'],
-    );
-    assert.deepEqual(found, ['b-v2.json: check:index']);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
