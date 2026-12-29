@@ -33,5 +33,6 @@ test('the folder of packs lists each pack once, in name order', () => {
 
 test('the index scripts read the whole folder, so no pack can be left out', () => {
   const { scripts } = JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> };
-  for (const name of ['index:build', 'check:index']) assert.match(scripts[name] ?? '', /--packs=examples(?:\s|$)/, name);
+  for (const name of ['index:build', 'check:index'])
+    assert.match(scripts[name] ?? '', /--packs=examples(?:\s|$)/, name);
 });
