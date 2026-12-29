@@ -129,6 +129,16 @@ export function settings(root = process.cwd()) {
   const harness = JSON.parse(readFileSync(join(root, '.harness.json'), 'utf8'));
   const config = harness.workItems;
   if (!config?.enabled) return null;
+  // F-173-T15: the repositories that derive from this one ("*": all of them), which it never waits on
+  const derived = config.derivedRepositories;
+  if (
+    derived !== undefined &&
+    derived !== '*' &&
+    (!Array.isArray(derived) ||
+      new Set(derived).size !== derived.length ||
+      derived.some((id) => typeof id !== 'string' || !/^[a-z][a-z0-9-]*$/.test(id)))
+  )
+    throw Error('Invalid workItems.derivedRepositories (a list of manifest ids, or "*")');
   if (config.order !== undefined && !['id', 'queue'].includes(config.order)) throw Error('Invalid workItems.order');
   if (config.estimation !== undefined) estimationSettings(config.estimation);
   if (config.categoryRequired !== undefined && typeof config.categoryRequired !== 'boolean')
@@ -1726,6 +1736,12 @@ function readCatalog(root, config, edits, at) {
         t.externalMet.some((d) => typeof d !== 'string' || !EXTERNAL_STEP.test(d) || !t.dependsOn.includes(d)))
     )
       throw Error('Invalid externalMet (external prerequisites of this step in dependsOn): ' + file);
+    const foreign = !['implemented', 'verified', 'closed'].includes(t.status) && waitsOn(t);
+    for (const [, id, at] of (foreign || []).map((d) => EXTERNAL_STEP.exec(d)).filter(Boolean))
+      if (config.derivedRepositories === '*' || config.derivedRepositories?.includes(id))
+        throw Error(
+          `${t.id} waits on ${id}:${at}, and ${id} derives from this repository: a master never waits on it; own the work here or let that repository wait: ${file}`,
+        );
     if (t.effort !== undefined) validateEffort(t.effort, t.status);
     // F-113: who runs the step (owner, agent, night, codex, gemini or another short label), a data field read by the
     // solution coordinator's lanes; absent means unknown.
@@ -2373,18 +2389,28 @@ export async function closeRecord(
     archive = (await import(recapTool.href)).archiveRecap(archive);
 
   // B-173: a maintenance outcome this record owned is now implemented; its target becomes the archive that holds it.
-  // Read and rewritten in memory before anything is written, so a bad receipt refuses the close and changes nothing.
-  const receiptFile = local(root, 'docs/agents/maintenance-review.json');
-  let receipt = existsSync(receiptFile) ? readJSON(receiptFile) : undefined;
+  // Read and rewritten in memory before anything is written, so a bad review file refuses the close and changes nothing.
+  const reviewTool = new URL('./maintenance.mjs', import.meta.url);
   const owned = (row) => row.disposition === 'backlog' && row.target === id;
-  if (Array.isArray(receipt?.outcomes) && receipt.outcomes.some(owned)) {
-    const done = `${id} ${closure.replace(/^Closed/, 'closed')}`;
-    receipt.outcomes = receipt.outcomes.map((row) =>
-      owned(row)
-        ? { ...row, disposition: 'implemented', target: archiveRel, evidence: `${String(row.evidence).trim()} ${done}` }
-        : row,
-    );
-  } else receipt = undefined;
+  const done = `${id} ${closure.replace(/^Closed/, 'closed')}`;
+  const reviews = (existsSync(fileURLToPath(reviewTool)) ? (await import(reviewTool.href)).reviews(root) : [])
+    .filter(({ review }) => Array.isArray(review.outcomes) && review.outcomes.some(owned))
+    .map(({ path, review }) => ({
+      file: local(root, path),
+      review: {
+        ...review,
+        outcomes: review.outcomes.map((row) =>
+          owned(row)
+            ? {
+                ...row,
+                disposition: 'implemented',
+                target: archiveRel,
+                evidence: `${String(row.evidence).trim()} ${done}`,
+              }
+            : row,
+        ),
+      },
+    }));
 
   // B-165: a step's ownerLink to the record page follows the record into the archive, closed steps included;
   // B-171: so does a step of another record that links to it
@@ -2409,7 +2435,7 @@ export async function closeRecord(
   unlinkSync(recordFile);
   if (asJson) unlinkSync(jsonFile);
   rmSync(local(root, `${notesDir(config)}/${id}`), { recursive: true, force: true }); // B-189-T03: archived above
-  if (receipt) writeFileSync(receiptFile, JSON.stringify(receipt, null, 2) + '\n');
+  for (const { file, review } of reviews) writeFileSync(file, JSON.stringify(review, null, 2) + '\n');
   try {
     writeFileSync(join(root, 'docs/BACKLOG.md'), renderLedger(root, config));
   } catch (e) {
@@ -2820,12 +2846,19 @@ if (isMain()) {
     } else {
       const limit =
         command === 'next' && extra.length === 1 ? /^--limit=([1-9]\d{0,3})$/.exec(extra[0])?.[1] : undefined;
+      // F-169-T03: every task as JSON is a large print; a caller names what it needs.
+      const all = command === 'tasks' && extra.length === 1 && extra[0] === '--all';
+      const only = command === 'tasks' && extra.length === 1 && /^[BF]-\d{3}(-T\d{2})?$/.test(extra[0]) && extra[0];
+      if (command === 'tasks' && !extra.length)
+        throw Error(
+          'work:tasks needs an ID (npm run work:tasks -- F-001 or F-001-T01), or --all for every task as JSON; to pick work, run work:next',
+        );
       if (
-        (extra.length && limit === undefined) ||
+        (extra.length && limit === undefined && !all && !only) ||
         !['migrate', 'build', 'check', 'tasks', 'calibrate', 'next'].includes(command)
       )
         throw Error(
-          'Use work-items.mjs migrate|build|check|tasks|calibrate|next [--limit=N] | categories [--out=<file>] | close <ID> --evidence=… [--release=vX.Y.Z] | pr <ID>[,<ID>] [--all-steps] [--trailer="Key: value"] -- <gh pr create options> | publish [--prepare | --ledger=<file>]',
+          'Use work-items.mjs migrate|build|check|calibrate|next [--limit=N] | tasks <ID>|--all | categories [--out=<file>] | close <ID> --evidence=… [--release=vX.Y.Z] | pr <ID>[,<ID>] [--all-steps] [--trailer="Key: value"] -- <gh pr create options> | publish [--prepare | --ledger=<file>]',
         );
       const root = process.cwd(),
         config = settings(root);
@@ -2843,7 +2876,13 @@ if (isMain()) {
       else if (command === 'build') writeFileSync(join(root, 'docs/BACKLOG.md'), renderLedger(root, config));
       else if (command === 'calibrate')
         console.log(JSON.stringify(calibrate(taskCatalog(root, config).tasks, config.estimation), null, 2));
-      else {
+      else if (only) {
+        const { tasks } = taskCatalog(root, config);
+        const step = tasks.find((t) => t.id === only),
+          steps = tasks.filter((t) => t.parent === only);
+        if (!step && !steps.length) throw Error(`${only}: no such step, or a record without steps`);
+        console.log(JSON.stringify(step ?? steps, null, 2));
+      } else {
         const result = command === 'check' ? checkWorkItems(root) : taskCatalog(root, config);
         console.log(JSON.stringify(result, null, 2));
         if (result.staleEstimates)
@@ -2854,19 +2893,19 @@ if (isMain()) {
           console.warn(
             `! ${result.withoutDays.length} open step(s) have no remaining estimate (effort.agentHours/ownerHours, or days), so totals count them as unknown: ${result.withoutDays.slice(0, 10).join(', ')}${result.withoutDays.length > 10 ? ` and ${result.withoutDays.length - 10} more` : ''}`,
           );
-        if (result.ownerStepsWithoutLink) {
+        if (result.ownerStepsWithoutLink)
           console.error(
             `✗ ${result.ownerStepsWithoutLink.length} owner step(s) whose turn it is have no ownerLink to the procedure or decision page: ${result.ownerStepsWithoutLink.join(', ')}`,
           );
-          process.exitCode = 1;
-        }
+        // F-173-T23: an owner's step says what it asks, and a step has one actor
+        if (result.ownerStepsWithoutLink || result.ownerStepsWithoutKind || result.mixedSteps) process.exitCode = 1;
         if (result.ownerStepsWithoutKind)
-          console.warn(
-            `! ${result.ownerStepsWithoutKind.length} open step(s) whose turn it is owe ownerHours without effort.ownerKind (and so have no page); classify with ownerKind or split: ${result.ownerStepsWithoutKind.join(', ')}`,
+          console.error(
+            `✗ ${result.ownerStepsWithoutKind.length} open step(s) whose turn it is owe ownerHours without effort.ownerKind (and so have no page); classify with ownerKind or split: ${result.ownerStepsWithoutKind.join(', ')}`,
           );
         if (result.mixedSteps)
-          console.warn(
-            `! ${result.mixedSteps.length} open step(s) have more than one actor (agent hours on an owner step, or ownerKind both); split each into consecutive steps with one actor: ${result.mixedSteps.join(', ')}`,
+          console.error(
+            `✗ ${result.mixedSteps.length} open step(s) have more than one actor (agent hours on an owner step, or ownerKind both); split each into consecutive steps with one actor: ${result.mixedSteps.join(', ')}`,
           );
         if (result.recordLevelDependencies)
           console.warn(

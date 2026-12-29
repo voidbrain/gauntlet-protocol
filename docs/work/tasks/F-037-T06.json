@@ -8,13 +8,12 @@
   "acceptance": [
     "Owner 2026-12-14 in chat: \"i'll give you the stl i print for aos drones\"",
     "Owner 2026-12-14 in chat, asked whether the STLs are used in Gauntlet as the reference the models' parts are compared against, or as the parts for the print check: \"e STLs used in Gauntlet, as the reference the models' parts are compared against, or as the parts for your print check ... if useful\"",
-    "Starts when the STLs are stored in 🏗️ Blueprints (blueprints:F-001-T10; the owner hands over the folder in blueprints:F-001-T09); until then this step is blocked on that, not on the owner",
+    "Starts when the owner has handed over the STLs (Blueprints' own step F-001-T09 asks for them; this repository does not wait on a project that derives from it). Until the files are there, stop at once and say so: there is nothing to compare",
     "The agent compares the real parts with what the grader can use: geometric comparison of a model's output to the real part (bounding box, hole positions and diameters) and new realistic cases from the real parts; the verdict (useful or not, for which of the two uses) is recorded in F-037 with the reason and the evidence (which checks the real parts would add that the 8 invented cases lack)",
     "Only if the verdict is useful: the build is recorded as new steps with their own tests (the STLs themselves stay in Blueprints' files folder, never in this public repository; fixtures stay invented, per this step's privacy line). If not useful, nothing is built"
   ],
   "dependsOn": [
-    "F-037-T03",
-    "blueprints:F-001-T10"
+    "F-037-T03"
   ],
   "resources": [
     "examples/**",

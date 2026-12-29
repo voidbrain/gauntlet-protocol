@@ -361,9 +361,18 @@ const UNIT_BYTES: Record<string, number> = { K: 1e3, M: 1e6, G: 1e9, T: 1e12 };
 export function parseOllamaModelHtml(html: string, model: string): { tag: string; sizeBytes: number }[] {
   const sizes = ollamaTagSizes(html, model);
   const tags = [...sizes.keys()].filter((tag) => sizes.get(tag));
+  // One pass: a tag is a build when a prefix before one of its dashes is a tag (at most 200 characters each), and
+  // `latest` is a repeat when another tag has its size (counted once per size).
+  const perSize = new Map<number, number>();
+  for (const tag of tags) perSize.set(sizes.get(tag)!, (perSize.get(sizes.get(tag)!) ?? 0) + 1);
+  const isBuild = (tag: string): boolean => {
+    for (let dash = tag.indexOf('-'); dash !== -1; dash = tag.indexOf('-', dash + 1))
+      if (sizes.get(tag.slice(0, dash))) return true;
+    return false;
+  };
   return tags
-    .filter((tag) => !tags.some((other) => tag.startsWith(`${other}-`)))
-    .filter((tag) => tag !== 'latest' || !tags.some((other) => other !== tag && sizes.get(other) === sizes.get(tag)))
+    .filter((tag) => !isBuild(tag))
+    .filter((tag) => tag !== 'latest' || perSize.get(sizes.get(tag)!)! < 2)
     .map((tag) => ({ tag, sizeBytes: sizes.get(tag)! }));
 }
 

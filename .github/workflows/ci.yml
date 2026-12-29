@@ -88,6 +88,10 @@ jobs:
       - name: Code coverage table (F-027)
         if: steps.plan.outputs.records_only != 'true'
         run: node tools/coverage-table.mjs --check --github
+      - name: main and the published versions are protected
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run check:switches
       - name: Harness and record checks
         env:
           HARNESS_HOME: ${{ runner.temp }}/project-harness
@@ -95,6 +99,9 @@ jobs:
           npm run check:harness
           npm run check:freshness -- --github
           npm run check:rules
+          npm run check:private
+          npm run check:unused
+          npm run check:source-sizes
           npm run check:rule-load
           npm run check:backlog
           npm run check:overlap

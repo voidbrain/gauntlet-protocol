@@ -19,6 +19,7 @@ import {
   exportProfile,
   catalog,
   catalogMarkdown,
+  listPackFiles,
   inspectMachine,
   validateExecutionEnvironment,
   inspectFailures,
@@ -264,13 +265,14 @@ try {
   } else if (command === 'machine')
     console.log(JSON.stringify(inspectMachine(required('id'), options.version ?? '1.0.0'), null, 2));
   else if (command === 'index') {
+    // A folder in --packs stands for every pack file in it, so a new pack needs no edit here.
+    const sourcePaths = required('packs')
+      .split(',')
+      .flatMap((p) => (lstatSync(resolve(p)).isDirectory() ? listPackFiles(resolve(p)) : [p]));
     const entries = catalog(
-      required('packs')
-        .split(',')
-        .map((p) => validatePack(readJSON(resolve(p)))),
+      sourcePaths.map((p) => validatePack(readJSON(resolve(p)))),
       options.reports ? options.reports.split(',').map((p) => readEvidence(resolve(p))) : [],
     );
-    const sourcePaths = required('packs').split(',');
     const sources = Object.fromEntries(
       sourcePaths.map((path) => {
         const pack = validatePack(readJSON(resolve(path)));
@@ -525,6 +527,7 @@ try {
         ...flags,
         scenarioConfirmed: options['confirm-scenario'] === true,
         execute: true,
+        packDirectory: dirname(resolve(options.pack)),
         registry,
         output: required('out'),
         cacheDirectory: options['cache-dir'] ?? defaultEvidenceDirectory(),

@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
-import { createReadStream, lstatSync, readFileSync } from 'node:fs';
+import { createReadStream, lstatSync, readFileSync, realpathSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { Case, Profile } from './index.ts';
 import { toolRequest, type ToolDefinition } from './tool-call.ts';
 export interface Artifact {
@@ -196,24 +198,31 @@ export function compatibleBody(profile: Profile, messages: unknown, tools?: Tool
   if (profile.think !== null) body.chat_template_kwargs = { enable_thinking: profile.think };
   return body;
 }
-// F-035: a message's images are read from examples/ by path, checked against their sha256 (missing or changed is
-// "Image hash mismatch") and bounded (PNG, at most 1024 x 1024 and 512 KiB) before any model call. Ollama receives
-// base64 in the message's images list; an OpenAI-compatible runtime a content array with data URLs.
-export function imageMessages(messages: NonNullable<Case['messages']>, shape: 'ollama' | 'openai'): unknown[] {
+// F-035, F-091: a message's images are read by path from the pack's folder, checked against their sha256 (missing,
+// linked or changed is "Image hash mismatch") and bounded (PNG, at most 1024 x 1024 and 512 KiB) before any model call.
+// Ollama receives base64 in the message's images list; an OpenAI-compatible runtime a content array with data URLs.
+export function imageMessages(
+  messages: NonNullable<Case['messages']>,
+  shape: 'ollama' | 'openai',
+  folder = fileURLToPath(new URL('../examples/', import.meta.url)),
+): unknown[] {
   return messages.map(({ images, ...message }) => {
     if (!images) return message;
     const encoded = images.map((image) => {
-      let bytes: Buffer;
+      let bytes: Buffer | null;
       try {
-        const url = new URL('../examples/' + image.path, import.meta.url);
-        if (!lstatSync(url).isFile()) throw Error('not a file');
-        bytes = readFileSync(url);
+        const file = join(realpathSync(folder), image.path);
+        // A link anywhere below the pack's folder would lead out of it.
+        const stat = lstatSync(file);
+        if (realpathSync(file) !== file || !stat.isFile()) throw Error('not a file');
+        // The size is looked at before the file is read, so a huge file is never taken into memory.
+        bytes = stat.size > 524288 ? null : readFileSync(file);
       } catch {
         throw Error('Image hash mismatch');
       }
+      if (!bytes) throw Error('Image is not a bounded PNG');
       if (createHash('sha256').update(bytes).digest('hex') !== image.sha256) throw Error('Image hash mismatch');
       if (
-        bytes.length > 524288 ||
         bytes.length < 24 ||
         !bytes.subarray(0, 16).equals(Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex')) ||
         bytes.readUInt32BE(16) > 1024 ||

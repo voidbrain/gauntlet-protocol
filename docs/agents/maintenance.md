@@ -1,24 +1,14 @@
 # Friction, reconciliation previews and rule review
 
-All applicable rules are binding from the start. An index can reduce repeated navigation, but never defers reading relevant instructions or makes ownership, evidence, privacy or safety optional.
-
 Moved to [rule review](rule-review.md): "Measure actual friction", "Periodic rule consolidation"; "Agent-behaviour checks" now in [behaviour checks](behaviour-checks.md).
-
-## In short
-
-Moved from AGENTS.md in 3.3.0, unchanged in substance; AGENTS keeps the trigger.
-
-All applicable rules must be known and followed from the start; shorter indexes never defer requirements. Use this guidance for read-only preview, mandatory timed adoption and harness reconciliation and input-bound review evidence. Run `node tools/maintenance.mjs check` at session start and in CI; failures require current reviewed outcomes before proceeding. At audits, repeated procedural conflicts or significant workflow changes, consolidate redundant rules with requirement/owner/exception traceability. Never remove a safeguard just because it is old or rarely triggered. Record unresolved findings on their owning outcomes; no automatic expiry or telemetry.
-
-Maintenance findings drive justified rule/tool/skill improvements through tested, owned PRs or an explicit no-change/backlog outcome, never unattended policy rewriting. An improvement the owner has to decide is an open entry of a ` ```proposals ` block in the record that owns it ([records](../backlog/records.md), "Proposals"). Daily CI checks freshness between sessions. Coverage is separate from quality: test changed behavior and risky joins, preserve static/security checks, use optional main-baseline non-regression, never demand a percentage increase on every PR.
 
 ## Required enforcement
 
 For harness 3.0 adoption, enable `.harness.json` maintenance policy, choose the actual rule/tool input files and a review interval (7 days by default). Run `node tools/maintenance.mjs check` at session start and in PR CI. The daily read-only Maintenance freshness workflow is scheduled between sessions at 09:00 UTC (normal Actions scheduling may delay a run); failure reporting uses normal GitHub Actions notifications, not an installed background agent. No agent works while no execution host is running.
 
-The committed `docs/agents/maintenance-review.json` records review time, policy/input hashes, aggregate measurements and outcomes. Missing/stale evidence or changed inputs fails the check. All policy changes require review too. Generate it only after reviewing evidence and implementing/test-verifying justified changes or linking owned backlog work. A no-change outcome requires a reason. Review shape, timestamps and file existence do not prove semantic quality; PR review and behavior tests remain necessary.
+Each review is a committed file of its own, `docs/agents/maintenance-reviews/<time>-<hash>.json`, never rewritten by a later one, so parallel PRs do not conflict (B-227). It records the review time, the hash of each input that changed since that input's newest review, the policy hash when the policy changed, aggregate measurements and outcomes. The earlier single `docs/agents/maintenance-review.json` stays as the first. The check reads all: the newest review of an input decides for it. A target that is gone fails in the newest review and is a warning in an older one. The one edit by hand: a date in the future is corrected, in the file and its name. Missing/stale evidence, a changed input or a changed policy fails the check, which names the inputs. All policy changes require review too. Generate it only after reviewing evidence and implementing/test-verifying justified changes or linking owned backlog work. A no-change outcome requires a reason. Review shape, timestamps and file existence do not prove semantic quality; PR review and behavior tests remain necessary.
 
-`node tools/maintenance.mjs review --outcomes=.harness/review-outcomes.json` writes the receipt from a reviewed JSON array. Each outcome has `kind` (rule/tool/skill/none), `disposition` (implemented/backlog/no-change), `target` (existing implementation file or active owned B-/F- ID when applicable) and `evidence` (reason/check). The tool never invents rules or runs a generated skill. Raw numeric logs stay local; only deliberately reviewed aggregates enter the receipt. Configure inputs relevant to the current project; no foreign source or acceptance is required.
+`node tools/maintenance.mjs review --outcomes=.harness/review-outcomes.json` writes the review from a reviewed JSON array holding this review's outcomes only. Each outcome has `kind` (rule/tool/skill/none), `disposition` (implemented/backlog/no-change), `target` (existing implementation file or active owned B-/F- ID when applicable) and `evidence` (reason/check). The tool never invents rules or runs a generated skill. Raw numeric logs stay local; only deliberately reviewed aggregates enter the review. Configure inputs relevant to the current project; no foreign source or acceptance is required.
 
 ## Preview before writing
 

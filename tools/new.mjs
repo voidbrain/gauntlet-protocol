@@ -665,7 +665,7 @@ export function pr(args) {
 // of AGENTS.md or parallel work; checkBrief names a missing one.
 export const BRIEF_RULES = [
   'Work in your own git worktree created from origin/main after `git fetch`; never edit the primary checkout.',
-  'Install with `npm ci --prefer-offline`; never symlink node_modules.',
+  'Install with `npm ci --prefer-offline`; never symlink node_modules. Run a test suite, a build or a browser run as `node tools/heavy.mjs -- <command>`, one at a time on this machine; locally only the tests your change touches, the whole suite is for CI.',
   // F-147-T01: idle installs in parallel worktrees filled a disk; each lane frees its own.
   "Once your work is committed and pushed, delete your worktree's installs and build output (node_modules, dist, .angular/cache and the like); remove the worktree itself once its branch is merged.",
   'Never touch live services or their install folders.',
@@ -947,7 +947,9 @@ export function audit(root, args, now = Date.now()) {
         reviewed,
         baseline,
         report: `${name}.md`,
-        areas: Object.fromEntries(areas.map((a) => [a, { ...empty }])),
+        areas: Object.fromEntries(
+          areas.map((a) => [a, { ...empty, ...(a === 'documentation' ? { readme: '' } : {}) }]),
+        ),
         findings: [],
       },
       null,
@@ -1031,6 +1033,12 @@ export function release(root, args, date = today(), time = utcTime()) {
   for (const [file, text] of out) {
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, text);
+  }
+  // the lists projects compare themselves with carry the version too (F-173)
+  const lists = join(root, 'tools/harness-files.mjs');
+  if (existsSync(lists)) {
+    const r = spawnSync(process.execPath, [lists], { cwd: root, encoding: 'utf8' });
+    if (r.status !== 0) throw Error(`tools/harness-files.mjs failed: ${r.stderr}`);
   }
 }
 

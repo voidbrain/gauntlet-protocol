@@ -83,7 +83,9 @@ export function newPack(options: { name: string; dir?: string; cwd?: string }): 
     const json = JSON.parse(readFileSync(manifest, 'utf8')) as { scripts?: Record<string, string> };
     for (const script of indexScripts) {
       const text = json.scripts?.[script];
-      if (text === undefined || !/--packs=\S+/.test(text) || text.includes(path)) continue;
+      const list = text?.match(/--packs=(\S+)/)?.[1].split(',');
+      // A folder in the list already covers every pack file in it.
+      if (text === undefined || !list || text.includes(path) || list.includes(dirname(path))) continue;
       json.scripts![script] = text.replace(/--packs=\S+/, (list) => `${list},${path}`);
       indexed.push(script);
     }

@@ -4,12 +4,6 @@ Optional coordination for one solution composed of multiple repositories. Use a 
 
 Moved to solution refresh and adoption (`docs/agents/solution-refresh.md`): "Verification", "Reading backlogs", "Live index", "Adoption and CI". Only the coordinator receives that page, `tools/solution.mjs` and `tools/backlog-index.mjs` (the `solution/` fragment, B-129, F-110), so this page names them as paths; the coordinator's `docs/SOLUTION.md` links them.
 
-## In short
-
-Moved from AGENTS.md in 3.3.0, unchanged in substance; AGENTS keeps the trigger.
-
-Read available solution context (this profile) when configured/relevant; missing coordinator access does not block independent component work. A solution coordinator owns contracts, compatibility and integration acceptance in its own backlog; components own implementation and their independent acceptance. Link records using repository-qualified IDs and derive views from source ledgers without copying editable statuses or averaging completion. A reusable master never waits for downstream adoption. Source revisions, unavailable inputs and dirty snapshots remain explicit.
-
 ## Sources of truth
 
 - The reusable harness owns generic rules/tools and stays independent of its users.
@@ -48,10 +42,8 @@ An optional `order` in `.solution.json` names a coordinator JSON file (for examp
 - The order never skips a prerequisite or an owner decision: an item whose step waits on either is not ready, whatever its place.
 - The list holds references only, never status: the state comes from the owning backlogs at the commits the live index reads.
 
-`node tools/solution.mjs check` validates the list offline, without reading any component: the syntax, known manifest IDs (`solution` included), duplicates and numbering from 1.
-
 ## Backlogs and links
 
-The coordinator uses the same compact B-/F- record format and validator as any project. Its own records describe integration outcomes, shared-contract decisions or coordination. Add `| Components | client:F-012, api:B-004 |` in a record's details metadata. IDs are repository-qualified using exact manifest IDs; `solution` is reserved for the coordinator. Components may use a `Solution` field to link back; that does not copy acceptance ownership. No foreign implementation action belongs in the coordinator record. A component step that waits on a step of another component names it in its task file's `dependsOn` as `<repo>:<STEP-ID>` with the same manifest ID ([ordering](../backlog/ordering.md)); the component never reads the other repository.
+The coordinator uses the same record format and validator as any project. Its own records describe integration outcomes, shared-contract decisions or coordination. Name the components' records in the JSON record's `components` list, `["client:F-012"]`; in a hand-written ledger, in the row `| Components | client:F-012 |`. The prefix is the exact manifest ID; `solution` is reserved for the coordinator. Components may use a `Solution` field to link back; that does not copy acceptance ownership. No foreign implementation action belongs in the coordinator record. A component step that waits on a step of another component names it in its task file's `dependsOn` as `<repo>:<STEP-ID>` with the same manifest ID ([ordering](../backlog/ordering.md)); the component never reads the other repository.
 
-How `tools/solution.mjs check` reads each backlog (layouts, built views) is in solution refresh (`docs/agents/solution-refresh.md`), "Reading backlogs". The owner view, runway, gap review and audits across the solution are the coordinator's live index (F-122 retired the generated dashboard and its pages).
+How `tools/solution.mjs check` reads each backlog (layouts, built views) is in solution refresh (`docs/agents/solution-refresh.md`), "Reading backlogs". The owner view, runway, gap review and audits across the solution are the coordinator's live index.
