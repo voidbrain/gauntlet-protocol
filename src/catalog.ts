@@ -1,4 +1,14 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { validatePack, hash, type Pack, type Report } from './index.ts';
+/** The pack files directly in `dir` (JSON objects with a `cases` list), by name: the one list of packs. */
+export function listPackFiles(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.json'))
+    .map((entry) => join(dir, entry.name))
+    .filter((file) => Array.isArray((JSON.parse(readFileSync(file, 'utf8')) as { cases?: unknown }).cases))
+    .sort();
+}
 export const areas = [
   'unclassified',
   'general-assistant',
