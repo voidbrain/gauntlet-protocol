@@ -549,7 +549,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2.25 h agent + 0.5 h owner | [F-039-T05](#f-039-t05), `blueprints:F-001-T10` | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 2.25 h agent + 0.5 h owner | [F-039-T05](#f-039-t05) | — | 🤖 | — | — |
 
 💻 **→** Next: F-037-T03 — Night run of the drone-part cases on local models (Implemented; verification pending).
 
@@ -565,7 +565,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-037-t03"></a>F-037-T03 — Night run of the drone-part cases on local models | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | — | [F-037-T04](#f-037-t04), [F-037-T06](#f-037-t06) | packs | PR #139 plan; PR #197 drone-part run on four local models; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #231 owner answers 2026-12-21; PR #247 closing sweep 2026-12-22 |
 | 🟢 Small | <a id="f-037-t04"></a>F-037-T04 — Owner print check of the two best generated parts | — | 0 h | 0.5 h owner | Planned | [F-037-T03](#f-037-t03) | — | packs | PR #139 plan; PR #198 swap assumption |
-| 🟢 Small | <a id="f-037-t06"></a>F-037-T06 — Evaluate whether the owner's printed AOS 5 STLs are useful as references for the drone-part cases | — | 0 h | 0.5 h | Planned | [F-037-T03](#f-037-t03), `blueprints:F-001-T10` | — | packs | PR #198 recorded; PR #208 queue GBP: still blocked; PR #222 recorded |
+| 🟢 Small | <a id="f-037-t06"></a>F-037-T06 — Evaluate whether the owner's printed AOS 5 STLs are useful as references for the drone-part cases | — | 0 h | 0.5 h | Planned | [F-037-T03](#f-037-t03) | — | packs | PR #198 recorded; PR #208 queue GBP: still blocked; PR #222 recorded |
 | 🟢 Small | <a id="f-037-t07"></a>F-037-T07 — Full-pack night run of the cad-3d pack on local models, for the ledger | 1 h | 0 h | 1 h | Planned | [F-039-T05](#f-039-t05) | — | packs | PR #231 recorded from the owner's answer; PR #247 closing sweep 2026-12-22; PR #254 after F-039-T05; planned until Docker is up |
 | 🟡 Medium | **Total** | 4.25 h (4 of 7 steps) | 0 h (0 of 7 steps recorded) | 2.25 h agent + 0.5 h owner | 3 of 7 completed | | | | |
 

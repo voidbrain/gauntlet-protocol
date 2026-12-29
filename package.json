@@ -48,6 +48,7 @@
     "check:harness": "node tools/check-harness.mjs",
     "check:private": "node tools/check-private.mjs",
     "check:unused": "node tools/check-unused.mjs",
+    "check:switches": "node tools/check-switches.mjs",
     "check:rules": "node tools/check-rules.mjs",
     "check:rule-load": "node tools/rule-load.mjs --check",
     "check:maintenance": "node tools/maintenance.mjs check",
@@ -88,7 +89,7 @@
     "check:pr-record": "node tools/check-pr-record.mjs",
     "check:conflict-markers": "node tools/check-conflict-markers.mjs",
     "check:threat-map": "node tools/check-threat-map.mjs",
-    "check:fast": "npm run format:check && npm run lint && npm run check:backlog && npm run check:rules && npm run check:tooling && npm run check:maintenance && npm run check:conflict-markers && npm run check:threat-map && npm run check:licences && npm run check:private && npm run check:unused",
+    "check:fast": "npm run format:check && npm run lint && npm run check:backlog && npm run check:rules && npm run check:tooling && npm run check:maintenance && npm run check:conflict-markers && npm run check:threat-map && npm run check:licences && npm run check:private && npm run check:unused && npm run check:switches && npm run check:rule-load",
     "check:licences": "node tools/check-licences.mjs",
     "check:overlap": "node tools/overlap.mjs",
     "new": "node tools/new.mjs"
