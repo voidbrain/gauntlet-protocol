@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "15.0.0",
+  "version": "16.0.1",
   "stacks": [
     "core"
   ],
@@ -88,7 +88,9 @@
     "tools/ci-commands.mjs": "core/tools/ci-commands.mjs",
     "tools/check-private.mjs": "core/tools/check-private.mjs",
     "tools/rules-enforced.json": "core/tools/rules-enforced.json",
-    "tools/harness-files.json": "core/tools/harness-files.json"
+    "tools/harness-files.json": "core/tools/harness-files.json",
+    "tools/check-unused.mjs": "core/tools/check-unused.mjs",
+    "tools/left-processes.mjs": "core/tools/left-processes.mjs"
   },
   "forked": {},
   "freshness": {
@@ -310,5 +312,8 @@
   "sourceSize": {
     "maxLines": 600,
     "exclude": []
+  },
+  "overlap": {
+    "index": "~/.coordinator-index/index.sqlite"
   }
 }

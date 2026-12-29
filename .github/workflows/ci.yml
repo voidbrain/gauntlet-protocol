@@ -95,6 +95,8 @@ jobs:
           npm run check:harness
           npm run check:freshness -- --github
           npm run check:rules
+          npm run check:private
+          npm run check:unused
           npm run check:source-sizes
           npm run check:rule-load
           npm run check:backlog

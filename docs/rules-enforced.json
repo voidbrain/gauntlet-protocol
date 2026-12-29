@@ -25,6 +25,11 @@
       "by": "check",
       "check": "check:index",
       "proof": "test/pack-list.test.ts"
+    },
+    "c63a033c": {
+      "rule": "Before any UI change (templates, styles, user-facing text) read the style guide ",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request; this project has no components a check could read"
     }
   },
   "without": {
