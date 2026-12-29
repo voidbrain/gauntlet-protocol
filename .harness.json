@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "17.0.0",
+  "version": "18.0.1",
   "stacks": [
     "core"
   ],
@@ -93,7 +93,9 @@
     "tools/left-processes.mjs": "core/tools/left-processes.mjs",
     "tools/tighter.mjs": "core/tools/tighter.mjs",
     "tools/check-switches.mjs": "core/tools/check-switches.mjs",
-    "tools/shell-words.mjs": "core/tools/shell-words.mjs"
+    "tools/shell-words.mjs": "core/tools/shell-words.mjs",
+    "tools/procedures.mjs": "core/tools/procedures.mjs",
+    "tools/heavy.mjs": "core/tools/heavy.mjs"
   },
   "forked": {},
   "freshness": {
