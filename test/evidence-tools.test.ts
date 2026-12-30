@@ -236,6 +236,111 @@ for (const [what, after, stable, kept] of [
       rmSync(root, { recursive: true, force: true });
     }
   });
+for (const when of ['before', 'after'] as const)
+  test(`B-022-T02: a run resumed from a report with serverUnread (${when}) keeps it and is not reused`, async () => {
+    const root = mkdtempSync(join(realpathSync(tmpdir()), 'evidence-resume-unread-'));
+    const path = process.env.PATH;
+    try {
+      const bin = join(root, 'bin');
+      mkdirSync(bin);
+      writeFileSync(join(bin, 'lsof'), '#!/bin/sh\necho 4242\n', { mode: 0o755 });
+      writeFileSync(join(bin, 'ps'), "#!/bin/sh\necho 'Mon Jan  5 10:00:00 2026'\n", { mode: 0o755 });
+      const twoCases: Pack = { ...pack, cases: [pack.cases[0], { ...pack.cases[0], id: 'second' }] };
+      process.env.PATH = when === 'before' ? join(root, 'none') : `${bin}:${path}`;
+      const f1 = fake();
+      let chats = 0;
+      const fetcher: typeof fetch = async (...args) => {
+        if (new URL(String(args[0])).pathname === '/api/chat') {
+          chats++;
+          if (when === 'after') process.env.PATH = join(root, 'none');
+          if (chats === 2) return new Response('error', { status: 500 });
+        }
+        return f1.fetcher(...args);
+      };
+      const first = await executeWithEvidence(twoCases, profile, defaults, {
+        execute: true,
+        allowModels: true,
+        fetch: fetcher,
+        cacheDirectory: join(root, 'cache'),
+        output: join(root, 'out-1.json'),
+      });
+      assert.equal(first.report.complete, false);
+      assert.equal(first.report.serverUnread, when);
+      process.env.PATH = `${bin}:${path}`;
+      const f2 = fake();
+      const resumed = await executeWithEvidence(twoCases, profile, defaults, {
+        execute: true,
+        allowModels: true,
+        fetch: f2.fetcher,
+        cacheDirectory: join(root, 'cache'),
+        output: join(root, 'out-2.json'),
+        resume: readEvidence(join(root, 'out-1.json')),
+      });
+      assert.equal(f2.calls, 1);
+      assert.equal(resumed.report.complete, true);
+      assert.equal(resumed.report.passed, true);
+      assert.equal(resumed.report.serverUnread, when);
+      assert.equal(readEvidence(join(root, 'out-2.json')).serverUnread, when);
+      assert.match(resumed.reason, new RegExp(`could not be read ${when} the run`));
+      assert.equal(existsSync(join(root, 'cache')), false, 'a resumed report with an unread server is not reused');
+    } finally {
+      process.env.PATH = path;
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+test('B-022-T02: a run killed after an unread first look keeps serverUnread when resumed', async () => {
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'evidence-killed-unread-'));
+  const path = process.env.PATH;
+  try {
+    const bin = join(root, 'bin');
+    mkdirSync(bin);
+    writeFileSync(join(bin, 'lsof'), '#!/bin/sh\necho 4242\n', { mode: 0o755 });
+    writeFileSync(join(bin, 'ps'), "#!/bin/sh\necho 'Mon Jan  5 10:00:00 2026'\n", { mode: 0o755 });
+    const twoCases: Pack = { ...pack, cases: [pack.cases[0], { ...pack.cases[0], id: 'second' }] };
+    process.env.PATH = join(root, 'none');
+    const f1 = fake();
+    let chats = 0;
+    let checkpoint: ReturnType<typeof readEvidence> | undefined;
+    const fetcher: typeof fetch = async (...args) => {
+      if (new URL(String(args[0])).pathname === '/api/chat' && ++chats === 2) {
+        checkpoint = readEvidence(join(root, 'out-1.json'));
+        return new Response('error', { status: 500 });
+      }
+      return f1.fetcher(...args);
+    };
+    await executeWithEvidence(twoCases, profile, defaults, {
+      execute: true,
+      allowModels: true,
+      fetch: fetcher,
+      cacheDirectory: join(root, 'cache'),
+      output: join(root, 'out-1.json'),
+    });
+    assert.ok(checkpoint);
+    assert.equal(checkpoint.results.length, 1);
+    assert.equal(checkpoint.complete, false);
+    assert.equal(checkpoint.serverUnread, 'before');
+    process.env.PATH = `${bin}:${path}`;
+    const f2 = fake();
+    const resumed = await executeWithEvidence(twoCases, profile, defaults, {
+      execute: true,
+      allowModels: true,
+      fetch: f2.fetcher,
+      cacheDirectory: join(root, 'cache'),
+      output: join(root, 'out-2.json'),
+      resume: checkpoint,
+    });
+    assert.equal(f2.calls, 1);
+    assert.equal(resumed.report.complete, true);
+    assert.equal(resumed.report.passed, true);
+    assert.equal(resumed.report.serverUnread, 'before');
+    assert.equal(readEvidence(join(root, 'out-2.json')).serverUnread, 'before');
+    assert.match(resumed.reason, /could not be read before the run/);
+    assert.equal(existsSync(join(root, 'cache')), false, 'a run resumed from an unread checkpoint is not reused');
+  } finally {
+    process.env.PATH = path;
+    rmSync(root, { recursive: true, force: true });
+  }
+});
 test('system cache needs current source identity and changes invalidate previous passes', async () => {
   const root = mkdtempSync(join(realpathSync(tmpdir()), 'system-cache-'));
   try {
