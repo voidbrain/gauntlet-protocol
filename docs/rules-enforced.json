@@ -90,5 +90,11 @@
   },
   "without": {
     "31e3ebe1": "This project has no interface: it is a protocol, its runner and command-line tools, with no page, style or component. The rule comes back with the first one"
+  },
+  "procedures": {
+    "a28141ee": {
+      "by": "text",
+      "why": "says where the rules stand"
+    }
   }
 }

@@ -4,10 +4,11 @@
   "parent": "B-020",
   "title": "Failing test first: night-run executes only the cases its plan names",
   "goal": "A night spends its time only on missing results",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "night-run executes exactly the cases its plan names; the others are `not-run` / `skipped-current`, as in `run --pending`; the report still validates for the ledger, and the ledger is only read. A test covers plan, runner and report together.",
-    "2026-12-23, done: test/night-join.test.ts runs plan, night-run, report and ledger through the real CLI; it failed before the change and passes after it. Also: a plan names at most maxCases cases, and a stage whose pack changed since the plan is skipped"
+    "2026-12-23, done: test/night-join.test.ts runs plan, night-run, report and ledger through the real CLI; it failed before the change and passes after it. Also: a plan names at most maxCases cases, and a stage whose pack changed since the plan is skipped",
+    "2026-12-30, read on main by a reader who did not build it, closed: test/night-join.test.ts:388 runs plan, night-run, report and ledger through the real command, run by this reader on 2026-12-30 at d5514925: green"
   ],
   "dependsOn": [
     "B-019-T01"
@@ -33,10 +34,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "1.5 h agent",
-    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-23",
-    "agentHours": 1.5
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
@@ -47,6 +48,10 @@
     {
       "pr": 261,
       "note": "recorded"
+    },
+    {
+      "pr": 281,
+      "note": "read on main"
     }
   ],
   "areas": [
