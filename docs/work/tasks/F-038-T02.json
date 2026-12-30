@@ -13,7 +13,9 @@
     "Owner 2026-12-21 in a 𖣂 NERV chat: \"BiRefNet ok\": background removal uses ZhengPeng7/BiRefNet (MIT, ungated) instead of briaai/RMBG-2.0; the pipeline config is swapped and the versions pinned (TRELLIS.2-4B revision, custom node commit, BiRefNet revision) after the 2026-12-22 night run, only with at least 40 GB free then. The download of the gated facebook/dinov3-vitl16-pretrain-lvd1689m still waits on the owner requesting access on Hugging Face and exporting HF_TOKEN in the install shell (never in a file or commit)",
     "Owner 2026-12-21 in a 𖣂 NERV chat: \"request to access model facebook/dinov3-convnext-base-pretrain-lvd1689m on huggingface.co has been accepted\". That is not the model TRELLIS.2-4B's pipeline.json loads (facebook/dinov3-vitl16-pretrain-lvd1689m, gated, manual approval). Open owner check: whether access to the vitl16 model is granted, and if not, request it on https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m. The install still runs only after the 2026-12-22 night run, with at least 40 GB free, and HF_TOKEN set only in the install shell",
     "Owner 2026-12-21 in a 𖣂 NERV chat: \"i have access\" (to facebook/dinov3-vitl16-pretrain-lvd1689m): the owner's access part is done. What remains is agent work after the 2026-12-22 night run: at least 40 GB free, BiRefNet in place of RMBG-2.0, pinned versions; at the download the agent stops and asks the owner to set HF_TOKEN in the install shell only (for example `! export HF_TOKEN=...` in the session), never in a file or commit",
-    "2026-12-22: still waiting: 27 GB free at 17:35 CET, under the 40 GB asked, and HF_TOKEN is the owner's to set at the download. The wait stood only in this text, so queues offered the step; F-038 now carries a hold. Lift it when both are met: at least 40 GB free, and the owner there to set HF_TOKEN"
+    "2026-12-22: still waiting: 27 GB free at 17:35 CET, under the 40 GB asked, and HF_TOKEN is the owner's to set at the download. The wait stood only in this text, so queues offered the step; F-038 now carries a hold. Lift it when both are met: at least 40 GB free, and the owner there to set HF_TOKEN",
+    "2026-12-30, on the disk of the Mac, no longer waiting for disk space: microsoft/TRELLIS.2-4B at revision af44b45f2e35a493886929c6d786e563ec68364d in ~/gauntlet-comfyui/models/TRELLIS.2-4B (MIT, 16,237,483,525 bytes) and ZhengPeng7/BiRefNet at revision ee8863f3d5a45cee9a24359528309b5b8b8ced06 in ~/gauntlet-comfyui/models/BiRefNet (MIT, 444,483,966 bytes). Weights and settings files only; every size checked, every sha256 or git hash the page gives checked. Nothing was installed, loaded or run. BiRefNet's own Python files were left out, because they are code that comes with the model: whoever installs the custom node checks whether it brings its own",
+    "Left before the first mesh: (1) the owner sets HF_TOKEN in the install shell, for facebook/dinov3-vitl16-pretrain-lvd1689m; (2) one more public file that pipeline.json names and no earlier note did: ckpts/ss_dec_conv3d_16l8_fp16 (148 MB and its small settings file) of microsoft/TRELLIS-image-large, MIT, seen at revision 25e0d31ffbebe4b5a97464dd851910efc3002d96, not downloaded because it was not on the approved list; (3) the custom node, pinned, and BiRefNet in place of RMBG-2.0 in the pipeline settings; (4) the run itself"
   ],
   "dependsOn": [
     "F-038-T01"
@@ -40,7 +42,7 @@
     "size": "small",
     "estimate": "0.5 h agent",
     "basis": "Re-estimated 2026-12-04 at agent speed: owner check became agent work. Not a measurement.",
-    "reviewed": "2026-12-21",
+    "reviewed": "2026-12-30",
     "agentHours": 0.5,
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5,
@@ -71,6 +73,10 @@
     {
       "pr": 254,
       "note": "the wait made readable (hold)"
+    },
+    {
+      "pr": 279,
+      "note": "recorded"
     }
   ],
   "areas": [

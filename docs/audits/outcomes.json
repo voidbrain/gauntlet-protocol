@@ -1,0 +1,30 @@
+{
+  "2026-12-28-periodic-audit.audit.json": {
+    "audit-2026-12-28-G1": {
+      "by": "fixed",
+      "ref": "#266",
+      "date": "2026-12-28"
+    },
+    "audit-2026-12-28-G2": {
+      "by": "fixed",
+      "ref": "#267",
+      "date": "2026-12-28"
+    },
+    "audit-2026-12-28-G3": {
+      "by": "step",
+      "ref": "F-095-T01",
+      "date": "2026-12-29"
+    },
+    "audit-2026-12-28-G4": {
+      "by": "fixed",
+      "ref": "#268",
+      "date": "2026-12-29"
+    },
+    "audit-2026-12-28-G5": {
+      "by": "nothing",
+      "why": "annotation only: command-line tests need a build first",
+      "date": "2026-12-29",
+      "confirmed": "Claude Opus, reading after the Sonnet agent that proposed it"
+    }
+  }
+}
