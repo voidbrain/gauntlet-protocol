@@ -4,7 +4,7 @@ Current work ledger, reviewed 23 December 2026 against main `c2f5608`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 13.25 h agent + 2 h owner across 19 open steps of 7 features and 2 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 11.25 h agent + 2 h owner across 18 open steps of 6 features and 2 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -354,47 +354,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-11-28 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="f-094"></a>[✨ F-094](#top)
-
-**Reconcile Harness 14.16.0**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-094-T01 — Reconcile Harness 14.14.0 to 14.16.0 and do the skills review that is due (Planned).
-
-| | |
-|---|---|
-| **Issue** | check:freshness on 2026-12-28: the project is on Harness 14.14.0, the template on 14.16.0; it lists the copied files to take over and AGENTS.md to reconcile by hand. The skills review is also past its interval (2026-11-24, limit 30 days). |
-| **Reproduce** | npm run check:freshness |
-| **Check** | check:freshness names no harness release and no review that is due; CI passes |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-094-t01"></a>F-094-T01 — Reconcile Harness 14.14.0 to 14.16.0 and do the skills review that is due | — | 0 h | 2 h | Planned | maintenance | PR #265 recorded |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-094.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-094-T01: PR #265 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-28 |
-| Verification | Pending |
-| Reviewed | 2026-12-28 |
 
 </details>
 

@@ -7,7 +7,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 3 | 4 |
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 4 | 4 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 4 | 7 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 22 | 4 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 2 | 2 |
@@ -2827,6 +2827,42 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 <summary>Next action, estimates and evidence</summary>
 
 **Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: the owner chose A on 2026-12-29 (noted in the record); the settings were read on GitHub on 2026-12-30. 2026-12-28: opened; first step F-095-T01. 2026-12-30: the owner chose A on 2026-12-29 ("b y", to the question whether main gets the settings of the sibling projects): a pull request and a passed `validate` check, also for admins; no forced push and no deletion. Set and read back on GitHub on 2026-12-30.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### F-094
+
+**Reconcile Harness 14.16.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Harness 18.0.1 is past 14.16.0, the skills review of 2026-12-29 is written, check:freshness names neither, main CI is green on 5e6a7d6.
+
+| | |
+|---|---|
+| **Issue** | check:freshness on 2026-12-28: the project is on Harness 14.14.0, the template on 14.16.0; it lists the copied files to take over and AGENTS.md to reconcile by hand. The skills review is also past its interval (2026-11-24, limit 30 days). |
+| **Reproduce** | npm run check:freshness |
+| **Check** | check:freshness names no harness release and no review that is due; CI passes |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Harness 18.0.1 is past 14.16.0, the skills review of 2026-12-29 is written, check:freshness names neither, main CI is green on 5e6a7d6. 2026-12-28: opened; first step F-094-T01.
 
 **Estimates:** No remaining effort.
 
