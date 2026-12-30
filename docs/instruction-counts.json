@@ -1,0 +1,32 @@
+{
+  "audit-baseline": {},
+  "bounded-tests": {},
+  "broad-claim": {
+    "docs/work/tasks/F-037-T04.json": 1,
+    "docs/work/tasks/F-037-T06.json": 1,
+    "docs/work/tasks/F-037-T07.json": 1,
+    "docs/work/tasks/F-038-T02.json": 1,
+    "docs/work/tasks/F-038-T05.json": 1,
+    "docs/work/tasks/F-038-T06.json": 1,
+    "docs/work/tasks/F-039-T05.json": 1,
+    "docs/work/tasks/F-039-T06.json": 1
+  },
+  "doc-length": {},
+  "doc-shipped-only": {},
+  "full-marker": {},
+  "impact-page": {},
+  "mock-named": {},
+  "mock-owner-check": {},
+  "one-run-per-head": {},
+  "outside-skill-command": {},
+  "own-folder-path": {},
+  "page-after-code": {
+    "docs/work/tasks/F-036-T09.json": 1
+  },
+  "planner-step": {},
+  "printed-token": {},
+  "record-links": {},
+  "record-size": {},
+  "skill-source": {},
+  "step-area": {}
+}
