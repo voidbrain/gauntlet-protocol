@@ -31,7 +31,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-022-t01"></a>B-022-T01 — Failing test first: a server process that cannot be read in time is asked again, not taken as changed | — | 0 h | 1 h | Implemented; verification pending | — | [B-022-T03](#b-022-t03) | runner-and-tools | PR #261 With F-093-T02: the night tests failed on it under load |
+| 🟢 Small | <a id="b-022-t01"></a>B-022-T01 — Failing test first: a server process that cannot be read in time is asked again, not taken as changed | — | 0 h | 1 h | Implemented; verification pending | — | [B-022-T03](#b-022-t03) | runner-and-tools | PR #261 With F-093-T02: the night tests failed on it under load; PR #272 opened by NERV from coding/b-022-t01-894fd5e0 |
 | 🟢 Small | <a id="b-022-t03"></a>B-022-T03 — The changelog of the next release says that readers need it for reports with serverUnread | — | 0 h | 0.25 h | Planned | [B-022-T01](#b-022-t01) | — | runner-and-tools | PR #262 recorded |
 | 🟡 Medium | **Total** | — | 0 h (0 of 3 steps recorded) | 1.25 h | 1 of 3 completed | | | | |
 
@@ -50,7 +50,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-022-T01: PR #261 With F-093-T02: the night tests failed on it under load · B-022-T02: PR #262 recorded; PR #280 built; PR #281 read on main · B-022-T03: PR #262 recorded. — |
+| PR / evidence | Steps: B-022-T01: PR #261 With F-093-T02: the night tests failed on it under load; PR #272 opened by NERV from coding/b-022-t01-894fd5e0 · B-022-T02: PR #262 recorded; PR #280 built; PR #281 read on main · B-022-T03: PR #262 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
