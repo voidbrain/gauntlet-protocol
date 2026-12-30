@@ -81,7 +81,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — Failing test first: a stage with wrong answers does not stop the night | — | 0 h | 1 h | Implemented; verification pending | runner-and-tools | PR #260 recorded; PR #261 recorded |
+| 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — Failing test first: a stage with wrong answers does not stop the night | — | 0 h | 1 h | Implemented; verification pending | runner-and-tools | PR #260 recorded; PR #261 recorded; PR #275 opened by NERV from coding/b-019-t01-c6022133 |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
 
 <details>
@@ -91,7 +91,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-019-T01: PR #260 recorded; PR #261 recorded. — |
+| PR / evidence | Steps: B-019-T01: PR #260 recorded; PR #261 recorded; PR #275 opened by NERV from coding/b-019-t01-c6022133. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
