@@ -4,7 +4,7 @@ Current work ledger, reviewed 23 December 2026 against main `c2f5608`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 18.25 h agent + 2.5 h owner across 26 open steps of 10 features and 5 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 18.25 h agent + 2.25 h owner across 25 open steps of 9 features and 5 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -95,6 +95,54 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
+### <a id="f-095"></a>[✨ F-095](#top)
+
+**Owner: the merge settings of main, as in the other projects**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
+
+💻 **→** Next: all steps closed; verify and close the record.
+
+| | |
+|---|---|
+| **Issue** | The repository settings of main differ from most of the sibling projects: GitHub shows no rule and no required check for it (audit of 2026-12-28, finding G3). So the check that must pass before a merge holds here by the working rules alone. Settings are the owner's to change. |
+| **Reproduce** | gh api repos/voidbrain/gauntlet-protocol/rules/branches/main gives an empty list |
+| **Check** | The owner has chosen, and the choice is noted here: - A, recommended: as in the sibling projects. A merge to main needs a pull request and a passed CI check, also for admins; main cannot be deleted or rewritten. The landing queue already works that way there. - B: leave it as it is; the working rules in AGENTS.md alone hold the check. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
+|---|---|---|---|---|---|:---:|---|
+| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-095-t01"></a>F-095-T01 — Owner: choose the merge settings of main | — | 0 h | Completed | PR #265 recorded; PR #278 closed |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-095.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-095-T01: PR #265 recorded; PR #278 closed. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
 ### <a id="b-020"></a>[🐞 B-020](#top)
 
 **A night run repeats cases the plan left out as already run**
@@ -180,47 +228,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-23 |
 | Verification | Pending |
 | Reviewed | 2026-12-23 |
-
-</details>
-
----
-
-### <a id="f-095"></a>[✨ F-095](#top)
-
-**Owner: the merge settings of main, as in the other projects**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.25 h owner | — | — | — | — | 🤔 |
-
-🧑 **→** Next: [🤔](work/records/F-095.md#check) F-095-T01 — Owner: choose the merge settings of main (Planned).
-
-| | |
-|---|---|
-| **Issue** | The repository settings of main differ from most of the sibling projects: GitHub shows no rule and no required check for it (audit of 2026-12-28, finding G3). So the check that must pass before a merge holds here by the working rules alone. Settings are the owner's to change. |
-| **Reproduce** | gh api repos/voidbrain/gauntlet-protocol/rules/branches/main gives an empty list |
-| **Check** | The owner has chosen, and the choice is noted here: - A, recommended: as in the sibling projects. A merge to main needs a pull request and a passed CI check, also for admins; main cannot be deleted or rewritten. The landing queue already works that way there. - B: leave it as it is; the working rules in AGENTS.md alone hold the check. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
-|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-095-t01"></a>F-095-T01 — Owner: choose the merge settings of main | — | 0 h | 0 h agent + 0.25 h owner | Planned | maintenance | [🤔](work/records/F-095.md#check) | PR #265 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h owner | 0 of 1 completed | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-095.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-095-T01: PR #265 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-28 |
-| Verification | Pending |
-| Reviewed | 2026-12-28 |
 
 </details>
 
