@@ -2743,7 +2743,7 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 |:---:|---|---|---|
 | 🔵 | ◻️ P3 | Closed | 🟢 Small |
 
-💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #260 and #261 merged on green CI: the guide has the tag form, the tools check and a pin that has it.
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #260 and #261 merged on green CI: the guide has the tag form, the tools check and a pin that has it. No test: the fault was in the words of a page, which no test reads.
 
 | | |
 |---|---|
@@ -2754,7 +2754,7 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #260 and #261 merged on green CI: the guide has the tag form, the tools check and a pin that has it. 2026-12-23: opened; first step B-021-T01.
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #260 and #261 merged on green CI: the guide has the tag form, the tools check and a pin that has it. No test: the fault was in the words of a page, which no test reads. 2026-12-23: opened; first step B-021-T01.
 
 **Estimates:** No remaining effort.
 
