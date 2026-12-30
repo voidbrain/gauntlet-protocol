@@ -41,12 +41,16 @@
     {
       "pr": 278,
       "note": "closed"
+    },
+    {
+      "pr": 282,
+      "note": "closed its record"
     }
   ],
   "areas": [
     "maintenance"
   ],
-  "ownerLink": "docs/work/records/F-095.md#check",
+  "ownerLink": "docs/archive/backlog-2026.md#f-095",
   "history": [
     {
       "date": "2026-12-30",
