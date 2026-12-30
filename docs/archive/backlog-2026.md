@@ -7,7 +7,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 1 | 3 |
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 3 | 4 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 4 | 7 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 22 | 4 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 2 | 2 |
@@ -2730,6 +2730,114 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 | Opened | 2026-12-23 |
 | Verification | Pending |
 | Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### B-021
+
+**The project pack guide names a tag form and a waiting feature that are out of date**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #260 and #261 merged on green CI: the guide has the tag form, the tools check and a pin that has it.
+
+| | |
+|---|---|
+| **Issue** | docs/guides/project-packs.md tells a project to tag `v0.1.0`, while NERV, the consumer, accepts only a tag naming the pack and its version (`grover-v1-1.3.0`, nerv:F-120-T11). It says `validate --tools` comes once F-033 lands; F-033 landed on 2026-12-14 and is in 0.12.0. Its example pins 0.11.1, which lacks it. On 2026-12-23 none of five project packs is checked with `--tools`. |
+| **Reproduce** | Read sections 1, 4 and 6 of the guide. |
+| **Check** | The guide shows the `<pack id>-<pack version>` tag, gives `--tools` as available from 0.12.0 with how to make the snapshot, and its pin example is a release that has it. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #260 and #261 merged on green CI: the guide has the tag form, the tools check and a pin that has it. 2026-12-23: opened; first step B-021-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### F-092
+
+**Agents read one section of PROTOCOL.md, not the whole page**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #260 and #261 merged on green CI: PROTOCOL.md opens with its sections and the area note says to read the one concerned.
+
+| | |
+|---|---|
+| **Issue** | docs/PROTOCOL.md is 58,000 characters, about 14,500 tokens: five times what AGENTS.md costs, and 49 commits touched it between 2026-11-22 and 2026-12-23. It has 26 headings but no list of them, and no rule says to read only the section a change needs. |
+| **Reproduce** | wc -c docs/PROTOCOL.md; docs/agents/areas.md names no way to read it. |
+| **Check** | The page opens with a list of its sections; the Protocol area note says to read the list and the section concerned. No contract text is removed and every anchor stays valid. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #260 and #261 merged on green CI: PROTOCOL.md opens with its sections and the area note says to read the one concerned. 2026-12-23: opened; first step F-092-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### F-095
+
+**Owner: the merge settings of main, as in the other projects**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: the owner chose A on 2026-12-29 (noted in the record); the settings were read on GitHub on 2026-12-30.
+
+| | |
+|---|---|
+| **Issue** | The repository settings of main differ from most of the sibling projects: GitHub shows no rule and no required check for it (audit of 2026-12-28, finding G3). So the check that must pass before a merge holds here by the working rules alone. Settings are the owner's to change. |
+| **Reproduce** | gh api repos/voidbrain/gauntlet-protocol/rules/branches/main gives an empty list |
+| **Check** | The owner has chosen, and the choice is noted here: - A, recommended: as in the sibling projects. A merge to main needs a pull request and a passed CI check, also for admins; main cannot be deleted or rewritten. The landing queue already works that way there. - B: leave it as it is; the working rules in AGENTS.md alone hold the check. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: the owner chose A on 2026-12-29 (noted in the record); the settings were read on GitHub on 2026-12-30. 2026-12-28: opened; first step F-095-T01. 2026-12-30: the owner chose A on 2026-12-29 ("b y", to the question whether main gets the settings of the sibling projects): a pull request and a passed `validate` check, also for admins; no forced push and no deletion. Set and read back on GitHub on 2026-12-30.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
 
 </details>
 
