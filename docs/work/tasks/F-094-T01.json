@@ -4,9 +4,10 @@
   "parent": "F-094",
   "title": "Reconcile Harness 14.14.0 to 14.16.0 and do the skills review that is due",
   "goal": "Reconcile Harness 14.14.0 to 14.16.0 and do the skills review that is due",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
-    "check:freshness names no harness release and no review that is due; CI passes"
+    "check:freshness names no harness release and no review that is due; CI passes",
+    "2026-12-30, read on main by a reader who did not build it, closed: later work did both. .harness.json is at 18.0.1, past 14.16.0, and docs/reviews/skills/2026-12-29.md is the skills review; check:freshness, run by this reader on 5e6a7d6, names no Harness release and no review; the last pull requests landed with every check green"
   ],
   "dependsOn": [],
   "resources": [
@@ -30,10 +31,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h agent",
-    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-28",
-    "agentHours": 2
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement. Closed 2026-12-30. No actual: no job time was recorded for it.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0
   },
   "category": "docs",
   "prs": [
