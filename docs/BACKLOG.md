@@ -4,7 +4,7 @@ Current work ledger, reviewed 23 December 2026 against main `c2f5608`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 18.25 h agent + 2.25 h owner across 25 open steps of 9 features and 5 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 13.25 h agent + 2.25 h owner across 20 open steps of 8 features and 2 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -17,7 +17,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟡 Medium | 1.75 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔺 P1 | 🟡 Medium | 1.25 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: B-022-T01 — Failing test first: a server process that cannot be read in time is asked again, not taken as changed (Implemented; verification pending).
 
@@ -31,10 +31,17 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-022-t01"></a>B-022-T01 — Failing test first: a server process that cannot be read in time is asked again, not taken as changed | — | 0 h | 1 h | Implemented; verification pending | — | [B-022-T02](#b-022-t02), [B-022-T03](#b-022-t03) | runner-and-tools | PR #261 With F-093-T02: the night tests failed on it under load |
-| 🟢 Small | <a id="b-022-t02"></a>B-022-T02 — Failing test first: a resumed run keeps that the model server was not known | — | 0 h | 0.5 h | Implemented; verification pending | [B-022-T01](#b-022-t01) | — | runner-and-tools | PR #262 recorded; PR #280 built |
+| 🟢 Small | <a id="b-022-t01"></a>B-022-T01 — Failing test first: a server process that cannot be read in time is asked again, not taken as changed | — | 0 h | 1 h | Implemented; verification pending | — | [B-022-T03](#b-022-t03) | runner-and-tools | PR #261 With F-093-T02: the night tests failed on it under load |
 | 🟢 Small | <a id="b-022-t03"></a>B-022-T03 — The changelog of the next release says that readers need it for reports with serverUnread | — | 0 h | 0.25 h | Planned | [B-022-T01](#b-022-t01) | — | runner-and-tools | PR #262 recorded |
-| 🟡 Medium | **Total** | — | 0 h (0 of 3 steps recorded) | 1.75 h | 0 of 3 completed | | | | |
+| 🟡 Medium | **Total** | — | 0 h (0 of 3 steps recorded) | 1.25 h | 1 of 3 completed | | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-022-t02"></a>B-022-T02 — Failing test first: a resumed run keeps that the model server was not known | — | 0 h | Completed | PR #262 recorded; PR #280 built; PR #281 read on main |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -43,7 +50,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-022-T01: PR #261 With F-093-T02: the night tests failed on it under load · B-022-T02: PR #262 recorded; PR #280 built · B-022-T03: PR #262 recorded. — |
+| PR / evidence | Steps: B-022-T01: PR #261 With F-093-T02: the night tests failed on it under load · B-022-T02: PR #262 recorded; PR #280 built; PR #281 read on main · B-022-T03: PR #262 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
@@ -60,7 +67,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 1 h | — | [B-020-T01](#b-020-t01) | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: B-019-T01 — Failing test first: a stage with wrong answers does not stop the night (Implemented; verification pending).
 
@@ -72,10 +79,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — Failing test first: a stage with wrong answers does not stop the night | — | 0 h | 1 h | Implemented; verification pending | — | [B-020-T01](#b-020-t01) | runner-and-tools | PR #260 recorded; PR #261 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — Failing test first: a stage with wrong answers does not stop the night | — | 0 h | 1 h | Implemented; verification pending | runner-and-tools | PR #260 recorded; PR #261 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -143,96 +150,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
-### <a id="b-020"></a>[🐞 B-020](#top)
-
-**A night run repeats cases the plan left out as already run**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 1.5 h | [B-019-T01](#b-019-t01) | — | 🤖 | — | — |
-
-💻 **→** Next: B-020-T01 — Failing test first: night-run executes only the cases its plan names (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | night-plan picks and times only the cases the ledger lacks, but night-run starts `gauntlet run` without `--pending`, so the whole pack runs again. The plan for 2026-12-22 had 8 and 12 pending cad-3d cases for two models; the run would have done 18 each, 36 instead of 20. The time estimate is short by the same amount, so the end-time guard is wrong too. |
-| **Reproduce** | Compare `pendingCases` and `estimate.cases` of a stage in a night plan with the arguments bin/gauntlet.mjs gives its child in night-run: no `--pending` and no `--ledger`. |
-| **Check** | night-run executes exactly the cases its plan names; the others are `not-run` / `skipped-current`, as in `run --pending`; the report still validates for the ledger, and the ledger is only read. A test covers plan, runner and report together. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-020-t01"></a>B-020-T01 — Failing test first: night-run executes only the cases its plan names | — | 0 h | 1.5 h | Implemented; verification pending | [B-019-T01](#b-019-t01) | — | runner-and-tools | PR #260 recorded; PR #261 recorded |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-020.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-020-T01: PR #260 recorded; PR #261 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-23 |
-| Verification | Pending |
-| Reviewed | 2026-12-23 |
-
-</details>
-
----
-
-### <a id="f-093"></a>[✨ F-093](#top)
-
-**One timed-out case no longer costs the rest of a pack**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-093-T02 — Failing test first: a run goes on after a timed-out or cut-off reply (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | When one model case ends in an error (time limit, cut-off reply), every later model case of that run is not run, because the tokens it used are unknown (B-007-T03, kept as intended on 2026-12-06). On 2026-11-27 this lost 9 cad-3d cases after one cut-off reply and, in two more packs, 5 cases each after a slow first case (the time limits were raised since). B-007 named the alternative and left it to the owner: count the failed case at the most it could have used and go on. |
-| **Reproduce** | docs/PROTOCOL.md, "Inputs and execution": `Prior model execution has unverified consumption`; src/index.ts, `known = false`. |
-| **Check** | The owner's choice is recorded. If it is to go on: the failed case is charged its full reserved reply, the token ceiling still holds, a changed model or runtime still stops the run, and the report stays incomplete with unknown usage, so it can qualify nothing. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
-|---|---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="f-093-t02"></a>F-093-T02 — Failing test first: a run goes on after a timed-out or cut-off reply | — | 0 h | 2 h | Implemented; verification pending | runner-and-tools | 🤖 | PR #261 recorded |
-| 🟡 Medium | **Total** | 0 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 2 h | 1 of 2 completed | | | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-093-t01"></a>F-093-T01 — Owner: choose whether a run goes on after one timed-out case | 0 h | 0 h | Completed | PR #260 recorded |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-093.md) · [Notes](work/notes/F-093/)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-093-T01: PR #260 recorded · F-093-T02: PR #261 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-23 |
-| Verification | Pending |
-| Reviewed | 2026-12-23 |
-
-</details>
-
----
-
 ### <a id="b-021"></a>[🐞 B-021](#top)
 
 **The project pack guide names a tag form and a waiting feature that are out of date**
@@ -277,88 +194,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-23 |
 | Verification | Pending |
 | Reviewed | 2026-12-23 |
-
-</details>
-
----
-
-### <a id="b-023"></a>[🐞 B-023](#top)
-
-**An image file is read whole before its size limit is checked**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-023-T01 — Failing test first, then look at the image's size before reading it (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | imageMessages (src/runtimes.ts) reads the whole file into memory and hashes it, and only then checks the limit of 512 KiB. The result is right, an error and no model call, but a very large file named by a pack takes the memory of its size first. Until F-091-T01 (PR #264) only this package's own pictures could be named; after it a project's pack names its own files, so the case becomes possible. |
-| **Reproduce** | Probe of the audit of 2026-12-28 (finding G1) on df6fd0ec (PR #264): an empty-content file of 1.5 GB named as a pack's image gives Image hash mismatch after 0.8 s and 1.5 GB of memory. The order is the same on 5c646a3. |
-| **Check** | A file above 512 KiB is refused from its size, before it is read, with the reason Image is not a bounded PNG; a failing test first; the other refusals keep their reasons |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-023-t01"></a>B-023-T01 — Failing test first, then look at the image's size before reading it | — | 0 h | 0.5 h | Implemented; verification pending | runner-and-tools | PR #265 recorded; PR #266 opened by NERV from coding/b-023-t01-1591d072 |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-023.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-023-T01: PR #265 recorded; PR #266 opened by NERV from coding/b-023-t01-1591d072. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-28 |
-| Verification | Pending |
-| Reviewed | 2026-12-28 |
-
-</details>
-
----
-
-### <a id="b-024"></a>[🐞 B-024](#top)
-
-**Reading an Ollama model page takes time that grows with the square of its links**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-024-T01 — Failing test first, then compare the tags in one pass or read a bounded number of them (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | parseOllamaModelHtml (src/scout.ts) compares every tag with every other tag to leave out builds of the same model. The comment above ollamaTagSizes says that a hostile page stays linear (B-011), and that is true of the link pass, not of this comparison. A real page has some tens of tags; only a broken or hostile answer within the 2 MiB limit is slow, and the time limit of a request does not cover it. |
-| **Reproduce** | Probe of the audit of 2026-12-28 (finding G2) on 5c646a3: pages with 2,000, 10,000 and 40,000 different tags (0.07, 0.36 and 1.5 MB) take 0.03, 0.6 and 8.9 s. |
-| **Check** | A page of 2 MiB is read within 0.5 s and gives the same tags as before on the fixture page; a failing test first |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-024-t01"></a>B-024-T01 — Failing test first, then compare the tags in one pass or read a bounded number of them | — | 0 h | 0.5 h | Implemented; verification pending | runner-and-tools | PR #265 recorded; PR #267 opened by NERV from coding/b-024-t01-41083eb3 |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-024.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-024-T01: PR #265 recorded; PR #267 opened by NERV from coding/b-024-t01-41083eb3. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-28 |
-| Verification | Pending |
-| Reviewed | 2026-12-28 |
 
 </details>
 
@@ -584,10 +419,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-037-t03"></a>F-037-T03 — Night run of the drone-part cases on local models | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | — | [F-037-T04](#f-037-t04), [F-037-T06](#f-037-t06) | packs | PR #139 plan; PR #197 drone-part run on four local models; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #231 owner answers 2026-12-21; PR #247 closing sweep 2026-12-22 |
+| 🟢 Small | <a id="f-037-t07"></a>F-037-T07 — Full-pack night run of the cad-3d pack on local models, for the ledger | 1 h | 0 h | 1 h | Planned | [F-039-T05](#f-039-t05) | [F-037-T03](#f-037-t03) | packs | PR #231 recorded from the owner's answer; PR #247 closing sweep 2026-12-22; PR #254 after F-039-T05; planned until Docker is up |
+| 🟢 Small | <a id="f-037-t03"></a>F-037-T03 — Night run of the drone-part cases on local models | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | [F-037-T07](#f-037-t07) | [F-037-T04](#f-037-t04), [F-037-T06](#f-037-t06) | packs | PR #139 plan; PR #197 drone-part run on four local models; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #231 owner answers 2026-12-21; PR #247 closing sweep 2026-12-22; PR #281 read on main |
 | 🟢 Small | <a id="f-037-t04"></a>F-037-T04 — Owner print check of the two best generated parts | — | 0 h | 0.5 h owner | Planned | [F-037-T03](#f-037-t03) | — | packs | PR #139 plan; PR #198 swap assumption |
 | 🟢 Small | <a id="f-037-t06"></a>F-037-T06 — Evaluate whether the owner's printed AOS 5 STLs are useful as references for the drone-part cases | — | 0 h | 0.5 h | Planned | [F-037-T03](#f-037-t03) | — | packs | PR #198 recorded; PR #208 queue GBP: still blocked; PR #222 recorded |
-| 🟢 Small | <a id="f-037-t07"></a>F-037-T07 — Full-pack night run of the cad-3d pack on local models, for the ledger | 1 h | 0 h | 1 h | Planned | [F-039-T05](#f-039-t05) | — | packs | PR #231 recorded from the owner's answer; PR #247 closing sweep 2026-12-22; PR #254 after F-039-T05; planned until Docker is up |
 | 🟡 Medium | **Total** | 4.25 h (4 of 7 steps) | 0 h (0 of 7 steps recorded) | 2.25 h agent + 0.5 h owner | 3 of 7 completed | | | | |
 
 <details><summary>Done steps (3)</summary>
@@ -607,7 +442,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-037-T01: PR #139 plan; PR #148 cad-3d drone-part design · F-037-T02: PR #139 plan; PR #148 cad-3d v1.1 drone cases and geometric grader · F-037-T03: PR #139 plan; PR #197 drone-part run on four local models; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #231 owner answers 2026-12-21; PR #247 closing sweep 2026-12-22 · F-037-T04: PR #139 plan; PR #198 swap assumption · F-037-T05: PR #197 opened by the F-037-T03 run; PR #202 implemented; awaiting CI; PR #221 closing sweep 2026-12-16 · F-037-T06: PR #198 recorded; PR #208 queue GBP: still blocked; PR #222 recorded · F-037-T07: PR #231 recorded from the owner's answer; PR #247 closing sweep 2026-12-22; PR #254 after F-039-T05; planned until Docker is up. — |
+| PR / evidence | Steps: F-037-T01: PR #139 plan; PR #148 cad-3d drone-part design · F-037-T02: PR #139 plan; PR #148 cad-3d v1.1 drone cases and geometric grader · F-037-T03: PR #139 plan; PR #197 drone-part run on four local models; PR #221 closing sweep 2026-12-16; PR #226 closing sweep 2026-12-21; PR #231 owner answers 2026-12-21; PR #247 closing sweep 2026-12-22; PR #281 read on main · F-037-T04: PR #139 plan; PR #198 swap assumption · F-037-T05: PR #197 opened by the F-037-T03 run; PR #202 implemented; awaiting CI; PR #221 closing sweep 2026-12-16 · F-037-T06: PR #198 recorded; PR #208 queue GBP: still blocked; PR #222 recorded · F-037-T07: PR #231 recorded from the owner's answer; PR #247 closing sweep 2026-12-22; PR #254 after F-039-T05; planned until Docker is up. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-28 |

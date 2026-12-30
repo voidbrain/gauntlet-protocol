@@ -7,6 +7,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 1 | 3 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 4 | 7 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 22 | 4 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 2 | 2 |
@@ -2582,6 +2583,153 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 | Opened | 2026-12-22 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+<a id="archive-week-2026-12-28"></a>
+## Closed 2026-12-30
+
+### B-020
+
+**A night run repeats cases the plan left out as already run**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. Test: test/night-join.test.ts. B-020-T01: test/night-join.test.ts:388 runs plan, night-run, report and ledger through the real command, run by this reader on 2026-12-30 at d5514925: green.
+
+| | |
+|---|---|
+| **Issue** | night-plan picks and times only the cases the ledger lacks, but night-run starts `gauntlet run` without `--pending`, so the whole pack runs again. The plan for 2026-12-22 had 8 and 12 pending cad-3d cases for two models; the run would have done 18 each, 36 instead of 20. The time estimate is short by the same amount, so the end-time guard is wrong too. |
+| **Reproduce** | Compare `pendingCases` and `estimate.cases` of a stage in a night plan with the arguments bin/gauntlet.mjs gives its child in night-run: no `--pending` and no `--ledger`. |
+| **Check** | night-run executes exactly the cases its plan names; the others are `not-run` / `skipped-current`, as in `run --pending`; the report still validates for the ledger, and the ledger is only read. A test covers plan, runner and report together. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: test/night-join.test.ts. B-020-T01: test/night-join.test.ts:388 runs plan, night-run, report and ledger through the real command, run by this reader on 2026-12-30 at d5514925: green. 2026-12-23: opened; first step B-020-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### B-023
+
+**An image file is read whole before its size limit is checked**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. Test: test/vision-cases.test.ts. B-023-T01: test/vision-cases.test.ts:283 (refused from its size, before it is read or hashed) and :304 (the reason), green in main run 52661806440 (d5514925).
+
+| | |
+|---|---|
+| **Issue** | imageMessages (src/runtimes.ts) reads the whole file into memory and hashes it, and only then checks the limit of 512 KiB. The result is right, an error and no model call, but a very large file named by a pack takes the memory of its size first. Until F-091-T01 (PR #264) only this package's own pictures could be named; after it a project's pack names its own files, so the case becomes possible. |
+| **Reproduce** | Probe of the audit of 2026-12-28 (finding G1) on df6fd0ec (PR #264): an empty-content file of 1.5 GB named as a pack's image gives Image hash mismatch after 0.8 s and 1.5 GB of memory. The order is the same on 5c646a3. |
+| **Check** | A file above 512 KiB is refused from its size, before it is read, with the reason Image is not a bounded PNG; a failing test first; the other refusals keep their reasons |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: test/vision-cases.test.ts. B-023-T01: test/vision-cases.test.ts:283 (refused from its size, before it is read or hashed) and :304 (the reason), green in main run 52661806440 (d5514925). 2026-12-28: opened; first step B-023-T01. 2026-12-28: B-023-T01 implemented on the job branch coding/job-b-023-t01-1591d072: imageMessages looks at the file's size first and refuses one above 512 KiB as Image is not a bounded PNG before reading or hashing it; test first in its own commit. 0 h remain. Review of #266 the same day: the test's file cannot be read, so it also fails when the file is read before its size is looked at.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### B-024
+
+**Reading an Ollama model page takes time that grows with the square of its links**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. Test: test/scout.test.ts. B-024-T01: test/scout.test.ts:1113 (a page of 2 MiB within 0.5 s), green in main run 52661806440 (d5514925).
+
+| | |
+|---|---|
+| **Issue** | parseOllamaModelHtml (src/scout.ts) compares every tag with every other tag to leave out builds of the same model. The comment above ollamaTagSizes says that a hostile page stays linear (B-011), and that is true of the link pass, not of this comparison. A real page has some tens of tags; only a broken or hostile answer within the 2 MiB limit is slow, and the time limit of a request does not cover it. |
+| **Reproduce** | Probe of the audit of 2026-12-28 (finding G2) on 5c646a3: pages with 2,000, 10,000 and 40,000 different tags (0.07, 0.36 and 1.5 MB) take 0.03, 0.6 and 8.9 s. |
+| **Check** | A page of 2 MiB is read within 0.5 s and gives the same tags as before on the fixture page; a failing test first |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: test/scout.test.ts. B-024-T01: test/scout.test.ts:1113 (a page of 2 MiB within 0.5 s), green in main run 52661806440 (d5514925). 2026-12-28: opened; first step B-024-T01. 2026-12-28: B-024-T01 implemented on branch coding/b-024-t01-41083eb3: a failing test first (40,000 tags in 2 MiB took 10 s), then parseOllamaModelHtml checks each tag's dash prefixes against a map and counts sizes once, so the same page reads in about 0.1 s with the same tags. 0 h remain. Nothing is left to check.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### F-093
+
+**One timed-out case no longer costs the rest of a pack**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. F-093-T02: test/token-totals.test.ts:245-420 and test/night-join.test.ts:516-604, run by this reader on 2026-12-30 at d5514925: green; docs/PROTOCOL.md:50 states the rule and names the owner's decision of 2026-12-23.
+
+| | |
+|---|---|
+| **Issue** | When one model case ends in an error (time limit, cut-off reply), every later model case of that run is not run, because the tokens it used are unknown (B-007-T03, kept as intended on 2026-12-06). On 2026-11-27 this lost 9 cad-3d cases after one cut-off reply and, in two more packs, 5 cases each after a slow first case (the time limits were raised since). B-007 named the alternative and left it to the owner: count the failed case at the most it could have used and go on. |
+| **Reproduce** | docs/PROTOCOL.md, "Inputs and execution": `Prior model execution has unverified consumption`; src/index.ts, `known = false`. |
+| **Check** | The owner's choice is recorded. If it is to go on: the failed case is charged its full reserved reply, the token ceiling still holds, a changed model or runtime still stops the run, and the report stays incomplete with unknown usage, so it can qualify nothing. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. F-093-T02: test/token-totals.test.ts:245-420 and test/night-join.test.ts:516-604, run by this reader on 2026-12-30 at d5514925: green; docs/PROTOCOL.md:50 states the rule and names the owner's decision of 2026-12-23. 2026-12-23: opened; first step F-093-T01. 2026-12-23: Owner decision, 2026-12-23, in chat, passed on by the coordinator, quoting the recommendation: "I recommend going on with the rest. ok". That is B: after one timed-out case the run goes on, the case counts as failed at its full reserved reply, the token ceiling holds and the incomplete report cannot qualify a model. It replaces the B-007-T03 decision of 2026-12-06 (keep the cascade) for direct model calls. As the option said, cases run by an adapter keep the old rule until their adapter proves the same limit, so the cad-3d pack, which runs through one, gains nothing yet.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
 
 </details>
 
