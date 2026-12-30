@@ -4,7 +4,7 @@
   "parent": "F-095",
   "title": "Owner: choose the merge settings of main",
   "goal": "Owner: choose the merge settings of main",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "The owner has chosen: the same settings as the sibling projects, or none, with the choice noted here"
   ],
@@ -29,7 +29,7 @@
     "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
     "reviewed": "2026-12-28",
     "agentHours": 0,
-    "ownerHours": 0.25,
+    "ownerHours": 0,
     "ownerKind": "decision"
   },
   "category": "owner-check",
@@ -42,5 +42,11 @@
   "areas": [
     "maintenance"
   ],
-  "ownerLink": "docs/work/records/F-095.md#check"
+  "ownerLink": "docs/work/records/F-095.md#check",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "text": "Closed. The owner on 2026-12-29 to question B, whether main here gets the same protection as the sibling projects: \"b y\". Read on GitHub on 2026-12-30: validate is required before a merge into main, for administrators too, and a forced push is refused."
+    }
+  ]
 }
