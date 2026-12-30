@@ -1,6 +1,7 @@
 name: CI
 on:
   pull_request:
+    branches: [main]
   push:
     branches: [main]
 permissions:
@@ -28,6 +29,16 @@ jobs:
         run: |
           git show origin/main:tools/verification.mjs > "$RUNNER_TEMP/verification.mjs"
           node "$RUNNER_TEMP/verification.mjs" --github-output
+
+      # Harness F-165-T01: main skips the heavy steps when its pull request or train passed this very tree in full.
+      - name: Did this tree already pass?
+        id: tree
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }} # reads this repository's runs; without an answer every step runs
+        # the copy main had before this merge, so a change to the tool never decides to skip its own tests
+        run: git show HEAD^1:tools/passed-tree.mjs > "$RUNNER_TEMP/passed-tree.mjs" && node "$RUNNER_TEMP/passed-tree.mjs"
 
       - run: npm ci --ignore-scripts --no-audit --no-fund
       # Known vulnerabilities in production dependencies: warn by default, `audit.dependencies` in .harness.json (F-106).
@@ -73,10 +84,10 @@ jobs:
         # the index check, the checks below and the packaged CLI read dist/
         run: npm run build && npm run check:index
       - name: Type check
-        if: steps.plan.outputs.records_only != 'true'
+        if: steps.plan.outputs.records_only != 'true' && steps.tree.outputs.tree_passed != 'true'
         run: npm run typecheck
       - name: Tests, with coverage
-        if: steps.plan.outputs.records_only != 'true'
+        if: steps.plan.outputs.records_only != 'true' && steps.tree.outputs.tree_passed != 'true'
         run: npm run test:coverage
       - name: Upload coverage summary (baseline source, F-027-T03)
         if: always()
@@ -86,12 +97,8 @@ jobs:
           path: coverage/coverage-summary.json
           if-no-files-found: ignore
       - name: Code coverage table (F-027)
-        if: steps.plan.outputs.records_only != 'true'
+        if: steps.plan.outputs.records_only != 'true' && steps.tree.outputs.tree_passed != 'true'
         run: node tools/coverage-table.mjs --check --github
-      - name: main and the published versions are protected
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: npm run check:switches
       - name: Harness and record checks
         env:
           HARNESS_HOME: ${{ runner.temp }}/project-harness
@@ -121,3 +128,20 @@ jobs:
           node bin/gauntlet.mjs validate --pack=examples/smoke-v1.json --profile=examples/profiles/gemma4-12b.json
           node bin/gauntlet.mjs plan --pack=examples/smoke-v1.json --profile=examples/profiles/gemma4-12b.json --limits=examples/limits-day.json
           npm pack --ignore-scripts --pack-destination /tmp
+
+  # A job of its own, as in the harness (F-173-T32): it reads this repository's settings on GitHub, not the code, so every
+  # other check can be green before the owner has set them. Never `continue-on-error`: check:rules refuses it.
+  switches:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: The switches outside this repository that its rules rest on are on (F-173)
+        env:
+          GH_TOKEN: ${{ github.token }} # reads this repository's branch protection
+        run: npm run check:switches

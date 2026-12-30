@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "18.0.1",
+  "version": "18.3.0",
   "stacks": [
     "core"
   ],
@@ -95,7 +95,15 @@
     "tools/check-switches.mjs": "core/tools/check-switches.mjs",
     "tools/shell-words.mjs": "core/tools/shell-words.mjs",
     "tools/procedures.mjs": "core/tools/procedures.mjs",
-    "tools/heavy.mjs": "core/tools/heavy.mjs"
+    "tools/heavy.mjs": "core/tools/heavy.mjs",
+    "tools/due.mjs": "core/tools/due.mjs",
+    ".github/dependabot.yml": "core/.github/dependabot.yml",
+    "tools/own-notes.mjs": "core/tools/own-notes.mjs",
+    "tools/landing-service.mjs": "core/tools/landing-service.mjs",
+    "tools/check-instructions.mjs": "core/tools/check-instructions.mjs",
+    "tools/instruction-pages.mjs": "core/tools/instruction-pages.mjs",
+    "tools/instruction-records.mjs": "core/tools/instruction-records.mjs",
+    "tools/behaviour-fixtures.mjs": "core/tools/behaviour-fixtures.mjs"
   },
   "forked": {},
   "freshness": {
@@ -180,7 +188,8 @@
     "docs/backlog/human-action.md": "core/docs/backlog/human-action.md",
     "docs/backlog/ledger-header.md": "core/docs/backlog/ledger-header.md",
     "docs/backlog/step-fields.md": "core/docs/backlog/step-fields.md",
-    "docs/backlog/records-json.md": "core/docs/backlog/records-json.md"
+    "docs/backlog/records-json.md": "core/docs/backlog/records-json.md",
+    ".github/workflows/ci.yml": "core/.github/workflows/ci.yml"
   },
   "ciStatus": {
     "workflow": "CI",
