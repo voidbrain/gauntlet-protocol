@@ -4,9 +4,10 @@
   "parent": "F-040",
   "title": "Owner: pick which scout proposals get a profile and a night run",
   "goal": "The owner decides from the agent's recorded proposal list",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
-    "The owner reads the proposal list F-040-T03 recorded in F-040 and replies which candidates, if any, get a profile and a night run (or none); the agent records the answer in F-040"
+    "The owner reads the proposal list F-040-T03 recorded in F-040 and replies which candidates, if any, get a profile and a night run (or none); the agent records the answer in F-040",
+    "2026-12-30, answered by the owner in chat. First \"30. what about?\"; then, to \"Are 24, 30 and 37 fine as I suggest?\", \"yes\" (question 30 of https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md: \"Shall we test none of the models found on 21 December?\"). None gets a profile or a night run; the list is closed."
   ],
   "dependsOn": [
     "F-040-T03"
@@ -28,9 +29,9 @@
     "size": "small",
     "estimate": "0.25 h owner",
     "basis": "Split 2026-12-21 from F-040-T03 (owner-step triage): only the choice is the owner's. Not a measurement.",
-    "reviewed": "2026-12-21",
+    "reviewed": "2026-12-30",
     "agentHours": 0,
-    "ownerHours": 0.25,
+    "ownerHours": 0,
     "ownerKind": "decision"
   },
   "category": "owner-check",
@@ -42,6 +43,10 @@
     {
       "pr": 229,
       "note": "ownerLink to the proposal list"
+    },
+    {
+      "pr": 283,
+      "note": "the owner's answers of 2026-12-30"
     }
   ],
   "areas": [
