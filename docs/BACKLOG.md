@@ -232,7 +232,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-091-t01"></a>F-091-T01 — Failing test first: a pack outside the repository reads images from its own folder | 2 h | 0 h | 0.25 h | Implemented; verification pending | — | [F-091-T02](#f-091-t02) | runner-and-tools | 🤖 | PR #260 recorded; PR #264 implemented |
+| 🟢 Small | <a id="f-091-t01"></a>F-091-T01 — Failing test first: a pack outside the repository reads images from its own folder | 2 h | 0 h | 0.25 h | Implemented; verification pending | — | [F-091-T02](#f-091-t02) | runner-and-tools | 🤖 | PR #260 recorded; PR #264 implemented; PR #276 opened by NERV from coding/f-091-t01-e56d4a8d |
 | 🟢 Small | <a id="f-091-t02"></a>F-091-T02 — Owner: review docs/decisions/vision-pack.md | — | 0 h | 0 h agent + 0.25 h owner | Planned | [F-091-T01](#f-091-t01) | — | runner-and-tools | ⏳ 🤔 | PR #264 recorded |
 | 🟢 Small | **Total** | 2 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.25 h agent + 0.25 h owner | 0 of 2 completed | | | | | |
 
@@ -243,7 +243,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-091-T01: PR #260 recorded; PR #264 implemented · F-091-T02: PR #264 recorded. — |
+| PR / evidence | Steps: F-091-T01: PR #260 recorded; PR #264 implemented; PR #276 opened by NERV from coding/f-091-t01-e56d4a8d · F-091-T02: PR #264 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
