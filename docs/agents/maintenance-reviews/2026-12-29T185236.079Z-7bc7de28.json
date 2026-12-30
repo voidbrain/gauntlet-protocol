@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-29T18:52:36.079Z",
+  "inputs": {
+    "AGENTS.md": "bcf0eed6202d989ececbbbe38afb18c8de0bccbbdf61715ceacb485a73140586"
+  },
+  "measurements": {
+    "samples": 12,
+    "latestAt": "2026-12-29T15:15:35.265Z",
+    "operations": {
+      "adoption": {
+        "samples": 0,
+        "durationMs": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "conflicts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        }
+      },
+      "reconciliation": {
+        "samples": 12,
+        "durationMs": {
+          "observed": 12,
+          "missing": 0,
+          "median": 53240
+        },
+        "conflicts": {
+          "observed": 3,
+          "missing": 9,
+          "median": 0
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 12,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 12,
+          "median": null
+        }
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "kind": "tool",
+      "disposition": "implemented",
+      "target": ".harness.json",
+      "evidence": "Harness 17.0.0 (project-harness F-173): what a session reads has a limit, area pages have answers, and a looser check is refused"
+    }
+  ]
+}

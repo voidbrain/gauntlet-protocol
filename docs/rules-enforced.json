@@ -25,9 +25,76 @@
       "by": "check",
       "check": "check:index",
       "proof": "test/pack-list.test.ts"
+    },
+    "c63a033c": {
+      "rule": "Before any UI change (templates, styles, user-facing text) read the style guide ",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request; this project has no components a check could read"
+    },
+    "bd84b4af": {
+      "rule": "Use strict TypeScript and `unknown` at input boundaries.",
+      "by": "check",
+      "check": "typecheck",
+      "proof": "test/protocol.test.ts"
+    },
+    "18a1a355": {
+      "rule": "Reports preserve failed, error and not-run states.",
+      "by": "check",
+      "check": "test/protocol.test.ts",
+      "proof": "test/protocol.test.ts"
+    },
+    "5ff8fc50": {
+      "rule": "Unknown usage never means zero.",
+      "by": "check",
+      "check": "test/protocol.test.ts",
+      "proof": "test/protocol.test.ts"
+    },
+    "75c345e9": {
+      "rule": "System fixtures cannot qualify model judgment.",
+      "by": "check",
+      "check": "test/ledger.test.ts",
+      "proof": "test/ledger.test.ts"
+    },
+    "4407c458": {
+      "rule": "A review receipt is an owner attestation, not authenticated identity or producti",
+      "by": "text",
+      "why": "It says what a receipt is worth; no code reads one as permission"
+    },
+    "5eef8047": {
+      "rule": "Only owner-registered fixed commands execute; case packs never carry commands.",
+      "by": "check",
+      "check": "test/protocol.test.ts",
+      "proof": "test/protocol.test.ts"
+    },
+    "2e25b518": {
+      "rule": "Supervise complete process groups on supported platforms.",
+      "by": "check",
+      "check": "test/packs.test.ts",
+      "proof": "test/packs.test.ts"
+    },
+    "87d65c01": {
+      "rule": "External coding runners supply their own security isolation and independent grad",
+      "by": "text",
+      "why": "It says whose job the security isolation is: the project that brings the runner"
+    },
+    "2e0b192c": {
+      "rule": "Never describe a subprocess as a sandbox.",
+      "by": "judgement",
+      "who": "the reviewer of the pull request, who reads the wording"
+    },
+    "af289344": {
+      "rule": "Consumer implementations and deployment acceptance remain outside this repositor",
+      "by": "text",
+      "why": "It says what is not in this repository"
     }
   },
   "without": {
     "31e3ebe1": "This project has no interface: it is a protocol, its runner and command-line tools, with no page, style or component. The rule comes back with the first one"
+  },
+  "procedures": {
+    "a28141ee": {
+      "by": "text",
+      "why": "says where the rules stand"
+    }
   }
 }

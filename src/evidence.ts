@@ -391,7 +391,9 @@ export async function executeWithEvidence(
     }
     remaining();
     mkdirSync(dirname(output), { recursive: true, mode: 0o700 });
+    const serverUnreadBefore: Report['serverUnread'] = serverBefore === 'unread' ? 'before' : resume?.serverUnread;
     const checkpoint = (report: Report) => {
+      if (serverUnreadBefore && !report.serverUnread) report.serverUnread = serverUnreadBefore;
       const temporary = output + '.' + process.pid + '.checkpoint';
       writeFileSync(temporary, JSON.stringify(report, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
       renameSync(temporary, output);
@@ -420,7 +422,7 @@ export async function executeWithEvidence(
       report.sourceStable = false;
       report.passed = false;
     }
-    if (serverBefore === 'unread') report.serverUnread = 'before';
+    if (serverUnreadBefore) report.serverUnread = serverUnreadBefore;
     else if (serverAfter === 'unread') report.serverUnread = 'after';
     if (serverChanged) {
       report.sourceStable = false;

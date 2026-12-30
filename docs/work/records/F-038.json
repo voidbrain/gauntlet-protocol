@@ -5,9 +5,9 @@
   "title": "mesh-generation-v1: image and text to 3D mesh pack",
   "priority": "P3",
   "opened": "2026-11-28",
-  "reviewed": "2026-12-22",
+  "reviewed": "2026-12-30",
   "hold": {
     "state": "Blocked",
-    "why": "F-038-T02 needs at least 40 GB free on the Mac (27 GB on 2026-12-22) and the owner to set HF_TOKEN at the download; F-038-T05 and F-038-T06 come after it"
+    "why": "F-038-T02 waits for the owner to set HF_TOKEN at the download of the gated DINOv3 model; disk space is no longer the reason (TRELLIS.2 and BiRefNet are on the Mac since 2026-12-30); F-038-T05 and F-038-T06 come after it"
   }
 }
