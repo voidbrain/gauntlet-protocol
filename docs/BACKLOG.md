@@ -4,7 +4,7 @@ Current work ledger, reviewed 23 December 2026 against main `c2f5608`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 11.25 h agent + 2 h owner across 20 open steps of 7 features and 2 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 9 h agent + 2 h owner across 16 open steps of 6 features and 2 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -17,9 +17,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟡 Medium | 1.25 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔺 P1 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-022-T01 — Failing test first: a server process that cannot be read in time is asked again, not taken as changed (Implemented; verification pending).
+💻 **→** Next: B-022-T03 — The changelog of the next release says that readers need it for reports with serverUnread (Planned).
 
 | | |
 |---|---|
@@ -29,16 +29,16 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-022-t01"></a>B-022-T01 — Failing test first: a server process that cannot be read in time is asked again, not taken as changed | — | 0 h | 1 h | Implemented; verification pending | — | [B-022-T03](#b-022-t03) | runner-and-tools | PR #261 With F-093-T02: the night tests failed on it under load; PR #272 opened by NERV from coding/b-022-t01-894fd5e0 |
-| 🟢 Small | <a id="b-022-t03"></a>B-022-T03 — The changelog of the next release says that readers need it for reports with serverUnread | — | 0 h | 0.25 h | Planned | [B-022-T01](#b-022-t01) | — | runner-and-tools | PR #262 recorded |
-| 🟡 Medium | **Total** | — | 0 h (0 of 3 steps recorded) | 1.25 h | 1 of 3 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-022-t03"></a>B-022-T03 — The changelog of the next release says that readers need it for reports with serverUnread | — | 0 h | 0.25 h | Planned | runner-and-tools | PR #262 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 3 steps recorded) | 0.25 h | 2 of 3 completed | | |
 
-<details><summary>Done steps (1)</summary>
+<details><summary>Done steps (2)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
+| — | <a id="b-022-t01"></a>B-022-T01 — Failing test first: a server process that cannot be read in time is asked again, not taken as changed | — | 0 h | Completed | PR #261 With F-093-T02: the night tests failed on it under load; PR #272 opened by NERV from coding/b-022-t01-894fd5e0; PR #289 read on main |
 | — | <a id="b-022-t02"></a>B-022-T02 — Failing test first: a resumed run keeps that the model server was not known | — | 0 h | Completed | PR #262 recorded; PR #280 built; PR #281 read on main |
 
 </details>
@@ -50,7 +50,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-022-T01: PR #261 With F-093-T02: the night tests failed on it under load; PR #272 opened by NERV from coding/b-022-t01-894fd5e0 · B-022-T02: PR #262 recorded; PR #280 built; PR #281 read on main · B-022-T03: PR #262 recorded. — |
+| PR / evidence | Steps: B-022-T01: PR #261 With F-093-T02: the night tests failed on it under load; PR #272 opened by NERV from coding/b-022-t01-894fd5e0; PR #289 read on main · B-022-T02: PR #262 recorded; PR #280 built; PR #281 read on main · B-022-T03: PR #262 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
@@ -67,7 +67,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: B-019-T01 — Failing test first: a stage with wrong answers does not stop the night (Implemented; verification pending).
 
@@ -81,8 +81,8 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — Failing test first: a stage with wrong answers does not stop the night | — | 0 h | 1 h | Implemented; verification pending | runner-and-tools | PR #260 recorded; PR #261 recorded; PR #275 opened by NERV from coding/b-019-t01-c6022133 |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — Failing test first: a stage with wrong answers does not stop the night | — | 0 h | 0 h | Implemented; verification pending | runner-and-tools | PR #260 recorded; PR #261 recorded; PR #275 opened by NERV from coding/b-019-t01-c6022133; PR #289 read on main |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -91,7 +91,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-019-T01: PR #260 recorded; PR #261 recorded; PR #275 opened by NERV from coding/b-019-t01-c6022133. — |
+| PR / evidence | Steps: B-019-T01: PR #260 recorded; PR #261 recorded; PR #275 opened by NERV from coding/b-019-t01-c6022133; PR #289 read on main. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
@@ -263,90 +263,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
-### <a id="f-091"></a>[✨ F-091](#top)
-
-**A project's own pack can carry its own images**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h agent + 0.25 h owner | — | — | 🤖 | — | ⏳ 🤔 |
-
-💻 **→** Next: F-091-T01 — Failing test first: a pack outside the repository reads images from its own folder (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | docs/decisions/vision-pack.md says a consumer adds its own image cases in its own repository, but the code allows only paths under vision-v1/images/ and reads them from Gauntlet's own examples folder. Only Gauntlet's pack can ask about an image. nerv:F-142-T06 plans such cases; that work is parked, so this is not urgent. |
-| **Reproduce** | Copy one case of examples/vision-v1.json into another pack and name its image my-project-v1/images/label.png: validatePack refuses it with "Invalid message image" (src/index.ts:464, src/runtimes.ts:208). |
-| **Check** | A pack outside this repository names images beside itself and runs them; an absolute path, .., a link, a changed hash or an oversized file is still refused before any model call; the vision pack's case hashes do not change. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
-|---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-091-t01"></a>F-091-T01 — Failing test first: a pack outside the repository reads images from its own folder | 2 h | 0 h | 0.25 h | Implemented; verification pending | — | [F-091-T02](#f-091-t02) | runner-and-tools | 🤖 | PR #260 recorded; PR #264 implemented; PR #276 opened by NERV from coding/f-091-t01-e56d4a8d |
-| 🟢 Small | <a id="f-091-t02"></a>F-091-T02 — Owner: review docs/decisions/vision-pack.md | — | 0 h | 0 h agent + 0.25 h owner | Planned | [F-091-T01](#f-091-t01) | — | runner-and-tools | ⏳ 🤔 | PR #264 recorded |
-| 🟢 Small | **Total** | 2 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.25 h agent + 0.25 h owner | 0 of 2 completed | | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-091.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-091-T01: PR #260 recorded; PR #264 implemented; PR #276 opened by NERV from coding/f-091-t01-e56d4a8d · F-091-T02: PR #264 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-23 |
-| Verification | Pending |
-| Reviewed | 2026-12-23 |
-
-</details>
-
----
-
-### <a id="f-096"></a>[✨ F-096](#top)
-
-**This project follows the harness: releases 18.4.0 to 18.6.0**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-096-T01 — Harness 18.4.0 and 18.5.0: dropped errors, fixed waits and names that do not exist are counted, a repair answers eight lines (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | The project is on harness 18.3.0; 18.5.0 is out. The record of the releases before, F-090, is closed. |
-| **Reproduce** | Read the version in .harness.json. |
-| **Check** | .harness.json names 18.5.0, every copied file is the one of that release, and the checks pass here and in CI. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-096-t01"></a>F-096-T01 — Harness 18.4.0 and 18.5.0: dropped errors, fixed waits and names that do not exist are counted, a repair answers eight lines | — | 0 h | 0 h | Implemented; verification pending | maintenance | PR #287 built |
-| 🟢 Small | <a id="f-096-t02"></a>F-096-T02 — Harness 18.6.0: every pull request says what it repairs, check:fast is complete, and the tests run once a week on another day | — | 0 h | 0 h | Implemented; verification pending | maintenance | PR #288 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0 h | 0 of 2 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-096.md) · [Notes](work/notes/F-096/)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-096-T01: PR #287 built · F-096-T02: PR #288 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-31 |
-| Verification | Pending |
-| Reviewed | 2026-12-31 |
-
-</details>
-
----
-
 ### <a id="f-037"></a>[✨ F-037](#top)
 
 **cad-3d: small-drone component cases with exact dimensions**
@@ -396,6 +312,55 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-11-28 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="f-091"></a>[✨ F-091](#top)
+
+**A project's own pack can carry its own images**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | — | 🤔 |
+
+🧑 **→** Next: [🤔](decisions/vision-pack.md) F-091-T02 — Owner: review docs/decisions/vision-pack.md (Planned).
+
+| | |
+|---|---|
+| **Issue** | docs/decisions/vision-pack.md says a consumer adds its own image cases in its own repository, but the code allows only paths under vision-v1/images/ and reads them from Gauntlet's own examples folder. Only Gauntlet's pack can ask about an image. nerv:F-142-T06 plans such cases; that work is parked, so this is not urgent. |
+| **Reproduce** | Copy one case of examples/vision-v1.json into another pack and name its image my-project-v1/images/label.png: validatePack refuses it with "Invalid message image" (src/index.ts:464, src/runtimes.ts:208). |
+| **Check** | A pack outside this repository names images beside itself and runs them; an absolute path, .., a link, a changed hash or an oversized file is still refused before any model call; the vision pack's case hashes do not change. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
+|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-091-t02"></a>F-091-T02 — Owner: review docs/decisions/vision-pack.md | — | 0 h | 0 h agent + 0.25 h owner | Planned | runner-and-tools | [🤔](decisions/vision-pack.md) | PR #264 recorded |
+| 🟢 Small | **Total** | 2 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.25 h owner | 1 of 2 completed | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-091-t01"></a>F-091-T01 — Failing test first: a pack outside the repository reads images from its own folder | 2 h | 0 h | Completed | PR #260 recorded; PR #264 implemented; PR #276 opened by NERV from coding/f-091-t01-e56d4a8d; PR #289 read on main |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-091.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-091-T01: PR #260 recorded; PR #264 implemented; PR #276 opened by NERV from coding/f-091-t01-e56d4a8d; PR #289 read on main · F-091-T02: PR #264 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
 
 </details>
 
