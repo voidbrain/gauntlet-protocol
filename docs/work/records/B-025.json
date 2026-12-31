@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-025",
+  "kind": "bug",
+  "title": "A test of the mesh judge leaves its folders in the temporary folder",
+  "priority": "P3",
+  "opened": "2026-12-31",
+  "reviewed": "2026-12-31"
+}

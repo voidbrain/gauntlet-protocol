@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "B-025-T01",
+  "parent": "B-025",
+  "title": "Failing test first: the mesh judge test removes its temporary folders",
+  "goal": "A test run leaves nothing behind",
+  "status": "planned",
+  "acceptance": [
+    "A test committed failing first reads the test files and names each one that makes a temporary folder and never removes it; today it names test/mesh-appearance.test.ts alone, and it keeps the mistake from coming back",
+    "Both folders of test/mesh-appearance.test.ts go away when their test ends, also when it fails; what the tests check stays as it is",
+    "Folders of earlier runs on a computer are not this step's work"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "test/mesh-appearance.test.ts",
+    "test/temp-folders.test.ts"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-31 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-31",
+    "agentHours": 0.25
+  },
+  "category": "code",
+  "areas": [
+    "runner-and-tools"
+  ],
+  "prs": [
+    {
+      "pr": 290,
+      "note": "recorded"
+    }
+  ]
+}
