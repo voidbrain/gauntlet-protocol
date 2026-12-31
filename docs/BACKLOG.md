@@ -4,7 +4,7 @@ Current work ledger, reviewed 23 December 2026 against main `c2f5608`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 9 h agent + 2 h owner across 16 open steps of 6 features and 2 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 9.25 h agent + 2 h owner across 17 open steps of 6 features and 3 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -51,47 +51,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-022-T01: PR #261 With F-093-T02: the night tests failed on it under load; PR #272 opened by NERV from coding/b-022-t01-894fd5e0; PR #289 read on main · B-022-T02: PR #262 recorded; PR #280 built; PR #281 read on main · B-022-T03: PR #262 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-23 |
-| Verification | Pending |
-| Reviewed | 2026-12-23 |
-
-</details>
-
----
-
-### <a id="b-019"></a>[🐞 B-019](#top)
-
-**A night run stops at the first model that gets one answer wrong**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-019-T01 — Failing test first: a stage with wrong answers does not stop the night (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | runNightPlan (src/night-runner.ts) counts a stage as failed unless every case passed, and `gauntlet run` exits 1 on any wrong answer; every later stage is then skipped. A wrong answer is a result, not a broken stage. In NERV's ledger (2026-12-20) 43 of 68 pack and model pairs have a failed case, so a night of several models would mostly measure the first. Tests missed it: their only failed stage is a crash with no report. |
-| **Reproduce** | No model needed: give runNightPlan an approved four-stage plan, a fake clock and runtime, and an executeStage that writes a complete report with 3 of 8 cases passed and returns exit code 1. Stage 1 is failed, stages 2 to 4 are skipped with "Stopped after failed stage" (2026-12-23, c2f5608). |
-| **Check** | A night with several models runs every planned stage although some answers are wrong or one case timed out; a crash, or a missing or invalid report, still stops it. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — Failing test first: a stage with wrong answers does not stop the night | — | 0 h | 0 h | Implemented; verification pending | runner-and-tools | PR #260 recorded; PR #261 recorded; PR #275 opened by NERV from coding/b-019-t01-c6022133; PR #289 read on main |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-019.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-019-T01: PR #260 recorded; PR #261 recorded; PR #275 opened by NERV from coding/b-019-t01-c6022133; PR #289 read on main. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
@@ -161,7 +120,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.75 h owner | [F-039-T05](#f-039-t05) | — | — | ⏳ 🧑‍🔧 | ⏳ 🤔 |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.75 h owner | [F-039-T05](#f-039-t05) | [B-019-T01](#b-019-t01) | — | ⏳ 🧑‍🔧 | ⏳ 🤔 |
 
 💻 **→** Next: F-036-T09 — Owner approves a first real night plan and reviews the morning report (Planned).
 
@@ -175,7 +134,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-036-t09"></a>F-036-T09 — Owner approves a first real night plan and reviews the morning report | 0.5 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-039-T05](#f-039-t05) | [F-036-T10](#f-036-t10) | runner-and-tools | ⏳ 🧑‍🔧 | PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #247 closing sweep 2026-12-22; PR #248 launcher (B-016); PR #254 waits for the night run |
+| 🟢 Small | <a id="f-036-t09"></a>F-036-T09 — Owner approves a first real night plan and reviews the morning report | 0.5 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-039-T05](#f-039-t05) | [B-019-T01](#b-019-t01), [F-036-T10](#f-036-t10) | runner-and-tools | ⏳ 🧑‍🔧 | PR #231 owner answers 2026-12-21; PR #236 night plan 2026-12-22 / F-038-T02 owner prerequisite; PR #247 closing sweep 2026-12-22; PR #248 launcher (B-016); PR #254 waits for the night run |
 | 🟢 Small | <a id="f-036-t10"></a>F-036-T10 — Owner: keep one night runner, Gauntlet's or NERV's | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-036-T09](#f-036-t09) | — | runner-and-tools | ⏳ 🤔 | PR #260 recorded |
 | 🟢 Small | **Total** | 8.5 h | 0 h (0 of 10 steps recorded) | 0.75 h owner | 8 of 10 completed | | | | | |
 
@@ -207,6 +166,88 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="b-019"></a>[🐞 B-019](#top)
+
+**A night run stops at the first model that gets one answer wrong**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | [F-036-T09](#f-036-t09) | — | 🤖 | — | — |
+
+💻 **→** Next: B-019-T01 — Failing test first: a stage with wrong answers does not stop the night (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | runNightPlan (src/night-runner.ts) counts a stage as failed unless every case passed, and `gauntlet run` exits 1 on any wrong answer; every later stage is then skipped. A wrong answer is a result, not a broken stage. In NERV's ledger (2026-12-20) 43 of 68 pack and model pairs have a failed case, so a night of several models would mostly measure the first. Tests missed it: their only failed stage is a crash with no report. |
+| **Reproduce** | No model needed: give runNightPlan an approved four-stage plan, a fake clock and runtime, and an executeStage that writes a complete report with 3 of 8 cases passed and returns exit code 1. Stage 1 is failed, stages 2 to 4 are skipped with "Stopped after failed stage" (2026-12-23, c2f5608). |
+| **Check** | A night with several models runs every planned stage although some answers are wrong or one case timed out; a crash, or a missing or invalid report, still stops it. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — Failing test first: a stage with wrong answers does not stop the night | — | 0 h | 0 h | Implemented; verification pending | [F-036-T09](#f-036-t09) | — | runner-and-tools | PR #260 recorded; PR #261 recorded; PR #275 opened by NERV from coding/b-019-t01-c6022133; PR #289 read on main; PR #290 names what it waits for |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-019.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-019-T01: PR #260 recorded; PR #261 recorded; PR #275 opened by NERV from coding/b-019-t01-c6022133; PR #289 read on main; PR #290 names what it waits for. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### <a id="b-025"></a>[🐞 B-025](#top)
+
+**A test of the mesh judge leaves its folders in the temporary folder**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-025-T01 — Failing test first: the mesh judge test removes its temporary folders (Planned).
+
+| | |
+|---|---|
+| **Issue** | test/mesh-appearance.test.ts makes two temporary folders, `mesh-judge-…` (line 240) and `mesh-judge-signal-…` (line 305), and removes neither. Each run leaves both, with their small models and records. On 2026-12-31 one Mac held 10 of them. Of the 27 test files here that make a temporary folder it is the only one that removes none. |
+| **Reproduce** | Count `mesh-judge-*` in the temporary folder, run `node --test test/mesh-appearance.test.ts` after a build, and count again: two more. |
+| **Check** | A run of that file, also one whose test fails, leaves no `mesh-judge-*` folder; a check refuses a test file that makes a temporary folder and never removes it. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-025-t01"></a>B-025-T01 — Failing test first: the mesh judge test removes its temporary folders | — | 0 h | 0.25 h | Planned | runner-and-tools | PR #290 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-025.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-025-T01: PR #290 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-31 |
+| Verification | Pending |
+| Reviewed | 2026-12-31 |
 
 </details>
 
