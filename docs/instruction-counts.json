@@ -13,8 +13,27 @@
   },
   "doc-length": {},
   "doc-shipped-only": {},
+  "fixed-wait": {
+    "test/fixtures/resume-runner.mjs": 1,
+    "test/packs.test.ts": 2
+  },
   "full-marker": {},
   "impact-page": {},
+  "lost-error": {
+    "examples/cad-3d-v1/grade.mjs": 2,
+    "examples/coding-v1/container-executor.mjs": 2,
+    "examples/coding-v1/grade.mjs": 2,
+    "examples/embedded-v1/grade.mjs": 2,
+    "examples/embedded-v1/pi-grade.mjs": 2,
+    "examples/image-generation-v1/comfy.mjs": 2,
+    "examples/image-generation-v1/grade.mjs": 1,
+    "examples/mesh-generation-v1/appearance.mjs": 1,
+    "examples/mesh-generation-v1/judge.mjs": 1,
+    "examples/mesh-generation-v1/runner.mjs": 2,
+    "src/index.ts": 1,
+    "src/runtimes.ts": 2,
+    "src/scout.ts": 1
+  },
   "mock-named": {},
   "mock-owner-check": {},
   "one-run-per-head": {},
@@ -22,6 +41,15 @@
   "own-folder-path": {},
   "page-after-code": {
     "docs/work/tasks/F-036-T09.json": 1
+  },
+  "page-names-exist": {
+    "AGENTS.md": 4,
+    "docs/backlog/closure.md": 1,
+    "docs/backlog/documentation.md": 5,
+    "docs/backlog/ordering.md": 2,
+    "docs/backlog/records-json.md": 1,
+    "docs/backlog/step-fields.md": 1,
+    "docs/guides/night-runs.md": 9
   },
   "planner-step": {},
   "printed-token": {},
