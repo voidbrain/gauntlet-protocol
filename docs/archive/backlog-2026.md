@@ -7,7 +7,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 4 | 4 |
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 5 | 4 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 4 | 7 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 22 | 4 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 2 | 2 |
@@ -2874,6 +2874,44 @@ F-002/F-003/F-004 acceptance reconciliation: [PR #6](https://github.com/voidbrai
 | Opened | 2026-12-28 |
 | Verification | Pending |
 | Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+## Closed 2026-12-31
+
+### F-096
+
+**This project follows the harness: releases 18.4.0 to 18.6.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-31: both steps are closed: .harness.json names 18.6.0, each of the 109 copied files is the one of that release, and the checks pass in CI (runs 52926918880 and 52928558780).
+
+| | |
+|---|---|
+| **Issue** | The project is on harness 18.3.0; 18.5.0 is out. The record of the releases before, F-090, is closed. |
+| **Reproduce** | Read the version in .harness.json. |
+| **Check** | .harness.json names 18.5.0, every copied file is the one of that release, and the checks pass here and in CI. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-31: both steps are closed: .harness.json names 18.6.0, each of the 109 copied files is the one of that release, and the checks pass in CI (runs 52926918880 and 52928558780). 2026-12-31: opened; first step F-096-T01. 2026-12-31: 2026-12-31: harness 18.6.0 is out; step F-096-T02 brings it.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-31 |
+| Verification | Pending |
+| Reviewed | 2026-12-31 |
 
 </details>
 
