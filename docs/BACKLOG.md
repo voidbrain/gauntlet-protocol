@@ -4,7 +4,7 @@ Current work ledger, reviewed 23 December 2026 against main `c2f5608`. Closing s
 [Areas](areas.json) · [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 11.25 h agent + 2 h owner across 19 open steps of 7 features and 2 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 11.25 h agent + 2 h owner across 20 open steps of 7 features and 2 other records. 0.75 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -307,7 +307,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ### <a id="f-096"></a>[✨ F-096](#top)
 
-**This project follows the harness: releases 18.4.0 and 18.5.0**
+**This project follows the harness: releases 18.4.0 to 18.6.0**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
@@ -326,16 +326,17 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-096-t01"></a>F-096-T01 — Harness 18.4.0 and 18.5.0: dropped errors, fixed waits and names that do not exist are counted, a repair answers eight lines | — | 0 h | 0 h | Implemented; verification pending | maintenance | PR #287 built |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="f-096-t02"></a>F-096-T02 — Harness 18.6.0: every pull request says what it repairs, check:fast is complete, and the tests run once a week on another day | — | 0 h | 0 h | Implemented; verification pending | maintenance | PR #288 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0 h | 0 of 2 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-096.md)
+[Full notes & evidence](work/records/F-096.md) · [Notes](work/notes/F-096/)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-096-T01: PR #287 built. — |
+| PR / evidence | Steps: F-096-T01: PR #287 built · F-096-T02: PR #288 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-31 |
