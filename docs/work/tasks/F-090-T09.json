@@ -4,10 +4,11 @@
   "parent": "F-090",
   "title": "Harness 18.2.0 and 18.3.0: written instructions are counted, the lander can ask first, the switches have their own job",
   "goal": "This project runs harness 18.3.0",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Every copied file is the one of v18.3.0 (check:freshness), and what broke a rule before is counted once in docs/instruction-counts.json",
-    "check:fast, the tests and the build pass here and in CI; the job switches runs on the pull request"
+    "check:fast, the tests and the build pass here and in CI; the job switches runs on the pull request",
+    "2026-12-31, read on main by a reader who did not build it, closed: #285 is merged; at that merge each of the 96 copied files is the one of v18.3.0 (compared by hash), docs/instruction-counts.json is there and the job switches passed on its head; main run 52928558780 is green, and the tests ran on the same tree in run 52926918880 of #288."
   ],
   "dependsOn": [],
   "resources": [
@@ -28,10 +29,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "Estimated 2026-12-30. Not a measurement.",
-    "reviewed": "2026-12-30",
-    "agentHours": 0.25
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-30. Not a measurement. No actual: closed by a reader who did not build it and had no start time. Closed 2026-12-31.",
+    "reviewed": "2026-12-31",
+    "agentHours": 0
   },
   "category": "code",
   "areas": [
@@ -41,6 +42,10 @@
     {
       "pr": 285,
       "note": "built"
+    },
+    {
+      "pr": 289,
+      "note": "read on main"
     }
   ]
 }
