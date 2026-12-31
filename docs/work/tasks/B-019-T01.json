@@ -10,9 +10,12 @@
     "A crash, or a missing or invalid report, still stops the night: the F-036-T06 test stays unchanged",
     "The morning summary shows passed, failed and not-run cases per stage; docs/decisions/night-plan.md (point 6) and docs/guides/night-runs.md say which is which",
     "2026-12-23, done: test/night-runner.test.ts and test/night-join.test.ts (B-019 tests) failed before the change and pass after it, with a fake Ollama and no model; the F-036-T06 test is unchanged. No real night has run yet",
-    "2026-12-31, read on main by a reader who did not build it, stays implemented. Missing: a real night that goes on after a wrong answer: F-036-T09 (the owner approves a first night plan and reads the report) brings it, and a bug record closes with what was seen, not with its tests. Run here on 2026-12-31 after a build: evidence-server, night-runner, night-join and vision-cases, 47 of 47."
+    "2026-12-31, read on main by a reader who did not build it, stays implemented. Missing: a real night that goes on after a wrong answer: F-036-T09 (the owner approves a first night plan and reads the report) brings it, and a bug record closes with what was seen, not with its tests. Run here on 2026-12-31 after a build: evidence-server, night-runner, night-join and vision-cases, 47 of 47.",
+    "2026-12-31, the first real night, which this step needs, is F-036-T09; it stands in dependsOn now."
   ],
-  "dependsOn": [],
+  "dependsOn": [
+    "F-036-T09"
+  ],
   "resources": [
     "src/night-runner.ts",
     "bin/gauntlet.mjs",
@@ -57,6 +60,10 @@
     {
       "pr": 289,
       "note": "read on main"
+    },
+    {
+      "pr": 290,
+      "note": "names what it waits for"
     }
   ],
   "areas": [
