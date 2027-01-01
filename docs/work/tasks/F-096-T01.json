@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "F-096-T01",
+  "parent": "F-096",
+  "title": "Harness 18.4.0 and 18.5.0: dropped errors, fixed waits and names that do not exist are counted, a repair answers eight lines",
+  "goal": "This project runs harness 18.5.0",
+  "status": "closed",
+  "acceptance": [
+    "Every copied file is the one of v18.5.0 (check:freshness), and what stood before in the new counts is counted once in docs/instruction-counts.json, as measured",
+    "check:fast, the tests and the build pass here and in CI",
+    "2026-12-31, read on main by a reader who did not build it, closed: #287 is merged; at that merge each of the 103 copied files is the one of v18.5.0 (compared by hash) and docs/instruction-counts.json is there; main run 52928558780 is green, and the tests ran on the same tree in run 52926918880 of #288."
+  ],
+  "dependsOn": [],
+  "resources": [
+    ".harness.json",
+    "docs/STYLE-GUIDE.md",
+    "docs/agents/pull-requests.md",
+    "docs/backlog/review.md",
+    "docs/instruction-counts.json"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md; CI"
+  ],
+  "escalation": [
+    "A finding of the private scan that is real is told to the owner, not described in Git"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Built 2026-12-31; what is left is the reading by a second agent and CI. Not a measurement. No actual: closed by a reader who did not build it and had no start time. Closed 2026-12-31.",
+    "reviewed": "2026-12-31",
+    "agentHours": 0
+  },
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "prs": [
+    {
+      "pr": 287,
+      "note": "built"
+    },
+    {
+      "pr": 289,
+      "note": "read on main"
+    }
+  ]
+}

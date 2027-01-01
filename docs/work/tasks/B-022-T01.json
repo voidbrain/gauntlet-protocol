@@ -4,11 +4,12 @@
   "parent": "B-022",
   "title": "Failing test first: a server process that cannot be read in time is asked again, not taken as changed",
   "goal": "Failing test first: a server process that cannot be read in time is asked again, not taken as changed",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A look at the server process that times out is repeated within a fixed bound (three looks, 0.5, 1.5 and 5 s a call); one that stays unreadable, before or after the run, is not a change and that run is not reused",
     "The report says it (`serverUnread`: before or after), and so do the run's reason, the stage's reason in night-run.json and the summary (review of #261, 2026-12-23)",
-    "Only a server process that was read and differs, or a port nothing listens on, counts as changed; the run's reason names the server, and night-run's reason lists it among what can have changed"
+    "Only a server process that was read and differs, or a port nothing listens on, counts as changed; the run's reason names the server, and night-run's reason lists it among what can have changed",
+    "2026-12-31, read on main by a reader who did not build it, closed: #261 and #272 are merged. Run here on 2026-12-31 after a build: evidence-server, night-runner, night-join and vision-cases, 47 of 47. test/evidence-server.test.ts and \"B-022\" in night-runner and night-join show the repeated look, serverUnread before and after, the reason in the stage and the summary, and that only a process that was read and differs counts as changed; main run 52928558780 is green, and the tests ran on the same tree in run 52926918880 of #288."
   ],
   "dependsOn": [],
   "resources": [
@@ -34,10 +35,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-23",
-    "agentHours": 1
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. No actual: closed by a reader who did not build it and had no start time. Closed 2026-12-31.",
+    "reviewed": "2026-12-31",
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
@@ -48,6 +49,10 @@
     {
       "pr": 272,
       "note": "opened by NERV from coding/b-022-t01-894fd5e0"
+    },
+    {
+      "pr": 289,
+      "note": "read on main"
     }
   ],
   "areas": [

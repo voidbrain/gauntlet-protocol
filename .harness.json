@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "18.3.0",
+  "version": "18.6.0",
   "stacks": [
     "core"
   ],
@@ -103,7 +103,20 @@
     "tools/check-instructions.mjs": "core/tools/check-instructions.mjs",
     "tools/instruction-pages.mjs": "core/tools/instruction-pages.mjs",
     "tools/instruction-records.mjs": "core/tools/instruction-records.mjs",
-    "tools/behaviour-fixtures.mjs": "core/tools/behaviour-fixtures.mjs"
+    "tools/behaviour-fixtures.mjs": "core/tools/behaviour-fixtures.mjs",
+    "tools/inside-only.mjs": "core/tools/inside-only.mjs",
+    "tools/job-folder.mjs": "core/tools/job-folder.mjs",
+    "tools/repair-lines.mjs": "core/tools/repair-lines.mjs",
+    "tools/instruction-code.mjs": "core/tools/instruction-code.mjs",
+    "tools/instruction-tests.mjs": "core/tools/instruction-tests.mjs",
+    "tools/finished-steps.mjs": "core/tools/finished-steps.mjs",
+    "docs/agents/repairs.md": "core/docs/agents/repairs.md",
+    ".github/workflows/other-day.yml": "core/.github/workflows/other-day.yml",
+    "tools/other-day.mjs": "core/tools/other-day.mjs",
+    "tools/cut-lists.mjs": "core/tools/cut-lists.mjs",
+    "tools/nothing-left.mjs": "core/tools/nothing-left.mjs",
+    "tools/check-fast.mjs": "core/tools/check-fast.mjs",
+    "tools/brief-rules.mjs": "core/tools/brief-rules.mjs"
   },
   "forked": {},
   "freshness": {
@@ -322,7 +335,8 @@
   "mainWorkflows": [
     "backlog-views.yml",
     "ci.yml",
-    "maintenance.yml"
+    "maintenance.yml",
+    "other-day.yml"
   ],
   "sourceSize": {
     "maxLines": 600,
@@ -354,5 +368,20 @@
         "reason": "The measuring of the grader without its container, so a test can check it alone"
       }
     ]
+  },
+  "guard": {
+    "repositories": [
+      "~/Projects/NERV"
+    ]
+  },
+  "checkFast": {
+    "notHere": {
+      "check:pr-record": "It reads the number of the pull request, which only CI has.",
+      "check:freshness": "It reads GitHub's runs and branches, and names what the day made due; the session start runs it.",
+      "check:audits": "Only the event of a CI run tells it that a change is judged, not the day; the session start asks for a due audit."
+    }
+  },
+  "otherDay": {
+    "command": "npm run test:other-day"
   }
 }

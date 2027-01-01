@@ -4,10 +4,11 @@
   "parent": "F-091",
   "title": "Failing test first: a pack outside the repository reads images from its own folder",
   "goal": "A project tests image questions with its own pictures",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A pack outside this repository names images beside itself and runs them; an absolute path, .., a link, a changed hash or an oversized file is still refused before any model call; the vision pack's case hashes do not change.",
-    "2026-12-26, done on branch coding/f-091-t01-34e54367: the F-091 tests in test/vision-cases.test.ts failed before the change and pass after it, one of them through gauntlet run with a fake loopback Ollama. A bad path refuses the whole pack; a link, a changed hash or an oversized file refuses its own case before that case's call, as before, so an earlier valid case may already have called the model. No real model ran"
+    "2026-12-26, done on branch coding/f-091-t01-34e54367: the F-091 tests in test/vision-cases.test.ts failed before the change and pass after it, one of them through gauntlet run with a fake loopback Ollama. A bad path refuses the whole pack; a link, a changed hash or an oversized file refuses its own case before that case's call, as before, so an earlier valid case may already have called the model. No real model ran",
+    "2026-12-31, read on main by a reader who did not build it, closed: #264 and #276 are merged. Run here on 2026-12-31 after a build: evidence-server, night-runner, night-join and vision-cases, 47 of 47. test/vision-cases.test.ts runs a pack outside the repository with its own image, and refuses an absolute path, .., a link, a changed hash and an oversized file before that case's call; main run 52928558780 is green, and the tests ran on the same tree in run 52926918880 of #288."
   ],
   "dependsOn": [],
   "resources": [
@@ -35,10 +36,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "2 h agent",
-    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. 2026-12-26: built; the PR's CI and the merge remain.",
-    "reviewed": "2026-12-26",
-    "agentHours": 0.25,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. 2026-12-26: built; the PR's CI and the merge remain. No actual: closed by a reader who did not build it and had no start time. Closed 2026-12-31.",
+    "reviewed": "2026-12-31",
+    "agentHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2
   },
@@ -55,6 +56,10 @@
     {
       "pr": 276,
       "note": "opened by NERV from coding/f-091-t01-e56d4a8d"
+    },
+    {
+      "pr": 289,
+      "note": "read on main"
     }
   ],
   "areas": [

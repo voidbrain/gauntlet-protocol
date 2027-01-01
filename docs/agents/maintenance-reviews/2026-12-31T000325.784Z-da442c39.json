@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-31T00:03:25.784Z",
+  "inputs": {
+    "docs/agents/coverage-guide.md": "4caed924e584972b70e1d6515a0da71aefac09f6bd03b4f2cb4f755f3ca609ee",
+    "docs/agents/parallel-work-landing.md": "903859bb720a1a340fb5d72f3bac02e9d4830619e5acc843144fb6b2a1721603",
+    "docs/agents/parallel-work.md": "f312de7d9c4d1fbf44d7153096b9de4ba4ce6d92b3673d8862effce93aba5cd2",
+    "tools/work-items.mjs": "5166940c61b4d36b48296c200b8d4ef6058109ac0cc62cc9d838b3760d527d74"
+  },
+  "measurements": {
+    "samples": 12,
+    "latestAt": "2026-12-29T15:15:35.265Z",
+    "operations": {
+      "adoption": {
+        "samples": 0,
+        "durationMs": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "conflicts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        }
+      },
+      "reconciliation": {
+        "samples": 12,
+        "durationMs": {
+          "observed": 12,
+          "missing": 0,
+          "median": 53240
+        },
+        "conflicts": {
+          "observed": 3,
+          "missing": 9,
+          "median": 0
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 12,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 12,
+          "median": null
+        }
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "kind": "tool",
+      "disposition": "implemented",
+      "target": ".harness.json",
+      "evidence": "Harness 18.4.0 and 18.5.0 (project-harness F-173): check:rules counts dropped errors, fixed waits and names in pages that do not exist; the guard keeps an agent's files inside the project; a repair answers eight lines"
+    },
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "docs/agents/repairs.md",
+      "evidence": "New page, linked from docs/agents/pull-requests.md; point 4 of docs/backlog/review.md says what a step needs before it is verified"
+    }
+  ]
+}
