@@ -1,5 +1,12 @@
 # Releases
 
+## 0.14.0 — unreleased — a look at the server that cannot be read is named, not counted as a change
+
+B-022: after a run, the second look at the model server's process could fail under load and mark the report `sourceStable: false`, so night-run ended a good stage with "The pack, profile or evaluator changed during the stage". The look is now repeated within a bound (0.5, 1.5 and 5 s); only a process that was read and differs counts as changed.
+
+- A report may carry `serverUnread` (`before` or `after`): when the server's process could not be read, whether it changed is not known, the results count, and the report is not reused. Checkpoints carry it, and a resumed report keeps it. Rules: PROTOCOL, "Evidence and qualification".
+- A reader needs this release before it reads a report made with `serverUnread`: `validateReport` of 0.11.1, 0.12.0 and 0.13.0 refuses such a report with `Unknown field: serverUnread` (checked 2026-12-23 on the tagged code), so the report's result is lost to that reader, not read wrongly. On 2026-12-23 the readers were NERV on 0.12.0 and Blueprints and Clay on 0.11.1; each takes this release through its own pin, in its own repository.
+
 ## 0.13.0 — 2026-12-15 — the vision pack and the mesh-generation pack
 
 New packs, each independently versioned with regression and holdout cases (holdouts are public and therefore contamination-exposed, owner decision H1):
