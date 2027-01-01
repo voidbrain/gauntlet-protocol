@@ -4,7 +4,7 @@
   "parent": "B-025",
   "title": "Failing test first: the mesh judge test removes its temporary folders",
   "goal": "A test run leaves nothing behind",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A test committed failing first reads the test files and names each one that makes a temporary folder and never removes it; today it names test/mesh-appearance.test.ts alone, and it keeps the mistake from coming back",
     "Both folders of test/mesh-appearance.test.ts go away when their test ends, also when it fails; what the tests check stays as it is",
@@ -30,7 +30,7 @@
     "estimate": "0.25 h agent",
     "basis": "Estimated 2026-12-31 at agent speed. Not a measurement.",
     "reviewed": "2026-12-31",
-    "agentHours": 0.25
+    "agentHours": 0
   },
   "category": "code",
   "areas": [

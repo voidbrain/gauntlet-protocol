@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
-import { mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { boxTriangles, glb, inputPng } from './fixtures/mesh-generation-v1/meshes.mjs';
@@ -298,6 +298,7 @@ test('the judge command reads runner records, checks each mesh by its sha256 and
   } finally {
     judge.server.close();
     busy.server.close();
+    rmSync(dir, { recursive: true, force: true });
   }
 });
 
@@ -335,5 +336,6 @@ test('a signal during a judge request unloads the judge once and exits with the 
   } finally {
     judge.server.closeAllConnections();
     judge.server.close();
+    rmSync(dir, { recursive: true, force: true });
   }
 });
